@@ -248,11 +248,16 @@ report and are not merged into legal product coverage.
   hit, zero black boxes. Five non-vacuous helper constraints were activated,
   but identity payload and no-saturation assertions remained inconclusive. No
   RTL or formal harness was changed in that attempt.
-- **Centered frame tail: simulation reachable; formal mapping OPEN.** The
-  legal four-plane replay covers normal frame-tail processing, and the
-  separate negative assertion run checks malformed tail ordering. There is
-  no dedicated tail reachability harness in the current formal package, so no
-  formal-unreachability claim is made for tail-related bins.
+- **Centered frame tail: scoped parameter reachability PASS.** A new
+  VC Formal harness uses the production stage parameters (`W=16`, `LANES=8`)
+  and the frontend's `APPEND_TAIL_VECTOR=1` / `0` split at
+  `tid32_thermo5_frontend_tx.sv:102` / `:178`. It proves 3/3
+  assertions, covers the legal frame-end and appended-tail transfer at the
+  enabled parameter, and marks the disabled parameter's tail cover
+  `uncoverable`; zero black boxes and setup violations. The harness is
+  module-level and does not prove end-to-end composition between the two
+  cascaded stages. This is reachability evidence only: Raw bins remain in the
+  denominator, no waiver is applied, and URG counts do not change.
 - **PAIR_LOOKAHEAD and nonidentity 2/4-tap DPD:** candidate-only. Their prior
   A/B/formal evidence remains separate; none is counted in the product Raw
   denominator.
@@ -316,6 +321,8 @@ Latest license-restored evidence (current tested source SHA
   `runs/thermo5_tx_product_formal_axil_read_default_20261030/`.
 - Identity-DPD helper-constraint Formal attempt:
   `runs/thermo5_tx_product_formal_identity_lemmas_retry2_20261030/`.
+- Frame-tail parameter reachability Formal:
+  `runs/thermo5_tx_frame_tail_formal_signoff_20261030/`.
 - Earlier AXI-Lite write-case default proof (3/3 assertions) and current exact
   product configuration proof (4/4 assertions, 1/1 cover; both default targets
   non-vacuous; zero setup violations):
