@@ -13,6 +13,11 @@ centered-cubic interpolation, EF2 ORDER=2, STEP=5120, `DPD_MAX_TAPS=1`, identity
 DPD, and Generic FIFO as the Linux substitute. RX, AI-DPD, frozen TX algorithms,
 XPM, GT Wizard, and Vivado physical implementation are outside this Linux task.
 
+Formal follow-up SHA `23214fbe4b7a06bcf489e39ec9110d76885eda9e` (tree
+`498d78da91ce2bc48e29f3c28e1a8c4d52a19efd`) is clean and proves the centered
+interpolator parameter-level frame-tail reachability. Product VCS inputs did
+not change in that follow-up.
+
 With the license restored, VCS recompiled the 20-module product setup and the
 positive Raw URG merge now contains 29 product-scoped simulation VDBs plus the
 compile VDB. The source-gap checks passed at 2/4/8 cycles (seeds 610834–610836)

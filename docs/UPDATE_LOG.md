@@ -4462,7 +4462,7 @@ Do not rerun the completed multi-hour synthesis just for the FM option fix.
   convergence, identity DPD proof, frame-tail formal reachability, vendor
   XPM/GT Wizard, FPGA PPA, and physical QAM256 BER remain open.
 
-## 2026-10-30 13:57 SGT - Prove centered frame-tail parameter reachability
+## 2026-10-30 13:59 SGT - Prove centered frame-tail parameter reachability
 
 - Added a scoped VC Formal harness for the centered interpolator's two
   frontend parameter settings (`APPEND_TAIL_VECTOR=1` and `0`, W=16,
@@ -4471,7 +4471,9 @@ Do not rerun the completed multi-hour synthesis just for the FM option fix.
 - VC Formal V-2023.12-SP2: 3/3 assertions proven; all three legal covers hit;
   the append-disabled tail cover is expected `uncoverable`; zero black boxes
   and zero clock/glitch/loop/multidriver setup violations. The source-stability
-  assumption is non-vacuous.
+  assumption is non-vacuous. Repeated the proof from clean source SHA
+  `23214fbe4b7a06bcf489e39ec9110d76885eda9e`; the manifest hashes the
+  production interpolator RTL and reports a clean worktree.
 - The proof is module-level parameter reachability, not end-to-end composition
   of the cascaded interpolators. It does not add URG hits, alter the coverage
   denominator, or approve a waiver.
