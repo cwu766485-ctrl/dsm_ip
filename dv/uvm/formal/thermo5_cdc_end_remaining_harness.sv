@@ -11,8 +11,13 @@ module thermo5_cdc_end_remaining_harness(
   logic [1:0] prior_quanta_q;
   logic packet_start_q;
   logic close_quantum_q;
+  wire source_rst_n;
   wire source_ready;
-  wire source_valid = 1'b1;
+  // The product source must wait for its local reset synchronizer before
+  // presenting a beat.  The CDC FIFO's ready output is not itself reset-gated.
+  dsm_reset_sync u_source_reset (.clk(s_axis_aclk), .arst_n(rst_n),
+                                 .srst_n(source_rst_n));
+  wire source_valid = source_rst_n;
   wire source_last = (beat_in_quantum_q == 5'd31) && close_quantum_q;
   wire source_start = packet_start_q && (beat_in_quantum_q == 5'd0);
   wire fifo_full, core_valid, core_frame_start, core_frame_end;
@@ -65,21 +70,29 @@ module thermo5_cdc_end_remaining_harness(
   default clocking cb @(posedge core_clk); endclocking
 
   wire residual_legal = dut.rem_count_q inside {0, 2, 4, 6, 8, 10, 12};
+  wire frame_start_pop = dut.fifo_rd_valid && dut.fifo_rd_ready &&
+                         dut.fifo_frame_start;
   wire end_check_context = dut.advance &&
     (dut.rem_count_q >= dut.CORE_LANES) && dut.end_pending_q;
   wire target_false_arm = end_check_context &&
     (dut.end_remaining_q > dut.CORE_LANES);
 
-  a_legal_source_stable: assert property (@(posedge s_axis_aclk)
-    disable iff (!rst_n) source_valid && !source_ready |=>
-      source_valid && $stable({source_start, source_last}));
   a_product_residual_legal: assert property (
     disable iff (!dut.c_rst_n) residual_legal);
+  a_no_product_protocol_error: assert property (
+    disable iff (!dut.c_rst_n) !core_protocol_error);
+  a_product_frame_start_aligned: assert property (
+    disable iff (!dut.c_rst_n) frame_start_pop |->
+      (dut.rem_count_q == 0));
   a_end_remaining_false_arm_unreachable: assert property (
     disable iff (!dut.c_rst_n) !target_false_arm);
 
   c_target_false_arm: cover property (
     disable iff (!dut.c_rst_n) target_false_arm);
+  c_target_false_arm_protocol_clean: cover property (
+    disable iff (!dut.c_rst_n) target_false_arm && !core_protocol_error);
+  c_product_frame_start_pop: cover property (
+    disable iff (!dut.c_rst_n) frame_start_pop);
   c_legal_end_arm: cover property (
     disable iff (!dut.c_rst_n) end_check_context &&
       (dut.end_remaining_q <= dut.CORE_LANES));

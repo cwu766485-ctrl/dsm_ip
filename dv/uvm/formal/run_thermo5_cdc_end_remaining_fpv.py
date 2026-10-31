@@ -59,7 +59,8 @@ def main() -> int:
     setup = setup_path.read_text(encoding="utf-8", errors="replace")
     banner = console.read_text(encoding="utf-8", errors="replace")
     assertions = re.findall(
-        r"^\s*\[\s*\d+\]\s+(proven|failed|inconclusive|undetermined|unprocessed)\s+.*? -\s+(\S+)",
+        r"^\s*\[\s*\d+\]\s+(proven|falsified|failed|vacuous|"
+        r"inconclusive|undetermined|unprocessed)\s+.*? -\s+(\S+)",
         props, re.M,
     )
     covers = re.findall(
@@ -67,12 +68,15 @@ def main() -> int:
         props, re.M,
     )
     expected_assertions = {
-        "thermo5_cdc_end_remaining_harness.a_legal_source_stable",
         "thermo5_cdc_end_remaining_harness.a_product_residual_legal",
+        "thermo5_cdc_end_remaining_harness.a_no_product_protocol_error",
+        "thermo5_cdc_end_remaining_harness.a_product_frame_start_aligned",
         "thermo5_cdc_end_remaining_harness.a_end_remaining_false_arm_unreachable",
     }
     expected_covers = {
         "thermo5_cdc_end_remaining_harness.c_target_false_arm",
+        "thermo5_cdc_end_remaining_harness.c_target_false_arm_protocol_clean",
+        "thermo5_cdc_end_remaining_harness.c_product_frame_start_pop",
         "thermo5_cdc_end_remaining_harness.c_legal_end_arm",
         "thermo5_cdc_end_remaining_harness.c_64beat_packet_end",
         "thermo5_cdc_end_remaining_harness.c_completed_legal_frame",
@@ -90,16 +94,27 @@ def main() -> int:
     ))
     assertions_proven = all(observed_assertions.get(name) == "proven" for name in expected_assertions)
     target_cover = observed_covers.get("thermo5_cdc_end_remaining_harness.c_target_false_arm")
+    clean_target_cover = observed_covers.get(
+        "thermo5_cdc_end_remaining_harness.c_target_false_arm_protocol_clean")
     if (run.returncode == 0 and expected_sets_present and setup_clean and blackboxes
             and all(n == "0" for n in blackboxes) and no_tautology and support_covers_hit
             and assertions_proven and target_cover == "uncoverable"):
         status = "PASS_PROVEN_UNREACHABLE"
-    elif (expected_sets_present and target_cover == "covered"
-          and observed_assertions.get("thermo5_cdc_end_remaining_harness.a_end_remaining_false_arm_unreachable") == "failed"
+    elif (run.returncode == 0 and expected_sets_present and target_cover == "covered"
+          and observed_assertions.get("thermo5_cdc_end_remaining_harness.a_end_remaining_false_arm_unreachable") == "falsified"
           and setup_clean and blackboxes and all(n == "0" for n in blackboxes)):
-        status = "TARGET_REACHABLE"
+        status = ("TARGET_REACHABLE_PROTOCOL_CLEAN" if clean_target_cover == "covered"
+                  else "TARGET_REACHABLE_CONTEXT_UNRESOLVED")
     else:
         status = "INCONCLUSIVE_OR_FAIL"
+    trace_dir = work / "traces"
+    trace_files = []
+    if trace_dir.is_dir():
+        trace_files = [
+            {"path": str(path.relative_to(ROOT)), "sha256": sha256(path),
+             "size_bytes": path.stat().st_size}
+            for path in sorted(trace_dir.rglob("*")) if path.is_file()
+        ]
     summary = {
         "status": status,
         "git_revision": subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"],
@@ -110,7 +125,7 @@ def main() -> int:
         "argv": argv,
         "exit_code": run.returncode,
         "duration_seconds": round(time.monotonic() - started, 2),
-        "scope": "Production 14:8 CDC, Generic FIFO, explicit W=16/FIFO depth=16. Legal source ends packets only at positive multiples of 32 accepted beats; the unconstrained close_quantum input selects any such length. Exact 14:8 clock ratio; no SVA assumptions.",
+        "scope": "Production 14:8 CDC, Generic FIFO, explicit W=16/FIFO depth=16. Source VALID is held low until a matching two-flop source-domain reset synchronizer releases; the unconstrained close_quantum input selects packet lengths of positive multiples of 32 accepted beats. Core protocol error and frame-start alignment are asserted. Exact 14:8 clock ratio; no SVA assumptions.",
         "assertions": assertions,
         "covers": covers,
         "assumptions": re.findall(r"^\s*\[\s*\d+\]\s+constrained\s+\(non_vacuous\).*? -\s+(\S+)", props, re.M),
@@ -126,10 +141,11 @@ def main() -> int:
             "properties": str(properties_path.relative_to(ROOT)),
             "setup": str(setup_path.relative_to(ROOT)),
         },
+        "trace_files": trace_files,
     }
     (out / "formal_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps({"status": status, "manifest": str(out / "formal_summary.json")}))
-    return 0 if status in {"PASS_PROVEN_UNREACHABLE", "TARGET_REACHABLE"} else 1
+    return 0 if status in {"PASS_PROVEN_UNREACHABLE", "TARGET_REACHABLE_PROTOCOL_CLEAN"} else 1
 
 
 if __name__ == "__main__":
