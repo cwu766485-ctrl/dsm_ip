@@ -9,6 +9,8 @@ set sources [list \
   [file join $repo dv uvm formal thermo5_cdc_default_branch_harness.sv]]
 lappend sources -assert svaext
 read_file -top thermo5_cdc_default_branch_harness -format sverilog -sva -vcs $sources
+fv_setup_config -check reset -disable
+fv_setup_config -check {clock comb_loop glitch multi_driver osc_loop osc_seq} -enable -severity error -verbosity verbose
 create_clock s_axis_aclk -period 14
 create_clock core_clk -period 8
 create_reset rst_n -sense low

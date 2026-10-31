@@ -20,6 +20,7 @@ SOURCES = (
     "rtl/axis/dsm_axis14_to_core8_cdc.sv",
     "dv/uvm/formal/thermo5_cdc_default_branch_harness.sv",
     "dv/uvm/formal/run_thermo5_cdc_default_branch_fpv.tcl",
+    "dv/uvm/formal/run_thermo5_cdc_default_branch_fpv.py",
 )
 
 
@@ -90,7 +91,12 @@ def main() -> int:
         and not re.search(r":\s+[1-9]\d*\s*$", setup, re.M)
         and blackboxes
         and all(count == "0" for count in blackboxes)
-        and bool(re.search(r"# non_vacuous\s*:\s*[1-9]\d*", properties))
+        and observed_covers.get(
+            "thermo5_cdc_default_branch_harness.c_product_advance"
+        ) == "covered"
+        and observed_covers.get(
+            "thermo5_cdc_default_branch_harness.c_completed_legal_frame"
+        ) == "covered"
         and not re.search(r"Warning-\[SVAC-TAUT-(?:PROPERTY|COVER)\]", banner)
     )
     summary = {
