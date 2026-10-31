@@ -69,6 +69,7 @@ def main() -> int:
     )
     expected_assertions = {
         "thermo5_cdc_end_remaining_harness.a_product_residual_legal",
+        "thermo5_cdc_end_remaining_harness.a_source_ready_low_during_internal_reset",
         "thermo5_cdc_end_remaining_harness.a_no_product_protocol_error",
         "thermo5_cdc_end_remaining_harness.a_product_frame_start_aligned",
         "thermo5_cdc_end_remaining_harness.a_end_remaining_false_arm_unreachable",
@@ -77,6 +78,7 @@ def main() -> int:
         "thermo5_cdc_end_remaining_harness.c_target_false_arm",
         "thermo5_cdc_end_remaining_harness.c_target_false_arm_protocol_clean",
         "thermo5_cdc_end_remaining_harness.c_product_frame_start_pop",
+        "thermo5_cdc_end_remaining_harness.c_valid_during_internal_source_reset",
         "thermo5_cdc_end_remaining_harness.c_legal_end_arm",
         "thermo5_cdc_end_remaining_harness.c_64beat_packet_end",
         "thermo5_cdc_end_remaining_harness.c_completed_legal_frame",
@@ -89,6 +91,8 @@ def main() -> int:
     expected_sets_present = set(observed_assertions) == expected_assertions and set(observed_covers) == expected_covers
     support_covers_hit = all(observed_covers.get(name) == "covered" for name in (
         "thermo5_cdc_end_remaining_harness.c_legal_end_arm",
+        "thermo5_cdc_end_remaining_harness.c_product_frame_start_pop",
+        "thermo5_cdc_end_remaining_harness.c_valid_during_internal_source_reset",
         "thermo5_cdc_end_remaining_harness.c_64beat_packet_end",
         "thermo5_cdc_end_remaining_harness.c_completed_legal_frame",
     ))
@@ -125,7 +129,7 @@ def main() -> int:
         "argv": argv,
         "exit_code": run.returncode,
         "duration_seconds": round(time.monotonic() - started, 2),
-        "scope": "Production 14:8 CDC, Generic FIFO, explicit W=16/FIFO depth=16. Source VALID is held low until a matching two-flop source-domain reset synchronizer releases; the unconstrained close_quantum input selects packet lengths of positive multiples of 32 accepted beats. Core protocol error and frame-start alignment are asserted. Exact 14:8 clock ratio; no SVA assumptions.",
+        "scope": "Production 14:8 CDC, Generic FIFO, explicit W=16/FIFO depth=16. Source VALID remains low through the first source-clock cycle after external reset release, then may assert before the internal two-flop reset synchronizer releases; the unconstrained close_quantum input selects packet lengths of positive multiples of 32 accepted beats. Ready-low-during-reset, core protocol error, and frame-start alignment are asserted. Exact 14:8 clock ratio; no SVA assumptions.",
         "assertions": assertions,
         "covers": covers,
         "assumptions": re.findall(r"^\s*\[\s*\d+\]\s+constrained\s+\(non_vacuous\).*? -\s+(\S+)", props, re.M),

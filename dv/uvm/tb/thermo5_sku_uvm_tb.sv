@@ -208,6 +208,7 @@ module thermo5_sku_uvm_tb;
   assign bus.cdc_frame_end = dut.core_frame_end;
   assign bus.cdc_end_pending = dut.u_cdc.end_pending_q;
   assign bus.cdc_end_remaining = dut.u_cdc.end_remaining_q;
+  assign bus.cdc_source_reset_released = dut.u_cdc.s_rst_n;
   assign bus.cdc_end_false_arm = dut.u_cdc.advance &&
     (dut.u_cdc.rem_count_q >= 8) && dut.u_cdc.end_pending_q &&
     (dut.u_cdc.end_remaining_q > 8);

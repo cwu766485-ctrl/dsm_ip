@@ -1,3 +1,31 @@
+## 2026-10-31 12:03 SGT - Gate CDC source ready through local reset release
+
+- Legal-startup Formal stimulus reached the previously uncovered 14:8 end-
+  residual branch together with a protocol error: FIFO ready was exposed
+  while the CDC source reset synchronizer remained active.
+- Gated public `s_axis_tready` with the synchronized source reset release for
+  both Generic and XPM generate branches. Added a legal AXI-Stream startup
+  option to the UVM driver and a directed AXI-Lite test with an independent
+  56-word/four-plane bit-true checker. Updated the Formal harness and runner
+  to cover TVALID during local reset and assert READY low.
+- VCS V-2023.12-SP1 directed run PASS at seed 610713: 32 accepted beats,
+  56 checked words, one frame end, zero underflow/protocol error, and zero
+  UVM warnings/errors/fatals. VC Formal V-2023.12-SP2 diagnostic run PASS:
+  5/5 assertions proven, 5/7 Covers hit, both target false-arm Covers
+  uncoverable, local-reset/valid Cover hit, no SVA assumptions, zero black
+  boxes, and no tautology warning. Repeat Formal at the clean commit SHA.
+- Existing Raw URG and the 18,593-row source ledger remain unchanged and tied
+  to pre-fix RTL SHA `c1fa9f3e7ca5ac4756f7da3245b71727ac71bb4b`; no old-source
+  bin is reclassified using modified RTL. Current-source Raw/Adjusted coverage
+  must be regenerated from matching-source VDBs. No waivers/exclusions or
+  denominator changes.
+- Checks: targeted AXI-Lite UVM reset-release test PASS; targeted product-bound
+  VC Formal PASS; `git diff --check` PASS. Full product regression and fresh
+  current-source URG were not run in this step.
+- Remaining: clean-SHA Formal rerun, current-source Raw URG/root-cause ledger,
+  DPD identity Formal, 16-cycle source-gap contract, XPM/GT Wizard, FPGA PPA,
+  and physical QAM256 BER remain open. No RX, AI-DPD, or TX algorithm changes.
+
 ## 2026-10-31 11:18 SGT - Prove the 14:8 CDC outer default-path bin unreachable
 
 - Added an isolated product-bound VC Formal harness and runner for Raw Branch

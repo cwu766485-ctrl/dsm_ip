@@ -170,6 +170,16 @@ No URG/VDB, denominator, DUT RTL, waiver, or exclusion changed. Code coverage
 remains `RAW_100_OPEN`; eight exact rows are proven unreachable and 18,585
 remain OPEN out of 18,593.
 
+## CDC source-reset handshake defect found during end-residual closure (2026-10-31)
+
+Legal-startup Formal review changed the disposition of the 14:8 end-residual Branch investigation. The source holds `TVALID=0` through the first source-clock edge after external reset release, then may assert it while the CDC two-flop source reset synchronizer is still active. On the pre-fix RTL, VC Formal reached the exact `end_remaining_q <= CORE_LANES` false arm together with a product protocol error; the public FIFO ready was not gated by the synchronized local reset. This was a reachable behavior defect, not a configuration-only dead path.
+
+The RTL now routes FIFO readiness through a private `fifo_wr_ready` signal and assigns public `s_axis_tready = s_rst_n && fifo_wr_ready` for both Generic and XPM generate branches. The UVM driver holds `TVALID` low for the first source cycle after external reset release. A directed AXI-Lite product test then starts a legal source stream while the core domain remains reset, checks that the source is backpressured until local reset release, and uses the independent four-plane scoreboard on all 56 output words. VCS V-2023.12-SP1 run seed 610713 passed: 32 beats accepted, 56 words checked, one frame end, zero underflow/protocol error, zero UVM warnings/errors/fatals. Its local run log is `runs/thermo5_cdc_resetready_repro_20261031/vcs_after_gate/thermo5_sku_axil_reset_release_source_test_seed610713.log`.
+
+The post-gate product-bound VC Formal run uses the same legal startup and Generic FIFO. It reports 5/5 assertions proven; 5/7 Covers covered; the valid-during-internal-reset Cover is hit; the two exact target false-arm Covers are uncoverable; no SVA assumptions, zero black boxes, zero selected setup violations, and no tautological-goal warning. The run's `formal_summary.json` and complete local logs are under `runs/thermo5_cdc_resetready_repro_20261031/formal_after_gate/`. The initial post-gate proof was generated from a dirty worktree, so it is diagnostic until repeated against a clean commit SHA.
+
+The existing Raw URG and 18,593-row ledger remain bound to pre-fix RTL SHA `c1fa9f3e7ca5ac4756f7da3245b71727ac71bb4b`. They are deliberately unchanged: their target Branch was reachable on that source, and a proof against modified RTL cannot reclassify the old Raw record. No waiver, exclusion, VDB merge, or denominator change is applied. After committing the fix, regenerate product Raw URG and its source-linked ledger from matching-source VDBs, then attach the clean-SHA Formal result before updating any disposition. Current-source Raw coverage remains pending and `RAW_100_OPEN`.
+
 ## Evidence inputs
 
 - Raw Group Report: runs/thermo5_tx_final_vcs_resume_20261030_41691/product_raw_after_register_access

@@ -28,6 +28,7 @@ interface thermo5_sku_if(input logic src_clk, core_clk);
   logic [3:0] cdc_residual;
   logic cdc_core_valid, cdc_core_ready, cdc_frame_start, cdc_frame_end;
   logic cdc_end_pending, cdc_end_false_arm;
+  logic cdc_source_reset_released;
   logic [4:0] cdc_end_remaining;
   logic [2:0] low_power_state;
   logic low_power_active;
