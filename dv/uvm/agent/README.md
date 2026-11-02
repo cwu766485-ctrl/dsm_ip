@@ -23,6 +23,8 @@ The thermo5 subsystem has four control boundaries:
   sole procedural owner of the four `PA_READY` bits; tests request readiness
   through `env.pa_sink.set_ready()`. Its PA monitor remains passive and is
   also exposed as `env.monitor` for existing scoreboards and coverage.
+  When configured passive, the enclosing testbench must provide and initialize
+  the external `PA_READY` driver.
 - Control agent: owns the shared reset and the direct-core `core_enable`
   control used by the non-AXI wrapper. AXI-Lite RUN/STOP remains owned by the
   AXI-Lite agent.
