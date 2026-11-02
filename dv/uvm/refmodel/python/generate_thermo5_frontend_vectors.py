@@ -8,6 +8,7 @@ from dsm_refmodel.thermo5 import (
     generate_source_vectors,
     nonlinear_test_dpd_coefficients,
     nonlinear_test_dpd_coefficients_4tap,
+    one_tap_complex_coefficients,
     read_source_vectors,
     run_centered_cubic_frontend,
     run_frozen_frontend,
@@ -34,8 +35,12 @@ def main():
     parser.add_argument("--interp-mode", choices=("causal", "centered_cubic"),
                         default="centered_cubic")
     parser.add_argument("--dpd-profile", choices=("identity", "nonlinear_test",
-                                                    "nonlinear_test_4tap"),
+                                                    "nonlinear_test_4tap",
+                                                    "custom_1tap"),
                         default="identity")
+    parser.add_argument("--dpd-c1-re-q14", type=lambda value: int(value, 0))
+    parser.add_argument("--dpd-c1-im-q14", type=lambda value: int(value, 0),
+                        default=0)
     parser.add_argument("--step", type=int, default=5120)
     parser.add_argument("--tidsm-order", type=int, choices=(1, 2), default=2,
                         help="use the main-chain EF2 TIDSM (default) or first-order fallback")
@@ -58,6 +63,16 @@ def main():
             coefficients, active_taps = nonlinear_test_dpd_coefficients(), 2
         elif args.dpd_profile == "nonlinear_test_4tap":
             coefficients, active_taps = nonlinear_test_dpd_coefficients_4tap(), 4
+        elif args.dpd_profile == "custom_1tap":
+            if args.dpd_c1_re_q14 is None:
+                parser.error("--dpd-profile custom_1tap requires --dpd-c1-re-q14")
+            for name, value in (("real", args.dpd_c1_re_q14),
+                                ("imaginary", args.dpd_c1_im_q14)):
+                if not -(1 << 15) <= value < (1 << 15):
+                    parser.error("custom one-tap %s coefficient must fit signed Q2.14 storage" % name)
+            coefficients = one_tap_complex_coefficients(
+                args.dpd_c1_re_q14, args.dpd_c1_im_q14)
+            active_taps = 1
         else:
             coefficients, active_taps = None, None
         pa_words = run_centered_cubic_frontend(
@@ -77,8 +92,9 @@ def main():
     write_vectors(args.output_dir, i_words, q_words, starts, gains, pa_words)
     print("THERMO5_PYTHON_VECTORS=PASS")
     print("source_words=%d output_words_per_plane=%d" % (len(i_words), len(pa_words)))
-    print("interp_mode=%s interp_taps=%d dpd_profile=%s tidsm_order=%d step=%d profile=%s" % (
-        args.interp_mode, args.interp_taps, args.dpd_profile, args.tidsm_order, args.step,
+    print("interp_mode=%s interp_taps=%d dpd_profile=%s dpd_c1_re_q14=%s dpd_c1_im_q14=%s tidsm_order=%d step=%d profile=%s" % (
+        args.interp_mode, args.interp_taps, args.dpd_profile,
+        args.dpd_c1_re_q14, args.dpd_c1_im_q14, args.tidsm_order, args.step,
         "input_mem" if args.input_dir else args.profile))
     print("output_dir=%s" % args.output_dir.resolve())
 

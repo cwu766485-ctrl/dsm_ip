@@ -44,6 +44,18 @@ def nonlinear_test_dpd_coefficients_4tap():
     }
 
 
+def one_tap_complex_coefficients(c1_re_q14, c1_im_q14=0):
+    """Build a legal one-active-tap complex linear DPD coefficient image."""
+    return {
+        "c1_re": (int(c1_re_q14), 0, 0, 0),
+        "c1_im": (int(c1_im_q14), 0, 0, 0),
+        "c3_re": (0, 0, 0, 0),
+        "c3_im": (0, 0, 0, 0),
+        "c5_re": (0, 0, 0, 0),
+        "c5_im": (0, 0, 0, 0),
+    }
+
+
 def wrap_signed(value, bits):
     modulus = 1 << bits
     return ((int(value) + (modulus >> 1)) % modulus) - (modulus >> 1)
