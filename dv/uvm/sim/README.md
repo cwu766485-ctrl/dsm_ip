@@ -49,6 +49,14 @@ mismatch, UVM error, or missing drain status. Its event matrix is supplementary
 system-level evidence, not a substitute for URG Functional Coverage or the
 separate DUT-only Code Coverage signoff.
 
+The minimum campaign passed 100 56-word packet seeds plus 10 112-word streams
+(110/110 VCS UVM and 110/110 Python trace-oracle replays). URG merged all
+per-seed VDBs, but the reported percentages include mixed hierarchy and are
+not DUT-only Raw/Adjusted signoff. Randomized DPD commits and reset epochs and
+several planned exact crosses remain open; see the
+[`Phase C evidence report`](../../../docs/verification/thermo5-tx-phase-c-evidence.md)
+for the exact observed bins, coverage comparison, commands, and SHA manifest.
+
 Use smaller counts for a smoke run:
 
 ```sh
