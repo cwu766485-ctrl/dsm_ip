@@ -162,7 +162,12 @@ class thermo5_sku_coverage extends uvm_component;
         end
         else if (vif.src_valid && vif.src_ready) begin
           accepted_source_beats_epoch++;
-          if (accepted_last && sampled_packet_quanta!=0) begin
+          // The standalone TX frontend treats any accepted TLAST as a frame
+          // boundary. The AXI-Lite product wrapper additionally requires an
+          // integer number of 32-beat packet quanta; do not apply that wrapper
+          // constraint to the non-AXI-Lite frontend tests.
+          if (accepted_last &&
+              (!cfg.axil_control || sampled_packet_quanta!=0)) begin
             pending_tlast_output_targets.push_back(
               (accepted_source_beats_epoch*7)/4);
             pending_tlast_cdc_output_targets.push_back(

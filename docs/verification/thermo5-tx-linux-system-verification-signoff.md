@@ -18,6 +18,21 @@ is `RAW_100_OPEN`. Raw and Adjusted code coverage are identical because there
 are no approved waivers and no active URG exclusions. This is not a complete
 TX, FPGA, or physical signoff.
 
+**Fresh selected Linux checkpoint (2026-11-03):** A new product-hierarchy VCS
+compile and 13 same-compile AXI-Lite tests passed, along with six Generic
+frontend directed tests, a separate expected-negative assertion test, and 42
+Python hardware-tool tests. The selected 13-test Raw URG reports Branch
+517/637, Condition 629/849, Line 3330/3796, Toggle 86826/104480, and FSM
+13/13 states plus 22/22 transitions. No exclusions were applied; an Adjusted
+report was not generated for this subset. Its 93.34% aggregate covergroup
+score is not the full source-linked functional matrix. Historical 392/392
+legal-bin coverage and the 247-test Raw/Adjusted report remain historical and
+were not rerun. See the [fresh Linux refresh report](thermo5-tx-linux-refresh-20261103.md)
+and [machine-readable evidence](data/thermo5-tx-linux-refresh-20261103.json).
+The selected refresh still has `RAW_100_OPEN`, 371 pending waiver candidates,
+outstanding-counter Formal INCONCLUSIVE, and full-chain DPD Identity
+COMMIT/CDC/epoch proof OPEN.
+
 **Full-chain frame-tail Formal follow-up (2026-11-03):** On clean verification
 SHA `74e19368c5b87453d60f8caa87a4aea2f58e31c8`, VC Formal composed both
 Centered-Cubic stages, both production registered elastic FIFOs, and the

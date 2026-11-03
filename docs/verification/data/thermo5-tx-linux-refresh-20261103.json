@@ -1,0 +1,562 @@
+{
+  "branch": "codex/thermo5-tx-frame-tail-full-chain-formal",
+  "date": "2026-11-03",
+  "ef2_long_corner": {
+    "bittrue_pa_words": 2072,
+    "clamp_stall_cycles": 30,
+    "log": "runs/thermo5_tx_closure_current/fresh_product_axil_20261103/vcs/thermo5_sku_axil_ef2_corner_test_seed271030.log",
+    "log_sha256": "828847c2a8bab4d6d8d02134c797291c947f2704339d4612c78174518ff116e0",
+    "negative_clamp_events": 979,
+    "positive_clamp_events": 683,
+    "protocol_error": 0,
+    "seed": 271030,
+    "source_beats": 1184,
+    "state_rail_cycles": 234,
+    "state_rail_stall_cycles": 20,
+    "status": "PASS",
+    "underflow": 0,
+    "uvm_warning_error_fatal": [
+      0,
+      0,
+      0
+    ]
+  },
+  "focused_generic_tests": {
+    "compile_log": "runs/thermo5_tx_closure_current/fresh_vcs_20261103_r5/compile.log",
+    "compile_log_sha256": "55c110b9c9190362e8f4c3a446057ae6cb170d911f186c28457408ac28cee7bf",
+    "expected_negative": {
+      "log": "runs/thermo5_tx_closure_current/fresh_vcs_20261103_r5/vcs/illegal_frame_seed4.log",
+      "sha256": "fe4bdafbd94659d304849cc05b2fa711f92826b4f9238a77cd266fd80ff3504e",
+      "status": "PASS_EXPECTED_FAILURE_CHECKED",
+      "uvm_error": 0,
+      "uvm_fatal": 0,
+      "uvm_warning": 0
+    },
+    "failed": 0,
+    "passed": 6,
+    "tests": [
+      {
+        "name": "thermo5_sku_bittrue_test_seed1.log",
+        "sha256": "c4c4ccdc191dd6c12941ede1dfb5be8a000945ec750eefaf838a7e3116c36be6",
+        "status": "PASS"
+      },
+      {
+        "name": "thermo5_sku_bubble_backpressure_test_seed2.log",
+        "sha256": "ab8b72cf62896bbea86364afb692c3b224567277508e85548773385d2a9bf5ab",
+        "status": "PASS"
+      },
+      {
+        "name": "thermo5_sku_fifo_boundary_test_seed2.log",
+        "sha256": "76893c0eadf075ddc31c8f79dbde13f733d9db7d5e98649801df79090516bf54",
+        "status": "PASS"
+      },
+      {
+        "name": "thermo5_sku_fifo_empty_test_seed5.log",
+        "sha256": "0727a88b8d7060a5498d9d3305f108dbdaea61a35aa6f2d96e2868410d5a5db7",
+        "status": "PASS"
+      },
+      {
+        "name": "thermo5_sku_reset_sweep_test_seed6.log",
+        "sha256": "4aeb6dfd242b21311da53fda47f3a4a4e3a557b861e36bd0d64cb32896902bf7",
+        "status": "PASS"
+      },
+      {
+        "name": "thermo5_sku_reset_test_seed3.log",
+        "sha256": "baebfc229d6a730eeb408870b2cb17fbf63296763a976e402e43015c50ff1542",
+        "status": "PASS"
+      }
+    ]
+  },
+  "formal_evidence_reused_not_rerun": {
+    "dpd_identity_under_stall_leaf": {
+      "full_chain_commit_cdc_epoch": "OPEN",
+      "path": "docs/verification/data/thermo5-tx-dpd-identity-stall-formal-20261103.json",
+      "sha256": "dcd53620a4cdcf965fad44f4ee9e6038c42264b2001114d042709b213726bd16",
+      "status": "PASS_SCOPED_DPD_IDENTITY_OUTPUT_UNDER_STALL"
+    },
+    "frame_tail_full_chain": {
+      "active_bin_covers": "2 uncoverable",
+      "other_activity_covers": "7 covered",
+      "path": "docs/verification/data/thermo5-tx-frame-tail-full-chain-formal-20261103.json",
+      "proven_assertions": 2,
+      "sha256": "d50e9369521a0fdc98ca15469094ad4a71ef84f1fa60466d7134177c333554c5",
+      "status": "PASS_WITH_RAW_OPEN"
+    },
+    "outstanding_counter": {
+      "path": "docs/verification/data/thermo5-tx-outstanding-formal-extended-20261103.json",
+      "saturation_bin": "TXB-e99262dd92665c3b9ea8",
+      "sha256": "06af9de76ef67b14f336c6eea9146c8f7424fcf87d2f3224010f4fba4684134f",
+      "status": "INCONCLUSIVE",
+      "underflow_bin": "TXB-c16debdf7d9cbab220ac"
+    }
+  },
+  "frame_replacement": {
+    "stage1_pop_push_bin": "OPEN 0/1/1",
+    "stage2_pop_push_bin": "OPEN 0/1/1",
+    "stream_oracle": "PASS 112/112"
+  },
+  "fresh_axil_tests": {
+    "failed": 0,
+    "passed": 13,
+    "same_compile": true,
+    "tests": [
+      {
+        "log": "runs/thermo5_tx_closure_current/fresh_product_axil_20261103/vcs/thermo5_sku_axil_register_access_test_seed420100.log",
+        "log_sha256": "2ab50b567bc0a7b8f6ed5559367224452abb40b4fc8b04edd23a027932b8c335",
+        "seed": 420100,
+        "status": "PASS",
+        "test": "thermo5_sku_axil_register_access_test",
+        "test_vdb_tree_sha256": "496c1f418d69f36a366888f302d3a0710e8d5a772a4e2c498aff9e93bb8a61df",
+        "uvm_counts": {
+          "path": "runs/thermo5_tx_closure_current/fresh_product_axil_20261103/vcs/thermo5_sku_axil_register_access_test_seed420100.log",
+          "sha256": "2ab50b567bc0a7b8f6ed5559367224452abb40b4fc8b04edd23a027932b8c335",
+          "sku_pass_line": "[SKU_PASS] THERMO5_AXIL_REGISTER_ACCESS_UVM_PASS: ID/STATUS/TAPS/coefficient map, AW/W skew, WSTRB, DECERR, response backpressure checked without stream traffic",
+          "uvm_error": 0,
+          "uvm_fatal": 0,
+          "uvm_warning": 0
+        }
+      },
+      {
+        "log": "runs/thermo5_tx_closure_current/fresh_product_axil_20261103/vcs/thermo5_sku_axil_product_identity_test_seed610801.log",
+        "log_sha256": "cd95ac9bc6ae1b5ee16a684367352147e76b9ea4aa35bb4fe418b383ff16bb40",
+        "seed": 610801,
+        "status": "PASS",
+        "test": "thermo5_sku_axil_product_identity_test",
+        "test_vdb_tree_sha256": "d42f1007f18a192d5ff491c5ff030915481ca9e450e02d6b149baa818593339e",
+        "uvm_counts": {
+          "path": "runs/thermo5_tx_closure_current/fresh_product_axil_20261103/vcs/thermo5_sku_axil_product_identity_test_seed610801.log",
+          "sha256": "cd95ac9bc6ae1b5ee16a684367352147e76b9ea4aa35bb4fe418b383ff16bb40",
+          "sku_pass_line": "[SKU_PASS] THERMO5_AXIL_PRODUCT_IDENTITY_UVM_PASS: one-tap GT-parent product image committed atomically; all four planes matched the identity oracle",
+          "uvm_error": 0,
+          "uvm_fatal": 0,
+          "uvm_warning": 0
+        }
+      },
+      {
+        "log": "runs/thermo5_tx_closure_current/fresh_product_axil_20261103/vcs/thermo5_sku_axil_graceful_stop_test_seed420108.log",
+        "log_sha256": "d54dd8cf17f2aecd9b9c0d081c7ed9eb3663962c9a8228147111cb3296e7c449",
+        "seed": 420108,
+        "status": "PASS",
+        "test": "thermo5_sku_axil_graceful_stop_test",
+        "test_vdb_tree_sha256": "a1f11b9349a1499d45a6d81aeaeaaac8c96c7a14f79c3a4b72470a6484c7478a",
+        "uvm_counts": {
+          "path": "runs/thermo5_tx_closure_current/fresh_product_axil_20261103/vcs/thermo5_sku_axil_graceful_stop_test_seed420108.log",
+          "sha256": "d54dd8cf17f2aecd9b9c0d081c7ed9eb3663962c9a8228147111cb3296e7c449",
+          "sku_pass_line": "[SKU_PASS] THERMO5_AXIL_GRACEFUL_STOP_UVM_PASS: mid-packet STOP completed 32 source beats, drained 56 four-plane words, and reported no underflow",
+          "uvm_error": 0,
+          "uvm_fatal": 0,
+          "uvm_warning": 0
+        }
+      },
+      {
+        "log": "runs/thermo5_tx_closure_current/fresh_product_axil_20261103/vcs/thermo5_sku_axil_coeff_transport_test_seed610803.log",
+        "log_sha256": "0378e9bae54251286dfd2402e71b2a8b01622b38f561256f71819d5893640929",
+        "seed": 610803,
+        "status": "PASS",
+        "test": "thermo5_sku_axil_coeff_transport_test",
+        "test_vdb_tree_sha256": "2a0a5d8fe0496188198d7c7e4bf01208a4081fa5f0ce351a7ce9a2ef1667573e",
+        "uvm_counts": {
+          "path": "runs/thermo5_tx_closure_current/fresh_product_axil_20261103/vcs/thermo5_sku_axil_coeff_transport_test_seed610803.log",
+          "sha256": "0378e9bae54251286dfd2402e71b2a8b01622b38f561256f71819d5893640929",
+          "sku_pass_line": "[SKU_PASS] THERMO5_AXIL_COEFF_TRANSPORT_UVM_PASS: legal AXI coefficient payload crossed mailbox atomically with inactive taps; 56 four-plane words bit-true",
+          "uvm_error": 0,
+          "uvm_fatal": 0,
+          "uvm_warning": 0
+        }
+      },
+      {
+        "log": "runs/thermo5_tx_closure_current/fresh_product_axil_20261103/vcs/thermo5_sku_axil_reset_sweep_test_seed610802.log",
+        "log_sha256": "b8c984b6ea3bf088ef856f997807a8b16bb4e1e881377dd3743201ebaea402b2",
+        "seed": 610802,
+        "status": "PASS",
+        "test": "thermo5_sku_axil_reset_sweep_test",
+        "test_vdb_tree_sha256": "66f88b8f987fc0bdf2bc1b054c4e4faf4d77ac71b3aa2292002898507acc108f",
+        "uvm_counts": {
+          "path": "runs/thermo5_tx_closure_current/fresh_product_axil_20261103/vcs/thermo5_sku_axil_reset_sweep_test_seed610802.log",
+          "sha256": "b8c984b6ea3bf088ef856f997807a8b16bb4e1e881377dd3743201ebaea402b2",
+          "sku_pass_line": "[SKU_PASS] THERMO5_AXIL_RESET_SWEEP_UVM_PASS four partial-DSP-frame resets, five CDC residual resets, and complete four-plane bit-true replay",
+          "uvm_error": 0,
+          "uvm_fatal": 0,
+          "uvm_warning": 0
+        }
+      },
+      {
+        "log": "runs/thermo5_tx_closure_current/fresh_product_axil_20261103/vcs/thermo5_sku_axil_stop_restart_test_seed610215.log",
+        "log_sha256": "ae263b0c9e0cbb2007dac8dfd592767f22c6102420b399c540578558f01f4274",
+        "seed": 610215,
+        "status": "PASS",
+        "test": "thermo5_sku_axil_stop_restart_test",
+        "test_vdb_tree_sha256": "a06ed26604700a0e015ee567a0ef43c15c668bf0a01371930756d7d018161f41",
+        "uvm_counts": {
+          "path": "runs/thermo5_tx_closure_current/fresh_product_axil_20261103/vcs/thermo5_sku_axil_stop_restart_test_seed610215.log",
+          "sha256": "ae263b0c9e0cbb2007dac8dfd592767f22c6102420b399c540578558f01f4274",
+          "sku_pass_line": "[SKU_PASS] THERMO5_AXIL_STOP_RESTART_UVM_PASS: STOP drained packet 1; packet 2 stayed blocked until RUN restarted; 112 ordered four-plane words matched oracle",
+          "uvm_error": 0,
+          "uvm_fatal": 0,
+          "uvm_warning": 0
+        }
+      },
+      {
+        "log": "runs/thermo5_tx_closure_current/fresh_product_axil_20261103/vcs/thermo5_sku_axil_reset_release_source_test_seed610713.log",
+        "log_sha256": "c772c22c014bd2e6176be4dd6885ec166ad07de456f9d596cad2f8b892d2ae01",
+        "seed": 610713,
+        "status": "PASS",
+        "test": "thermo5_sku_axil_reset_release_source_test",
+        "test_vdb_tree_sha256": "5fdd9e446cb3a000480644e181b00b365a637e16758255e5fdff124539c97334",
+        "uvm_counts": {
+          "path": "runs/thermo5_tx_closure_current/fresh_product_axil_20261103/vcs/thermo5_sku_axil_reset_release_source_test_seed610713.log",
+          "sha256": "c772c22c014bd2e6176be4dd6885ec166ad07de456f9d596cad2f8b892d2ae01",
+          "sku_pass_line": "[SKU_PASS] THERMO5_AXIL_RESET_RELEASE_SOURCE_UVM_PASS: early legal AXIS valid was backpressured through local reset release; 32 beats and all 56 four-plane output words matched",
+          "uvm_error": 0,
+          "uvm_fatal": 0,
+          "uvm_warning": 0
+        }
+      },
+      {
+        "log": "runs/thermo5_tx_closure_current/fresh_product_axil_20261103/vcs/thermo5_sku_axil_dpd_saturation_bittrue_test_seed620131.log",
+        "log_sha256": "22b96133259926f3d3428fb3421369802a9aebc35696da67220082e91737b894",
+        "seed": 620131,
+        "status": "PASS",
+        "test": "thermo5_sku_axil_dpd_saturation_bittrue_test",
+        "test_vdb_tree_sha256": "57e839f017ed55b3d8cc9c9af8664c210aba2ca5989875b898223ce93c0aa065",
+        "uvm_counts": {
+          "path": "runs/thermo5_tx_closure_current/fresh_product_axil_20261103/vcs/thermo5_sku_axil_dpd_saturation_bittrue_test_seed620131.log",
+          "sha256": "22b96133259926f3d3428fb3421369802a9aebc35696da67220082e91737b894",
+          "sku_pass_line": "[SKU_PASS] THERMO5_AXIL_DPD_SATURATION_BITTRUE_UVM_PASS: one-tap Q2.14 stress image matched all four planes; 56 output words; every DPD lane saturated",
+          "uvm_error": 0,
+          "uvm_fatal": 0,
+          "uvm_warning": 0
+        }
+      },
+      {
+        "log": "runs/thermo5_tx_closure_current/fresh_product_axil_20261103/vcs/thermo5_sku_axil_boundary_phase_test_seed420107.log",
+        "log_sha256": "60ddd10b8ebea11488228a99f44f8d8406344d9c3b512c82bdea7517646a566a",
+        "seed": 420107,
+        "status": "PASS",
+        "test": "thermo5_sku_axil_boundary_phase_test",
+        "test_vdb_tree_sha256": "92c7ad7c0f987083fcd3278db78c6d048efd9b7c2747a3b6a13e7f7b2ecfa6e3",
+        "uvm_counts": {
+          "path": "runs/thermo5_tx_closure_current/fresh_product_axil_20261103/vcs/thermo5_sku_axil_boundary_phase_test_seed420107.log",
+          "sha256": "60ddd10b8ebea11488228a99f44f8d8406344d9c3b512c82bdea7517646a566a",
+          "sku_pass_line": "[SKU_PASS] THERMO5_AXIL_BOUNDARY_PHASE_UVM_PASS offset=0 aw_gap=0 w_gap=0 gap_beat=-1 gap_cycles=0 start_after_beats=4 commit_on_run=0 commit_after_run_cycles=-1 boundary=external-handshake identity=bittrue",
+          "uvm_error": 0,
+          "uvm_fatal": 0,
+          "uvm_warning": 0
+        }
+      },
+      {
+        "log": "runs/thermo5_tx_closure_current/fresh_product_axil_20261103/vcs/thermo5_sku_axil_virtual_sequence_smoke_test_seed620301.log",
+        "log_sha256": "dc7a24079446c370e70a31c0705169171c7bdd57f08d3ad11dc32c8e75539db2",
+        "seed": 620301,
+        "status": "PASS",
+        "test": "thermo5_sku_axil_virtual_sequence_smoke_test",
+        "test_vdb_tree_sha256": "a5cd2910b48a57e7b5fa6dd55ccb23696fe6320664ae5fff1b19ab7bc32f5fd3",
+        "uvm_counts": {
+          "path": "runs/thermo5_tx_closure_current/fresh_product_axil_20261103/vcs/thermo5_sku_axil_virtual_sequence_smoke_test_seed620301.log",
+          "sha256": "dc7a24079446c370e70a31c0705169171c7bdd57f08d3ad11dc32c8e75539db2",
+          "sku_pass_line": "[SKU_PASS] THERMO5_AXIL_VIRTUAL_SEQUENCE_UVM_PASS: AXIS packet, AXI-Lite RUN/STOP, and PA drain coordinated through independent agents",
+          "uvm_error": 0,
+          "uvm_fatal": 0,
+          "uvm_warning": 0
+        }
+      },
+      {
+        "log": "runs/thermo5_tx_closure_current/fresh_product_axil_20261103/vcs/thermo5_sku_axil_reset_pending_commit_test_seed630002.log",
+        "log_sha256": "79a158adc1d2239532b2bb404fd0150c9e25c28545f00e05ffdae28b0ee95ca7",
+        "seed": 630002,
+        "status": "PASS",
+        "test": "thermo5_sku_axil_reset_pending_commit_test",
+        "test_vdb_tree_sha256": "b7c4dffe2cd08dcfe330bdfa5e11967f95848633f61463f0cebc351f724c824e",
+        "uvm_counts": {
+          "path": "runs/thermo5_tx_closure_current/fresh_product_axil_20261103/vcs/thermo5_sku_axil_reset_pending_commit_test_seed630002.log",
+          "sha256": "79a158adc1d2239532b2bb404fd0150c9e25c28545f00e05ffdae28b0ee95ca7",
+          "sku_pass_line": "[SKU_PASS] THERMO5_AXIL_RESET_PENDING_COMMIT_UVM_PASS: reset aborted pending non-identity COMMIT; post-reset four-plane Identity replay matched",
+          "uvm_error": 0,
+          "uvm_fatal": 0,
+          "uvm_warning": 0
+        }
+      },
+      {
+        "log": "runs/thermo5_tx_closure_current/fresh_product_axil_20261103/vcs/thermo5_sku_axil_frame_replacement_test_seed620510.log",
+        "log_sha256": "e80a4fd26921f30e7759649adb0f6a6e0947ee3b52da9d06265ca5742df8fba6",
+        "seed": 620510,
+        "status": "PASS",
+        "test": "thermo5_sku_axil_frame_replacement_test",
+        "test_vdb_tree_sha256": "c28ed1c5bdc5b045c262fbb8427d0e3f4967209cccbde603a219a7cedf5af49a",
+        "uvm_counts": {
+          "path": "runs/thermo5_tx_closure_current/fresh_product_axil_20261103/vcs/thermo5_sku_axil_frame_replacement_test_seed620510.log",
+          "sha256": "e80a4fd26921f30e7759649adb0f6a6e0947ee3b52da9d06265ca5742df8fba6",
+          "sku_pass_line": "[SKU_PASS] THERMO5_AXIL_FRAME_REPLACEMENT_UVM_PASS stage1=0 stage2=0 source=64 output=112 four_planes=bittrue",
+          "uvm_error": 0,
+          "uvm_fatal": 0,
+          "uvm_warning": 0
+        }
+      },
+      {
+        "log": "runs/thermo5_tx_closure_current/fresh_product_axil_20261103/vcs/thermo5_sku_axil_ef2_corner_test_seed271030.log",
+        "log_sha256": "828847c2a8bab4d6d8d02134c797291c947f2704339d4612c78174518ff116e0",
+        "seed": 271030,
+        "status": "PASS",
+        "test": "thermo5_sku_axil_ef2_corner_test",
+        "test_vdb_tree_sha256": "e79327cc7b088f9a25077ec9924e15378f4d45942e2be894d4fb3d659429484f",
+        "uvm_counts": {
+          "path": "runs/thermo5_tx_closure_current/fresh_product_axil_20261103/vcs/thermo5_sku_axil_ef2_corner_test_seed271030.log",
+          "sha256": "828847c2a8bab4d6d8d02134c797291c947f2704339d4612c78174518ff116e0",
+          "sku_pass_line": "[SKU_PASS] THERMO5_AXIL_EF2_CORNER_UVM_PASS positive/negative clamps, state hold, reset and bit-true stream",
+          "uvm_error": 0,
+          "uvm_fatal": 0,
+          "uvm_warning": 0
+        }
+      }
+    ]
+  },
+  "fresh_selected_raw_urg": {
+    "adjusted_report": "NOT_GENERATED_FOR_THIS_SELECTED_SUBSET",
+    "design_vdb_count": 1,
+    "dut_assertions": {
+      "failures": 0,
+      "success": 13,
+      "uncovered": 2,
+      "without_attempts": 2
+    },
+    "excluded": false,
+    "fsm": [
+      {
+        "covered": 3,
+        "fsm": "q_count",
+        "instance": "thermo5_sku_uvm_tb.dut.u_frontend.g_interp2_centered.u_interp_2",
+        "metric": "states",
+        "missing": 0,
+        "ownership": "PROJECT_RTL",
+        "total": 3
+      },
+      {
+        "covered": 5,
+        "fsm": "q_count",
+        "instance": "thermo5_sku_uvm_tb.dut.u_frontend.g_interp2_centered.u_interp_2",
+        "metric": "transitions",
+        "missing": 0,
+        "ownership": "PROJECT_RTL",
+        "total": 5
+      },
+      {
+        "covered": 0,
+        "fsm": "q_count",
+        "instance": "thermo5_sku_uvm_tb.dut.u_frontend.g_interp2_centered.u_interp_2",
+        "metric": "sequences",
+        "missing": 0,
+        "ownership": "PROJECT_RTL",
+        "total": 0
+      },
+      {
+        "covered": 3,
+        "fsm": "q_count",
+        "instance": "thermo5_sku_uvm_tb.dut.u_frontend.g_interp1_centered.u_interp_1",
+        "metric": "states",
+        "missing": 0,
+        "ownership": "PROJECT_RTL",
+        "total": 3
+      },
+      {
+        "covered": 5,
+        "fsm": "q_count",
+        "instance": "thermo5_sku_uvm_tb.dut.u_frontend.g_interp1_centered.u_interp_1",
+        "metric": "transitions",
+        "missing": 0,
+        "ownership": "PROJECT_RTL",
+        "total": 5
+      },
+      {
+        "covered": 0,
+        "fsm": "q_count",
+        "instance": "thermo5_sku_uvm_tb.dut.u_frontend.g_interp1_centered.u_interp_1",
+        "metric": "sequences",
+        "missing": 0,
+        "ownership": "PROJECT_RTL",
+        "total": 0
+      },
+      {
+        "covered": 7,
+        "fsm": "rem_count_q",
+        "instance": "thermo5_sku_uvm_tb.dut.u_cdc",
+        "metric": "states",
+        "missing": 0,
+        "ownership": "PROJECT_RTL",
+        "total": 7
+      },
+      {
+        "covered": 12,
+        "fsm": "rem_count_q",
+        "instance": "thermo5_sku_uvm_tb.dut.u_cdc",
+        "metric": "transitions",
+        "missing": 0,
+        "ownership": "PROJECT_RTL",
+        "total": 12
+      },
+      {
+        "covered": 0,
+        "fsm": "rem_count_q",
+        "instance": "thermo5_sku_uvm_tb.dut.u_cdc",
+        "metric": "sequences",
+        "missing": 0,
+        "ownership": "PROJECT_RTL",
+        "total": 0
+      }
+    ],
+    "functional_groups": {
+      "aggregate_score_percent": 93.34,
+      "count": 9,
+      "groups": [
+        {
+          "name": "reset_pending_cg",
+          "score_percent": 56.25
+        },
+        {
+          "name": "core_cg",
+          "score_percent": 87.5
+        },
+        {
+          "name": "source_cg",
+          "score_percent": 96.3
+        },
+        {
+          "name": "stop_restart_cg",
+          "score_percent": 100.0
+        },
+        {
+          "name": "ef2_cg",
+          "score_percent": 100.0
+        },
+        {
+          "name": "plane_atomic_cg",
+          "score_percent": 100.0
+        },
+        {
+          "name": "AXI-Lite read_cg",
+          "score_percent": 100.0
+        },
+        {
+          "name": "AXI-Lite write_cg",
+          "score_percent": 100.0
+        },
+        {
+          "name": "AXI-Lite reset_cg",
+          "score_percent": 100.0
+        }
+      ]
+    },
+    "metrics": {
+      "branch": {
+        "covered": 517,
+        "missing": 120,
+        "percent": 81.1617,
+        "total": 637
+      },
+      "cond": {
+        "covered": 629,
+        "missing": 220,
+        "percent": 74.0872,
+        "total": 849
+      },
+      "line": {
+        "covered": 3330,
+        "missing": 466,
+        "percent": 87.7239,
+        "total": 3796
+      },
+      "toggle": {
+        "covered": 86826,
+        "missing": 17654,
+        "percent": 83.103,
+        "total": 104480
+      }
+    },
+    "raw_summary": "runs/thermo5_tx_closure_current/fresh_product_axil_20261103/raw_summary/summary.json",
+    "raw_summary_sha256": "e025214560a246cbaae8f82f5b0eb1e481d3c624f266c2332c56c55770f470cc",
+    "report_hashes": {
+      "runs/thermo5_tx_closure_current/fresh_product_axil_20261103/raw_summary/summary.json": "e025214560a246cbaae8f82f5b0eb1e481d3c624f266c2332c56c55770f470cc",
+      "runs/thermo5_tx_closure_current/fresh_product_axil_20261103/raw_urg/asserts.txt": "40500d8af22f1b4d929cae22547458d5c974022f5a2b9250714d16f172562a29",
+      "runs/thermo5_tx_closure_current/fresh_product_axil_20261103/raw_urg/dashboard.txt": "6376d5bcafc6e74c5f3494f35a6c5d88388a781dc0ac9d940f6ed1b6318c4359",
+      "runs/thermo5_tx_closure_current/fresh_product_axil_20261103/raw_urg/groups.txt": "ce8e971cd0bfd23c31fbf59f105bfb3111d1fbb9988d0ac966d64767c2e66e08",
+      "runs/thermo5_tx_closure_current/fresh_product_axil_20261103/urg.log": "b3c559ed41e15f5e42442cc623f7221a05513450def8e787cbb1337fb8e84723",
+      "runs/thermo5_tx_closure_current/fresh_product_axil_20261103/urg.stdout.log": "75a54515d5aa9f6c4e3b81d411eac8e3d9e1d0a74417b1041b2750ad563672d9"
+    },
+    "result": "PASS_GENERATED_NO_EXCLUSIONS",
+    "test_vdb_count": 13
+  },
+  "historical_full_system_reference": {
+    "historical_raw_adjusted": "equal with zero approved waivers/exclusions; separate from this selected Raw report",
+    "legal_applicable_functional_bins": "392/392 in the historical mixed-provenance 247-test inventory; not rerun in this checkpoint",
+    "path": "docs/verification/data/thermo5-tx-linux-system-verification-signoff.json",
+    "sha256": "bdf7b9d9dec2a2d104c966fd09ee952dacf1a1e13d3878926e3607a103140356"
+  },
+  "physical_signoff": {
+    "board_rf_qam256_ber": "NOT_RUN",
+    "fpga_ppa_timing": "NOT_RUN",
+    "gt_wizard": "NOT_RUN",
+    "xpm": "NOT_RUN"
+  },
+  "pre_change_head": "4ec3cbd3fa2bcadb6efc4d0be76fa38ed033dc37",
+  "product_compile": {
+    "command": "vcs -full64 -sverilog -ntb_opts uvm +lint=TFIPC-L -timescale=1ns/1ps -f  /tmp/dsm_ip_tx_cdc_data_empty/dv/uvm/sim/thermo5_sku_filelist.f +define+THERMO5_AXIL_CONTROL  +define+THERMO5_CENTERED_CUBIC +define+THERMO5_TIDSM_ORDER=2 +define+THERMO5_STEP=5120  +define+THERMO5_DPD_MAX_TAPS=1 -top thermo5_sku_uvm_tb -Mdir=/tmp/dsm_ip_tx_cdc_data_empty/runs/thermo5_tx_closure_current/fresh_product_axil_20261103/vcs/csrc  -cm line+cond+fsm+tgl+branch+assert -cm_hier /tmp/dsm_ip_tx_cdc_data_empty/dv/uvm/sim/thermo5_tx_product_coverage.hier  -debug_access+all -o /tmp/dsm_ip_tx_cdc_data_empty/runs/thermo5_tx_closure_current/fresh_product_axil_20261103/vcs/simv  -l /tmp/dsm_ip_tx_cdc_data_empty/runs/thermo5_tx_closure_current/fresh_product_axil_20261103/vcs/compile.log \\",
+    "coverage_hierarchy": "dv/uvm/sim/thermo5_tx_product_coverage.hier",
+    "coverage_hierarchy_sha256": "1b01e3c9a7c86a189660dcb0529369dc8ef4d1ff535ebbdb619e5d7c5651c5fa",
+    "design_vdb_tree_sha256": "f3bba95a93b7b62b188a3b53c84700c7fe49b8d81e4c3402fbe3ce483b4f3275",
+    "log": "runs/thermo5_tx_closure_current/fresh_product_axil_20261103/vcs/compile.log",
+    "log_sha256": "dcb4434b6e6728dac927112add2500ae4038bef5049217d15d1466844bbd0c41",
+    "result": "PASS"
+  },
+  "product_configuration": {
+    "control": "AXI-Lite",
+    "dpd_max_taps": 1,
+    "dpd_reset": "Identity",
+    "ef2_order": 2,
+    "ef2_step": 5120,
+    "fifo": "Generic",
+    "interpolation": "Centered-Cubic x2+x2",
+    "pa_planes": 4,
+    "state_bits": 20
+  },
+  "product_rtl_source_sha": "1236d49c72360aa62e316aea147528d93a1b3705",
+  "python_tool_tests": {
+    "command": "python3.12 -m unittest discover -s tools/hw/tests -v",
+    "failed": 0,
+    "log": "runs/thermo5_tx_closure_current/linux_python_tests_20261103.log",
+    "passed": 42,
+    "sha256": "ff1e2ad4ebc895c9d678288ab14dea41fa677540699413d924213c0eb45fe461",
+    "status": "PASS"
+  },
+  "remaining_open": [
+    "DUT Raw code coverage remains below 100%: branch 120, condition 220, line 466, toggle 17654 bins missing in this 13-test subset.",
+    "EF2 outstanding-counter saturation and underflow formal goals remain INCONCLUSIVE/OPEN.",
+    "Full-chain DPD Identity COMMIT/CDC/epoch proof remains OPEN.",
+    "Frame-replacement centered pop/push Branch target remains 0/1/1 in both stages.",
+    "No full 247-test Raw/Adjusted refresh was run in this checkpoint.",
+    "Vendor XPM/GT Wizard and FPGA/board physical results are outside this Linux run."
+  ],
+  "run_manifest": {
+    "path": "runs/thermo5_tx_closure_current/fresh_product_axil_20261103/linux_checkpoint_manifest.json",
+    "sha256": "5221806f26baf026d2a3a9ad54f4ca29bf9719d65aa4f689ae84592f0894c039"
+  },
+  "schema_version": 1,
+  "status": "PARTIAL_LINUX_TX_CHECKPOINT_RAW_100_OPEN",
+  "tool_versions": {
+    "python": "3.12.13",
+    "urg": "V-2023.12-SP1",
+    "vc_formal_existing_evidence": "V-2023.12-SP2",
+    "vcs": "V-2023.12-SP1_Full64"
+  },
+  "verification_patch_sha256": "0ee3913048c26b9ce2f0df8ad458c30c867b61fbc268450a29506c32b91bbb14",
+  "verification_source_sha256": {
+    "dv/uvm/env/thermo5/thermo5_sku_coverage.svh": "0c32bbfcaf9c6755e4667e468384174ce6689b72cc35fb1ad280d7d0a1b7191b",
+    "dv/uvm/tests/thermo5/axil/thermo5_sku_axil_ef2_corner_test.svh": "2636d989b012a4052635d9515cfba34007020723cd1241be5fb2e696ee600499",
+    "dv/uvm/tests/thermo5/full_ip/thermo5_sku_reset_test.svh": "1d0706fe6bbb2bff9994d2dccbbafaf59b63bebba827516b635ec74466806b14"
+  },
+  "waivers": {
+    "active_el_directives": 0,
+    "approved": 0,
+    "candidate_rows": 371,
+    "note": "Master waiver state from the existing round-7 audit; no new waiver approval or exclusion was applied in this selected Raw refresh.",
+    "pending": 371
+  }
+}

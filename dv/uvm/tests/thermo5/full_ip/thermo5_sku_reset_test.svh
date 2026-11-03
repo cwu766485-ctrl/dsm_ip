@@ -27,7 +27,9 @@ class thermo5_sku_reset_test extends thermo5_sku_base_test;
 
         // Stall the final four-plane output (the centered frame-tail word)
         // by deasserting readiness on one PA plane, then reset while held.
-        @(negedge vif.core_clk);
+        // Request the stall as soon as the penultimate word has transferred;
+        // the PA sink driver applies it on the next falling edge. Waiting for
+        // another falling edge here can let the final word transfer first.
         env.pa_sink.set_ready(4'hd);
         tail_held=0;
         for (int cycles=0; cycles<1000 && !tail_held; cycles++) begin

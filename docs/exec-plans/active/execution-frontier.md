@@ -8,6 +8,28 @@ ORDER=2/STEP=5120/20-bit state, DPD_MAX_TAPS=1 with Identity reset image,
 AXI-Lite and Generic FIFO. No RX, AI-DPD, product RTL/algorithm or Vivado
 physical implementation work is in scope.
 
+This refresh's evidence was generated from commit
+`4ec3cbd3fa2bcadb6efc4d0be76fa38ed033dc37` plus verification-only patch SHA
+`0ee3913048c26b9ce2f0df8ad458c30c867b61fbc268450a29506c32b91bbb14` (no
+product RTL changes). A fresh product-hierarchy VCS compile and 13 same-compile
+AXI-Lite tests passed; six Generic frontend directed tests and 42 Python
+hardware-tool tests also passed. The selected 13-test Raw URG is Branch
+517/637, Condition 629/849, Line 3330/3796, Toggle 86826/104480, FSM states
+13/13 and transitions 22/22; no exclusions were applied and no Adjusted URG
+was generated for this subset. `RAW_100_OPEN` remains. This is not a rerun of
+the historical 247-test inventory or its 392/392 legal functional-bin matrix.
+Checkpoint report and evidence are
+`thermo5-tx-linux-refresh-20261103.md` and
+`data/thermo5-tx-linux-refresh-20261103.json`.
+
+The refresh fixed only verification timing/modeling issues in short-frame
+TLAST accounting, centered frame-tail reset backpressure, and EF2 rail-state
+sampling. Remaining Linux work includes reachable-bin closure, outstanding
+counter saturation/underflow proof (INCONCLUSIVE), full-chain DPD Identity
+COMMIT/CDC/epoch proof (OPEN), and review of all 371 pending waiver candidates.
+XPM/GT Wizard, FPGA PPA/timing, board RF and physical QAM256 BER remain outside
+Linux signoff.
+
 The two focused Condition Formal dispositions are published as Draft PR #33,
 `codex/thermo5-tx-focused-condition-formal-closure`, stacked on PR #32 head
 `96ac24b622a1d21b344de79e4d19adc555ee6a92`. PR #33 remains unmerged.

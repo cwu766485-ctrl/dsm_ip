@@ -5923,3 +5923,32 @@ Do not rerun the completed multi-hour synthesis just for the FM option fix.
   elastic FIFOs and DPD metadata pipeline; audit those product connections
   before approving a waiver. Other code-coverage roots and the two outstanding
   counter guards remain OPEN/INCONCLUSIVE.
+
+## 2026-11-03 22:55 SGT - Fresh Thermo5 TX Linux verification checkpoint
+
+- Corrected two verification-only issues: standalone frontend short-TLAST
+  accounting no longer applies the AXI-Lite 32-beat packet restriction, and
+  reset/EF2 corner tests now request and sample backpressure at the required
+  cycle. Product RTL and algorithms remain unchanged.
+- Recompiled the actual AXI-Lite Centered-Cubic / EF2 ORDER=2 STEP=5120 /
+  20-bit / one-tap Identity DPD / Generic FIFO product hierarchy with DUT-only
+  `-cm_hier`. All 13 selected same-compile AXI-Lite tests passed; six Generic
+  frontend directed tests passed; the illegal-frame negative test passed its
+  expected-failure checker; Python hardware-tool tests passed 42/42.
+- Fresh selected Raw URG (one design VDB plus 13 test VDBs): Branch 517/637,
+  Condition 629/849, Line 3330/3796, Toggle 86826/104480, FSM states 13/13,
+  transitions 22/22. No exclusion was applied. An Adjusted URG was not
+  generated for this selected subset; the gate remains `RAW_100_OPEN`.
+- This selected checkpoint does not replace the historical 247-test
+  Raw/Adjusted report or its 392/392 applicable functional-bin result. The
+  selected covergroup aggregate is 93.34%. The 371 waiver candidates remain
+  pending, outstanding-counter Formal remains INCONCLUSIVE, and full-chain
+  DPD Identity COMMIT/CDC/epoch proof remains OPEN. XPM, GT Wizard, FPGA PPA,
+  board RF and physical QAM256 BER remain unrun.
+- Added `docs/verification/thermo5-tx-linux-refresh-20261103.md` and its JSON
+  evidence, and updated the system signoff and execution frontier. Full logs,
+  VDBs and the combined run manifest remain in ignored `runs/`.
+- Checks: product VCS compile PASS; selected AXI-Lite UVM 13/13 PASS; Generic
+  positive 6/6 PASS; expected-negative assertion checker PASS; Python utility
+  suite 42/42 PASS; Raw URG generation PASS; JSON validation and final
+  `git diff --check` PASS.
