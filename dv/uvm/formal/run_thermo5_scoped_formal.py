@@ -21,7 +21,10 @@ SOURCES=('rtl/axis/dsm_reset_sync.sv','rtl/dpd/dpd_poly.v','rtl/dpd/dpd_memory_p
          'dv/uvm/formal/thermo5_ef2_stability_harness.sv',
          'dv/uvm/formal/thermo5_ef2_pair_equiv_harness.sv',
          'dv/uvm/formal/thermo5_frame_tail_harness.sv',
+         'dv/uvm/formal/thermo5_frame_tail_full_chain_harness.sv',
          'dv/uvm/formal/thermo5_ef2_product_params_harness.sv',
+         'rtl/tx_bandpass_if/tid32_thermo5_frontend_tx.sv',
+         'rtl/dpd/dpd_vector16_memory_poly.sv',
          'rtl/gt/gt_tx_user_bridge.sv','rtl/gt/gt_tx_raw64_boundary.sv',
          'rtl/tx_bandpass_if/tid32_cartesian_ef2_fs4_gt_tx.sv',
          'dv/uvm/formal/run_thermo5_gap_fpv.tcl',
@@ -36,7 +39,7 @@ def main():
                     help='Also prove identity arithmetic/latency and generic CDC residual legality')
     ap.add_argument('--residual-only',action='store_true',
                     help='Add the residual proof without the optional expensive arithmetic proof')
-    ap.add_argument('--jobs',nargs='+',choices=('reset','counter','counter_unbounded','identity','cdc_residual','cdc_data_empty','cdc_end_branch','ef2','ef2_pair','frame_tail','frame_tail_legal_metadata','frame_tail_reset_condition','ef2_product_params'),
+    ap.add_argument('--jobs',nargs='+',choices=('reset','counter','counter_unbounded','identity','cdc_residual','cdc_data_empty','cdc_end_branch','ef2','ef2_pair','frame_tail','frame_tail_legal_metadata','frame_tail_reset_condition','frame_tail_full_chain','ef2_product_params'),
                     help='Run selected existing jobs for focused diagnosis')
     args=ap.parse_args(); out=Path(args.out_dir).resolve()
     if ROOT/'runs' not in out.parents or out.exists(): ap.error('Use a new runs/ directory')
@@ -96,6 +99,12 @@ def main():
             'unconstrained runtime reset request sampled only on the inactive clock edge. '
             'The harness requires nonempty queue and runtime-reset witnesses, proves queue '
             'empty while reset is active, and targets only reset-low operands of line 309.')
+    if args.jobs and 'frame_tail_full_chain' in args.jobs:
+        result['scope']['frame_tail_full_chain']=(
+            'Production stage-1 interpolator, both registered elastic FIFOs, one-tap Identity '
+            'dpd_vector16_memory_poly metadata pipeline, and stage-2 interpolator are composed. '
+            'Targets the exact stage-2 line-309 active Condition under the product 56-sample frame / '
+            '448-sample packet contract and arbitrary legal bubbles/backpressure.')
     if any(kind in kinds for kind in ('ef2','ef2_pair')):
         result['configuration']={'proof_core':'thermo5_ef2',
             'input_width_bits':16,'state_width_bits':20,
@@ -108,7 +117,7 @@ def main():
     for kind in kinds:
         top=('thermo5_ef2_stability_harness' if kind=='ef2' else
              'thermo5_ef2_pair_equiv_harness' if kind=='ef2_pair' else
-             f'thermo5_{kind}_harness' if kind in ('counter_unbounded','identity','cdc_residual','cdc_data_empty','cdc_end_branch','frame_tail','frame_tail_legal_metadata','frame_tail_reset_condition','ef2_product_params') else
+             f'thermo5_{kind}_harness' if kind in ('counter_unbounded','identity','cdc_residual','cdc_data_empty','cdc_end_branch','frame_tail','frame_tail_legal_metadata','frame_tail_reset_condition','frame_tail_full_chain','ef2_product_params') else
              f'thermo5_{kind}_gap_harness')
         work=out/kind; work.mkdir()
         env=os.environ.copy()
@@ -119,14 +128,15 @@ def main():
         started=time.monotonic(); log=work/'console.log'
         try:
             with log.open('w') as stream:
+                timeout=720 if kind=='frame_tail_full_chain' else 420
                 code=subprocess.run(argv,cwd=work,env=env,stdout=stream,stderr=subprocess.STDOUT,
-                                    timeout=420).returncode
+                                    timeout=timeout).returncode
             setup=(work/'setup.txt').read_text()
             properties=(work/'properties.txt').read_text()
             assertions=re.findall(r'^\s*\[\s*\d+\]\s+(\w+)\s+.*? -\s+(\S*\.a_\S+)',properties,re.M)
             covers=re.findall(r'^\s*\[\s*\d+\]\s+(covered|uncoverable|inconclusive|undetermined|unprocessed)\s+.*? -\s+(\S*\.c_\S+)',properties,re.M)
-            expected_covers=5 if kind=='reset' else 9 if kind=='cdc_residual' else 4 if kind=='cdc_data_empty' else 3 if kind=='cdc_end_branch' else 4 if kind=='ef2_pair' else 3 if kind=='ef2' else 2 if kind=='ef2_product_params' else 9 if kind=='frame_tail' else 8 if kind=='frame_tail_legal_metadata' else 8 if kind=='frame_tail_reset_condition' else 4
-            expected_assertions=35 if kind=='counter_unbounded' else 5 if kind=='identity' else 3 if kind=='cdc_data_empty' else 7 if kind in ('cdc_residual','ef2_pair') else 6 if kind=='ef2' else 2 if kind=='ef2_product_params' else 6 if kind=='frame_tail' else 2 if kind=='frame_tail_legal_metadata' else 2 if kind=='frame_tail_reset_condition' else 1 if kind=='cdc_end_branch' else 3
+            expected_covers=5 if kind=='reset' else 9 if kind=='cdc_residual' else 4 if kind=='cdc_data_empty' else 3 if kind=='cdc_end_branch' else 4 if kind=='ef2_pair' else 3 if kind=='ef2' else 2 if kind=='ef2_product_params' else 9 if kind=='frame_tail' else 8 if kind=='frame_tail_legal_metadata' else 8 if kind=='frame_tail_reset_condition' else 8 if kind=='frame_tail_full_chain' else 4
+            expected_assertions=35 if kind=='counter_unbounded' else 5 if kind=='identity' else 3 if kind=='cdc_data_empty' else 7 if kind in ('cdc_residual','ef2_pair') else 6 if kind=='ef2' else 2 if kind=='ef2_product_params' else 6 if kind=='frame_tail' else 2 if kind=='frame_tail_legal_metadata' else 2 if kind=='frame_tail_reset_condition' else 1 if kind in ('cdc_end_branch','frame_tail_full_chain') else 3
             ok=code==0 and len(assertions)==expected_assertions and all(s=='proven' for s,n in assertions)
             if kind=='cdc_data_empty':
                 expected_cover_states={'c_source_accept':'covered',
@@ -155,6 +165,17 @@ def main():
                     'c_plain_runtime_reset':'covered',
                     'c_plain_reset_empty':'covered',
                     'c_plain_reset_bin':'uncoverable'}
+                observed_cover_states={n.rsplit('.',1)[-1]:s for s,n in covers}
+                ok=ok and len(covers)==expected_covers and observed_cover_states==expected_cover_states
+            elif kind=='frame_tail_full_chain':
+                expected_cover_states={'c_source_frame_start':'covered',
+                    'c_packet_end_accept':'covered',
+                    'c_dpd_metadata_start':'covered',
+                    'c_dpd_metadata_tail':'covered',
+                    'c_second_fifo_tail':'covered',
+                    'c_stage2_tail_drop':'covered',
+                    'c_output_transfer':'covered',
+                    'c_stage2_active_bin':'uncoverable'}
                 observed_cover_states={n.rsplit('.',1)[-1]:s for s,n in covers}
                 ok=ok and len(covers)==expected_covers and observed_cover_states==expected_cover_states
             elif kind=='frame_tail':
@@ -214,6 +235,11 @@ def main():
                         r'proven\s+\(non_vacuous\).*\.a_append_reset_empty',properties))
                     ok=ok and bool(re.search(
                         r'proven\s+\(non_vacuous\).*\.a_plain_reset_empty',properties))
+                elif kind=='frame_tail_full_chain':
+                    ok=ok and bool(re.search(r'# non_vacuous\s*:\s*1\b',properties))
+                    ok=ok and bool(re.search(
+                        r'constrained\s+\(non_vacuous\).*\.asm_source_valid_stable',properties))
+                    ok=ok and not re.search(r'inconclusive|undetermined|unprocessed',properties)
                 elif kind=='frame_tail':
                     ok=ok and bool(re.search(
                         r'constrained\s+\(non_vacuous\).*\.asm_source_stable',properties))

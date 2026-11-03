@@ -64,6 +64,14 @@ switch -- $top {
     set sources [list [file join $repo rtl interp dsm_interp_x2_centered_cubic_vector.sv] \
       [file join $repo dv uvm formal thermo5_frame_tail_harness.sv]]
   }
+  thermo5_frame_tail_full_chain_harness {
+    set sources [list [file join $repo rtl dpd dpd_poly.v] \
+      [file join $repo rtl dpd dpd_memory_poly.v] \
+      [file join $repo rtl dpd dpd_vector16_memory_poly.sv] \
+      [file join $repo rtl interp dsm_interp_x2_centered_cubic_vector.sv] \
+      [file join $repo rtl tx_bandpass_if tid32_thermo5_frontend_tx.sv] \
+      [file join $repo dv uvm formal thermo5_frame_tail_full_chain_harness.sv]]
+  }
   thermo5_ef2_product_params_harness {
     set sources [list [file join $repo rtl gt gt_tx_user_bridge.sv] \
       [file join $repo rtl gt gt_tx_raw64_boundary.sv] \
@@ -93,6 +101,11 @@ set_fml_var fml_coi_reduction true
 if {$top eq "thermo5_ef2_pair_equiv_harness"} {
   set_fml_var fml_max_time 6m
   set_fml_var fml_property_time_limit 3m
+} elseif {$top eq "thermo5_frame_tail_full_chain_harness"} {
+  # The exact packet-end marker reaches stage 2 only after the full 56-vector
+  # packet schedule traverses two FIFOs and the 11-stage DPD metadata pipeline.
+  set_fml_var fml_max_time 8m
+  set_fml_var fml_property_time_limit 5m
 } else {
   set_fml_var fml_max_time 5m
   set_fml_var fml_property_time_limit 1m
