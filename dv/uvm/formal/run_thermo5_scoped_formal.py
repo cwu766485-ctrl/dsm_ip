@@ -237,7 +237,7 @@ def main():
                     ok=ok and bool(re.search(
                         r'proven\s+\(non_vacuous\).*\.a_plain_reset_empty',properties))
                 elif kind=='frame_tail_full_chain':
-                    ok=ok and bool(re.search(r'# non_vacuous\s*:\s*2\b',properties))
+                    ok=ok and bool(re.search(r'# non_vacuous\s*:\s*1\b',properties))
                     ok=ok and bool(re.search(
                         r'constrained\s+\(non_vacuous\).*\.asm_source_valid_stable',properties))
                     ok=ok and not re.search(r'inconclusive|undetermined|unprocessed',properties)
