@@ -155,7 +155,7 @@ class thermo5_sku_axil_random_dpd_bittrue_test extends thermo5_sku_axil_nonlinea
     int unsigned expected_dpd_samples;
     expected_dpd_samples=cfg.core_words+cfg.frame_starts;
     if (env.source.monitor.accepted_beats!=cfg.source_beats ||
-        env.source.monitor.accepted_last_count!=cfg.source_beats/32 ||
+        env.source.monitor.accepted_last_count!=expected_tlast_count ||
         env.scoreboard.source_checked!=cfg.source_beats ||
         env.scoreboard.checked!=cfg.core_words ||
         env.coverage.pa_words!=cfg.core_words ||
