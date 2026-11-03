@@ -95,7 +95,7 @@ and [machine-readable audit](data/thermo5-tx-axil-line93-condition-formal-202611
 ## One-tap Identity DPD under-stall Formal closure
 
 A fresh, source-clean VC Formal V-2023.12-SP2 run on commit
-`8b73c62a7e265638ad38a3d5e125335ecd990f77` proves all 41 internal arithmetic,
+`e21c1ece205b633809e1dfd84d275936294b6378` proves all 41 internal arithmetic,
 coefficient, valid-alignment, and sample-order lemmas in the base model. It then
 uses only those individually proven lemmas as compositional assumptions; four
 end goals remain active and prove: I/Q output equals the 11-cycle reference,

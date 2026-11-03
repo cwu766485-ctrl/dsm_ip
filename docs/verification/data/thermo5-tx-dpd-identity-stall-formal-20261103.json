@@ -1,5 +1,5 @@
 {
-  "audited_at_utc": "2026-11-03T10:42:01.732785+00:00",
+  "audited_at_utc": "2026-11-03T10:48:32.415681+00:00",
   "coverage_impact": {
     "code_coverage_delta": "NOT_MEASURED; Formal does not create URG hits",
     "raw_and_adjusted": {
@@ -19,13 +19,13 @@
   "errors": [],
   "formal": {
     "artifact_sha256": {
-      "engines.txt": "8e62726ecb3ccaea6f25cd8ca071e401f3c4aec37aa40502f47f014150333c18",
+      "engines.txt": "f2a87a43439c91ba775dec46a3f83540717b0839c13bce31bf193e599c3db2b7",
       "promoted_lemmas.txt": "0d5f8d3f2e81f424a040e077dd6fdea479f80dfa0c41767654cd1d5d1cc20bcd",
-      "properties_base.txt": "1cfcc49d9b6fb3b2b3b8a83d90314ba51a12413ecf304141ffc651aa1cdf7f3e",
+      "properties_base.txt": "d5e76c4d20b2b8f519e366af0bfa83425d304d938c323d622a70efeb6e5d7554",
       "properties_composed.txt": "aa62a9ab3c8cb8584f8b688ce1cc8c08bed63dc8d1fe00465a0fe2c173885f94",
-      "run_result.json": "3e2405007772f9761fa80a5f0dbc3da3adb3341a3122206fb5b943d599b377b8",
+      "run_result.json": "4cc39fe671889b940c77d25329985c910b1dd0fb09ee17293c30827fe1c07974",
       "setup.txt": "9179ff820f8ccd52c831980266a856fb521fc62364086ba3188857dd4aa5685a",
-      "vcf.log": "52ed743188f360af8d46778894ec62e6023fe92dead6c83b6eb610868af4dea5"
+      "vcf.log": "c0cb34c028c403c0e393532e8084d0784abdcb0308f78ba074fcfa5e88131fc2"
     },
     "base_assertions": {
       "thermo5_dpd_identity_stall_harness.a_coeff0": {
@@ -98,15 +98,15 @@
       },
       "thermo5_dpd_identity_stall_harness.a_no_saturation": {
         "qualifier": "",
-        "state": "inconclusive(depth=544)"
+        "state": "inconclusive(depth=466)"
       },
       "thermo5_dpd_identity_stall_harness.a_output_i": {
         "qualifier": "(non_vacuous)",
-        "state": "inconclusive(depth=544)"
+        "state": "inconclusive(depth=465)"
       },
       "thermo5_dpd_identity_stall_harness.a_output_q": {
         "qualifier": "(non_vacuous)",
-        "state": "inconclusive(depth=543)"
+        "state": "inconclusive(depth=465)"
       },
       "thermo5_dpd_identity_stall_harness.a_pair_i9": {
         "qualifier": "(non_vacuous)",
@@ -154,7 +154,7 @@
       },
       "thermo5_dpd_identity_stall_harness.a_saturation_count_zero": {
         "qualifier": "",
-        "state": "inconclusive(depth=543)"
+        "state": "inconclusive(depth=465)"
       },
       "thermo5_dpd_identity_stall_harness.a_sum_i10": {
         "qualifier": "(non_vacuous)",
@@ -315,13 +315,13 @@
       "a_v7",
       "a_valid_latency"
     ],
-    "duration_seconds": 138.69,
+    "duration_seconds": 141.14,
     "environment_assumptions": [
       "in_valid and I/Q stable after a cycle where in_valid && !in_ready"
     ],
     "exit_code": 0,
-    "formal_directory": "/tmp/dsm_ip_tx_formal_followup/runs/thermo5_dpd_identity_stall_formal_20261103_final",
-    "run_source_git_revision": "8b73c62a7e265638ad38a3d5e125335ecd990f77",
+    "formal_directory": "/tmp/dsm_ip_tx_formal_followup/runs/thermo5_dpd_identity_stall_formal_20261103_rebased",
+    "run_source_git_revision": "e21c1ece205b633809e1dfd84d275936294b6378",
     "setup_violations": 0,
     "tool": "Version V-2023.12-SP2 for linux64 - Jun 03, 2024"
   },
@@ -342,7 +342,7 @@
   },
   "sources": {
     "clean_worktree": true,
-    "git_revision": "8b73c62a7e265638ad38a3d5e125335ecd990f77",
+    "git_revision": "e21c1ece205b633809e1dfd84d275936294b6378",
     "sha256": {
       "dv/uvm/formal/run_thermo5_dpd_identity_stall_fpv.py": "c484ef3ae267420a0ca69444e0e94260ca9ca9ee173d980da367e98e5d523427",
       "dv/uvm/formal/run_thermo5_dpd_identity_stall_fpv.tcl": "67e66d0f27ad6fd9687d3ea53b39dbc296e12b156d52c431632574d3daa43f5e",

@@ -3,7 +3,7 @@
 Date: 2026-11-03 (Asia/Singapore)  
 Status: `PASS_SCOPED_DPD_IDENTITY_OUTPUT_UNDER_STALL`  
 Product RTL source SHA: `1236d49c72360aa62e316aea147528d93a1b3705`  
-Formal implementation commit: `8b73c62a7e265638ad38a3d5e125335ecd990f77`
+Formal run source commit: `e21c1ece205b633809e1dfd84d275936294b6378`
 
 ## Scope and contract
 
@@ -24,7 +24,7 @@ minimum/maximum output, backpressure, and recovery are separately covered.
 
 ## Result
 
-VC Formal V-2023.12-SP2 completed in 135.50 seconds of tool time (138.69
+VC Formal V-2023.12-SP2 completed in 137.96 seconds of tool time (141.14
 seconds measured by the runner). The base run proved all 41 internal
 pipeline/Identity lemmas. Four final goals were INCONCLUSIVE in that run. The
 Tcl flow checks every internal lemma is already proven before promoting exactly
@@ -52,7 +52,7 @@ and all recorded hashes.
 The full property matrix and artifact/source hashes are in the
 [machine-readable evidence](data/thermo5-tx-dpd-identity-stall-formal-20261103.json).
 Full logs and both property reports are retained in the ignored
-`runs/thermo5_dpd_identity_stall_formal_20261103_final/` directory on the
+`runs/thermo5_dpd_identity_stall_formal_20261103_rebased/` directory on the
 execution machine.
 
 ## Product and signoff boundary
@@ -86,7 +86,7 @@ python3.12 dv/uvm/formal/run_thermo5_dpd_identity_stall_fpv.py \
 ```
 
 The reference run used the same flow with output directory
-`runs/thermo5_dpd_identity_stall_formal_20261103_final/` and tracked evidence
+`runs/thermo5_dpd_identity_stall_formal_20261103_rebased/` and tracked evidence
 file `docs/verification/data/thermo5-tx-dpd-identity-stall-formal-20261103.json`.
 The runner returns nonzero unless the base lemmas and all composed final goals
 meet the exact expected results.

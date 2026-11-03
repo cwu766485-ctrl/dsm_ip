@@ -19,7 +19,7 @@ It proves the vector leaf protocol only; full-chain DPD Identity remains OPEN.
 
 A follow-up branch `codex/thermo5-tx-dpd-identity-stall-formal` is stacked on
 PR #34 and is being published as a separate Draft PR. On clean Formal-input
-commit `8b73c62a7e265638ad38a3d5e125335ecd990f77`, a composed production
+commit `e21c1ece205b633809e1dfd84d275936294b6378`, a composed production
 `dpd_memory_poly` proof verifies the one-tap Q14 Identity datapath under
 arbitrary output stalls: 41/41 internal base lemmas and 4/4 final output,
 latency, and saturation assertions prove; 4/4 endpoint/stall/recovery Covers
