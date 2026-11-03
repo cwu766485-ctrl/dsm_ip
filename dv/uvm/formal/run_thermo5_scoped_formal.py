@@ -81,9 +81,9 @@ def main():
             'stage 1 accepts 7 vectors of 8 lanes per 56-sample DSP frame, with frame_start '
             'on each frame and TLAST/frame_end only on vector 56 of an eight-frame, 448-sample '
             'packet. Stage 2 accepts 8 vectors of 16 lanes per DSP frame, with the final '
-            'synthetic tail tagged end/tail. This is a leaf-input '
-            'metadata-contract proof, not an end-to-end proof that the frontend/DPD chain '
-            'generates these schedules; no Raw URG bins are dispositioned by this result alone.')
+            'synthetic tail tagged end/tail. The two production interpolator RTL stages are '
+            'directly composed with ready/valid backpressure. Intermediate elastic FIFOs and '
+            'DPD are omitted; this result alone does not disposition Raw URG bins.')
     if args.jobs and 'frame_tail_reset_condition' in args.jobs:
         result['scope']['frame_tail_reset_condition']=(
             'Exact product interpolation geometries. Initial boot reset is followed by an '
@@ -126,7 +126,7 @@ def main():
                 expected_cover_states={'c_append_subframe_start':'covered',
                     'c_append_packet_end':'covered',
                     'c_append_tail_transfer':'covered',
-                    'c_plain_tail_input':'covered',
+                    'c_plain_tail_consumed':'covered',
                     'c_append_output_transfer':'covered',
                     'c_plain_output_transfer':'covered',
                     'c_append_active_bin':'uncoverable',
@@ -192,9 +192,7 @@ def main():
                     ok=ok and bool(re.search(r'# non_vacuous\s*:\s*[1-9]\d*\b',properties))
                 elif kind=='frame_tail_legal_metadata':
                     ok=ok and bool(re.search(
-                        r'constrained\s+\(non_vacuous\).*\.asm_append_valid_stable',properties))
-                    ok=ok and bool(re.search(
-                        r'constrained\s+\(non_vacuous\).*\.asm_plain_valid_stable',properties))
+                        r'constrained\s+\(non_vacuous\).*\.asm_source_valid_stable',properties))
                 elif kind=='frame_tail_reset_condition':
                     ok=ok and bool(re.search(
                         r'proven\s+\(non_vacuous\).*\.a_append_reset_empty',properties))

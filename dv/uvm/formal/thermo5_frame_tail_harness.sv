@@ -92,56 +92,51 @@ endmodule
 // each frame_start boundary and at the packet end. Stage 2 therefore accepts
 // 7 real 16-lane vectors plus one stage-1 tail for each DSP frame; frame_end
 // and in_tail coincide on its eighth accepted vector.
-// This is a leaf-input contract proof, not a proof that the upstream chain
-// generates those schedules.
+// The stage-1 output markers feed the production stage-2 RTL directly. This
+// composes the two interpolation blocks and their backpressure; the intervening
+// elastic FIFOs and identity DPD metadata pass-through are not instantiated.
 module thermo5_frame_tail_legal_metadata_harness (
-  input logic clk, rst_n,
-  input logic append_in_valid, plain_in_valid,
-  input logic append_out_ready, plain_out_ready
+  input logic clk, rst_n, in_valid, out_ready
 );
   logic [2:0] append_frame_phase;
   logic [2:0] append_packet_frame;
-  logic [2:0] plain_phase;
   wire append_in_ready, append_out_valid, append_out_start, append_out_end, append_out_tail;
   wire plain_in_ready, plain_out_valid, plain_out_start, plain_out_end, plain_out_tail;
   wire [255:0] append_out_i, append_out_q;
   wire [511:0] plain_out_i, plain_out_q;
   wire append_start = (append_frame_phase == 0);
   wire append_end = (append_frame_phase == 6) && (append_packet_frame == 7);
-  wire plain_start = (plain_phase == 0);
-  wire plain_end = (plain_phase == 7);
-  wire append_fire = append_in_valid && append_in_ready;
-  wire plain_fire = plain_in_valid && plain_in_ready;
+  wire append_fire = in_valid && append_in_ready;
 
   dsm_interp_x2_centered_cubic_vector #(
     .W(16), .LANES(8), .APPEND_TAIL_VECTOR(1'b1)
   ) append_stage (
     .clk, .rst_n, .enable(1'b1),
-    .in_valid(append_in_valid), .in_ready(append_in_ready),
+    .in_valid, .in_ready(append_in_ready),
     .in_frame_start(append_start), .in_frame_end(append_end), .in_tail(1'b0),
     .in_i_vec(128'b0), .in_q_vec(128'b0),
     .out_valid(append_out_valid), .out_frame_start(append_out_start),
     .out_frame_end(append_out_end), .out_tail(append_out_tail),
-    .out_ready(append_out_ready), .out_i_vec(append_out_i), .out_q_vec(append_out_q)
+    .out_ready(plain_in_ready), .out_i_vec(append_out_i), .out_q_vec(append_out_q)
   );
 
   dsm_interp_x2_centered_cubic_vector #(
     .W(16), .LANES(16), .APPEND_TAIL_VECTOR(1'b0)
   ) plain_stage (
     .clk, .rst_n, .enable(1'b1),
-    .in_valid(plain_in_valid), .in_ready(plain_in_ready),
-    .in_frame_start(plain_start), .in_frame_end(plain_end), .in_tail(plain_end),
+    .in_valid(append_out_valid), .in_ready(plain_in_ready),
+    .in_frame_start(append_out_start), .in_frame_end(append_out_tail),
+    .in_tail(append_out_tail),
     .in_i_vec(256'b0), .in_q_vec(256'b0),
     .out_valid(plain_out_valid), .out_frame_start(plain_out_start),
     .out_frame_end(plain_out_end), .out_tail(plain_out_tail),
-    .out_ready(plain_out_ready), .out_i_vec(plain_out_i), .out_q_vec(plain_out_q)
+    .out_ready, .out_i_vec(plain_out_i), .out_q_vec(plain_out_q)
   );
 
   always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
       append_frame_phase <= 0;
       append_packet_frame <= 0;
-      plain_phase <= 0;
     end else begin
       if (append_fire) begin
         if (append_frame_phase == 6) begin
@@ -151,19 +146,16 @@ module thermo5_frame_tail_legal_metadata_harness (
           append_frame_phase <= append_frame_phase + 1'b1;
         end
       end
-      if (plain_fire)
-        plain_phase <= (plain_phase == 7) ? 0 : plain_phase + 1'b1;
     end
   end
 
   default clocking cb @(posedge clk); endclocking
 
-  // Legal ready/valid source contracts only. Frame markers are generated from
-  // accepted-beat phase, so they remain stable with VALID through a stall.
-  asm_append_valid_stable: assume property (disable iff (!rst_n)
-    append_in_valid && !append_in_ready |=> append_in_valid);
-  asm_plain_valid_stable: assume property (disable iff (!rst_n)
-    plain_in_valid && !plain_in_ready |=> plain_in_valid);
+  // The sole environment assumption is the legal source ready/valid contract.
+  // Both interpolator stages are composed; downstream ready exercises stalls
+  // through the chain without imposing a source-gap bound.
+  asm_source_valid_stable: assume property (disable iff (!rst_n)
+    in_valid && !append_in_ready |=> in_valid);
 
   a_append_legal_frame_end_context: assert property (rst_n |->
     !(append_stage.q_count == 2 && append_stage.q0_end && !append_stage.q1_start));
@@ -175,11 +167,11 @@ module thermo5_frame_tail_legal_metadata_harness (
   c_append_packet_end: cover property (disable iff (!rst_n)
     append_fire && append_end);
   c_append_tail_transfer: cover property (disable iff (!rst_n)
-    append_out_valid && append_out_tail && append_out_ready);
-  c_plain_tail_input: cover property (disable iff (!rst_n)
-    plain_fire && plain_end);
+    append_out_valid && append_out_tail && plain_in_ready);
+  c_plain_tail_consumed: cover property (disable iff (!rst_n)
+    plain_stage.drop_head_tail);
   c_append_output_transfer: cover property (disable iff (!rst_n)
-    append_out_valid && append_out_ready);
+    append_out_valid && plain_in_ready);
   c_plain_output_transfer: cover property (disable iff (!rst_n)
     plain_out_valid && plain_out_ready);
   c_append_active_bin: cover property (disable iff (!rst_n)
