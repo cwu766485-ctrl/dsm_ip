@@ -1,3 +1,29 @@
+## 2026-11-03 20:27 SGT - Extend outstanding-counter capacity Formal investigation
+
+- Added a legal AXIS source-valid input with arbitrary source bubbles and the
+  required hold-VALID-until-handshake assumption. PA stalls remain arbitrary;
+  no maximum source-gap or PA-stall bound is imposed.
+- Added candidate source-bound pipeline-capacity assertions and a bubble Cover.
+  A prior generated-array EF2 hierarchical reference was diagnosed by VC Formal
+  as UNDRIVEN and removed; it was a harness resolution defect, not evidence of
+  a product counterexample.
+- VC Formal V-2023.12-SP2 completed in 311.08 seconds with zero selected setup
+  issues, zero black boxes, and a non-vacuous source-hold assumption. Source,
+  core, output, and arbitrary-bubble Covers reached. All five assertions and
+  both exact saturation/underflow Covers remain INCONCLUSIVE (depths 34-46).
+  The two Raw Branch roots remain OPEN; no waiver is supported.
+- Raw URG was not rerun because this Formal-only harness change does not create
+  URG hits. Coverage is unchanged at Branch 525/637, Condition 658/849, Line
+  3351/3796, Toggle 84340/104480, FSM 13/13 states and 17/22 transitions,
+  Functional 392/392; zero approved waivers, zero exclusions, `RAW_100_OPEN`.
+- Added exact run/source hashes and disposition in the outstanding capacity
+  report/evidence JSON; updated the Linux signoff and execution frontier. No
+  product RTL or algorithm changed.
+- Checks: VC Formal ran to completion but closure result is INCONCLUSIVE;
+  Python `py_compile`, evidence JSON parse, and `git diff --check` PASS. Full
+  VCS/URG regression was not rerun. Remaining: prove component conservation
+  contracts and compose them, otherwise keep both target bins OPEN.
+
 ## 2026-11-03 18:48 SGT - Prove one-tap Identity DPD output under backpressure
 
 - Added a dedicated VC Formal harness and source-bound runner for the frozen
