@@ -1,3 +1,15 @@
+## 2026-11-04 11:20 SGT - Clean Thermo5 generated simulation databases
+
+- Ran `make -C dv/uvm/sim clean` after preserving the Round 9 coverage reports,
+  gate result, logs, vectors and manifests. The target removed 1,856 generated
+  `.vdb` directories across the repository, including all 18 VDBs shown in the
+  cleanup request, plus simulator/Formal scratch directories and waveforms.
+- Verified zero `.vdb` directories remain and confirmed the Round 9 gate JSON
+  and reset-sweep log remain available. VDB hashes and inventory remain in the
+  manifests; regenerate the VDBs before running URG again.
+- Checks: `make -C dv/uvm/sim clean` exit 0; requested VDB absence check PASS;
+  retained signoff artifacts check PASS. No tracked RTL changed.
+
 ## 2026-11-04 10:45 SGT - Thermo5 TX Round 9 current-source Linux signoff refresh
 
 - Recompiled the frozen TX product profile with VCS V-2023.12-SP1 and reran the

@@ -49,7 +49,9 @@ The one-tap Identity DPD leaf proof remains PASS only within its proven no-stall
 | Same-list Raw/Adjusted URG | PASS; exact list, 0 exclusions, equal summaries | Report manifest SHA-256 `42861c12102b9cdd55cc51d8aed9a96ef9a70439839cc2e07434015def1fcf6a`; VDB manifest SHA-256 `81d1c0c64441c366795c415a91f4405a8bbe190033550805baafbc1076749fe6` |
 | Fail-closed coverage gate | PASS with status `RAW_100_OPEN` | Gate JSON SHA-256 `fd9bf7d5a35cc38950ad94f00ef185a2b2a2b5f434bab0a02665a1f44523bcf6` |
 
-The exact fresh VCS source/configuration manifest is `runs/thermo5_tx_closure_current/current_source_20261104/product_compile_manifest.json`, SHA-256 `36aacf88fa95269728eded27bc48e314c8e55877920379f70da00116b9a40d42`. The retained simulator and URG products are under ignored `runs/`; their hashes and paths are indexed by [`round 9 machine-readable evidence`](data/thermo5-tx-linux-signoff-round9-20261104.json).
+The exact fresh VCS source/configuration manifest is `runs/thermo5_tx_closure_current/current_source_20261104/product_compile_manifest.json`, SHA-256 `36aacf88fa95269728eded27bc48e314c8e55877920379f70da00116b9a40d42`. Logs, vectors, reports and manifests are under ignored `runs/`; their hashes and paths are indexed by [`round 9 machine-readable evidence`](data/thermo5-tx-linux-signoff-round9-20261104.json).
+
+After preserving the Round 9 evidence, `make -C dv/uvm/sim clean` removed 1,856 generated VDB directories and tool scratch trees, including all 18 root VDBs listed in the cleanup request. The logs, vectors, reports and manifests remain available. The VDB inventory and hashes are recorded, but URG must rebuild the databases before another merge.
 
 ## Remaining Linux closure
 

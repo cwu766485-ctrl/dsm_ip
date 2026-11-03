@@ -17,7 +17,12 @@ Same-list Raw/Adjusted URG was regenerated with one design VDB and 248 test VDBs
 - 371 waiver candidates remain PENDING (361 configuration, 10 Formal); approved=0 and `.el` has no directives.
 - Legal assertion report: 13 successes, 0 failures, 2 uncovered, 2 without attempts. Both no-attempt properties are `assert(q1_tail)` in the two Centered-Cubic interpolator stages. The union report separately includes two expected-negative assertion failures.
 
-The fail-closed gate is `RAW_100_OPEN`. Full-chain DPD Identity and outstanding-counter Formal remain INCONCLUSIVE; the outstanding guard branches remain OPEN. A source-gap/underflow contract is also unresolved. Exact hashes, VDB inventory, Raw/Adjusted reports, gate JSON, and commands are indexed in `docs/verification/data/thermo5-tx-linux-signoff-round9-20261104.json`; the human-readable report is `docs/verification/thermo5-tx-linux-signoff-round9-20261104.md`. Simulator/VDB logs remain under ignored `runs/`.
+The fail-closed gate is `RAW_100_OPEN`. Full-chain DPD Identity and outstanding-counter Formal remain INCONCLUSIVE; the outstanding guard branches remain OPEN. A source-gap/underflow contract is also unresolved. Exact hashes, VDB inventory, Raw/Adjusted reports, gate JSON, and commands are indexed in `docs/verification/data/thermo5-tx-linux-signoff-round9-20261104.json`; the human-readable report is `docs/verification/thermo5-tx-linux-signoff-round9-20261104.md`. Logs, vectors and manifests remain under ignored `runs/`.
+
+After recording Round 9, `make -C dv/uvm/sim clean` removed 1,856 generated
+VDB directories and tool scratch trees, including the 18 requested root VDBs.
+The Round 9 logs, vectors, reports and manifests remain. Regenerate VDBs before
+another URG run; see the 2026-11-04 cleanup entry in `docs/UPDATE_LOG.md`.
 
 ### Next action
 
