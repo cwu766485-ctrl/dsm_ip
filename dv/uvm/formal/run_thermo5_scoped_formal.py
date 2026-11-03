@@ -135,8 +135,8 @@ def main():
             properties=(work/'properties.txt').read_text()
             assertions=re.findall(r'^\s*\[\s*\d+\]\s+(\w+)\s+.*? -\s+(\S*\.a_\S+)',properties,re.M)
             covers=re.findall(r'^\s*\[\s*\d+\]\s+(covered|uncoverable|inconclusive|undetermined|unprocessed)\s+.*? -\s+(\S*\.c_\S+)',properties,re.M)
-            expected_covers=5 if kind=='reset' else 9 if kind=='cdc_residual' else 4 if kind=='cdc_data_empty' else 3 if kind=='cdc_end_branch' else 4 if kind=='ef2_pair' else 3 if kind=='ef2' else 2 if kind=='ef2_product_params' else 9 if kind=='frame_tail' else 8 if kind=='frame_tail_legal_metadata' else 8 if kind=='frame_tail_reset_condition' else 8 if kind=='frame_tail_full_chain' else 4
-            expected_assertions=35 if kind=='counter_unbounded' else 5 if kind=='identity' else 3 if kind=='cdc_data_empty' else 7 if kind in ('cdc_residual','ef2_pair') else 6 if kind=='ef2' else 2 if kind=='ef2_product_params' else 6 if kind=='frame_tail' else 2 if kind=='frame_tail_legal_metadata' else 2 if kind=='frame_tail_reset_condition' else 1 if kind in ('cdc_end_branch','frame_tail_full_chain') else 3
+            expected_covers=5 if kind=='reset' else 9 if kind=='cdc_residual' else 4 if kind=='cdc_data_empty' else 3 if kind=='cdc_end_branch' else 4 if kind=='ef2_pair' else 3 if kind=='ef2' else 2 if kind=='ef2_product_params' else 9 if kind=='frame_tail' else 8 if kind=='frame_tail_legal_metadata' else 8 if kind=='frame_tail_reset_condition' else 9 if kind=='frame_tail_full_chain' else 4
+            expected_assertions=35 if kind=='counter_unbounded' else 5 if kind=='identity' else 3 if kind=='cdc_data_empty' else 7 if kind in ('cdc_residual','ef2_pair') else 6 if kind=='ef2' else 2 if kind=='ef2_product_params' else 6 if kind=='frame_tail' else 2 if kind=='frame_tail_legal_metadata' else 2 if kind=='frame_tail_reset_condition' else 2 if kind=='frame_tail_full_chain' else 1 if kind=='cdc_end_branch' else 3
             ok=code==0 and len(assertions)==expected_assertions and all(s=='proven' for s,n in assertions)
             if kind=='cdc_data_empty':
                 expected_cover_states={'c_source_accept':'covered',
@@ -175,6 +175,7 @@ def main():
                     'c_second_fifo_tail':'covered',
                     'c_stage2_tail_drop':'covered',
                     'c_output_transfer':'covered',
+                    'c_stage1_active_bin':'uncoverable',
                     'c_stage2_active_bin':'uncoverable'}
                 observed_cover_states={n.rsplit('.',1)[-1]:s for s,n in covers}
                 ok=ok and len(covers)==expected_covers and observed_cover_states==expected_cover_states
@@ -236,7 +237,7 @@ def main():
                     ok=ok and bool(re.search(
                         r'proven\s+\(non_vacuous\).*\.a_plain_reset_empty',properties))
                 elif kind=='frame_tail_full_chain':
-                    ok=ok and bool(re.search(r'# non_vacuous\s*:\s*1\b',properties))
+                    ok=ok and bool(re.search(r'# non_vacuous\s*:\s*2\b',properties))
                     ok=ok and bool(re.search(
                         r'constrained\s+\(non_vacuous\).*\.asm_source_valid_stable',properties))
                     ok=ok and not re.search(r'inconclusive|undetermined|unprocessed',properties)

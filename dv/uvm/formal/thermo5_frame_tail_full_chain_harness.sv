@@ -98,6 +98,8 @@ module thermo5_frame_tail_full_chain_harness (
   asm_source_valid_stable: assume property (disable iff (!rst_n)
     in_valid && !s1_ready |=> in_valid);
 
+  a_stage1_active_bin_unreachable: assert property (disable iff (!rst_n)
+    !(u_interp1.q_count == 2 && u_interp1.q0_end && !u_interp1.q1_start));
   a_stage2_active_bin_unreachable: assert property (disable iff (!rst_n)
     !(u_interp2.q_count == 2 && u_interp2.q0_end && !u_interp2.q1_start));
 
@@ -115,6 +117,8 @@ module thermo5_frame_tail_full_chain_harness (
     u_interp2.drop_head_tail);
   c_output_transfer: cover property (disable iff (!rst_n)
     s2_valid && out_ready);
+  c_stage1_active_bin: cover property (disable iff (!rst_n)
+    u_interp1.q_count == 2 && u_interp1.q0_end && !u_interp1.q1_start);
   c_stage2_active_bin: cover property (disable iff (!rst_n)
     u_interp2.q_count == 2 && u_interp2.q0_end && !u_interp2.q1_start);
 endmodule
