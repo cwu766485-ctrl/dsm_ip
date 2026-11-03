@@ -6,6 +6,9 @@ class thermo5_sku_axil_random_dpd_bittrue_test extends thermo5_sku_axil_nonlinea
 
   int signed c1_re_q14;
   int signed c1_im_q14;
+  int signed c3_re_q14;
+  int signed c5_re_q14;
+  int unsigned dpd_class_id;
   int unsigned gain_class_id;
   int unsigned input_profile_id;
   bit commit_after_first_boundary;
@@ -60,6 +63,8 @@ class thermo5_sku_axil_random_dpd_bittrue_test extends thermo5_sku_axil_nonlinea
       bins attenuation = {0};
       bins identity = {1};
       bins boost = {2};
+      bins cubic = {3};
+      bins quintic = {4};
     }
     cp_gain_class: coverpoint gain_class {
       bins low = {0};
@@ -94,13 +99,36 @@ class thermo5_sku_axil_random_dpd_bittrue_test extends thermo5_sku_axil_nonlinea
     cfg.pa_stall_percent = 25;
     void'($value$plusargs("THERMO5_DPD_C1_RE_Q14=%d",c1_re_q14));
     void'($value$plusargs("THERMO5_DPD_C1_IM_Q14=%d",c1_im_q14));
+    void'($value$plusargs("THERMO5_DPD_C3_RE_Q14=%d",c3_re_q14));
+    void'($value$plusargs("THERMO5_DPD_C5_RE_Q14=%d",c5_re_q14));
+    if (!$value$plusargs("THERMO5_DPD_CLASS_ID=%d",dpd_class_id)) begin
+      if (c3_re_q14 != 0 && c5_re_q14 == 0) dpd_class_id=3;
+      else if (c5_re_q14 != 0 && c3_re_q14 == 0) dpd_class_id=4;
+      else if (c1_re_q14 < 16384) dpd_class_id=0;
+      else if (c1_re_q14 == 16384) dpd_class_id=1;
+      else dpd_class_id=2;
+    end
     void'($value$plusargs("THERMO5_GAIN_CLASS_ID=%d",gain_class_id));
     void'($value$plusargs("THERMO5_INPUT_PROFILE_ID=%d",input_profile_id));
     commit_after_first_boundary=$test$plusargs("THERMO5_COMMIT_AFTER_FIRST_BOUNDARY");
     require_commit_boundary_stall=$test$plusargs("THERMO5_REQUIRE_COMMIT_BOUNDARY_STALL");
-    if (c1_re_q14 < 8192 || c1_re_q14 > 20480 || c1_im_q14 != 0)
+    if (c1_re_q14 < 8192 || c1_re_q14 > 20480 || c1_im_q14 != 0 ||
+        c3_re_q14 < -2048 || c3_re_q14 > 2048 ||
+        c5_re_q14 < -8192 || c5_re_q14 > 8192 || dpd_class_id > 4)
       `uvm_fatal("RANDOM_DPD_COEFF",
-        "Use a prequalified real one-tap coefficient in [0.5,1.25] Q2.14 and zero imaginary coefficient")
+        "One-tap C1/C3/C5 coefficients exceed the prequalified real Q2.14 ranges")
+    case (dpd_class_id)
+      0: if (c1_re_q14 >= 16384 || c3_re_q14 != 0 || c5_re_q14 != 0)
+        `uvm_fatal("RANDOM_DPD_CLASS","Attenuation class has inconsistent coefficients")
+      1: if (c1_re_q14 != 16384 || c3_re_q14 != 0 || c5_re_q14 != 0)
+        `uvm_fatal("RANDOM_DPD_CLASS","Identity class has inconsistent coefficients")
+      2: if (c1_re_q14 <= 16384 || c3_re_q14 != 0 || c5_re_q14 != 0)
+        `uvm_fatal("RANDOM_DPD_CLASS","Boost class has inconsistent coefficients")
+      3: if (c1_re_q14 != 16384 || c3_re_q14 == 0 || c5_re_q14 != 0)
+        `uvm_fatal("RANDOM_DPD_CLASS","C3 class has inconsistent coefficients")
+      4: if (c1_re_q14 != 16384 || c3_re_q14 != 0 || c5_re_q14 == 0)
+        `uvm_fatal("RANDOM_DPD_CLASS","C5 class has inconsistent coefficients")
+    endcase
     if (gain_class_id > 2 || input_profile_id > 3)
       `uvm_fatal("RANDOM_CFG_CLASS","Gain/profile class ID is outside the declared coverage bins")
     cfg.pa_stall_percent = 25;
@@ -113,9 +141,14 @@ class thermo5_sku_axil_random_dpd_bittrue_test extends thermo5_sku_axil_nonlinea
   virtual function bit [386:0] configured_payload();
     bit [63:0] c1_re_image;
     bit [63:0] c1_im_image;
+    bit [63:0] c3_re_image;
+    bit [63:0] c5_re_image;
     c1_re_image = {48'd0,c1_re_q14[15:0]};
     c1_im_image = {48'd0,c1_im_q14[15:0]};
-    return {3'd1,c1_re_image,c1_im_image,64'd0,64'd0,64'd0,64'd0};
+    c3_re_image = {48'd0,c3_re_q14[15:0]};
+    c5_re_image = {48'd0,c5_re_q14[15:0]};
+    return {3'd1,c1_re_image,c1_im_image,c3_re_image,64'd0,
+            c5_re_image,64'd0};
   endfunction
 
   virtual task check_scenario_stream();
@@ -144,8 +177,8 @@ class thermo5_sku_axil_random_dpd_bittrue_test extends thermo5_sku_axil_nonlinea
 
   virtual function string scenario_pass_message();
     return $sformatf(
-      "THERMO5_AXIL_RANDOM_DPD_BITTRUE_UVM_PASS c1_re_q14=%0d gain_class=%0d input_profile=%0d; four-plane Python oracle matched",
-      c1_re_q14,gain_class_id,input_profile_id);
+      "THERMO5_AXIL_RANDOM_DPD_BITTRUE_UVM_PASS dpd_class=%0d c1_re_q14=%0d c3_re_q14=%0d c5_re_q14=%0d gain_class=%0d input_profile=%0d; four-plane Python oracle matched",
+      dpd_class_id,c1_re_q14,c3_re_q14,c5_re_q14,gain_class_id,input_profile_id);
   endfunction
 
   virtual task program_dpd_image(output bit [1:0] resp);
@@ -158,6 +191,8 @@ class thermo5_sku_axil_random_dpd_bittrue_test extends thermo5_sku_axil_nonlinea
       case (word)
         0: coeff_word={16'd0,c1_re_q14[15:0]};
         2: coeff_word={16'd0,c1_im_q14[15:0]};
+        4: coeff_word={16'd0,c3_re_q14[15:0]};
+        8: coeff_word={16'd0,c5_re_q14[15:0]};
         default: coeff_word=32'd0;
       endcase
       addr=8'h10+8'(4*word);
@@ -169,15 +204,11 @@ class thermo5_sku_axil_random_dpd_bittrue_test extends thermo5_sku_axil_nonlinea
   endtask
 
   task run_phase(uvm_phase phase);
-    int dpd_class;
     bit [1:0] resp;
     bit [31:0] rdata;
     bit [386:0] expected_cfg_payload;
     bit drain_complete;
-    if (c1_re_q14 < 16384) dpd_class=0;
-    else if (c1_re_q14 == 16384) dpd_class=1;
-    else dpd_class=2;
-    random_cfg_cg.sample(dpd_class,gain_class_id,input_profile_id);
+    random_cfg_cg.sample(dpd_class_id,gain_class_id,input_profile_id);
     expected_cfg_payload=configured_payload();
     phase.raise_objection(this);
     fork

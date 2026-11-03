@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Run a replayable 1-tap product-DPD/gain/profile bit-true matrix.
+"""Run a replayable one-tap C1/C3/C5 product-DPD/gain/profile matrix.
 
 This flow never changes the product reset image. Every run explicitly writes a
-legal one-tap coefficient through AXI-Lite and compares the accepted four-plane
-PA stream against both the static vector files and the independent trace
+legal one-tap coefficient image through AXI-Lite and compares the accepted
+four-plane PA stream against both the static vector files and the independent trace
 oracle. VCS code coverage is restricted to the elaborated DUT hierarchy.
 """
 
@@ -29,7 +29,7 @@ PY_DIR = ROOT / "dv" / "uvm" / "refmodel" / "python"
 GENERATOR = PY_DIR / "generate_thermo5_frontend_vectors.py"
 TRACE_CHECKER = PY_DIR / "check_thermo5_monitor_trace.py"
 TEST_NAME = "thermo5_sku_axil_random_dpd_bittrue_test"
-DPD_CLASSES = ("attenuation", "identity", "boost")
+DPD_CLASSES = ("attenuation", "identity", "boost", "cubic", "quintic")
 GAIN_CLASSES = {"low": 8192, "nominal": 16384, "high": 20480}
 PROFILES = ("random", "extreme", "range_stress", "ef2_saturation")
 
@@ -76,7 +76,7 @@ def main() -> int:
                         default=ROOT / "runs" / "thermo5_tx_random_dpd_matrix")
     parser.add_argument("--seed-base", type=int, default=930000)
     parser.add_argument("--limit", type=int,
-                        help="development-only prefix of the deterministic 36-case matrix")
+                        help="development-only prefix of the deterministic 60-case matrix")
     parser.add_argument("--skip-compile", action="store_true")
     parser.add_argument("--skip-urg", action="store_true")
     args = parser.parse_args()
@@ -85,7 +85,7 @@ def main() -> int:
                                    enumerate(PROFILES)))
     if args.limit is not None:
         if args.limit < 1 or args.limit > len(cases):
-            parser.error("--limit must be in [1, 36]")
+            parser.error("--limit must be in [1, 60]")
         cases = cases[:args.limit]
 
     out = args.out.resolve()
@@ -127,12 +127,20 @@ def main() -> int:
                 (profile_id, profile)) in enumerate(cases):
         seed = args.seed_base + index
         coeff_rng = random.Random(seed ^ 0x54483544)
+        c3_re = 0
+        c5_re = 0
         if dpd_name == "attenuation":
             c1_re = coeff_rng.randint(12288, 16383)
         elif dpd_name == "identity":
             c1_re = 16384
-        else:
+        elif dpd_name == "boost":
             c1_re = coeff_rng.randint(16385, 20480)
+        elif dpd_name == "cubic":
+            c1_re = 16384
+            c3_re = coeff_rng.choice((-1, 1)) * coeff_rng.randint(256, 2048)
+        else:
+            c1_re = 16384
+            c5_re = coeff_rng.choice((-1, 1)) * coeff_rng.randint(1024, 8192)
         case_id = "%s_%s_%s" % (dpd_name, gain_name, profile)
         vector_dir = vectors_root / ("seed_%d" % seed)
         trace = traces_root / ("seed_%d.jsonl" % seed)
@@ -144,6 +152,8 @@ def main() -> int:
             "--words", "56", "--seed", str(seed), "--profile", profile,
             "--interp-mode", "centered_cubic", "--dpd-profile", "custom_1tap",
             "--dpd-c1-re-q14", str(c1_re), "--frame-start-words", "1",
+            "--dpd-c3-re-q14", str(c3_re),
+            "--dpd-c5-re-q14", str(c5_re),
             "--frame-gains", str(gain), "--tidsm-order", "2", "--step", "5120",
         ]
         run(generate_command, cwd=ROOT, env=env,
@@ -155,6 +165,9 @@ def main() -> int:
             "+THERMO5_EXPECT_FRAME_STARTS=1",
             "+THERMO5_DPD_C1_RE_Q14=" + str(c1_re),
             "+THERMO5_DPD_C1_IM_Q14=0",
+            "+THERMO5_DPD_C3_RE_Q14=" + str(c3_re),
+            "+THERMO5_DPD_C5_RE_Q14=" + str(c5_re),
+            "+THERMO5_DPD_CLASS_ID=" + str(DPD_CLASSES.index(dpd_name)),
             "+THERMO5_GAIN_CLASS_ID=" + str(list(GAIN_CLASSES).index(gain_name)),
             "+THERMO5_INPUT_PROFILE_ID=" + str(profile_id),
             "+THERMO5_TRACE_JSONL=" + str(trace),
@@ -174,7 +187,8 @@ def main() -> int:
             raise RuntimeError("Trace oracle did not close cleanly for seed %d" % seed)
         results.append({
             "case_id": case_id, "seed": seed, "dpd_class": dpd_name,
-            "c1_re_q14": c1_re, "gain_class": gain_name,
+            "c1_re_q14": c1_re, "c3_re_q14": c3_re,
+            "c5_re_q14": c5_re, "gain_class": gain_name,
             "frame_gain_q14": gain, "input_profile": profile,
             "input_profile_id": profile_id,
             "vectors": str(vector_dir.relative_to(ROOT)),
@@ -190,8 +204,8 @@ def main() -> int:
                 for row in results}
     expected = {(dpd, gain, profile)
                 for dpd in DPD_CLASSES for gain in GAIN_CLASSES for profile in PROFILES}
-    if len(results) == 36 and observed != expected:
-        raise RuntimeError("full matrix did not exercise all 36 DPD x gain x profile tuples")
+    if len(results) == len(expected) and observed != expected:
+        raise RuntimeError("full matrix did not exercise all DPD x gain x profile tuples")
 
     urg_report = out / "urg_dut_product"
     design_vdb = build / "simv.vdb"
@@ -202,8 +216,8 @@ def main() -> int:
     if not args.skip_urg:
         run(urg_command, cwd=ROOT, env=env, log_path=out / "urg.stdout.log")
     dpd_cross = cross_counts(urg_report, "x_dpd_gain_profile")
-    if dpd_cross != (36, 0, 36):
-        raise RuntimeError("URG did not report 36/36 DPD/gain/profile cross bins: %s" %
+    if dpd_cross != (len(expected), 0, len(observed)):
+        raise RuntimeError("URG cross denominator/hits differ from the observed matrix: %s" %
                            (dpd_cross,))
 
     manifest = {
@@ -215,10 +229,13 @@ def main() -> int:
             "step": 5120, "state_bits": 20, "dpd_max_taps": 1,
             "reset_image": "Identity", "fifo": "Generic", "control": "AXI-Lite",
         },
-        "matrix": {"expected_full_tuples": 36, "observed_tuples": len(observed),
-                   "cases_run": len(results), "full_matrix": len(results) == 36 and observed == expected,
+        "matrix": {"expected_full_tuples": len(expected), "observed_tuples": len(observed),
+                   "cases_run": len(results), "full_matrix": len(results) == len(expected) and observed == expected,
                    "urg_cross_expected_uncovered_covered": list(dpd_cross),
                    "non_identity_coefficients_seeded_with": "seed XOR 0x54483544",
+                   "polynomial_classes": {
+                       "cubic": "C1 unity; nonzero signed C3; C5 zero",
+                       "quintic": "C1 unity; C3 zero; nonzero signed C5"},
                    "attenuation_q2_14_range": [12288, 16383],
                    "identity_q2_14": 16384,
                    "boost_q2_14_range": [16385, 20480]},
@@ -238,9 +255,9 @@ def main() -> int:
     summary.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n",
                        encoding="utf-8")
     print("THERMO5_PRODUCT_DPD_MATRIX=%s cases=%d tuples=%d summary=%s" % (
-        "PASS" if len(results) == 36 and observed == expected else "PARTIAL",
+        "PASS" if len(results) == len(expected) and observed == expected else "PARTIAL",
         len(results), len(observed), summary))
-    return 0 if len(results) == 36 and observed == expected else 3
+    return 0 if len(results) == len(expected) and observed == expected else 3
 
 
 if __name__ == "__main__":
