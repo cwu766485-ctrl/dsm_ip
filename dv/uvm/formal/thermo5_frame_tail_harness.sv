@@ -82,3 +82,93 @@ module thermo5_frame_tail_harness (
     plain_stage.pop_head && !plain_stage.q0_tail &&
     plain_stage.APPEND_TAIL_VECTOR && plain_stage.head_final);
 endmodule
+
+// Legal metadata schedules for the two product centered-cubic stages. This
+// harness targets the line-309 assertion antecedent without constraining data,
+// bubble length, or output backpressure. Stage 1 accepts seven 8-lane vectors
+// per 56-sample frame and appends its synthetic tail internally. Stage 2
+// accepts those seven real 16-lane vectors plus the stage-1 synthetic tail;
+// frame_end and in_tail therefore coincide on its eighth accepted vector.
+// This is a leaf-input contract proof, not a proof that the upstream chain
+// generates those schedules.
+module thermo5_frame_tail_legal_metadata_harness (
+  input logic clk, rst_n,
+  input logic append_in_valid, plain_in_valid,
+  input logic append_out_ready, plain_out_ready
+);
+  logic [2:0] append_phase;
+  logic [2:0] plain_phase;
+  wire append_in_ready, append_out_valid, append_out_start, append_out_end, append_out_tail;
+  wire plain_in_ready, plain_out_valid, plain_out_start, plain_out_end, plain_out_tail;
+  wire [255:0] append_out_i, append_out_q;
+  wire [511:0] plain_out_i, plain_out_q;
+  wire append_start = (append_phase == 0);
+  wire append_end = (append_phase == 6);
+  wire plain_start = (plain_phase == 0);
+  wire plain_end = (plain_phase == 7);
+  wire append_fire = append_in_valid && append_in_ready;
+  wire plain_fire = plain_in_valid && plain_in_ready;
+
+  dsm_interp_x2_centered_cubic_vector #(
+    .W(16), .LANES(8), .APPEND_TAIL_VECTOR(1'b1)
+  ) append_stage (
+    .clk, .rst_n, .enable(1'b1),
+    .in_valid(append_in_valid), .in_ready(append_in_ready),
+    .in_frame_start(append_start), .in_frame_end(append_end), .in_tail(1'b0),
+    .in_i_vec(128'b0), .in_q_vec(128'b0),
+    .out_valid(append_out_valid), .out_frame_start(append_out_start),
+    .out_frame_end(append_out_end), .out_tail(append_out_tail),
+    .out_ready(append_out_ready), .out_i_vec(append_out_i), .out_q_vec(append_out_q)
+  );
+
+  dsm_interp_x2_centered_cubic_vector #(
+    .W(16), .LANES(16), .APPEND_TAIL_VECTOR(1'b0)
+  ) plain_stage (
+    .clk, .rst_n, .enable(1'b1),
+    .in_valid(plain_in_valid), .in_ready(plain_in_ready),
+    .in_frame_start(plain_start), .in_frame_end(plain_end), .in_tail(plain_end),
+    .in_i_vec(256'b0), .in_q_vec(256'b0),
+    .out_valid(plain_out_valid), .out_frame_start(plain_out_start),
+    .out_frame_end(plain_out_end), .out_tail(plain_out_tail),
+    .out_ready(plain_out_ready), .out_i_vec(plain_out_i), .out_q_vec(plain_out_q)
+  );
+
+  always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      append_phase <= 0;
+      plain_phase <= 0;
+    end else begin
+      if (append_fire)
+        append_phase <= (append_phase == 6) ? 0 : append_phase + 1'b1;
+      if (plain_fire)
+        plain_phase <= (plain_phase == 7) ? 0 : plain_phase + 1'b1;
+    end
+  end
+
+  default clocking cb @(posedge clk); endclocking
+
+  // Legal ready/valid source contracts only. Frame markers are generated from
+  // accepted-beat phase, so they remain stable with VALID through a stall.
+  asm_append_valid_stable: assume property (disable iff (!rst_n)
+    append_in_valid && !append_in_ready |=> append_in_valid);
+  asm_plain_valid_stable: assume property (disable iff (!rst_n)
+    plain_in_valid && !plain_in_ready |=> plain_in_valid);
+
+  a_append_legal_frame_end_context: assert property (rst_n |->
+    !(append_stage.q_count == 2 && append_stage.q0_end && !append_stage.q1_start));
+  a_plain_legal_frame_end_context: assert property (rst_n |->
+    !(plain_stage.q_count == 2 && plain_stage.q0_end && !plain_stage.q1_start));
+
+  c_append_frame_end: cover property (disable iff (!rst_n)
+    append_fire && append_end);
+  c_plain_tail_input: cover property (disable iff (!rst_n)
+    plain_fire && plain_end);
+  c_append_output_transfer: cover property (disable iff (!rst_n)
+    append_out_valid && append_out_ready);
+  c_plain_output_transfer: cover property (disable iff (!rst_n)
+    plain_out_valid && plain_out_ready);
+  c_append_active_bin: cover property (disable iff (!rst_n)
+    append_stage.q_count == 2 && append_stage.q0_end && !append_stage.q1_start);
+  c_plain_active_bin: cover property (disable iff (!rst_n)
+    plain_stage.q_count == 2 && plain_stage.q0_end && !plain_stage.q1_start);
+endmodule

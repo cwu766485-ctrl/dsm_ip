@@ -50,6 +50,10 @@ switch -- $top {
     set sources [list [file join $repo rtl interp dsm_interp_x2_centered_cubic_vector.sv] \
       [file join $repo dv uvm formal thermo5_frame_tail_harness.sv]]
   }
+  thermo5_frame_tail_legal_metadata_harness {
+    set sources [list [file join $repo rtl interp dsm_interp_x2_centered_cubic_vector.sv] \
+      [file join $repo dv uvm formal thermo5_frame_tail_harness.sv]]
+  }
   thermo5_ef2_product_params_harness {
     set sources [list [file join $repo rtl gt gt_tx_user_bridge.sv] \
       [file join $repo rtl gt gt_tx_raw64_boundary.sv] \
