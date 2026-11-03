@@ -138,6 +138,32 @@
     "open_rootcause_task_groups": 455,
     "pending_waivers": 371,
     "positive_test_vdb_count": 243,
+    "post_snapshot_formal_dispositions": [
+      {
+        "evidence": "docs/verification/data/thermo5-tx-cdc-data-empty-formal-20261103.json",
+        "raw_bin_id": "43024ee4b07d2164b0a2",
+        "semantic_bin_id": "TXB-3b8b5df27b5b204fbb04",
+        "status": "PROVEN_UNREACHABLE; Raw retained"
+      },
+      {
+        "evidence": "docs/verification/data/thermo5-tx-frame-tail-full-chain-formal-20261103.json",
+        "raw_bin_id": "8f6d3ab31932cb2fac24",
+        "semantic_bin_id": "TXB-8ed12996edaade43bb74",
+        "status": "PROVEN_UNREACHABLE; Raw retained"
+      },
+      {
+        "evidence": "docs/verification/data/thermo5-tx-frame-tail-full-chain-formal-20261103.json",
+        "raw_bin_id": "622fb84f8bc9af1ca577",
+        "semantic_bin_id": "TXB-1a3c01edbe1a6cdf4f0f",
+        "status": "PROVEN_UNREACHABLE; Raw retained"
+      },
+      {
+        "evidence": "docs/verification/data/thermo5-tx-frame-tail-full-chain-formal-20261103.json",
+        "raw_bin_id": "2aef3ac569e044b8a469",
+        "semantic_bin_id": "TXB-e04591df73cbd238b0f0",
+        "status": "PROVEN_UNREACHABLE; Raw retained"
+      }
+    ],
     "raw_adjusted_equal": true,
     "raw_unhit_code_records": 20893,
     "reachable_open_bins_closed": false,
@@ -203,6 +229,12 @@
       "path": "runs/thermo5_tx_closure_current/dpd_identity_nostall_local_20261103/manifest.json",
       "sha256": "ee585f83fe6e79fe9b39f43fcb0c67305134243539f83d82dab710fdc5d100dd"
     },
+    "dpd_vector_payload_hold_formal": {
+      "path": "docs/verification/data/thermo5-tx-dpd-payload-hold-formal-20261103.json",
+      "report_path": "docs/verification/thermo5-tx-dpd-payload-hold-formal-20261103.md",
+      "report_sha256": "8aa3e097fab6e2d9c9d4ef70a56451db8f896807d802c8391202f47dfbca5e28",
+      "sha256": "8cca30bc83b2b6f0e09618dc4a8ce634f58808b1783073d1d79c9ffd961af963"
+    },
     "expected_negative_assertion_urg": {
       "path": "runs/thermo5_tx_closure_current/gate2_axil_w1c_20261103/axil_negative_assertion_urg_20261103/report_manifest.json",
       "sha256": "f499afc3f62e6b61886f6432198c0e506d590964d2be244cea1b3852ba3491bc"
@@ -218,6 +250,10 @@
     "focused_product_formal_review": {
       "path": "docs/verification/data/thermo5-tx-current-source-gaps/thermo5-tx-focused-product-formal-review.json",
       "sha256": "029324fcb2f3d06ab5b66fc70af01d942584bd1753e842bac0224b7ece09f004"
+    },
+    "frame_tail_full_chain_formal": {
+      "path": "docs/verification/data/thermo5-tx-frame-tail-full-chain-formal-20261103.json",
+      "sha256": "d50e9369521a0fdc98ca15469094ad4a71ef84f1fa60466d7134177c333554c5"
     },
     "generated_el": {
       "path": "runs/thermo5_tx_closure_current/gate2_axil_w1c_20261103/coverage_246/thermo5_tx_main.el",
@@ -286,12 +322,6 @@
     "waiver_pipeline_audit": {
       "path": "docs/verification/data/thermo5-tx-waiver-review-round3/thermo5-tx-waiver-pipeline-audit.json",
       "sha256": "4f9c0bf517fa217af85cf0637aa49f4032ed5fe338f1569d032cd7e49c85c654"
-    },
-    "dpd_vector_payload_hold_formal": {
-      "path": "docs/verification/data/thermo5-tx-dpd-payload-hold-formal-20261103.json",
-      "sha256": "8cca30bc83b2b6f0e09618dc4a8ce634f58808b1783073d1d79c9ffd961af963",
-      "report_path": "docs/verification/thermo5-tx-dpd-payload-hold-formal-20261103.md",
-      "report_sha256": "8aa3e097fab6e2d9c9d4ef70a56451db8f896807d802c8391202f47dfbca5e28"
     }
   },
   "execution_branch": "codex/thermo5-tx-dpd-payload-hold-formal",
@@ -329,6 +359,22 @@
       },
       "limitations": "Fixed one-tap Q14 unity coefficient, tap vector=input, out_ready=1. Does not prove stalls, AXI commit/epoch behavior or full-chain DPD Identity; full-chain result remains inconclusive/open.",
       "status": "PASS_SCOPED"
+    },
+    "dpd_vector_payload_hold": {
+      "assertions_proven": 33,
+      "blackboxes": 0,
+      "covers_hit": 3,
+      "duration_seconds": 102.63,
+      "environment_assumptions": 0,
+      "evidence": {
+        "path": "docs/verification/data/thermo5-tx-dpd-payload-hold-formal-20261103.json"
+      },
+      "lane_valid_lockstep_assertions_proven": 16,
+      "limitations": "DPD vector-leaf output-hold protocol only. Does not prove Identity arithmetic, AXI-Lite COMMIT/CDC/active-epoch sequence, or full TX-chain equivalence.",
+      "payload_metadata_assertions_non_vacuous": 17,
+      "setup_violations": 0,
+      "status": "PASS_SCOPED_DPD_VECTOR_STALL_HOLD",
+      "tool": "VC Formal V-2023.12-SP2"
     },
     "focused_condition_reachability": {
       "black_box_instances": 0,
@@ -369,6 +415,16 @@
       "status": "PASS_FOR_TWO_EXACT_RAW_CONDITION_ROOTS",
       "tool": "VC Formal V-2023.12-SP2",
       "waivers_approved": 0
+    },
+    "frame_tail_full_chain": {
+      "assertions": "2/2 proven",
+      "black_boxes": 0,
+      "covers": "7 covered; 2 exact active-condition covers uncoverable",
+      "raw_or_adjusted_change": false,
+      "source_hold_assumption": "non-vacuous",
+      "status": "PASS",
+      "verification_sha": "74e19368c5b87453d60f8caa87a4aea2f58e31c8",
+      "waiver_approval": false
     },
     "outstanding_counter_guards": {
       "assertions": {
@@ -445,22 +501,6 @@
       },
       "nonvacuous_goal_count": 2,
       "status": "INCONCLUSIVE"
-    },
-    "dpd_vector_payload_hold": {
-      "status": "PASS_SCOPED_DPD_VECTOR_STALL_HOLD",
-      "assertions_proven": 33,
-      "payload_metadata_assertions_non_vacuous": 17,
-      "lane_valid_lockstep_assertions_proven": 16,
-      "covers_hit": 3,
-      "environment_assumptions": 0,
-      "blackboxes": 0,
-      "setup_violations": 0,
-      "duration_seconds": 102.63,
-      "tool": "VC Formal V-2023.12-SP2",
-      "limitations": "DPD vector-leaf output-hold protocol only. Does not prove Identity arithmetic, AXI-Lite COMMIT/CDC/active-epoch sequence, or full TX-chain equivalence.",
-      "evidence": {
-        "path": "docs/verification/data/thermo5-tx-dpd-payload-hold-formal-20261103.json"
-      }
     }
   },
   "implementation_commit": "0279b8e4e64d3f7a1fe214b905c60d5018b5f726",
@@ -579,6 +619,15 @@
     "unique_test_vdb_tree_hashes": 247,
     "vdb_manifest_sha256": "dd85345f197cb05f5aa60713b78269c3347ff3b786da4f501de6ef7676a77fa7"
   },
+  "latest_formal_followup": {
+    "branch": "codex/thermo5-tx-frame-tail-full-chain-formal",
+    "evidence": {
+      "path": "docs/verification/data/thermo5-tx-frame-tail-full-chain-formal-20261103.json",
+      "sha256": "d50e9369521a0fdc98ca15469094ad4a71ef84f1fa60466d7134177c333554c5"
+    },
+    "status": "PASS_WITH_RAW_OPEN",
+    "verification_sha": "74e19368c5b87453d60f8caa87a4aea2f58e31c8"
+  },
   "overall_status": "PARTIAL_FUNCTIONAL_CLOSED_RAW_100_OPEN",
   "phase_c": {
     "functional_coverage": {
@@ -684,18 +733,19 @@
   },
   "product_source_sha": "1236d49c72360aa62e316aea147528d93a1b3705",
   "pull_request": {
-    "number": 34,
-    "url": "https://github.com/cwu766485-ctrl/dsm_ip/pull/34",
-    "head": "codex/thermo5-tx-dpd-payload-hold-formal",
     "base": "codex/thermo5-tx-focused-condition-formal-closure",
-    "state": "open",
     "draft": true,
-    "note": "Scoped DPD vector payload-hold Formal follow-up, stacked on Draft PR #33; unmerged."
+    "head": "codex/thermo5-tx-dpd-payload-hold-formal",
+    "note": "Scoped DPD vector payload-hold Formal follow-up, stacked on Draft PR #33; unmerged.",
+    "number": 34,
+    "state": "open",
+    "url": "https://github.com/cwu766485-ctrl/dsm_ip/pull/34"
   },
   "schema_version": 1,
   "tool_checks": {
     "coverage_gate": "RAW_100_OPEN",
     "dpd_identity_local_nostall_formal": "PASS_SCOPED; 5/5 assertions, 3/3 covers; full chain remains INCONCLUSIVE",
+    "dpd_vector_payload_hold_formal": "PASS_SCOPED; 33/33 assertions proven, 17 payload/metadata non-vacuous, 3/3 covers, zero black boxes/environment assumptions; full-chain DPD Identity remains OPEN",
     "evidence": {
       "hardware_tool_tests": {
         "path": "runs/thermo5_tx_closure_current/source_1236d49/verification/tools_hw_tests.log",
@@ -759,9 +809,11 @@
     },
     "expected_negative_assertion_checker": "PASS; exact CDC plus both interpolator assertion events; reset recovery PASS; UVM warning/error/fatal 0/0/0",
     "focused_formal_condition_dispositions": "PASS; two exact tuple Covers uncoverable with non-vacuous implications; separate DPD vector-leaf payload-hold proof PASS, while full-chain DPD Identity remains OPEN",
+    "frame_tail_full_chain_formal": "PASS; Python 3.12.13; VC Formal V-2023.12-SP2; clean source SHA 74e19368c5b87453d60f8caa87a4aea2f58e31c8",
     "git_diff_check": "PASS; final scoped DPD payload-hold evidence/documentation changes",
     "hardware_utility_tests": "PASS 42/42; latest saved log includes fail-closed checker mutation tests",
     "integrated_negative_make_target": "PASS; fresh compile, seed 420102; exact three expected RTL assertion events, reset recovery, checker PASS, UVM warning/error/fatal 0/0/0",
+    "json_validation": "PASS; new scoped Formal evidence and system signoff JSON parse",
     "negative_assertion_urg": "PASS; one corrected illegal-frame VDB; three expected RTL assertion failures; reported separately",
     "outstanding_counter_formal_extended": "INCONCLUSIVE; 1364.76 s, 22m effort cap; assertions depths 231/122; guard Covers depths 196/126; no assumptions or blackboxes",
     "positive_assertion_urg": "PASS; 243 positive test VDBs; 13 DUT successes, zero failures, two frame-tail no-attempt properties",
@@ -771,11 +823,11 @@
     "targeted_outstanding_counter_stress": "PASS; seed 930901; 2072/2072 four-plane words; max outstanding 28; zero guard events",
     "targeted_trace_oracle": "PASS; 56 words; 0 underflow",
     "targeted_w1c_uvm": "PASS; seed 930000; 56-word four-plane oracle match",
+    "urg_after_frame_tail_followup": "NOT_RUN; Raw report/denominator unchanged",
+    "vcs_after_frame_tail_followup": "NOT_RUN; simulation sources and VDB inputs unchanged",
     "vcs_starvation_uvm_oracle": "PASS",
     "waiver_candidate_audit_round7": "PASS; 371/371 rebound to current Formal Review, compile manifest, 247-test Raw ledger and VDB inventory; 361 CONFIG_UNREACHABLE and 10 FORMAL_UNREACHABLE candidates; all pending",
-    "waiver_pipeline_round7": "PASS; 371 PENDING, 0 approved, 0 rejected, 0 active exclusions; generated .el contains no directives",
-    "dpd_vector_payload_hold_formal": "PASS_SCOPED; 33/33 assertions proven, 17 payload/metadata non-vacuous, 3/3 covers, zero black boxes/environment assumptions; full-chain DPD Identity remains OPEN",
-    "json_validation": "PASS; new scoped Formal evidence and system signoff JSON parse"
+    "waiver_pipeline_round7": "PASS; 371 PENDING, 0 approved, 0 rejected, 0 active exclusions; generated .el contains no directives"
   },
   "vdb_provenance": {
     "baseline_test_vdb_count": 244,

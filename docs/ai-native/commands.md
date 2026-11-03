@@ -47,6 +47,10 @@ PATH=/opt/Synopsys/vc_formal/V-2023.12-SP2/bin:$PATH \
 PATH=/opt/Synopsys/vc_formal/V-2023.12-SP2/bin:$PATH \
   python3.12 dv/uvm/formal/run_thermo5_cdc_default_branch_fpv.py \
   runs/thermo5_cdc_default_branch_review
+PATH=/opt/Synopsys/vc_formal/V-2023.12-SP2/bin:$PATH \
+  python3.12 dv/uvm/formal/run_thermo5_scoped_formal.py \
+  --jobs frame_tail_full_chain \
+  --out-dir runs/thermo5_tx_closure_current/frame_tail_full_chain_signoff_20261103
 ```
 
 `package_thermo5_linux_signoff.py` cross-checks that the current Git SHA,

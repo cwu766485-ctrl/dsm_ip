@@ -1,3 +1,24 @@
+## 2026-11-03 22:25 SGT - Prove both frame-tail contexts through product metadata path
+
+- Added a source-bound Formal harness that composes both centered-cubic
+  interpolators, both registered elastic FIFOs, and the production one-tap
+  Identity DPD metadata pipeline. It proves the stage-1 and stage-2 line-310
+  assertion contexts unreachable under the TX frame/packet contract; both
+  exact active-condition Covers are uncoverable.
+- Clean-source VC Formal V-2023.12-SP2 / Python 3.12.13 on commit
+  `74e19368c5b87453d60f8caa87a4aea2f58e31c8`: 2/2 assertions proven, 7 Covers
+  reached, 2 exact Covers uncoverable, non-vacuous source-hold constraint,
+  zero black boxes and zero selected setup violations.
+- The three line-309 Raw Condition records now have reachability evidence,
+  including the earlier reset proofs. All remain unhit and retained in Raw
+  pending independent waiver review. VCS/URG, Raw/Adjusted metrics, waiver
+  approvals and active exclusions did not change; `RAW_100_OPEN` remains.
+- Updated the Linux signoff, Formal command index and active frontier.
+  `py_compile`, JSON validation and `git diff --check` pass. No product RTL or
+  simulation input changed; VCS/URG were not rerun.
+- Evidence: `docs/verification/thermo5-tx-frame-tail-full-chain-formal-20261103.md`
+  and its adjacent machine-readable JSON.
+
 ## 2026-11-03 - Formal disposition of Generic-FIFO core_data_empty Condition
 
 - Added a source-bound Formal harness for Raw Condition `TXB-3b8b5df27b5b204fbb04` / Raw record `43024ee4b07d2164b0a2` at `dsm_axis14_to_core8_cdc.sv:113`. With Generic FIFO, `rd_valid` is exactly the inverse of `rd_empty`; the condition tuple `0/1/1/1/1` is unreachable.

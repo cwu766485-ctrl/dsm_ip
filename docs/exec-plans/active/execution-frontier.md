@@ -32,6 +32,18 @@ The Raw bin remains visible and unhit; no URG or denominator change was made.
 No waiver is approved and no exclusion is active. Report and hashes are in
 `thermo5-tx-cdc-data-empty-formal-20261103.md` and its JSON evidence.
 
+The current follow-up branch is `codex/thermo5-tx-frame-tail-full-chain-formal`
+at clean verification SHA `74e19368c5b87453d60f8caa87a4aea2f58e31c8`, stacked
+on the PR #38 source state. VC Formal V-2023.12-SP2 composed both production
+interpolators, both registered elastic FIFOs, and the one-tap Identity DPD
+metadata pipeline. Both exact line-310 assertion contexts prove unreachable;
+their stage-1 and stage-2 active Covers are uncoverable. Seven legal activity
+Covers hit, including packet end at depth 117 and DPD/FIFO tail metadata. The
+three exact line-309 Raw records are now formally dispositioned, but remain
+unhit in Raw and pending independent waiver review. No VCS/URG VDB or coverage
+denominator changed. Report and hashes are in
+`thermo5-tx-frame-tail-full-chain-formal-20261103.md` and its JSON evidence.
+
 Draft PR #37, `codex/thermo5-tx-frame-tail-condition-formal`, is stacked on
 PR #35 and not merged. On clean verification-source SHA
 `2715b7a99042b3cd261884e53a82f287fe243ec6`, VC Formal V-2023.12-SP2 passed a
@@ -40,12 +52,13 @@ proof. The two exact reset-low line-309 Condition Covers are uncoverable with
 non-vacuous reset-empty assertions and queue-full/runtime-reset witnesses. The
 stage-2 active line-309 Condition Cover is uncoverable in the composed
 interpolator chain under the 56-sample DSP-frame / 448-sample packet contract,
-with non-vacuous frame-start, packet-end, tail and output Covers. The composed
-proof omits the intervening elastic FIFOs and DPD pipeline, so all three Raw
-rows remain present and OPEN pending independent waiver review; no `.el`, Raw
-or Adjusted change was made. Exact mapping, commands and hashes are in
+with non-vacuous frame-start, packet-end, tail and output Covers. That earlier
+proof omitted the intervening FIFOs and DPD. The new full-chain follow-up above
+composes those production metadata elements and supersedes that limitation for
+the active line-309 record. The two reset-low records retain their separate
+reset proof. All three Raw rows remain unhit pending independent waiver review;
+no `.el`, Raw or Adjusted change was made. Exact earlier mapping is in
 `thermo5-tx-frame-tail-condition-formal-20261103.md` and its JSON evidence.
-It proves the vector leaf protocol only; full-chain DPD Identity remains OPEN.
 
 A follow-up branch `codex/thermo5-tx-dpd-identity-stall-formal` is stacked on
 PR #34 and is being published as a separate Draft PR. On clean Formal-input
@@ -151,16 +164,15 @@ The extended outstanding Formal property matrix and tool/log hashes are indexed
 in `docs/verification/thermo5-tx-outstanding-formal-extended-20261103.md` and
 its adjacent JSON evidence file.
 
-Do not spend more random seeds on the unchanged coverage gaps. Next, review the
-three line-309 Condition records against the exact product metadata pass-through
-through both elastic FIFOs and the DPD pipeline; keep the Raw rows OPEN and all
-waivers pending until that review is recorded. Then select the next exact
-Reset/State-Hold root by source position. Continue to treat the outstanding
-counter as INCONCLUSIVE, with both guard goals OPEN and no source-gap or
-PA-stall bound. The line-93 DPD condition root is formally dispositioned; its
-Raw miss remains visible. Real XPM, GT Wizard, FPGA PPA/routed timing and
-physical RF/QAM256 remain outside Linux signoff. Do not merge PRs or modify
-the frozen TX algorithm.
+Do not spend more random seeds on the unchanged coverage gaps. The three
+line-309 Condition records now have exact Formal reachability evidence, but
+remain in Raw and pending waiver review. Refresh the Root-Cause ledger from a
+single current VDB inventory before selecting the next exact Reset/State-Hold
+root by source position. Continue to treat the outstanding counter as
+INCONCLUSIVE, with both guard goals OPEN and no source-gap or PA-stall bound.
+The line-93 DPD condition root is formally dispositioned; its Raw miss remains
+visible. Real XPM, GT Wizard, FPGA PPA/routed timing and physical RF/QAM256
+remain outside Linux signoff. Do not merge PRs or modify the frozen TX algorithm.
 
 ## Previous execution state: TX branch consolidation and cleanup (2026-11-02)
 

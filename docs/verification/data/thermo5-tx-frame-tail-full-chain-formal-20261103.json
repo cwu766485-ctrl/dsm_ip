@@ -1,0 +1,214 @@
+{
+  "artifact_sha256": {
+    "console": {
+      "path": "runs/thermo5_tx_closure_current/frame_tail_full_chain_signoff_20261103/frame_tail_full_chain/console.log",
+      "sha256": "f560f3e3ac21ccfa8627dab1e38479950ca1699a23e031440332d00eb2477e4c"
+    },
+    "formal_summary": {
+      "path": "runs/thermo5_tx_closure_current/frame_tail_full_chain_signoff_20261103/formal_summary.json",
+      "sha256": "edede7c886c33d0298047c90a86af145b526d34e5fc0e49014df3c3a00d91bae"
+    },
+    "properties": {
+      "path": "runs/thermo5_tx_closure_current/frame_tail_full_chain_signoff_20261103/frame_tail_full_chain/properties.txt",
+      "sha256": "dcf439b336bd70074cd0c682adb87ad81420b476a28e6fa96ab55df73945faab"
+    },
+    "setup": {
+      "path": "runs/thermo5_tx_closure_current/frame_tail_full_chain_signoff_20261103/frame_tail_full_chain/setup.txt",
+      "sha256": "9179ff820f8ccd52c831980266a856fb521fc62364086ba3188857dd4aa5685a"
+    }
+  },
+  "assertions": [
+    [
+      "proven",
+      "thermo5_frame_tail_full_chain_harness.a_stage1_active_bin_unreachable"
+    ],
+    [
+      "proven",
+      "thermo5_frame_tail_full_chain_harness.a_stage2_active_bin_unreachable"
+    ]
+  ],
+  "branch": "codex/thermo5-tx-frame-tail-full-chain-formal",
+  "command": "PATH=/opt/Synopsys/vc_formal/V-2023.12-SP2/bin:$PATH python3.12 dv/uvm/formal/run_thermo5_scoped_formal.py --jobs frame_tail_full_chain --out-dir runs/thermo5_tx_closure_current/frame_tail_full_chain_signoff_20261103",
+  "configuration": {
+    "control": "AXI-Lite",
+    "dpd_max_taps": 1,
+    "dpd_reset_image": "Identity",
+    "ef2_order": 2,
+    "ef2_step": 5120,
+    "fifo": "Generic",
+    "interpolation": "Centered-Cubic x2+x2",
+    "state_bits": 20
+  },
+  "coverage_impact": {
+    "active_exclusions": 0,
+    "approved_waivers": 0,
+    "gate": "RAW_100_OPEN",
+    "raw_coverage": {
+      "branch": "525/637",
+      "condition": "658/849",
+      "fsm_states": "13/13",
+      "fsm_transitions": "17/22",
+      "legal_functional": "392/392",
+      "line": "3351/3796",
+      "toggle": "84340/104480"
+    },
+    "raw_equals_adjusted": true,
+    "urg_rerun": "NOT_RUN; Raw report unchanged",
+    "vcs_rerun": "NOT_RUN; no simulation sources or test VDB inputs changed"
+  },
+  "covers": [
+    {
+      "name": "c_dpd_metadata_start",
+      "status": "covered"
+    },
+    {
+      "name": "c_dpd_metadata_tail",
+      "status": "covered"
+    },
+    {
+      "name": "c_output_transfer",
+      "status": "covered"
+    },
+    {
+      "name": "c_packet_end_accept",
+      "status": "covered"
+    },
+    {
+      "name": "c_second_fifo_tail",
+      "status": "covered"
+    },
+    {
+      "name": "c_source_frame_start",
+      "status": "covered"
+    },
+    {
+      "name": "c_stage1_active_bin",
+      "status": "uncoverable"
+    },
+    {
+      "name": "c_stage2_active_bin",
+      "status": "uncoverable"
+    },
+    {
+      "name": "c_stage2_tail_drop",
+      "status": "covered"
+    }
+  ],
+  "date": "2026-11-03",
+  "duration_seconds": 156.16,
+  "formal_source_sha256": {
+    "dv/uvm/formal/run_thermo5_cdc_end_branch_fpv.tcl": "91051eb31da3a502ef4de232df5276aed2c05f4916e3681f2cc87cced9c6263f",
+    "dv/uvm/formal/run_thermo5_gap_fpv.tcl": "774afb4f8420845fa49a76436c398f40433592801700b2119d5369b324abf53a",
+    "dv/uvm/formal/run_thermo5_scoped_formal.py": "b515094e8ecc35c2f30ad576f3b266e4b6561bba8ff297c14456e5858e6d544c",
+    "dv/uvm/formal/thermo5_cdc_data_empty_harness.sv": "f52c1e1f7bfdfb408610f3de97f5576939fa57617bbb2be2e84e2c6e345cb054",
+    "dv/uvm/formal/thermo5_cdc_end_branch_harness.sv": "0c19fbc4345d93b438071c3a045e3276292449257ec214157789ecbc6a6a2515",
+    "dv/uvm/formal/thermo5_dpd_counter_harness.sv": "a2e07ef87ae1beaef3753a3da928b7b723a2cc83da4293f1d8720c6d379d670e",
+    "dv/uvm/formal/thermo5_dpd_identity_harness.sv": "dada30a04dd29000e5466761a4b507b399d701157fd24c77c972ea24a1d052ec",
+    "dv/uvm/formal/thermo5_ef2_pair_equiv_harness.sv": "01f50fb9661bf9c27dedb167f52d119ee5fdd208e9404922688476c0e95e6e63",
+    "dv/uvm/formal/thermo5_ef2_product_params_harness.sv": "b0788025551a3ff51d1d67716951a6956653d6ec525bf26e904d760172f0bd8f",
+    "dv/uvm/formal/thermo5_ef2_stability_harness.sv": "1dd30a90ebd8e2573b88bf6fd1a393f3a58300d6d1e58010c1d78ee95117570e",
+    "dv/uvm/formal/thermo5_frame_tail_full_chain_harness.sv": "f254985804af1e2d1dc9e41d1f3f4034a01d12224852fe829ffcdbae5b1594b2",
+    "dv/uvm/formal/thermo5_frame_tail_harness.sv": "6ab2649b125b60c69f2cf758c60f330f7872f9302ec276f8a0c6930e2c94b2a6",
+    "dv/uvm/formal/thermo5_generic_cdc_harness.sv": "431c529a075db6517af42dd3c661702617e4039b26d78d3f2075eb24c4ba023d",
+    "dv/uvm/formal/thermo5_reset_harness.sv": "101f378d60263ff2f4c93bf156dff6415c682452173fd72586727fd35f1b37ed",
+    "rtl/axis/dsm_async_fifo.sv": "3bc75fefda23b2661bd3c95a147191a02df7162fc0104c037ede6fca5a08c7fc",
+    "rtl/axis/dsm_axis14_to_core8_cdc.sv": "f7a31ecb55cc5dff5280d8f48e28f2cad5b74d7b1b2b552bbefdabf83fc93f56",
+    "rtl/axis/dsm_reset_sync.sv": "106db4f838c8cc4274718c326c4637f149f41f473389b34bb034c58fe9b36e1f",
+    "rtl/dpd/dpd_memory_poly.v": "5818119d0b1f5c9fc43574c069319c3e6bd89282f932e4a08842d7a7f2c06156",
+    "rtl/dpd/dpd_poly.v": "d694fcfd6a47f66f0e3fd23e3de84afc3092740ba8457d9df4abc576701a8e3a",
+    "rtl/dpd/dpd_vector16_memory_poly.sv": "09d03fa1f1112766604d8045bc031d4fdad4cd61a22d5eff67275d02cdc9b80a",
+    "rtl/gt/gt_tx_raw64_boundary.sv": "9db0a4c767f7c8e0f496357d9b19785380c46af4ce77f568e0acbeeca46f4a4e",
+    "rtl/gt/gt_tx_user_bridge.sv": "204c474029094b8bb7f66faa188503b311621d11aa0b544b9f1a6204550d3450",
+    "rtl/interp/dsm_interp_x2_centered_cubic_vector.sv": "7a15e6f8f8c489357546a01d38a15b662dd32e123f9f71f6962b29a4204999f9",
+    "rtl/tx_bandpass_if/tid32_cartesian_ef2_fs4_gt_tx.sv": "852e17a445889491b9ed4f04e94129df82224b68b92322b2edb4534bf7ccd584",
+    "rtl/tx_bandpass_if/tid32_thermo5_frontend_tx.sv": "6585ebf3b19f5313e79b4b1a3483b0c4ca923d4c78c67a67876d1ffae4e61f9d"
+  },
+  "formal_tool": "Version V-2023.12-SP2 for linux64 - Jun 03, 2024",
+  "non_vacuous_assumptions": [
+    "asm_source_valid_stable"
+  ],
+  "product_rtl_sha": "1236d49c72360aa62e316aea147528d93a1b3705",
+  "python": "Python 3.12.13",
+  "raw_condition_bins": [
+    {
+      "condition_operands": "0/1/1/1",
+      "evidence_basis": "prior non-vacuous runtime-reset Formal proof",
+      "excluded": false,
+      "formal_disposition": "PROVEN_UNREACHABLE",
+      "instance": "thermo5_sku_uvm_tb.dut.u_frontend.g_interp1_centered.u_interp_1",
+      "raw_bin_id": "8f6d3ab31932cb2fac24",
+      "raw_status": "NOT_COVERED_RETAINED",
+      "semantic_bin_id": "TXB-8ed12996edaade43bb74",
+      "source": "rtl/interp/dsm_interp_x2_centered_cubic_vector.sv:309",
+      "waiver_status": "PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "condition_operands": "0/1/1/1",
+      "evidence_basis": "prior non-vacuous runtime-reset Formal proof",
+      "excluded": false,
+      "formal_disposition": "PROVEN_UNREACHABLE",
+      "instance": "thermo5_sku_uvm_tb.dut.u_frontend.g_interp2_centered.u_interp_2",
+      "raw_bin_id": "622fb84f8bc9af1ca577",
+      "raw_status": "NOT_COVERED_RETAINED",
+      "semantic_bin_id": "TXB-1a3c01edbe1a6cdf4f0f",
+      "source": "rtl/interp/dsm_interp_x2_centered_cubic_vector.sv:309",
+      "waiver_status": "PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "condition_operands": "1/1/1/1",
+      "evidence_basis": "this full-chain run",
+      "excluded": false,
+      "formal_disposition": "PROVEN_UNREACHABLE",
+      "instance": "thermo5_sku_uvm_tb.dut.u_frontend.g_interp2_centered.u_interp_2",
+      "raw_bin_id": "2aef3ac569e044b8a469",
+      "raw_status": "NOT_COVERED_RETAINED",
+      "semantic_bin_id": "TXB-e04591df73cbd238b0f0",
+      "source": "rtl/interp/dsm_interp_x2_centered_cubic_vector.sv:309",
+      "waiver_status": "PENDING_INDEPENDENT_REVIEW"
+    }
+  ],
+  "remaining": [
+    "The three line-309 Raw bins remain unhit and retained pending independent waiver review.",
+    "Other Raw DUT code-coverage bins remain open; this run does not regenerate the Root-Cause ledger.",
+    "Outstanding-counter saturation/underflow Formal remains INCONCLUSIVE.",
+    "Full-TX DPD Identity including AXI shadow/COMMIT/CDC/active epoch remains OPEN.",
+    "Real XPM/GT Wizard, FPGA PPA/routed timing, and physical RF/QAM256 BER are outside Linux signoff."
+  ],
+  "run_directory": "runs/thermo5_tx_closure_current/frame_tail_full_chain_signoff_20261103",
+  "schema_version": 1,
+  "scope": {
+    "assumptions": [
+      "source valid held while blocked; non-vacuous"
+    ],
+    "backpressure": "arbitrary downstream ready; legal source bubbles",
+    "composed_rtl": [
+      "rtl/interp/dsm_interp_x2_centered_cubic_vector.sv (LANES=8, APPEND_TAIL_VECTOR=1)",
+      "rtl/tx_bandpass_if/tid32_thermo5_frontend_tx.sv: thermo5_vector_registered_ready_fifo instances",
+      "rtl/dpd/dpd_vector16_memory_poly.sv (16 lanes, MAX_TAPS=1, 11-stage metadata pipe)",
+      "rtl/interp/dsm_interp_x2_centered_cubic_vector.sv (LANES=16, APPEND_TAIL_VECTOR=0)"
+    ],
+    "data": "I/Q tied to zero; this is metadata reachability, not arithmetic/data-path equivalence",
+    "not_composed": [
+      "upstream asynchronous CDC and frame gain",
+      "PA / EF2 output"
+    ],
+    "schedule": "7 accepted 8-lane vectors per 56-sample DSP frame; 8 frames per 448-sample packet; packet-end on final input vector only"
+  },
+  "setup": {
+    "black_box_instances": 0,
+    "clock_violations": 0,
+    "combinational_loop_violations": 0,
+    "glitch_violations": 0,
+    "multidriver_violations": 0
+  },
+  "status": "PASS_WITH_RAW_OPEN",
+  "verification_commit_sha": "74e19368c5b87453d60f8caa87a4aea2f58e31c8",
+  "waiver_status": {
+    "active_exclusions": 0,
+    "approved": 0,
+    "candidate_inventory": "Not appended to the Round-7 371-row CSV; add through a fresh Raw/VDB-bound audit before review.",
+    "line_309_candidates": 3,
+    "review": "PENDING_INDEPENDENT_REVIEW"
+  },
+  "worktree_clean": true
+}

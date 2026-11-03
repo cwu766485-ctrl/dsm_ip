@@ -18,6 +18,21 @@ is `RAW_100_OPEN`. Raw and Adjusted code coverage are identical because there
 are no approved waivers and no active URG exclusions. This is not a complete
 TX, FPGA, or physical signoff.
 
+**Full-chain frame-tail Formal follow-up (2026-11-03):** On clean verification
+SHA `74e19368c5b87453d60f8caa87a4aea2f58e31c8`, VC Formal composed both
+Centered-Cubic stages, both production registered elastic FIFOs, and the
+one-tap Identity DPD metadata pipeline. Both stage-1 and stage-2 line-310
+`q1_tail` assertion antecedents are proven unreachable under the legal
+56-sample frame / 448-sample packet contract; both exact active-condition
+Covers are `uncoverable`. Seven source, packet-end, DPD/FIFO metadata, tail-drop
+and output Covers were reached. The two reset-low line-309 bins retain their
+separate non-vacuous reset proof. All three exact Raw line-309 records remain
+unhit and in Raw pending independent waiver review. These records are not yet
+appended to the Round-7 371-row waiver CSV. No VCS/URG rerun, Raw change, waiver
+approval or `.el` exclusion was made. See the
+[full-chain Formal report](thermo5-tx-frame-tail-full-chain-formal-20261103.md)
+and [machine-readable evidence](data/thermo5-tx-frame-tail-full-chain-formal-20261103.json).
+
 **Gate 1 waiver-candidate audit update (2026-11-03):** Round 7 rebinds all 371
 review candidates after the current Formal Review JSON changed. It uses the
 current product compile manifest, exact 247-test VDB inventory, and latest
@@ -447,11 +462,14 @@ tests passed 38/38; Python reference tests passed 59/59; `py_compile` and
 
 ## Remaining signoff items
 
-- Close or formally disposition all 20,893 open DUT code records without
-  changing the valid denominator; first investigate reachable Branch and
-  Condition records, then Lines, Toggle, and the five FSM transitions.
-- Resolve the two interpolator assertions with legal witnesses or exact
-  non-vacuous reachability proof.
+- Refresh the Root-Cause ledger from the current source/VDB inventory before
+  publishing a current OPEN count. The retained 20,893-record snapshot predates
+  four additional exact Formal reachability dispositions; no Raw hit or
+  denominator changed.
+- Independently review the three formally unreachable line-309 Raw Condition
+  records. They remain in Raw and have no approved waiver or `.el` exclusion.
+- Close reachable DUT code bins without changing the valid denominator; then
+  handle Lines, Toggle, and the five remaining FSM transitions.
 - Improve EF2 DPD Identity Formal convergence and the outstanding-counter
   proofs; Formal inconclusive remains OPEN.
 - Preserve the current separate expected-starvation classification and settle
