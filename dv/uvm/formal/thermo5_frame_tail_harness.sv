@@ -172,3 +172,64 @@ module thermo5_frame_tail_legal_metadata_harness (
   c_plain_active_bin: cover property (disable iff (!rst_n)
     plain_stage.q_count == 2 && plain_stage.q0_end && !plain_stage.q1_start);
 endmodule
+
+// Runtime asynchronous-reset reachability for the reset-low condition vectors
+// at line 309. boot_n supplies the initial formal reset; reset_request is a
+// separate unconstrained runtime request sampled on the inactive clock edge,
+// so reset assertion cannot race the line-309 active-edge sample.
+module thermo5_frame_tail_reset_condition_harness (
+  input logic clk, boot_n, reset_request,
+  input logic enable, in_valid, in_frame_start, in_frame_end, in_tail,
+  input logic out_ready
+);
+  logic rst_n;
+  wire append_ready, append_valid, append_start, append_end, append_tail;
+  wire plain_ready, plain_valid, plain_start, plain_end, plain_tail;
+  wire [255:0] append_i, append_q;
+  wire [511:0] plain_i, plain_q;
+
+  always @(negedge clk or negedge boot_n) begin
+    if (!boot_n) rst_n <= 1'b0;
+    else rst_n <= !reset_request;
+  end
+
+  dsm_interp_x2_centered_cubic_vector #(
+    .W(16), .LANES(8), .APPEND_TAIL_VECTOR(1'b1)
+  ) append_stage (
+    .clk, .rst_n, .enable, .in_valid, .in_ready(append_ready),
+    .in_frame_start, .in_frame_end, .in_tail(1'b0),
+    .in_i_vec(128'b0), .in_q_vec(128'b0),
+    .out_valid(append_valid), .out_frame_start(append_start),
+    .out_frame_end(append_end), .out_tail(append_tail), .out_ready,
+    .out_i_vec(append_i), .out_q_vec(append_q)
+  );
+
+  dsm_interp_x2_centered_cubic_vector #(
+    .W(16), .LANES(16), .APPEND_TAIL_VECTOR(1'b0)
+  ) plain_stage (
+    .clk, .rst_n, .enable, .in_valid, .in_ready(plain_ready),
+    .in_frame_start, .in_frame_end, .in_tail, .in_i_vec(256'b0), .in_q_vec(256'b0),
+    .out_valid(plain_valid), .out_frame_start(plain_start),
+    .out_frame_end(plain_end), .out_tail(plain_tail), .out_ready,
+    .out_i_vec(plain_i), .out_q_vec(plain_q)
+  );
+
+  default clocking cb @(posedge clk); endclocking
+
+  a_append_reset_empty: assert property (!rst_n |-> append_stage.q_count == 0);
+  a_plain_reset_empty: assert property (!rst_n |-> plain_stage.q_count == 0);
+
+  c_append_queue_nonempty: cover property (rst_n && append_stage.q_count == 2);
+  c_append_runtime_reset: cover property (
+    rst_n && append_stage.q_count == 2 ##1 !rst_n);
+  c_append_reset_empty: cover property (!rst_n && append_stage.q_count == 0);
+  c_append_reset_bin: cover property (!rst_n && append_stage.q_count == 2 &&
+    append_stage.q0_end && !append_stage.q1_start);
+
+  c_plain_queue_nonempty: cover property (rst_n && plain_stage.q_count == 2);
+  c_plain_runtime_reset: cover property (
+    rst_n && plain_stage.q_count == 2 ##1 !rst_n);
+  c_plain_reset_empty: cover property (!rst_n && plain_stage.q_count == 0);
+  c_plain_reset_bin: cover property (!rst_n && plain_stage.q_count == 2 &&
+    plain_stage.q0_end && !plain_stage.q1_start);
+endmodule
