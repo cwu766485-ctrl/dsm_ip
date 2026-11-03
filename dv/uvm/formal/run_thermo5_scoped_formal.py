@@ -78,8 +78,10 @@ def main():
     if args.jobs and 'frame_tail_legal_metadata' in args.jobs:
         result['scope']['frame_tail_legal_metadata']=(
             'Exact centered-cubic product stage geometries and legal frame-marker schedules: '
-            'stage 1 accepts 7 vectors of 8 lanes (56 samples), stage 2 accepts 8 vectors '
-            'of 16 lanes with its final synthetic tail tagged end/tail. This is a leaf-input '
+            'stage 1 accepts 7 vectors of 8 lanes per 56-sample DSP frame, with frame_start '
+            'on each frame and TLAST/frame_end only on vector 56 of an eight-frame, 448-sample '
+            'packet. Stage 2 accepts 8 vectors of 16 lanes per DSP frame, with the final '
+            'synthetic tail tagged end/tail. This is a leaf-input '
             'metadata-contract proof, not an end-to-end proof that the frontend/DPD chain '
             'generates these schedules; no Raw URG bins are dispositioned by this result alone.')
     if args.jobs and 'frame_tail_reset_condition' in args.jobs:
@@ -117,11 +119,13 @@ def main():
             properties=(work/'properties.txt').read_text()
             assertions=re.findall(r'^\s*\[\s*\d+\]\s+(\w+)\s+.*? -\s+(\S*\.a_\S+)',properties,re.M)
             covers=re.findall(r'^\s*\[\s*\d+\]\s+(covered|uncoverable|inconclusive|undetermined|unprocessed)\s+.*? -\s+(\S*\.c_\S+)',properties,re.M)
-            expected_covers=5 if kind=='reset' else 9 if kind=='cdc_residual' else 3 if kind=='cdc_end_branch' else 4 if kind=='ef2_pair' else 3 if kind=='ef2' else 2 if kind=='ef2_product_params' else 9 if kind=='frame_tail' else 6 if kind=='frame_tail_legal_metadata' else 8 if kind=='frame_tail_reset_condition' else 4
+            expected_covers=5 if kind=='reset' else 9 if kind=='cdc_residual' else 3 if kind=='cdc_end_branch' else 4 if kind=='ef2_pair' else 3 if kind=='ef2' else 2 if kind=='ef2_product_params' else 9 if kind=='frame_tail' else 8 if kind=='frame_tail_legal_metadata' else 8 if kind=='frame_tail_reset_condition' else 4
             expected_assertions=35 if kind=='counter_unbounded' else 5 if kind=='identity' else 7 if kind in ('cdc_residual','ef2_pair') else 6 if kind=='ef2' else 2 if kind=='ef2_product_params' else 6 if kind=='frame_tail' else 2 if kind=='frame_tail_legal_metadata' else 2 if kind=='frame_tail_reset_condition' else 1 if kind=='cdc_end_branch' else 3
             ok=code==0 and len(assertions)==expected_assertions and all(s=='proven' for s,n in assertions)
             if kind=='frame_tail_legal_metadata':
-                expected_cover_states={'c_append_frame_end':'covered',
+                expected_cover_states={'c_append_subframe_start':'covered',
+                    'c_append_packet_end':'covered',
+                    'c_append_tail_transfer':'covered',
                     'c_plain_tail_input':'covered',
                     'c_append_output_transfer':'covered',
                     'c_plain_output_transfer':'covered',

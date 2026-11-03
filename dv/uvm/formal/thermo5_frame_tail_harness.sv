@@ -85,10 +85,13 @@ endmodule
 
 // Legal metadata schedules for the two product centered-cubic stages. This
 // harness targets the line-309 assertion antecedent without constraining data,
-// bubble length, or output backpressure. Stage 1 accepts seven 8-lane vectors
-// per 56-sample frame and appends its synthetic tail internally. Stage 2
-// accepts those seven real 16-lane vectors plus the stage-1 synthetic tail;
-// frame_end and in_tail therefore coincide on its eighth accepted vector.
+// bubble length, or output backpressure. Stage 1 accepts 7 vectors per
+// 56-sample frame, with frame_start on each frame's first vector. An AXI packet
+// contains 8 such frames (56 stage-1 vectors), so frame_end is asserted only
+// on the final vector of that packet. The stage appends one synthetic tail at
+// each frame_start boundary and at the packet end. Stage 2 therefore accepts
+// 7 real 16-lane vectors plus one stage-1 tail for each DSP frame; frame_end
+// and in_tail coincide on its eighth accepted vector.
 // This is a leaf-input contract proof, not a proof that the upstream chain
 // generates those schedules.
 module thermo5_frame_tail_legal_metadata_harness (
@@ -96,14 +99,15 @@ module thermo5_frame_tail_legal_metadata_harness (
   input logic append_in_valid, plain_in_valid,
   input logic append_out_ready, plain_out_ready
 );
-  logic [2:0] append_phase;
+  logic [2:0] append_frame_phase;
+  logic [2:0] append_packet_frame;
   logic [2:0] plain_phase;
   wire append_in_ready, append_out_valid, append_out_start, append_out_end, append_out_tail;
   wire plain_in_ready, plain_out_valid, plain_out_start, plain_out_end, plain_out_tail;
   wire [255:0] append_out_i, append_out_q;
   wire [511:0] plain_out_i, plain_out_q;
-  wire append_start = (append_phase == 0);
-  wire append_end = (append_phase == 6);
+  wire append_start = (append_frame_phase == 0);
+  wire append_end = (append_frame_phase == 6) && (append_packet_frame == 7);
   wire plain_start = (plain_phase == 0);
   wire plain_end = (plain_phase == 7);
   wire append_fire = append_in_valid && append_in_ready;
@@ -135,11 +139,18 @@ module thermo5_frame_tail_legal_metadata_harness (
 
   always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
-      append_phase <= 0;
+      append_frame_phase <= 0;
+      append_packet_frame <= 0;
       plain_phase <= 0;
     end else begin
-      if (append_fire)
-        append_phase <= (append_phase == 6) ? 0 : append_phase + 1'b1;
+      if (append_fire) begin
+        if (append_frame_phase == 6) begin
+          append_frame_phase <= 0;
+          append_packet_frame <= (append_packet_frame == 7) ? 0 : append_packet_frame + 1'b1;
+        end else begin
+          append_frame_phase <= append_frame_phase + 1'b1;
+        end
+      end
       if (plain_fire)
         plain_phase <= (plain_phase == 7) ? 0 : plain_phase + 1'b1;
     end
@@ -159,8 +170,12 @@ module thermo5_frame_tail_legal_metadata_harness (
   a_plain_legal_frame_end_context: assert property (rst_n |->
     !(plain_stage.q_count == 2 && plain_stage.q0_end && !plain_stage.q1_start));
 
-  c_append_frame_end: cover property (disable iff (!rst_n)
+  c_append_subframe_start: cover property (disable iff (!rst_n)
+    append_fire && append_start && append_packet_frame == 1);
+  c_append_packet_end: cover property (disable iff (!rst_n)
     append_fire && append_end);
+  c_append_tail_transfer: cover property (disable iff (!rst_n)
+    append_out_valid && append_out_tail && append_out_ready);
   c_plain_tail_input: cover property (disable iff (!rst_n)
     plain_fire && plain_end);
   c_append_output_transfer: cover property (disable iff (!rst_n)
