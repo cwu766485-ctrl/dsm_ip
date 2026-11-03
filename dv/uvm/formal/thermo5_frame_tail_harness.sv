@@ -173,7 +173,7 @@ module thermo5_frame_tail_legal_metadata_harness (
   c_append_output_transfer: cover property (disable iff (!rst_n)
     append_out_valid && plain_in_ready);
   c_plain_output_transfer: cover property (disable iff (!rst_n)
-    plain_out_valid && plain_out_ready);
+    plain_out_valid && out_ready);
   c_append_active_bin: cover property (disable iff (!rst_n)
     append_stage.q_count == 2 && append_stage.q0_end && !append_stage.q1_start);
   c_plain_active_bin: cover property (disable iff (!rst_n)
