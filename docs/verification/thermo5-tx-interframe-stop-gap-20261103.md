@@ -1,7 +1,7 @@
 # Thermo5 TX Interframe Gap and STOP/Drain Closure
 
-Date: 2026-11-03 (Asia/Singapore)
-Product RTL source SHA: `1236d49c72360aa62e316aea147528d93a1b3705`
+Date: 2026-11-03 (Asia/Singapore)<br>
+Product RTL source SHA: `1236d49c72360aa62e316aea147528d93a1b3705`<br>
 Verification worktree HEAD during targeted run: `0279b8e4e64d3f7a1fe214b905c60d5018b5f726`
 
 ## Result

@@ -1,7 +1,7 @@
 # Thermo5 TX Outstanding-Counter Long-Stream Stress
 
-Date: 2026-11-03 (Asia/Singapore)
-Product RTL SHA: `1236d49c72360aa62e316aea147528d93a1b3705`
+Date: 2026-11-03 (Asia/Singapore)<br>
+Product RTL SHA: `1236d49c72360aa62e316aea147528d93a1b3705`<br>
 Local verification revision before this evidence update: `0279b8e4e64d3f7a1fe214b905c60d5018b5f726`
 
 ## Scope

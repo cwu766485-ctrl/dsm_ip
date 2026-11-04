@@ -1,7 +1,7 @@
 # Thermo5 TX Outstanding-Counter Formal Extension
 
-Date: 2026-11-03 (Asia/Singapore)
-Formal source revision: `0279b8e4e64d3f7a1fe214b905c60d5018b5f726` (dirty verification worktree)
+Date: 2026-11-03 (Asia/Singapore)<br>
+Formal source revision: `0279b8e4e64d3f7a1fe214b905c60d5018b5f726` (dirty verification worktree)<br>
 Product RTL SHA: `1236d49c72360aa62e316aea147528d93a1b3705`
 
 ## Result

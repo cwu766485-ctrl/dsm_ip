@@ -1,7 +1,7 @@
 # Thermo5 TX Waiver Candidate Review — Round 2
 
-Date: 2026-11-03 (Asia/Singapore)
-Product RTL source SHA: `1236d49c72360aa62e316aea147528d93a1b3705`
+Date: 2026-11-03 (Asia/Singapore)<br>
+Product RTL source SHA: `1236d49c72360aa62e316aea147528d93a1b3705`<br>
 Product configuration: Centered-Cubic x2+x2; EF2 ORDER=2, STEP=5120,
 20-bit state; DPD_MAX_TAPS=1, Identity reset image; AXI-Lite; Generic FIFO.
 

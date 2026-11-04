@@ -1,7 +1,7 @@
 # Thermo5 TX Waiver Candidate Rebind — Round 7
 
-Date: 2026-11-03
-Product RTL SHA: `1236d49c72360aa62e316aea147528d93a1b3705`
+Date: 2026-11-03<br>
+Product RTL SHA: `1236d49c72360aa62e316aea147528d93a1b3705`<br>
 Product configuration: Centered-Cubic x2+x2, EF2 ORDER=2 / STEP=5120 /
 20-bit state, `DPD_MAX_TAPS=1`, Identity reset image, AXI-Lite, Generic FIFO.
 

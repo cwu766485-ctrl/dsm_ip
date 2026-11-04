@@ -1,7 +1,7 @@
 # Thermo5 TX Assertion and DPD Local Formal Follow-up
 
-Date: 2026-11-03 (Asia/Singapore)
-Verification source revision used by the recorded runs: `0279b8e4e64d3f7a1fe214b905c60d5018b5f726`
+Date: 2026-11-03 (Asia/Singapore)<br>
+Verification source revision used by the recorded runs: `0279b8e4e64d3f7a1fe214b905c60d5018b5f726`<br>
 Frozen product RTL SHA: `1236d49c72360aa62e316aea147528d93a1b3705`
 
 This update separates legal assertion evidence from intentionally malformed
