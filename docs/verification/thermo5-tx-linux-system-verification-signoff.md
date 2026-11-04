@@ -1,5 +1,13 @@
 # Thermo5 TX Linux System Verification Closure
 
+> **Current snapshot:** this document is the historical 2026-11-03 closure
+> record. The later integration review is in
+> [`Thermo5 TX final integration, 2026-11-04`](thermo5-tx-final-integration-20261104.md),
+> bound to implementation SHA `7e1ab1930921be1b293d8c59323611ef0b3f9359`.
+> It adds independent CDC/EF2/PA stage replay and fresh VCS product regressions.
+> P1–P3 are still partial/open; see the current report for corrected coverage
+> values, exact assertion split, Formal status and remaining system scenarios.
+
 Date: 2026-11-03 (Asia/Singapore)  
 VCS execution branch: `codex/thermo5-tx-system-random`
 Waiver audit branch: `codex/thermo5-tx-waiver-audit-round1` (Draft PR #31, stacked on PR #30)

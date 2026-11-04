@@ -1,3 +1,34 @@
+# 2026-11-05 00:06 SGT - Integrate staged TX Oracle and refresh final status
+
+- Added an independent trace-stage Oracle for source-to-CDC samples and
+  reconstructed Centered-Cubic/DPD data at the EF2 input, retaining the
+  independent four-plane PA model. Added corruption checks for CDC and EF2
+  stages; no RTL or product algorithm changed.
+- At implementation SHA `7e1ab1930921be1b293d8c59323611ef0b3f9359`,
+  Python reference tests passed 61/61 and 228 retained traces passed stage
+  replay: 13,328 CDC, 13,328 EF2, and 13,328 PA words; zero unexpected
+  underflows. Fresh Generic-FIFO core and AXI-Lite product VCS regressions
+  passed under VCS V-2023.12-SP1.
+- Refreshed current integration report, evidence JSON, execution frontier, and
+  pointer from the older Linux-system signoff. The local integration branch
+  is not pushed or merged to `thermo5`.
+- Current coverage remains Raw=Adjusted: Branch 524/637, Condition 657/849,
+  Line 3338/3796, Toggle 91112/104480; 371 waiver candidates remain pending,
+  zero approved. P1 online EF2 checking, complete system crosses, outstanding
+  Formal, and legal assertion attempts remain open. Real XPM, GT Wizard,
+  Vivado timing/PPA and physical RF/QAM256 signoff remain not run.
+- Checks: Python suite 61/61 PASS; stage trace replay 228/228 PASS;
+  `py_compile` and `git diff --check` PASS; Generic-FIFO VCS regression PASS;
+  AXI-Lite product VCS regression and URG merge marker PASS. Reparsed current
+  Raw URG Functional Coverage detail: 412/412 legal rows PASS across 206
+  distinct bins; 4 illegal-test-only and 24 URG-excluded rows remain separately
+  classified. An older detail log was stale relative to the current URG and is
+  superseded by the fresh parse.
+- Evidence: `docs/verification/thermo5-tx-final-integration-20261104.md` and
+  adjacent `data/thermo5-tx-final-integration-20261104.json`; full logs remain
+  under ignored `runs/thermo5_final_integration_7e1ab19/` and trace replay
+  evidence under ignored `runs/thermo5_final_integration_d2b5a12/final_recheck/`.
+
 ## 2026-11-04 11:20 SGT - Clean Thermo5 generated simulation databases
 
 - Ran `make -C dv/uvm/sim clean` after preserving the Round 9 coverage reports,

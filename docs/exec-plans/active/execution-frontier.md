@@ -1,5 +1,53 @@
 # Execution frontier
 
+## Current execution state: TX final integration and staged Oracle (2026-11-04)
+
+Working branch `codex/thermo5-final-integration` now has implementation commit
+`7e1ab1930921be1b293d8c59323611ef0b3f9359`, based on integrated branch head
+`d2b5a1217707514d6d48047ff66f25f7c651000a`. The local cumulative branch
+contains the recent UVM event-bus/unified-scoreboard and Formal/waiver changes.
+It is not merged into or pushed to `thermo5`.
+
+The independent Python monitor-trace Oracle now checks accepted CDC samples
+against source AXIS transactions, reconstructs the 32-lane EF2 input from
+source/frame configuration and checks it, then checks four-plane PA output.
+It does not use DUT internal DSP values to build expected data. On the retained
+product-profile traces, 228/228 replays passed: 13,328 CDC words, 13,328 EF2
+words and 13,328 PA words matched; zero unexpected underflows. Python tests
+passed 61/61. Fresh VCS V-2023.12-SP1 Generic-FIFO core and AXI-Lite product
+regressions passed at this source SHA; exact commands and log hashes are in
+`thermo5-tx-final-integration-20261104.md` and its JSON evidence.
+
+Roadmap status:
+
+- **P0 PASS locally:** one reproducible integration SHA and fresh product
+  regressions. Upstream branch integration is not performed.
+- **P1 PARTIAL:** UVM has a transaction event bus, epoch/index-aware
+  scoreboard and CDC source checker; the independent Python replay now checks
+  CDC, EF2 and PA stages. EF2 numeric prediction is offline rather than in a
+  live UVM expected queue, so the requested unified online stage checker is
+  still open.
+- **P2 PARTIAL:** the 110-seed system suite and separate DPD, COMMIT and reset
+  campaigns pass, but do not form a complete Cartesian system-cross matrix.
+  DPD is Identity in the 110-seed baseline, and the long-frame STOP plus PA
+  stall pairing remains an unresolved testbench deadlock.
+- **P3 OPEN:** Raw/Adjusted DUT coverage is 524/637 Branch, 657/849 Condition,
+  3338/3796 Line and 91112/104480 Toggle; no waivers are approved and the
+  gate remains `RAW_100_OPEN`. Two legal `q1_tail` DUT assertions remain
+  unattempted. Outstanding-counter and full-chain DPD Identity Formal remain
+  inconclusive/open. The current Raw URG functional audit passes 412/412
+  legal-product rows (206 distinct bins, 13 groups); the new system cross
+  matrix is still partial. No real XPM, GT Wizard, FPGA timing/PPA or physical
+  RF signoff was run.
+
+The detailed snapshot records Raw and Adjusted as identical, 371 pending waiver
+candidates, exact assertion separation, Formal scope, mutation outcomes, and
+all remaining boundaries. Do not describe this as complete FPGA or TX
+signoff. Next: close the online EF2 expected queue and unresolved legal
+scenario pairing, then continue exact-bin coverage/Formal/waiver review. The
+source-level status and evidence index are in
+`docs/verification/thermo5-tx-final-integration-20261104.md`.
+
 ## Current execution state: TX UVM observation event bus (2026-11-04)
 
 Started from PR #38 head `184c68b6d704998f5126a75a8f86d7577bb69a1a` on the
