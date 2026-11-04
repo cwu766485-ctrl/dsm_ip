@@ -500,8 +500,13 @@ thermo5-axil-product-vcs-regression:
 	  THERMO5_USE_AXIL=1 THERMO5_DPD_MAX_TAPS=1 THERMO5_CENTERED_CUBIC=1 \
 	  THERMO5_TIDSM_ORDER=2 THERMO5_STEP=5120 \
 	  THERMO5_TESTNAME=thermo5_sku_axil_boundary_phase_test
+	@$(PYTHON) $(ROOT)/dv/uvm/refmodel/python/generate_thermo5_frontend_vectors.py \
+	  --output-dir $(THERMO5_OUT)/negative_vectors --words 56 --seed 420102 \
+	  --profile random --interp-mode centered_cubic --dpd-profile identity \
+	  --step 5120 --tidsm-order 2 --frame-start-words 1 --frame-gains 16384
 	@$(MAKE) --no-print-directory thermo5-axil-vcs-negative \
-	  THERMO5_USE_AXIL=1 THERMO5_DPD_MAX_TAPS=1
+	  THERMO5_USE_AXIL=1 THERMO5_DPD_MAX_TAPS=1 \
+	  THERMO5_VECTORS=$(THERMO5_OUT)/negative_vectors
 	@$(MAKE) --no-print-directory thermo5-axil-vcs-mailbox-negative \
 	  THERMO5_USE_AXIL=1 THERMO5_DPD_MAX_TAPS=1
 	@$(MAKE) --no-print-directory thermo5-axil-vcs-parameter-guard \
