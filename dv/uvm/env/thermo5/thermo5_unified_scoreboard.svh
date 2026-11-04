@@ -14,14 +14,22 @@ class thermo5_unified_scoreboard extends uvm_component;
   bit expected_start_samples[$];
   bit expected_end_samples[$];
   logic signed [15:0] expected_gain_samples[$];
+  int unsigned expected_frame_ids[$];
 
   longint unsigned expected_event_id;
   int unsigned active_epoch;
   int unsigned expected_source_index, expected_cdc_index;
+  int unsigned source_frame_id, expected_cdc_frame_id;
+  int unsigned next_expected_config_id, active_config_id, pending_config_id;
+  int unsigned expected_commit_ids[$];
+  bit have_source_frame_id, have_expected_cdc_frame_id;
+  bit config_pending_model, config_applied_model, config_ack_model;
+  bit previous_cfg_pending, previous_cfg_ack_core, previous_cfg_done;
   int unsigned source_samples, cdc_samples, reset_discarded_samples;
   int unsigned source_beats, cdc_words, pa_words, axil_writes, axil_reads;
   int unsigned dsp_snapshots, ef2_words, ef2_stalls, reset_events;
   int unsigned cdc_data_mismatches, cdc_metadata_mismatches;
+  int unsigned negative_frame_metadata_skips;
   int unsigned event_id_gaps, epoch_mismatches, index_mismatches;
   bit have_epoch, have_event_id;
   bit have_dpd_snapshot;
@@ -46,9 +54,24 @@ class thermo5_unified_scoreboard extends uvm_component;
     expected_start_samples.delete();
     expected_end_samples.delete();
     expected_gain_samples.delete();
+    expected_frame_ids.delete();
     active_epoch=next_epoch;
     expected_source_index=0;
     expected_cdc_index=0;
+    source_frame_id=0;
+    expected_cdc_frame_id=0;
+    have_source_frame_id=0;
+    have_expected_cdc_frame_id=0;
+    next_expected_config_id=1;
+    active_config_id=0;
+    pending_config_id=0;
+    expected_commit_ids.delete();
+    config_pending_model=0;
+    config_applied_model=0;
+    config_ack_model=0;
+    previous_cfg_pending=0;
+    previous_cfg_ack_core=0;
+    previous_cfg_done=0;
     source_samples=0;
     cdc_samples=0;
     source_beats=0;
@@ -99,6 +122,7 @@ class thermo5_unified_scoreboard extends uvm_component;
     end
 
     check_epoch(tr.epoch,$sformatf("kind=%0d",tr.kind));
+    check_config_event(tr);
     case (tr.kind)
       THERMO5_EVENT_SOURCE_BEAT: check_source(tr);
       THERMO5_EVENT_CDC_WORD: check_cdc(tr);
@@ -121,6 +145,12 @@ class thermo5_unified_scoreboard extends uvm_component;
   endfunction
 
   function void check_source(thermo5_transaction_event tr);
+    if (tr.frame_start) begin
+      if (have_source_frame_id) source_frame_id++;
+      else have_source_frame_id=1;
+    end
+    if (!tr.frame_id_valid || tr.frame_id!=source_frame_id)
+      frame_id_error("AXIS",tr.frame_id,source_frame_id);
     if (tr.local_index!=expected_source_index)
       index_error("AXIS",tr.local_index,expected_source_index);
     expected_source_index++;
@@ -131,6 +161,7 @@ class thermo5_unified_scoreboard extends uvm_component;
       expected_start_samples.push_back((lane==0) && tr.frame_start);
       expected_end_samples.push_back((lane==13) && tr.tlast);
       expected_gain_samples.push_back(tr.frame_gain);
+      expected_frame_ids.push_back(tr.frame_id);
     end
     source_samples+=14;
   endfunction
@@ -159,20 +190,35 @@ class thermo5_unified_scoreboard extends uvm_component;
     expected_gain='0;
     for (int lane=0;lane<8;lane++) begin
       logic signed [15:0] expected_i_sample, expected_q_sample;
-      bit sample_start, sample_end;
       logic signed [15:0] sample_gain;
+      bit sample_start, sample_end;
+      int unsigned sample_frame_id;
       expected_i_sample=expected_i_samples.pop_front();
       expected_q_sample=expected_q_samples.pop_front();
       sample_start=expected_start_samples.pop_front();
       sample_end=expected_end_samples.pop_front();
       sample_gain=expected_gain_samples.pop_front();
+      sample_frame_id=expected_frame_ids.pop_front();
       expected_i[lane*16+:16]=expected_i_sample;
       expected_q[lane*16+:16]=expected_q_sample;
       if (sample_start) begin
         if (lane==0) begin
           expected_start=1;
           expected_gain=sample_gain;
+          expected_cdc_frame_id=sample_frame_id;
+          have_expected_cdc_frame_id=1;
+        end else if (!cfg.illegal_frame) begin
+          cdc_metadata_mismatches++;
+          $error("source frame %0d starts inside CDC word %0d at lane %0d",
+            sample_frame_id,tr.local_index,lane);
         end
+      end
+      if (!cfg.illegal_frame && have_expected_cdc_frame_id &&
+          sample_frame_id!=expected_cdc_frame_id) begin
+        cdc_metadata_mismatches++;
+        $error("epoch=%0d CDC word=%0d lane=%0d source frame=%0d expected frame=%0d",
+          active_epoch,tr.local_index,lane,sample_frame_id,
+          expected_cdc_frame_id);
       end
       if (sample_end) expected_end=1;
     end
@@ -184,15 +230,111 @@ class thermo5_unified_scoreboard extends uvm_component;
         $sformatf("epoch=%0d cdc_word=%0d I got=%032h expected=%032h; Q got=%032h expected=%032h",
           active_epoch,tr.local_index,tr.cdc_i,expected_i,tr.cdc_q,expected_q))
     end
-    if (tr.cdc_frame_start!==expected_start ||
+    if (cfg.illegal_frame) begin
+      // This explicitly negative scenario violates the product's 56-sample
+      // frame contract. Keep checking accepted CDC sample payloads above, but
+      // leave boundary metadata to the dedicated assertion/sticky-error and
+      // reset-recovery checker instead of treating the expected violation as
+      // a normal-stream scoreboard failure.
+      negative_frame_metadata_skips++;
+    end else if (tr.cdc_frame_start!==expected_start ||
         tr.cdc_frame_end!==expected_end ||
-        (expected_start && tr.cdc_frame_gain!==expected_gain)) begin
+        (expected_start && tr.cdc_frame_gain!==expected_gain) ||
+        !tr.frame_id_valid ||
+        (have_expected_cdc_frame_id && tr.frame_id!=expected_cdc_frame_id)) begin
       cdc_metadata_mismatches++;
       `uvm_error("UNIFIED_CDC_METADATA",
-        $sformatf("epoch=%0d word=%0d start=%b/%b end=%b/%b gain=%0d/%0d",
-          active_epoch,tr.local_index,tr.cdc_frame_start,expected_start,
+        $sformatf("epoch=%0d word=%0d frame=%0d expected_frame=%0d start=%b/%b end=%b/%b gain=%0d/%0d",
+          active_epoch,tr.local_index,tr.frame_id,expected_cdc_frame_id,
+          tr.cdc_frame_start,expected_start,
           tr.cdc_frame_end,expected_end,$signed(tr.cdc_frame_gain),
           $signed(expected_gain)))
+    end
+  endfunction
+
+  function void frame_id_error(input string stage,
+                               input int unsigned observed,
+                               input int unsigned expected);
+    cdc_metadata_mismatches++;
+    `uvm_error("UNIFIED_FRAME_ID",
+      $sformatf("%s frame_id=%0d expected=%0d in epoch=%0d",
+        stage,observed,expected,active_epoch))
+  endfunction
+
+  function void check_config_event(thermo5_transaction_event tr);
+    int index;
+    if (tr.kind==THERMO5_EVENT_AXIL_WRITE && tr.axil_addr==8'h00 &&
+        tr.axil_strb[0] && tr.axil_data[1]) begin
+      if (tr.config_id!=next_expected_config_id) begin
+        `uvm_error("UNIFIED_CONFIG_ID",
+          $sformatf("COMMIT config_id=%0d expected=%0d",
+            tr.config_id,next_expected_config_id))
+      end
+      expected_commit_ids.push_back(tr.config_id);
+      next_expected_config_id++;
+    end else if (tr.kind==THERMO5_EVENT_AXIL_RESPONSE && tr.is_write &&
+                 tr.axil_resp!=2'b00 && tr.config_id!=0) begin
+      for (index=0;index<expected_commit_ids.size();index++)
+        if (expected_commit_ids[index]==tr.config_id) break;
+      if (index==expected_commit_ids.size()) begin
+        `uvm_error("UNIFIED_CONFIG_REJECT",
+          $sformatf("Rejected COMMIT config_id=%0d has no unmatched request",
+            tr.config_id))
+      end else begin
+        expected_commit_ids.delete(index);
+      end
+    end else if (tr.kind==THERMO5_EVENT_DSP_OBSERVATION) begin
+      if (tr.cfg_pending && !previous_cfg_pending) begin
+        if (expected_commit_ids.size()==0) begin
+          `uvm_error("UNIFIED_CONFIG_PENDING",
+            "CDC pending asserted without a preceding accepted COMMIT request")
+        end else begin
+          pending_config_id=expected_commit_ids.pop_front();
+          config_pending_model=1;
+          if (tr.pending_config_id!=pending_config_id) begin
+            `uvm_error("UNIFIED_CONFIG_PENDING_ID",
+              $sformatf("pending config_id=%0d expected=%0d",
+                tr.pending_config_id,pending_config_id))
+          end
+        end
+      end
+      if (tr.dpd_config_boundary && tr.cfg_pending) begin
+        if (!config_pending_model) begin
+          `uvm_error("UNIFIED_CONFIG_APPLY",
+            "DPD applied pending configuration with no modeled CDC pending event")
+        end else begin
+          active_config_id=pending_config_id;
+          config_pending_model=0;
+          config_applied_model=1;
+          if (!tr.config_applied || tr.config_id!=active_config_id) begin
+            `uvm_error("UNIFIED_CONFIG_APPLY_ID",
+              $sformatf("applied config_id=%0d expected=%0d applied_flag=%b",
+                tr.config_id,active_config_id,tr.config_applied))
+          end
+        end
+      end
+      if (tr.cfg_ack_core && !previous_cfg_ack_core) begin
+        if (!config_applied_model || tr.config_id!=active_config_id) begin
+          `uvm_error("UNIFIED_CONFIG_ACK",
+            $sformatf("core ACK config_id=%0d before matching frame apply id=%0d",
+              tr.config_id,active_config_id))
+        end else begin
+          config_ack_model=1;
+        end
+      end
+      if (tr.cfg_done && !previous_cfg_done) begin
+        if (!config_ack_model || tr.config_id!=active_config_id) begin
+          `uvm_error("UNIFIED_CONFIG_DONE",
+            $sformatf("STATUS DONE config_id=%0d before matching core ACK id=%0d",
+              tr.config_id,active_config_id))
+        end else begin
+          config_ack_model=0;
+          config_applied_model=0;
+        end
+      end
+      previous_cfg_pending=tr.cfg_pending;
+      previous_cfg_ack_core=tr.cfg_ack_core;
+      previous_cfg_done=tr.cfg_done;
     end
   endfunction
 
@@ -228,11 +370,12 @@ class thermo5_unified_scoreboard extends uvm_component;
   function void report_phase(uvm_phase phase);
     super.report_phase(phase);
     `uvm_info("THERMO5_UNIFIED_SCOREBOARD",
-      $sformatf("epoch=%0d source_beats=%0d source_samples=%0d cdc_words=%0d cdc_samples=%0d queued_samples=%0d discarded_on_reset=%0d pa_words=%0d axil_wr=%0d axil_rd=%0d dsp_snapshots=%0d ef2_words=%0d ef2_stalls=%0d resets=%0d cdc_data_mismatch=%0d cdc_metadata_mismatch=%0d event_id_gaps=%0d epoch_mismatch=%0d index_mismatch=%0d",
+      $sformatf("epoch=%0d source_beats=%0d source_samples=%0d cdc_words=%0d cdc_samples=%0d queued_samples=%0d discarded_on_reset=%0d pa_words=%0d axil_wr=%0d axil_rd=%0d dsp_snapshots=%0d ef2_words=%0d ef2_stalls=%0d resets=%0d cdc_data_mismatch=%0d cdc_metadata_mismatch=%0d negative_frame_metadata_skips=%0d event_id_gaps=%0d epoch_mismatch=%0d index_mismatch=%0d",
         active_epoch,source_beats,source_samples,cdc_words,cdc_samples,
         expected_i_samples.size(),reset_discarded_samples,pa_words,
         axil_writes,axil_reads,dsp_snapshots,ef2_words,ef2_stalls,reset_events,
-        cdc_data_mismatches,cdc_metadata_mismatches,event_id_gaps,
+        cdc_data_mismatches,cdc_metadata_mismatches,
+        negative_frame_metadata_skips,event_id_gaps,
         epoch_mismatches,index_mismatches),UVM_NONE)
   endfunction
 endclass

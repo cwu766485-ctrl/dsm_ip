@@ -11,6 +11,21 @@ typedef enum bit [3:0] {
   THERMO5_EVENT_RESET = 4'd9
 } thermo5_event_kind_e;
 
+typedef enum bit [2:0] {
+  THERMO5_CFG_CANDIDATE = 3'd0,
+  THERMO5_CFG_PENDING   = 3'd1,
+  THERMO5_CFG_APPLIED   = 3'd2,
+  THERMO5_CFG_ACKED    = 3'd3,
+  THERMO5_CFG_DONE     = 3'd4,
+  THERMO5_CFG_REJECTED = 3'd5
+} thermo5_config_state_e;
+
+typedef struct {
+  int unsigned txn_id;
+  int unsigned config_id;
+  thermo5_config_state_e state;
+} thermo5_config_lifecycle_t;
+
 class thermo5_transaction_event extends uvm_sequence_item;
   `uvm_object_utils(thermo5_transaction_event)
 
@@ -19,6 +34,11 @@ class thermo5_transaction_event extends uvm_sequence_item;
   int unsigned epoch;
   int unsigned event_cycle;
   int unsigned local_index;
+  int unsigned frame_id;
+  int unsigned config_id;
+  int unsigned pending_config_id;
+  bit frame_id_valid;
+  bit config_applied;
   realtime time_ns;
 
   // AXIS source transaction.
@@ -48,7 +68,8 @@ class thermo5_transaction_event extends uvm_sequence_item;
   // DSP boundary snapshot. Flags are probe states, not expected values.
   logic [15:0] dsp_probe_state;
   logic [2:0] dpd_active_taps;
-  logic cfg_pending;
+  logic cfg_pending, cfg_ack_core, cfg_done, cfg_busy;
+  logic dpd_config_boundary;
   int unsigned dpd_samples[16];
   int unsigned dpd_saturations[16];
 

@@ -14,6 +14,11 @@ class thermo5_transaction_event_bus extends uvm_component;
   uvm_analysis_port#(thermo5_transaction_event) event_ap;
 
   longint unsigned next_event_id;
+  int unsigned next_source_frame_id, next_cdc_frame_id;
+  int unsigned active_config_id, next_config_id;
+  bit have_source_frame_id, have_cdc_frame_id;
+  bit previous_cfg_pending, previous_cfg_ack_core, previous_cfg_done;
+  thermo5_config_lifecycle_t config_lifecycle[$];
   int unsigned source_beats, pa_words, axil_writes, axil_reads, axil_responses;
   int unsigned cdc_words, dsp_observations, ef2_words, ef2_stalls, reset_events;
 
@@ -28,9 +33,138 @@ class thermo5_transaction_event_bus extends uvm_component;
     dsp_imp=new("dsp_imp",this);
     ef2_imp=new("ef2_imp",this);
     event_ap=new("event_ap",this);
+    next_config_id=1;
+  endfunction
+
+  function int find_config_state(thermo5_config_state_e state);
+    for (int index=0;index<config_lifecycle.size();index++)
+      if (config_lifecycle[index].state==state) return index;
+    return -1;
+  endfunction
+
+  function int find_config_txn(int unsigned txn_id);
+    for (int index=0;index<config_lifecycle.size();index++)
+      if (config_lifecycle[index].txn_id==txn_id) return index;
+    return -1;
+  endfunction
+
+  function void observe_config_lifecycle(thermo5_transaction_event tr);
+    int index;
+    if (tr.kind==THERMO5_EVENT_RESET) begin
+      config_lifecycle.delete();
+      active_config_id=0;
+      next_config_id=1;
+      previous_cfg_pending=0;
+      previous_cfg_ack_core=0;
+      previous_cfg_done=0;
+      return;
+    end
+
+    if (tr.kind==THERMO5_EVENT_AXIL_WRITE && tr.axil_addr==8'h00 &&
+        tr.axil_strb[0] && tr.axil_data[1]) begin
+      thermo5_config_lifecycle_t record;
+      record.txn_id=tr.axil_txn_id;
+      record.config_id=next_config_id++;
+      record.state=THERMO5_CFG_CANDIDATE;
+      config_lifecycle.push_back(record);
+      tr.config_id=record.config_id;
+    end else if (tr.kind==THERMO5_EVENT_AXIL_RESPONSE && tr.is_write) begin
+      index=find_config_txn(tr.axil_txn_id);
+      if (index>=0 && tr.axil_resp!=2'b00) begin
+        if (config_lifecycle[index].state!=THERMO5_CFG_CANDIDATE)
+          $error("COMMIT txn=%0d was rejected after CDC accepted it",tr.axil_txn_id);
+        config_lifecycle[index].state=THERMO5_CFG_REJECTED;
+        tr.config_id=config_lifecycle[index].config_id;
+      end else if (index>=0) begin
+        tr.config_id=config_lifecycle[index].config_id;
+      end
+    end else if (tr.kind==THERMO5_EVENT_DSP_OBSERVATION) begin
+      if (tr.cfg_pending && !previous_cfg_pending) begin
+        index=find_config_state(THERMO5_CFG_CANDIDATE);
+        if (index<0) begin
+          $error("CDC pending became active without an accepted COMMIT transaction");
+        end else begin
+          config_lifecycle[index].state=THERMO5_CFG_PENDING;
+          tr.pending_config_id=config_lifecycle[index].config_id;
+        end
+      end else if (tr.cfg_pending) begin
+        index=find_config_state(THERMO5_CFG_PENDING);
+        if (index>=0) tr.pending_config_id=config_lifecycle[index].config_id;
+      end
+
+      if (tr.dpd_config_boundary && tr.cfg_pending) begin
+        index=find_config_state(THERMO5_CFG_PENDING);
+        if (index<0) begin
+          $error("DPD frame boundary applied a pending payload with no tracked COMMIT");
+        end else begin
+          config_lifecycle[index].state=THERMO5_CFG_APPLIED;
+          active_config_id=config_lifecycle[index].config_id;
+          tr.config_id=active_config_id;
+          tr.pending_config_id=active_config_id;
+          tr.config_applied=1;
+        end
+      end else begin
+        tr.config_id=active_config_id;
+      end
+
+      if (tr.cfg_ack_core && !previous_cfg_ack_core) begin
+        index=find_config_state(THERMO5_CFG_APPLIED);
+        if (index<0) begin
+          $error("Core configuration ACK occurred before a tracked frame-boundary apply");
+        end else begin
+          config_lifecycle[index].state=THERMO5_CFG_ACKED;
+          tr.config_id=config_lifecycle[index].config_id;
+        end
+      end
+      if (tr.cfg_done && !previous_cfg_done) begin
+        index=find_config_state(THERMO5_CFG_ACKED);
+        if (index<0) begin
+          $error("AXI-Lite configuration DONE occurred before core ACK");
+        end else begin
+          config_lifecycle[index].state=THERMO5_CFG_DONE;
+          tr.config_id=config_lifecycle[index].config_id;
+        end
+      end
+      previous_cfg_pending=tr.cfg_pending;
+      previous_cfg_ack_core=tr.cfg_ack_core;
+      previous_cfg_done=tr.cfg_done;
+    end
   endfunction
 
   function void publish(thermo5_transaction_event tr);
+    observe_config_lifecycle(tr);
+    case (tr.kind)
+      THERMO5_EVENT_SOURCE_BEAT: begin
+        if (tr.frame_start) begin
+          if (have_source_frame_id) next_source_frame_id++;
+          else have_source_frame_id=1;
+        end
+        tr.frame_id=next_source_frame_id;
+        tr.frame_id_valid=1;
+        tr.config_id=active_config_id;
+      end
+      THERMO5_EVENT_CDC_WORD: begin
+        if (tr.cdc_frame_start) begin
+          if (have_cdc_frame_id) next_cdc_frame_id++;
+          else have_cdc_frame_id=1;
+        end
+        tr.frame_id=next_cdc_frame_id;
+        tr.frame_id_valid=1;
+        tr.config_id=active_config_id;
+      end
+      THERMO5_EVENT_RESET: begin
+        next_source_frame_id=0;
+        next_cdc_frame_id=0;
+        have_source_frame_id=0;
+        have_cdc_frame_id=0;
+        tr.frame_id=0;
+        tr.frame_id_valid=1;
+        tr.config_id=0;
+      end
+      default: begin
+        if (tr.config_id==0) tr.config_id=active_config_id;
+      end
+    endcase
     tr.event_id=next_event_id++;
     tr.time_ns=$realtime;
     case (tr.kind)

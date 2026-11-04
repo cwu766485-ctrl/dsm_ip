@@ -8,6 +8,8 @@ class thermo5_dsp_boundary_monitor extends uvm_monitor;
   int unsigned previous_samples[16];
   int unsigned previous_saturations[16];
   bit have_snapshot;
+  bit previous_cfg_pending, previous_cfg_ack_core;
+  bit previous_cfg_done, previous_cfg_busy;
 
   function new(string name, uvm_component parent);
     super.new(name,parent);
@@ -43,6 +45,11 @@ class thermo5_dsp_boundary_monitor extends uvm_monitor;
           vif.interp1_centered_pop_push,vif.interp2_centered_pop_push,
           vif.underflow,vif.dpd_config_boundary};
         changed=!have_snapshot || (probe_state!==previous_probe_state);
+        if (vif.cfg_pending_valid!==previous_cfg_pending ||
+            vif.cfg_ack_core!==previous_cfg_ack_core ||
+            vif.cfg_done!==previous_cfg_done ||
+            vif.cfg_busy!==previous_cfg_busy)
+          changed=1;
         for (int lane=0;lane<16;lane++) begin
           if (vif.dpd_sample_count[lane]!==previous_samples[lane] ||
               vif.dpd_saturation_count[lane]!==previous_saturations[lane])
@@ -57,6 +64,10 @@ class thermo5_dsp_boundary_monitor extends uvm_monitor;
           tr.dsp_probe_state=probe_state;
           tr.dpd_active_taps=vif.dpd_active_taps;
           tr.cfg_pending=vif.cfg_pending_valid;
+          tr.cfg_ack_core=vif.cfg_ack_core;
+          tr.cfg_done=vif.cfg_done;
+          tr.cfg_busy=vif.cfg_busy;
+          tr.dpd_config_boundary=vif.dpd_config_boundary;
           for (int lane=0;lane<16;lane++) begin
             tr.dpd_samples[lane]=vif.dpd_sample_count[lane];
             tr.dpd_saturations[lane]=vif.dpd_saturation_count[lane];
@@ -66,6 +77,10 @@ class thermo5_dsp_boundary_monitor extends uvm_monitor;
           ap.write(tr);
         end
         previous_probe_state=probe_state;
+        previous_cfg_pending=vif.cfg_pending_valid;
+        previous_cfg_ack_core=vif.cfg_ack_core;
+        previous_cfg_done=vif.cfg_done;
+        previous_cfg_busy=vif.cfg_busy;
         have_snapshot=1;
       end
     end
