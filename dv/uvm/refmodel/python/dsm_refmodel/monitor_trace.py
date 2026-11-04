@@ -1,17 +1,19 @@
-"""Monitor-event trace decoder and independent Thermo5 TX PA oracle.
+"""Monitor-event trace decoder and independent Thermo5 TX stage oracle.
 
 The JSONL schema is intentionally transaction based: source records are emitted
 only on AXIS handshakes, AXI-Lite writes at the internal write-fire edge, frame
-configuration events at the core boundary, and PA records only on four-plane
-handshakes. No DUT active coefficient payload or PA output is used to construct
-the expected data.
+configuration events at the core boundary, and accepted CDC/EF2/PA records at
+their respective handshakes. CDC and EF2 samples are reconstructed from the
+accepted source and modeled configuration. No DUT active coefficient payload,
+internal DSP value, or PA output is used to construct the expected data.
 """
 
 from dataclasses import dataclass
 import json
 from pathlib import Path
 
-from .thermo5 import Q14_ONE, run_centered_cubic_frontend
+from .thermo5 import (Q14_ONE, run_centered_cubic_ef2_inputs,
+                      run_centered_cubic_frontend)
 
 
 DEFAULT_COEFFICIENTS = {
@@ -45,6 +47,8 @@ class EpochResult:
     source_gap_events: int = 0
     source_gap_cycles: int = 0
     observed_stop_states: int = 0
+    compared_cdc_words: int = 0
+    compared_ef2_words: int = 0
 
     @property
     def passed(self):
@@ -399,6 +403,8 @@ def _model_epoch(epoch, events, *, step=5120, tidsm_order=2, max_taps=1,
     cdc_pending_seen = False
     source_beats = []
     actual_pa = []
+    actual_cdc = []
+    actual_ef2 = []
     packet_beats = 0
     packet_id = 0
     expected_beat_index = 0
@@ -505,12 +511,31 @@ def _model_epoch(epoch, events, *, step=5120, tidsm_order=2, max_taps=1,
             if len(planes) != 4:
                 raise TraceContractError("PA transaction must contain four 64-bit planes")
             actual_pa.append(planes)
+        elif kind == "cdc_core_word":
+            if "word_index" in event and int(event["word_index"]) != len(actual_cdc) // 8:
+                raise TraceContractError(
+                    f"epoch {epoch}: CDC word index {event['word_index']}, "
+                    f"expected {len(actual_cdc) // 8}")
+            i_values, q_values = event.get("i", ()), event.get("q", ())
+            if len(i_values) != 8 or len(q_values) != 8:
+                raise TraceContractError("each accepted CDC word must contain 8 I/Q samples")
+            actual_cdc.extend((_signed16(i), _signed16(q))
+                              for i, q in zip(i_values, q_values))
+        elif kind == "ef2_input_word":
+            if "word_index" in event and int(event["word_index"]) != len(actual_ef2):
+                raise TraceContractError(
+                    f"epoch {epoch}: EF2 word index {event['word_index']}, "
+                    f"expected {len(actual_ef2)}")
+            i_values, q_values = event.get("i", ()), event.get("q", ())
+            if len(i_values) != 32 or len(q_values) != 32:
+                raise TraceContractError("each accepted EF2 word must contain 32 I/Q samples")
+            actual_ef2.append((tuple(_signed16(value) for value in i_values),
+                               tuple(_signed16(value) for value in q_values)))
         elif kind == "underflow":
             underflow_events += 1
         elif kind in ("reset", "source_gap", "pa_stall", "axil_read",
                       "axil_read_response", "axil_write_response", "status_sample",
-                      "stop_state", "fifo_full", "cdc_core_word",
-                      "dsp_observation", "ef2_input_word", "ef2_input_stall",
+                      "stop_state", "fifo_full", "dsp_observation", "ef2_input_stall",
                       "observer_reset_epoch"):
             # These events are retained for protocol/status audit. Underflow is
             # reported separately so normal/negative classification remains an
@@ -527,14 +552,14 @@ def _model_epoch(epoch, events, *, step=5120, tidsm_order=2, max_taps=1,
              status["busy"] or core_ack_seen)):
         raise TraceContractError(
             f"epoch {epoch}: trace ended before COMMIT reached STATUS completion")
-    if not source_beats and not actual_pa:
+    if not source_beats and not actual_pa and not actual_cdc and not actual_ef2:
         # Reset-only epochs can contain control/status traffic but no payload.
         (status_reads_checked, status_reads_transition_masked, source_gap_events,
          source_gap_cycles, observed_stop_states) = _model_system_status(epoch, events)
         return EpochResult(epoch, (), (), 0, (), underflow_events,
                            reset_terminated, 0, 0, status_reads_checked,
                            status_reads_transition_masked, source_gap_events,
-                           source_gap_cycles, observed_stop_states)
+                           source_gap_cycles, observed_stop_states, 0, 0)
     if packet_beats and not reset_terminated:
         raise TraceContractError(
             f"epoch {epoch}: trace ended with {packet_beats} beats after the last TLAST")
@@ -572,6 +597,33 @@ def _model_epoch(epoch, events, *, step=5120, tidsm_order=2, max_taps=1,
     available_samples = len(samples_i)
     if len(samples_i) % 8:
         raise TraceContractError("accepted source epoch is not aligned to 8-sample core words")
+    expected_cdc = tuple(zip(samples_i, samples_q))
+    if actual_cdc or actual_ef2:
+        if not actual_cdc or not actual_ef2:
+            raise TraceContractError(
+                f"epoch {epoch}: internal stage trace is incomplete; both CDC and EF2 "
+                "accepted-word streams are required")
+        actual_cdc_tuple = tuple(actual_cdc)
+        if len(actual_cdc_tuple) > len(expected_cdc):
+            raise AssertionError(
+                f"epoch {epoch}: CDC accepted {len(actual_cdc_tuple)} samples from "
+                f"{len(expected_cdc)} source samples")
+        if compare and actual_cdc_tuple != expected_cdc[:len(actual_cdc_tuple)]:
+            mismatch = next(index for index, pair in enumerate(
+                zip(expected_cdc, actual_cdc_tuple)) if pair[0] != pair[1])
+            raise AssertionError(
+                f"epoch {epoch}: CDC mismatch at sample {mismatch} "
+                f"(word {mismatch // 8}, lane {mismatch % 8}); "
+                f"expected={expected_cdc[mismatch]} observed={actual_cdc_tuple[mismatch]}")
+        if (compare and not reset_terminated and
+                len(actual_cdc_tuple) != len(expected_cdc)):
+            raise AssertionError(
+                f"epoch {epoch}: CDC accepted {len(actual_cdc_tuple)} samples, "
+                f"expected {len(expected_cdc)}")
+        if reset_terminated and len(actual_cdc_tuple) > available_samples:
+            raise TraceContractError(
+                f"epoch {epoch}: CDC accepted {len(actual_cdc_tuple)} samples after "
+                f"only {available_samples} complete source samples were accepted")
     if len(samples_i) % 56:
         if not reset_terminated:
             raise TraceContractError(
@@ -613,6 +665,36 @@ def _model_epoch(epoch, events, *, step=5120, tidsm_order=2, max_taps=1,
         if frame_starts[word_index]:
             frame_id += 1
             dpd_configs.append(config_by_frame.get(frame_id))
+    expected_ef2 = run_centered_cubic_ef2_inputs(
+        i_words, q_words, frame_starts, frame_gains,
+        dpd_configs_by_frame=dpd_configs)
+    actual_ef2_tuple = tuple(actual_ef2)
+    if actual_ef2 or actual_cdc:
+        if len(actual_ef2_tuple) > len(expected_ef2):
+            raise AssertionError(
+                f"epoch {epoch}: EF2 accepted {len(actual_ef2_tuple)} words, "
+                f"model produced {len(expected_ef2)}")
+        if compare and actual_ef2_tuple != tuple(expected_ef2[:len(actual_ef2_tuple)]):
+            mismatch = next(index for index, pair in enumerate(
+                zip(expected_ef2, actual_ef2_tuple)) if pair[0] != pair[1])
+            expected_word = expected_ef2[mismatch]
+            observed_word = actual_ef2_tuple[mismatch]
+            lane = next((index for index, pair in enumerate(zip(
+                zip(expected_word[0], expected_word[1]),
+                zip(observed_word[0], observed_word[1]))) if pair[0] != pair[1]), 0)
+            raise AssertionError(
+                f"epoch {epoch}: EF2 mismatch at word {mismatch}, lane {lane}; "
+                f"expected={tuple(axis[lane] for axis in expected_word)} "
+                f"observed={tuple(axis[lane] for axis in observed_word)}")
+        if (compare and not reset_terminated and
+                len(actual_ef2_tuple) != len(expected_ef2)):
+            raise AssertionError(
+                f"epoch {epoch}: EF2 accepted {len(actual_ef2_tuple)} words, "
+                f"expected {len(expected_ef2)}")
+        if reset_terminated and len(actual_ef2_tuple) > safe_output_words:
+            raise TraceContractError(
+                f"epoch {epoch}: EF2 accepted {len(actual_ef2_tuple)} words, but only "
+                f"{safe_output_words} have sufficient accepted lookahead")
     expected_pa = run_centered_cubic_frontend(
         i_words, q_words, frame_starts, frame_gains, step=step,
         tidsm_order=tidsm_order, dpd_configs_by_frame=dpd_configs)
@@ -643,7 +725,8 @@ def _model_epoch(epoch, events, *, step=5120, tidsm_order=2, max_taps=1,
                        tuple(applied_frames), underflow_events, reset_terminated,
                        discarded_model_words, safe_output_words,
                        status_reads_checked, status_reads_transition_masked,
-                       source_gap_events, source_gap_cycles, observed_stop_states)
+                       source_gap_events, source_gap_cycles, observed_stop_states,
+                       len(actual_cdc) // 8, len(actual_ef2_tuple))
 
 
 def run_monitor_trace(trace, *, step=5120, tidsm_order=2, max_taps=1,

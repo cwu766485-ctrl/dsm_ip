@@ -431,21 +431,19 @@ def run_frozen_frontend(i_words, q_words, frame_starts, frame_gains,
     return output_words
 
 
-def run_centered_cubic_frontend(i_words, q_words, frame_starts, frame_gains,
-                                step=5120, dpd_coefficients=None,
-                                dpd_active_taps=None, tidsm_order=2,
-                                dpd_configs_by_frame=None):
-    """Generate four-plane oracle words for the streaming centered-cubic SKU.
+def run_centered_cubic_ef2_inputs(i_words, q_words, frame_starts, frame_gains,
+                                  dpd_coefficients=None, dpd_active_taps=None,
+                                  dpd_configs_by_frame=None):
+    """Return independently modeled 32-lane words presented to the EF2 block.
 
-    Each frame is zero-extended independently for the two centered FIR stages.
-    The bit-true DPD in the UVM SKU is configured to identity; TID state remains
-    continuous across frame boundaries, as in the RTL.
+    The model includes frame gain, both centered-cubic x2 stages, the
+    configured memory-polynomial DPD, and the RTL frame-tail extension. It is
+    intended for stage-by-stage monitor-trace checking; it does not consume
+    DUT internal values to form expected samples.
     """
     count = len(i_words)
     if count != len(q_words) or count != len(frame_starts) or count != len(frame_gains):
         raise ValueError("I/Q and frame metadata word counts must match")
-    if tidsm_order not in (1, 2):
-        raise ValueError("tidsm_order must be 1 or 2")
     if not count:
         return []
     for i_word, q_word in zip(i_words, q_words):
@@ -458,9 +456,8 @@ def run_centered_cubic_frontend(i_words, q_words, frame_starts, frame_gains,
     if any(index % 7 for index in starts):
         raise ValueError("centered-cubic frame starts must align to 7-word TID quanta")
     boundaries = starts + [count]
-    states = None
     dpd_history = ()
-    raw_words = []
+    ef2_words = []
     for frame_index in range(len(starts)):
         first_word, end_word = boundaries[frame_index:frame_index + 2]
         if (end_word - first_word) % 7:
@@ -502,14 +499,37 @@ def run_centered_cubic_frontend(i_words, q_words, frame_starts, frame_gains,
             raise ValueError("interpolated centered frame must contain full 32-lane TID words")
         for first in range(0, len(interpolated), 32):
             block = interpolated[first:first + 32]
-            block_i = [sample[0] for sample in block]
-            block_q = [sample[1] for sample in block]
-            if tidsm_order == 1:
-                word, states = tid_word(block_i, block_q, states, width=16, step=step)
-            else:
-                word, states, _ = tid_word_ef2(
-                    block_i, block_q, states, width=16, step=step)
-            raw_words.append(word)
+            ef2_words.append((tuple(sample[0] for sample in block),
+                              tuple(sample[1] for sample in block)))
+    return ef2_words
+
+
+def run_centered_cubic_frontend(i_words, q_words, frame_starts, frame_gains,
+                                step=5120, dpd_coefficients=None,
+                                dpd_active_taps=None, tidsm_order=2,
+                                dpd_configs_by_frame=None):
+    """Generate four-plane oracle words for the streaming centered-cubic SKU.
+
+    Each frame is zero-extended independently for the two centered FIR stages.
+    The bit-true DPD in the UVM SKU is configured to identity; TID state remains
+    continuous across frame boundaries, as in the RTL.
+    """
+    if tidsm_order not in (1, 2):
+        raise ValueError("tidsm_order must be 1 or 2")
+    ef2_words = run_centered_cubic_ef2_inputs(
+        i_words, q_words, frame_starts, frame_gains,
+        dpd_coefficients=dpd_coefficients,
+        dpd_active_taps=dpd_active_taps,
+        dpd_configs_by_frame=dpd_configs_by_frame)
+    states = None
+    raw_words = []
+    for block_i, block_q in ef2_words:
+        if tidsm_order == 1:
+            word, states = tid_word(block_i, block_q, states, width=16, step=step)
+        else:
+            word, states, _ = tid_word_ef2(
+                block_i, block_q, states, width=16, step=step)
+        raw_words.append(word)
 
     if tidsm_order == 2:
         return raw_words

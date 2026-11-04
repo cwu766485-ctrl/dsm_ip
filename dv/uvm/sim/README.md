@@ -39,7 +39,10 @@ sequence. The initial qualification uses 100 56-word packet seeds plus 10
 source gaps, randomized four-plane PA READY masks, a 16-beat prefill before
 RUN, graceful STOP/drain, an accepted-transaction JSONL trace, and an
 independent Python monitor-trace oracle check. Identity DPD remains the reset
-image; this suite does not randomize DPD coefficients, commits, or resets.
+image; this base suite does not randomize DPD coefficients, commits, or resets.
+The trace oracle checks the accepted CDC samples against AXIS input, predicts
+the 32-lane EF2 input from source data and the modeled frame configuration,
+then checks the four-plane PA output. It reports the first divergent stage.
 
 The runner stores seed parameters, accepted AXIS/AXI-Lite/PA trace hashes,
 commands, per-seed logs, VCS databases, and an observed-event matrix under the
@@ -52,10 +55,14 @@ separate DUT-only Code Coverage signoff.
 The minimum campaign passed 100 56-word packet seeds plus 10 112-word streams
 (110/110 VCS UVM and 110/110 Python trace-oracle replays). URG merged all
 per-seed VDBs, but the reported percentages include mixed hierarchy and are
-not DUT-only Raw/Adjusted signoff. Randomized DPD commits and reset epochs and
-several planned exact crosses remain open; see the
+not DUT-only Raw/Adjusted signoff. Separate directed and randomized campaigns
+cover legal one-tap DPD/gain/profile settings, COMMIT boundary timing, and
+reset with a pending COMMIT. Their combined stage-replay and coverage status,
+including the still-open long-frame STOP/backpressure pairing, is recorded in
+the [`final integration closure report`](../../../docs/verification/thermo5-tx-final-integration-20261104.md).
+The base campaign's
 [`Phase C evidence report`](../../../docs/verification/thermo5-tx-phase-c-evidence.md)
-for the exact observed bins, coverage comparison, commands, and SHA manifest.
+retains its exact observed bins, commands, and SHA manifest.
 
 Use smaller counts for a smoke run:
 
