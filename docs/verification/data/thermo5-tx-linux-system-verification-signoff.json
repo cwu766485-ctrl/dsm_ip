@@ -292,6 +292,10 @@
       "sha256": "8cca30bc83b2b6f0e09618dc4a8ce634f58808b1783073d1d79c9ffd961af963",
       "report_path": "docs/verification/thermo5-tx-dpd-payload-hold-formal-20261103.md",
       "report_sha256": "8aa3e097fab6e2d9c9d4ef70a56451db8f896807d802c8391202f47dfbca5e28"
+    },
+    "outstanding_counter_capacity_followup": {
+      "path": "docs/verification/data/thermo5-tx-outstanding-capacity-formal-followup-20261103.json",
+      "sha256": "0428bac7a9c88e6db9de2f5c0abc893b6a5ec13d69e9e574701612b5d945ede3"
     }
   },
   "execution_branch": "codex/thermo5-tx-dpd-payload-hold-formal",
@@ -460,6 +464,24 @@
       "limitations": "DPD vector-leaf output-hold protocol only. Does not prove Identity arithmetic, AXI-Lite COMMIT/CDC/active-epoch sequence, or full TX-chain equivalence.",
       "evidence": {
         "path": "docs/verification/data/thermo5-tx-dpd-payload-hold-formal-20261103.json"
+      }
+    },
+    "outstanding_counter_capacity_followup": {
+      "status": "INCONCLUSIVE",
+      "assertions": "5/5 inconclusive",
+      "exact_guard_covers": "2/2 inconclusive",
+      "activity_and_source_bubble_covers": "4/4 covered",
+      "setup_issues": 0,
+      "black_boxes": 0,
+      "coverage_delta": "none; URG not rerun",
+      "target_bins": [
+        "TXB-e99262dd92665c3b9ea8",
+        "TXB-c16debdf7d9cbab220ac"
+      ],
+      "raw_bins": "OPEN",
+      "evidence": {
+        "path": "docs/verification/data/thermo5-tx-outstanding-capacity-formal-followup-20261103.json",
+        "sha256": "0428bac7a9c88e6db9de2f5c0abc893b6a5ec13d69e9e574701612b5d945ede3"
       }
     }
   },

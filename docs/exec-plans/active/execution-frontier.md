@@ -159,6 +159,8 @@ zero black boxes and zero selected setup violations. The AXI shadow/COMMIT,
 mailbox, CDC, pending/active epoch, and full TX proof remain OPEN. See
 `thermo5-tx-dpd-identity-stall-formal-20261103.md` and its evidence JSON.
 
+A further 311.08-second VC Formal run on branch `codex/thermo5-tx-outstanding-capacity-formal` added arbitrary legal AXIS source bubbles and a candidate 29-slot pipeline bound. The generated-array EF2 hierarchical reference that previously caused a false counterexample was removed after VC Formal trace checking identified it as UNDRIVEN. The corrected full run has zero setup issues and zero black boxes; the legal source-hold assumption is non-vacuous and arbitrary source-bubble Cover reaches depth 4. However, all five assertions remain INCONCLUSIVE at depths 34-46, and both exact guard Covers remain INCONCLUSIVE at depths 34/38. The candidate slot constant is not proof evidence. Both exact Raw Branches stay OPEN; Raw URG is unchanged, all waivers remain pending, and there is no coverage delta. Evidence is indexed in `docs/verification/thermo5-tx-outstanding-capacity-formal-followup-20261103.md` and its adjacent JSON.
+
 ### Checks, evidence, and next action
 
 Checks: targeted illegal-frame VCS test PASS with exact expected failures;

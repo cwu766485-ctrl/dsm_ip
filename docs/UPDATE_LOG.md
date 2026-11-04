@@ -1,28 +1,3 @@
-## 2026-11-04 06:22 SGT - Add Thermo5 TX passive observers and event bus
-
-- Based on PR #38 head `184c68b6d704998f5126a75a8f86d7577bb69a1a`, added CDC,
-  DSP-boundary, and EF2-input passive monitors plus a typed analysis-port
-  event bus for accepted AXIS, AXI-Lite, PA, and internal observations. Routed
-  the stream to event-kind Functional Coverage and JSONL Trace; internal DUT
-  values remain diagnostic and are not used as oracle expected values.
-- Added source/PA/AXI-Lite epoch metadata, exposed CDC and EF2 input payloads to
-  the verification interface, and connected Control Agent into the Virtual
-  Sequencer. Broadened the Make test-marker check to accept test-specific
-  `THERMO5_*_PASS` markers.
-- VCS V-2023.12-SP1 product configuration compile and AXI-Lite random packet
-  seed 491802 passed: source/CDC/EF2/PA events 32/56/56/56, 10 event kinds
-  sampled, UVM errors/fatals 0, predictor mismatches 0. Python JSONL Oracle
-  replay passed 56/56 words with zero underflow; Python tests passed 60/60.
-- The non-AXI bit-true full-stream test also passed at seed 491803 with UVM
-  errors/fatals 0 and 56/56 PA words checked against the static bit-true
-  scoreboard.
-- No product RTL or algorithm changed. This is not final system signoff:
-  dynamic expected-queue checking, stage-level independent comparisons,
-  complete system-random cross coverage, merged Raw/Adjusted URG, Formal and
-  Mutation closure remain open. Logs and Trace are ignored under `runs/`; the
-  committed evidence manifest records their hashes.
-- Report: `docs/verification/thermo5-tx-observation-bus-round1-20261104.md`.
-
 ## 2026-11-04 11:20 SGT - Clean Thermo5 generated simulation databases
 
 - Ran `make -C dv/uvm/sim clean` after preserving the Round 9 coverage reports,
@@ -73,6 +48,146 @@
   legal `q1_tail` no-attempt assertions, full-chain DPD Identity Formal, and
   source-gap/underflow contract. Real XPM, GT Wizard, FPGA PPA/routed timing
   and physical RF/QAM256 remain outside Linux signoff.
+
+## 2026-11-04 06:22 SGT - Add Thermo5 TX passive observers and event bus
+
+- Based on PR #38 head `184c68b6d704998f5126a75a8f86d7577bb69a1a`, added CDC,
+  DSP-boundary, and EF2-input passive monitors plus a typed analysis-port
+  event bus for accepted AXIS, AXI-Lite, PA, and internal observations. Routed
+  the stream to event-kind Functional Coverage and JSONL Trace; internal DUT
+  values remain diagnostic and are not used as oracle expected values.
+- Added source/PA/AXI-Lite epoch metadata, exposed CDC and EF2 input payloads to
+  the verification interface, and connected Control Agent into the Virtual
+  Sequencer. Broadened the Make test-marker check to accept test-specific
+  `THERMO5_*_PASS` markers.
+- VCS V-2023.12-SP1 product configuration compile and AXI-Lite random packet
+  seed 491802 passed: source/CDC/EF2/PA events 32/56/56/56, 10 event kinds
+  sampled, UVM errors/fatals 0, predictor mismatches 0. Python JSONL Oracle
+  replay passed 56/56 words with zero underflow; Python tests passed 60/60.
+- The non-AXI bit-true full-stream test also passed at seed 491803 with UVM
+  errors/fatals 0 and 56/56 PA words checked against the static bit-true
+  scoreboard.
+- No product RTL or algorithm changed. This is not final system signoff:
+  dynamic expected-queue checking, stage-level independent comparisons,
+  complete system-random cross coverage, merged Raw/Adjusted URG, Formal and
+  Mutation closure remain open. Logs and Trace are ignored under `runs/`; the
+  committed evidence manifest records their hashes.
+- Report: `docs/verification/thermo5-tx-observation-bus-round1-20261104.md`.
+
+## 2026-11-03 - Formal disposition of Generic-FIFO core_data_empty Condition
+
+- Added a source-bound Formal harness for Raw Condition `TXB-3b8b5df27b5b204fbb04` / Raw record `43024ee4b07d2164b0a2` at `dsm_axis14_to_core8_cdc.sv:113`. With Generic FIFO, `rd_valid` is exactly the inverse of `rd_empty`; the condition tuple `0/1/1/1/1` is unreachable.
+- VC Formal V-2023.12-SP2 on clean code SHA `dffcd94f95ed6dd455dd892b49391e102594cb4b` passed 3/3 assertions (2 non-vacuous) and 3/4 Covers; the exact target Cover is uncoverable. Zero selected setup violations and zero black boxes.
+- Raw/Adjusted URG was not rerun. The Raw bin remains unhit and retained; no waiver was approved and no `.el` exclusion was generated. The `RAW_100_OPEN` baseline is unchanged.
+- Added the formal report/evidence and scoped runner job; updated the active frontier, signoff and Formal README. `py_compile`, JSON validation and `git diff --check` pass.
+- Evidence: `docs/verification/thermo5-tx-cdc-data-empty-formal-20261103.md` and adjacent JSON.
+
+## 2026-11-03 20:27 SGT - Extend outstanding-counter capacity Formal investigation
+
+- Added a legal AXIS source-valid input with arbitrary source bubbles and the
+  required hold-VALID-until-handshake assumption. PA stalls remain arbitrary;
+  no maximum source-gap or PA-stall bound is imposed.
+- Added candidate source-bound pipeline-capacity assertions and a bubble Cover.
+  A prior generated-array EF2 hierarchical reference was diagnosed by VC Formal
+  as UNDRIVEN and removed; it was a harness resolution defect, not evidence of
+  a product counterexample.
+- VC Formal V-2023.12-SP2 completed in 311.08 seconds with zero selected setup
+  issues, zero black boxes, and a non-vacuous source-hold assumption. Source,
+  core, output, and arbitrary-bubble Covers reached. All five assertions and
+  both exact saturation/underflow Covers remain INCONCLUSIVE (depths 34-46).
+  The two Raw Branch roots remain OPEN; no waiver is supported.
+- Raw URG was not rerun because this Formal-only harness change does not create
+  URG hits. Coverage is unchanged at Branch 525/637, Condition 658/849, Line
+  3351/3796, Toggle 84340/104480, FSM 13/13 states and 17/22 transitions,
+  Functional 392/392; zero approved waivers, zero exclusions, `RAW_100_OPEN`.
+- Added exact run/source hashes and disposition in the outstanding capacity
+  report/evidence JSON; updated the Linux signoff and execution frontier. No
+  product RTL or algorithm changed.
+- Checks: VC Formal ran to completion but closure result is INCONCLUSIVE;
+  Python `py_compile`, evidence JSON parse, and `git diff --check` PASS. Full
+  VCS/URG regression was not rerun. Remaining: prove component conservation
+  contracts and compose them, otherwise keep both target bins OPEN.
+
+## 2026-11-03 18:48 SGT - Prove one-tap Identity DPD output under backpressure
+
+- Added a dedicated VC Formal harness and source-bound runner for the frozen
+  one-tap Q14 Identity DPD profile. The flow proves 41 internal pipeline
+  lemmas in the base model, checks their exact inventory, then promotes only
+  those base-proven facts; the four final I/Q latency and saturation goals
+  remain active in the composed proof.
+- Fresh VC Formal V-2023.12-SP2 run on clean commit
+  `e21c1ece205b633809e1dfd84d275936294b6378`: base 41/41 internal lemmas
+  proven; composed 4/4 final assertions proven; 4/4 endpoint/stall/recovery
+  Covers reached. The source-hold assumption is non-vacuous; setup violations
+  and black boxes are zero. A fail-closed auditor binds reports, harness,
+  runner, Tcl, RTL hashes, and run commit.
+- Added the scoped Formal report and machine-readable evidence, and updated the
+  Formal README, Linux signoff, and active execution frontier. No product RTL,
+  simulation input, VDB, Raw URG, waiver, or exclusion changed. Raw remains
+  Branch 525/637, Condition 658/849, Line 3351/3796, Toggle 84340/104480,
+  FSM 13/13 states and 17/22 transitions, Functional 392/392;
+  `RAW_100_OPEN` remains.
+- Checks: VC Formal scoped flow PASS; Python syntax/JSON audit PASS;
+  `git diff --check` PASS. Full VCS/URG and complete TX product regression were
+  not rerun because no simulation sources or coverage inputs changed.
+- Remaining: AXI Shadow/COMMIT, mailbox, CDC and active-epoch composition;
+  outstanding-counter saturation/underflow remain INCONCLUSIVE/OPEN; the
+  current open-bin snapshot has 20,891 code records OPEN, all 371 waiver
+  candidates are pending, and there are no approved waivers. Vendor XPM/GT
+  Wizard, FPGA PPA and physical RF/QAM256 remain outside Linux signoff.
+
+## 2026-11-03 17:32 SGT - Prove Thermo5 DPD vector output hold under stall
+
+- Added a reproducible VC Formal harness, Tcl flow, runner, and fail-closed
+  auditor for the 16-lane `dpd_vector16_memory_poly` output stall-hold contract.
+  The 512-bit I/Q payload is split into 16 lane assertions; metadata hold and
+  all-lane valid lockstep are checked separately. MAX_TAPS=1 matches the
+  product vector shape. Runtime taps, coefficients, payload, metadata, valid
+  and ready are unconstrained; no environment assumptions were added.
+- Re-ran the exact committed harness with VC Formal V-2023.12-SP2. Result:
+  33/33 assertions proven, all 17 lane-payload/metadata properties
+  non-vacuous, 3/3 Covers reached, zero black boxes, zero environment
+  assumptions, one reset initialization constraint, and zero selected setup
+  violations. The audited run took 102.63 seconds.
+- The monolithic full-vector property previously remained INCONCLUSIVE at depth
+  15 and a later aggregate run at depth 294. The lane decomposition now proves
+  the vector leaf's stall-hold protocol; it does not prove Identity arithmetic
+  or full-chain COMMIT/CDC/epoch behavior. Full-chain DPD Identity remains
+  OPEN/INCONCLUSIVE. No RTL or algorithm changed.
+- Raw/Adjusted URG was not rerun because simulation/VDB inputs did not change.
+  Raw remains Branch 525/637, Condition 658/849, Line 3351/3796, Toggle
+  84340/104480, FSM states 13/13 and transitions 17/22, Functional 392/392;
+  zero approved waivers, zero exclusions, and `RAW_100_OPEN`. Formal creates no
+  URG hits or denominator changes.
+- Added the scoped report and JSON evidence, and updated the Linux signoff and
+  execution frontier. Python `py_compile`, JSON parsing and `git diff --check`
+  pass; VCS and URG were not rerun. Remaining Raw code bins, counter guards,
+  full-chain DPD Identity, pending waiver approvals and vendor/physical signoff
+  remain open.
+
+## 2026-11-03 17:05 SGT - Prove two retained TX Raw Condition tuples unreachable
+
+- Ran focused VC Formal V-2023.12-SP2 on the product one-tap DPD ready/valid
+  relation and the AXI-Lite `write_fire` response relation. Both exact tuple
+  Covers were reported uncoverable; the corresponding implications were
+  proven non-vacuously with zero environment assumptions, zero black boxes,
+  and zero selected setup violations.
+- Bound each result to its exact Not Covered tuple in the same 247-test Raw
+  URG report and recorded source, harness, Tcl, Formal log, report, and VDB
+  hashes in separate fail-closed audit JSON and closure reports.
+- Raw Condition remains 658/849; Raw equals Adjusted, with zero approved
+  waivers and zero active `.el` exclusions. The gate remains `RAW_100_OPEN`.
+  Two of the 20,893 records in the latest open-bin snapshot now have exact
+  `PROVEN_UNREACHABLE` root-cause dispositions; the other 20,891 remain OPEN.
+- Updated the active execution frontier and Linux signoff. No DUT RTL,
+  algorithm, coverage denominator, or VDB was changed. The separate 512-bit
+  DPD payload-hold property remains INCONCLUSIVE at depth 15.
+- Checks: focused DPD and AXI-Lite Formal audits PASS; Python audit scripts
+  compile and their JSON outputs parse; `git diff --check` PASS. The full UVM
+  regression and Raw URG were not rerun because neither simulation inputs nor
+  VDBs changed.
+- Published as Draft PR #33 on `codex/thermo5-tx-focused-condition-formal-closure`,
+  stacked on Draft PR #32 at its exact head; no PR was merged.
 
 ## 2026-11-03 16:30 SGT - Rebind TX waiver audit to the latest Formal review
 
@@ -295,6 +410,7 @@
   4.72 GiB), waveforms, simulator executables, and root scratch files.
   VDBs must be regenerated by VCS before another URG merge. No RTL or
   verification behavior changed.
+
 ## 2026-11-02 09:03 SGT - Fix PR #25 trace-oracle syntax check
 
 - GitHub Actions reported an `IndentationError` in
@@ -4830,6 +4946,7 @@ The restored-license DV CI37462007850 remains PASS at its recorded commit.
 Next: restore permitted Formality feature authorization, rerun equivalence
 against this mapped netlist/SVF, and close the cap/leakage constraint items.
 Do not rerun the completed multi-hour synthesis just for the FM option fix.
+
 ## 2026-10-08 12:48 SGT — bounded XPM FWFT reset attempt
 
 - Changed: added read-only FWFT state/reset observation and a plusarg-gated
@@ -5406,6 +5523,7 @@ Do not rerun the completed multi-hour synthesis just for the FM option fix.
   remain open. The module-level proof does not qualify full-chain frame-tail
   composition. Real XPM, GT Wizard, FPGA PPA, and physical QAM256 BER remain
   outside this Linux signoff.
+
 ## 2026-10-30 22:04 SGT - Formal reachability closure for TX coverage bins
 
 - Added exact product-configuration Formal Covers/assertions for the two
@@ -5443,7 +5561,6 @@ Do not rerun the completed multi-hour synthesis just for the FM option fix.
 - 2026-10-30: Reconciled the active execution-frontier branch name with draft
   PR #10 (`codex/thermo5-tx-final-signoff`). No RTL, evidence database, coverage
   denominator, or verification result changed; `RAW_100_OPEN` remains.
-
 
 ## 2026-10-31 10:22 SGT - AXI-Lite coefficient-read Branch Formal closure
 
@@ -5719,6 +5836,7 @@ Do not rerun the completed multi-hour synthesis just for the FM option fix.
 - URG aggregation/Raw-Adjusted code-coverage review and VC Formal were not run. No FPGA, XPM/GT
   Wizard, RF, or BER signoff is claimed. Phase B/C random verification,
   Phase D coverage/formal closure, and Phase E benchmark review remain open.
+
 ## 2026-11-02 12:42 SGT - Thermo5 TX Phase B agent organization
 
 - Added an active/passive PA sink agent as the only procedural `PA_READY`
@@ -5861,3 +5979,31 @@ Do not rerun the completed multi-hour synthesis just for the FM option fix.
   SHA-indexed in the evidence JSON.
 - GitHub PR #27 → #28 → #29 → #30 → #31 dependency chain was checked; all are
   open and unmerged, with #30 and #31 drafts. No PR was merged in this step.
+
+## 2026-11-03 20:47 SGT - Centered frame-tail Condition Formal follow-up
+
+- Added exact line-309 Formal targets for the three OPEN centered-cubic
+  Condition records. Two reset-low operand bins are unreachable after a
+  non-vacuous runtime-reset proof. The active stage-2 bin is unreachable in a
+  directly composed two-stage centered-cubic model using the legal 56-sample
+  DSP-frame / 448-sample packet metadata contract.
+- Corrected an initial exploratory schedule after checking the interface
+  contract: frame starts mark each 56-sample DSP frame, while `frame_end/TLAST`
+  occurs at the 448-sample AXIS packet boundary. The superseded run is not used
+  as evidence.
+- No product RTL/algorithm, Raw VDB, URG denominator, waiver approval, or `.el`
+  Exclusion changed. All three exact Raw rows remain pending independent
+  waiver review; coverage delta is zero and the gate remains `RAW_100_OPEN`.
+- Added the Formal report and machine-readable evidence under
+  `docs/verification/thermo5-tx-frame-tail-condition-formal-20261103.md` and
+  `docs/verification/data/thermo5-tx-frame-tail-condition-formal-20261103.json`.
+  Full logs remain locally in ignored `runs/` and are indexed by SHA-256.
+- Checks: VC Formal V-2023.12-SP2, both targeted jobs PASS (2/2 assertions
+  each, all non-vacuous; 12 activity/reset Covers reached and 4 exact
+  line-309 Covers reported uncoverable); setup violations 0 and black boxes
+  0. Python `py_compile` and `git diff --check` PASS. VCS and URG were not
+  rerun because product RTL and simulation/VDB inputs are unchanged.
+- Remaining review: the composed active-bin proof omits the two intervening
+  elastic FIFOs and DPD metadata pipeline; audit those product connections
+  before approving a waiver. Other code-coverage roots and the two outstanding
+  counter guards remain OPEN/INCONCLUSIVE.
