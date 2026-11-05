@@ -89,6 +89,7 @@ class thermo5_sku_axil_random_dpd_bittrue_test extends thermo5_sku_axil_nonlinea
 
   virtual function void configure_case();
     super.configure_case();
+    cfg.ef2_reference_enable=1'b1;
     // Vector sets may describe one or multiple DSP frame starts inside one
     // packet. Keep the test expectation explicit and tied to that vector set.
     void'($value$plusargs("THERMO5_EXPECT_FRAME_STARTS=%d",cfg.frame_starts));
@@ -323,6 +324,12 @@ class thermo5_sku_axil_random_dpd_bittrue_test extends thermo5_sku_axil_nonlinea
             if (!scenario_stream_complete())
               `uvm_fatal("RANDOM_DPD_TIMEOUT","The bit-true output stream did not complete")
             check_scenario_stream();
+            if (!env.unified_scoreboard.ef2_reference_loaded ||
+                env.unified_scoreboard.ef2_data_mismatches!=0)
+              `uvm_fatal("RANDOM_DPD_EF2_ORACLE",
+                $sformatf("independent online EF2 reference loaded=%b mismatches=%0d",
+                  env.unified_scoreboard.ef2_reference_loaded,
+                  env.unified_scoreboard.ef2_data_mismatches))
             drain_complete=0;
             for (int polls=0; polls<1000 && !drain_complete; polls++) begin
               axil_read(8'h04,rdata,resp);

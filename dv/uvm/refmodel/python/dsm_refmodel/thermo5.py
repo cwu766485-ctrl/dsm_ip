@@ -563,7 +563,8 @@ def read_source_vectors(vector_dir, width=LANES_IN):
     return i_words, q_words, starts, gains
 
 
-def write_vectors(output_dir, i_words, q_words, frame_starts, frame_gains, pa_words):
+def write_vectors(output_dir, i_words, q_words, frame_starts, frame_gains, pa_words,
+                  ef2_words=None):
     root = Path(output_dir)
     root.mkdir(parents=True, exist_ok=True)
     if len(i_words) != len(q_words) or len(i_words) != len(frame_starts):
@@ -584,6 +585,15 @@ def write_vectors(output_dir, i_words, q_words, frame_starts, frame_gains, pa_wo
         with open(root / ("tid32_thermo5_frontend_pa%d.mem" % branch), "w") as stream:
             for word in pa_words:
                 stream.write("%016X\n" % int(word[branch]))
+    if ef2_words is not None:
+        if len(ef2_words) != len(i_words) or any(
+                len(block_i) != 32 or len(block_q) != 32
+                for block_i, block_q in ef2_words):
+            raise ValueError("EF2 reference must contain one 32-lane word per source word")
+        write_samples("tid32_thermo5_frontend_ef2_i.mem",
+                      [sample for block_i, _ in ef2_words for sample in block_i])
+        write_samples("tid32_thermo5_frontend_ef2_q.mem",
+                      [sample for _, block_q in ef2_words for sample in block_q])
 
 
 def generate_source_vectors(words=56, seed=20260930, profile="random",

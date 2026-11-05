@@ -19,6 +19,8 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 
+from thermo5_urg_utils import cross_counts
+
 
 ROOT = Path(__file__).resolve().parents[3]
 SIM_DIR = ROOT / "dv" / "uvm" / "sim"
@@ -113,15 +115,56 @@ def summarize_trace(events, profile, gains, expected_words, expected_beats):
                parse_number(event.get("data", "0")) & 2]
     pending = [event for event in events if event.get("type") == "config_pending"]
     boundaries = [event for event in events if event.get("type") == "frame_boundary"]
-    first_run_time = min((float(event.get("time_ns", 0)) for event in run_writes),
+    time_of = lambda event: float(event.get("time_ns", 0))
+    source.sort(key=time_of)
+    fifo_full.sort(key=time_of)
+    stalls.sort(key=time_of)
+    status_responses.sort(key=time_of)
+    run_writes.sort(key=time_of)
+    stop_writes.sort(key=time_of)
+    first_run_time = min((time_of(event) for event in run_writes),
                          default=float("inf"))
     source_prefill = sum(float(event.get("time_ns", 0)) < first_run_time
                          for event in source)
     any_gap = any(value > 0 for value in gap_values)
+    gap_after_run = any(int(event.get("source_gap_cycles", 0)) > 0 and
+                        time_of(event) > first_run_time for event in source)
     zero_ready = any(mask == 0 for mask in pa_masks)
     partial_ready = any(mask not in (0, 0xF) for mask in pa_masks)
     all_ready = bool(pa)
-    stop_drain = bool(stop_writes and tlast_count and drained)
+    stop_drain = False
+    for stop in stop_writes:
+        stop_time = time_of(stop)
+        for last in (event for event in source if event.get("tlast")):
+            if time_of(last) <= stop_time:
+                continue
+            if any(time_of(status) > time_of(last) and
+                   ((parse_number(status.get("rdata", "0")) >> 3) & 3) == 0
+                   for status in status_responses):
+                stop_drain = True
+                break
+        if stop_drain:
+            break
+
+    gap_full_stall_episodes = []
+    previous_source_time = None
+    for event in source:
+        event_time = time_of(event)
+        if int(event.get("source_gap_cycles", 0)) > 0 and previous_source_time is not None:
+            full_state = False
+            full_during = False
+            for full_event in fifo_full:
+                full_time = time_of(full_event)
+                if full_time <= previous_source_time:
+                    full_state = bool(full_event.get("full"))
+                elif full_time <= event_time and full_event.get("full"):
+                    full_during = True
+            full_during = full_during or full_state
+            interval_stalls = [stall for stall in stalls
+                               if previous_source_time <= time_of(stall) <= event_time]
+            if full_during and interval_stalls:
+                gap_full_stall_episodes.append(interval_stalls)
+        previous_source_time = event_time
 
     observed = set()
     for event in source:
@@ -137,21 +180,17 @@ def summarize_trace(events, profile, gains, expected_words, expected_beats):
                           ("FIFO_FULL", bool(fifo_full)),
                           ("STOP_TLAST_DRAIN", stop_drain),
                           ("RUN_PREFILL", source_prefill >= 16),
-                          ("RUN_PREFILL_SOURCE_GAP", source_prefill >= 16 and any_gap)):
+                          ("RUN_PREFILL_SOURCE_GAP",
+                           source_prefill >= 16 and gap_after_run)):
         if active:
             observed.add(label)
-    gap_class = "PRESENT" if any_gap else "NONE"
-    full_class = "YES" if fifo_full else "NO"
-    stall_classes = set()
-    if zero_ready:
-        stall_classes.add("ZERO_READY")
-    if partial_ready:
-        stall_classes.add("PARTIAL_READY")
-    if not stall_classes:
-        stall_classes.add("NO_STALL")
-    for stall_class in stall_classes:
-        observed.add("SOURCE_%s x PA_%s x FIFO_FULL_%s" % (
-            gap_class, stall_class, full_class))
+    for episode_stalls in gap_full_stall_episodes:
+        episode_masks = {parse_number(stall.get("ready", "0x0")) & 0xF
+                         for stall in episode_stalls}
+        if 0 in episode_masks:
+            observed.add("SOURCE_GAP x PA_ZERO_READY x FIFO_FULL")
+        if any(mask not in (0, 0xF) for mask in episode_masks):
+            observed.add("SOURCE_GAP x PA_PARTIAL_READY x FIFO_FULL")
     if commits and pending and boundaries and stalls:
         observed.add("COMMIT x FRAME_BOUNDARY x PA_STALL")
     if resets and (commits or pending):
@@ -169,6 +208,8 @@ def summarize_trace(events, profile, gains, expected_words, expected_beats):
         "pa_stall_cycles": len(stalls),
         "pa_stall_masks": sorted(set("0x%x" % value for value in pa_masks)),
         "fifo_full_assertions": len(fifo_full),
+        "source_gap_after_run": gap_after_run,
+        "source_gap_fifo_full_pa_stall_episodes": len(gap_full_stall_episodes),
         "run_before_source_beats": source_prefill,
         "status_read_responses": len(status_responses),
         "drained_status_observed": drained,
@@ -329,6 +370,7 @@ def main():
             flush=True)
 
     urg_result = "NOT_RUN"
+    system_crosses = {}
     if not args.skip_urg:
         vdbs = [str(vdb_root / ("seed_%d.vdb" % seed))
                 for _, seed in all_seed_specs]
@@ -341,6 +383,17 @@ def main():
                        "thermo5_tx_system_random"]
         try:
             run(urg_command, cwd=ROOT, env=env, log_path=logs_root / "urg.log")
+            for name in ("x_source_gap_pa_stall_fifo_full",
+                         "x_run_prefill_source_gap",
+                         "x_stop_tlast_drain"):
+                counts = cross_counts(report_dir, name)
+                system_crosses[name] = {
+                    "expected": counts[0], "uncovered": counts[1],
+                    "covered": counts[2],
+                }
+                if counts != (1, 0, 1):
+                    raise RuntimeError("system cross %s not closed: %s" % (
+                        name, counts))
             urg_result = "PASS"
         except RuntimeError as exc:
             urg_result = "FAIL: " + str(exc).splitlines()[0]
@@ -353,7 +406,8 @@ def main():
              "requested_long_seeds": args.long_seeds,
              "profile_counts": profile_counts, "observed_system_bins": sorted(new_bins),
              "case_count": len(tests), "cases": tests,
-             "urg_merge": urg_result, "status": status}
+             "urg_merge": urg_result, "system_crosses": system_crosses,
+             "status": status}
     summary_path.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
     print("THERMO5_SYSTEM_RANDOM_%s cases=%d/%d urg=%s summary=%s" % (
         status, len(tests), len(all_seed_specs), urg_result, summary_path))

@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[3]
 SIM_DIR = ROOT / "dv/uvm/sim"
 PY_DIR = ROOT / "dv/uvm/refmodel/python"
 TRACE_CHECKER = PY_DIR / "check_thermo5_monitor_trace.py"
+VECTOR_GENERATOR = PY_DIR / "generate_thermo5_frontend_vectors.py"
 TEST_NAME = "thermo5_sku_axil_random_dpd_bittrue_test"
 TIMING_CASES = ((0, "before_run"), (1, "after_first_boundary"))
 
@@ -72,13 +73,10 @@ def main() -> int:
 
     out = args.out.resolve()
     build = out / "build"
-    vectors = ROOT / "runs/uvm_thermo5_i2_d1/vectors"
+    vectors = out / "vectors/identity_ef2"
     logs, traces, vdbs = out / "logs", out / "traces", out / "vdb"
     for path in (logs, traces, vdbs):
         path.mkdir(parents=True, exist_ok=True)
-    if not (vectors / "tid32_thermo5_frontend_pa3.mem").is_file():
-        raise SystemExit("Frozen product Identity vectors are missing")
-
     env = os.environ.copy()
     vcs_home = env.get("VCS_HOME", "/opt/Synopsys/vcs/V-2023.12-SP1")
     env["VCS_HOME"] = vcs_home
@@ -87,6 +85,18 @@ def main() -> int:
     urg = Path(vcs_home) / "bin/urg"
     if not urg.is_file():
         raise SystemExit("URG not found below VCS_HOME")
+
+    vector_command = [
+        sys.executable, str(VECTOR_GENERATOR), "--output-dir", str(vectors),
+        "--words", "56", "--seed", str(args.seed_base ^ 0x54483544),
+        "--profile", "random", "--interp-mode", "centered_cubic",
+        "--dpd-profile", "identity", "--step", "5120", "--tidsm-order", "2",
+        "--frame-start-words", "1,15,36", "--frame-gains", "16384,16384,16384",
+    ]
+    vector_output = run(vector_command, cwd=ROOT, env=env,
+                        log_path=logs / "vector_generation.log")
+    if "THERMO5_PYTHON_VECTORS=PASS" not in vector_output:
+        raise RuntimeError("Python did not produce online EF2 reference vectors")
 
     compile_command = [
         "make", "-C", str(SIM_DIR), "thermo5-vcs", "PYTHON=python3.12",
@@ -189,6 +199,9 @@ def main() -> int:
         "results": results, "compile_command": shlex.join(compile_command),
         "urg_command": shlex.join(urg_command),
         "compile_log_sha256": sha256(logs / "compile.log"),
+        "vector_generation_command": shlex.join(vector_command),
+        "vector_generation_log_sha256": sha256(logs / "vector_generation.log"),
+        "vector_directory": str(vectors.relative_to(ROOT)),
         "urg_report": str(urg_report.relative_to(ROOT)),
         "tool_versions": {"python": sys.version.split()[0], "vcs_home": vcs_home},
     }

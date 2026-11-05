@@ -11,6 +11,7 @@ from dsm_refmodel.thermo5 import (
     one_tap_complex_coefficients,
     read_source_vectors,
     run_centered_cubic_frontend,
+    run_centered_cubic_ef2_inputs,
     run_frozen_frontend,
     write_vectors,
 )
@@ -66,6 +67,7 @@ def main():
             frame_start_words=_csv_ints(args.frame_start_words),
             frame_gains=_csv_ints(args.frame_gains),
         )
+    ef2_words = None
     if args.interp_mode == "centered_cubic":
         if args.dpd_profile == "nonlinear_test":
             coefficients, active_taps = nonlinear_test_dpd_coefficients(), 2
@@ -92,6 +94,10 @@ def main():
             active_taps = 1
         else:
             coefficients, active_taps = None, None
+        ef2_words = run_centered_cubic_ef2_inputs(
+            i_words, q_words, starts, gains,
+            dpd_coefficients=coefficients,
+            dpd_active_taps=active_taps)
         pa_words = run_centered_cubic_frontend(
             i_words, q_words, starts, gains, step=args.step,
             dpd_coefficients=coefficients,
@@ -106,7 +112,8 @@ def main():
             step=args.step,
             tidsm_order=args.tidsm_order,
         )
-    write_vectors(args.output_dir, i_words, q_words, starts, gains, pa_words)
+    write_vectors(args.output_dir, i_words, q_words, starts, gains, pa_words,
+                  ef2_words=ef2_words)
     print("THERMO5_PYTHON_VECTORS=PASS")
     print("source_words=%d output_words_per_plane=%d" % (len(i_words), len(pa_words)))
     print("interp_mode=%s interp_taps=%d dpd_profile=%s dpd_c1_re_q14=%s dpd_c1_im_q14=%s dpd_c3_re_q14=%s dpd_c3_im_q14=%s dpd_c5_re_q14=%s dpd_c5_im_q14=%s tidsm_order=%d step=%d profile=%s" % (

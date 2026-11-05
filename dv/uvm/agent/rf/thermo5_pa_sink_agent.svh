@@ -25,4 +25,5 @@ class thermo5_pa_sink_agent extends uvm_agent;
       `uvm_fatal("PA_PASSIVE","Cannot drive PA_READY through a passive PA sink agent")
     driver.set_requested_ready(ready);
   endtask
+
 endclass

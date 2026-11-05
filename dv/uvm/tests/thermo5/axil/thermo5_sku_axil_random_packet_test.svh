@@ -23,6 +23,7 @@ class thermo5_sku_axil_random_packet_test extends thermo5_sku_axil_base_test;
     cfg.random_pa_ready=1'b1;
     cfg.manual_pa_ready=1'b0;
     cfg.random_partial_pa_ready=1'b1;
+    cfg.ef2_reference_enable=1'b1;
     cfg.pa_stall_percent=25;
     prefill_beats=16;
     void'($value$plusargs("THERMO5_RANDOM_PREFILL_BEATS=%d",prefill_beats));
@@ -56,6 +57,12 @@ class thermo5_sku_axil_random_packet_test extends thermo5_sku_axil_base_test;
           env.event_bus.cdc_words,cfg.core_words,
           env.event_bus.ef2_words,cfg.core_words,
           env.event_bus.pa_words,cfg.core_words))
+    if (!env.unified_scoreboard.ef2_reference_loaded ||
+        env.unified_scoreboard.ef2_data_mismatches!=0)
+      `uvm_fatal("RANDOM_EF2_ORACLE",
+        $sformatf("independent online EF2 reference loaded=%b mismatches=%0d",
+          env.unified_scoreboard.ef2_reference_loaded,
+          env.unified_scoreboard.ef2_data_mismatches))
     if (source_beats!=cfg.source_beats ||
         env.scoreboard.source_checked!=cfg.source_beats ||
         env.scoreboard.checked!=cfg.core_words ||
@@ -87,6 +94,13 @@ class thermo5_sku_axil_random_packet_test extends thermo5_sku_axil_base_test;
             vif.dpd_sample_count[lane],cfg.core_words+cfg.frame_starts,
             vif.dpd_saturation_count[lane]))
     end
+    env.coverage.sample_random_packet_crosses();
+    if (!env.coverage.source_gap_seen || !env.coverage.fifo_full_seen ||
+        !env.coverage.pa_stall_seen)
+      `uvm_fatal("RANDOM_SCENARIO_CROSS",
+        $sformatf("packet cross requires observed source_gap=%b fifo_full=%b pa_stall=%b",
+          env.coverage.source_gap_seen,env.coverage.fifo_full_seen,
+          env.coverage.pa_stall_seen))
     `uvm_info("SKU_PASS",
       $sformatf("THERMO5_TX_RANDOM_PACKET_PASS source=%0d PA=%0d TLAST=%0d source_stall=%0d PA_stall=%0d FIFO_full=%0d",
         source_beats,env.scoreboard.checked,expected_last_count,

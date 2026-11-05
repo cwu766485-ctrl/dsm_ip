@@ -240,11 +240,17 @@ thermo5-axil-graceful-stop-vcs-run:
 # stop-safe quanta (112 words on each of four output planes).
 thermo5-axil-long-frame-vcs-run:
 	@$(MAKE) --no-print-directory thermo5-vcs THERMO5_USE_AXIL=1 \
+	  THERMO5_DPD_MAX_TAPS=1 THERMO5_CENTERED_CUBIC=1 \
+	  THERMO5_TIDSM_ORDER=2 THERMO5_STEP=5120 \
+	  THERMO5_COV_HIER=$(ROOT)/dv/uvm/sim/thermo5_product_dut_coverage.hier \
 	  THERMO5_VECTORS=$(THERMO5_LONG_VECTORS)
 	@$(MAKE) --no-print-directory thermo5-vcs-run-only THERMO5_USE_AXIL=1 \
+	  THERMO5_DPD_MAX_TAPS=1 THERMO5_CENTERED_CUBIC=1 \
+	  THERMO5_TIDSM_ORDER=2 THERMO5_STEP=5120 \
+	  THERMO5_COV_HIER=$(ROOT)/dv/uvm/sim/thermo5_product_dut_coverage.hier \
 	  THERMO5_TESTNAME=thermo5_sku_axil_graceful_stop_test \
 	  THERMO5_VECTORS=$(THERMO5_LONG_VECTORS) UVM_SEED=420112 \
-	  THERMO5_EXTRA_ARGS=+CORE_WORDS=112
+	  THERMO5_EXTRA_ARGS='+CORE_WORDS=112 +PACKET_BEATS=64'
 
 thermo5-axil-register-access-vcs-run:
 	@$(MAKE) --no-print-directory thermo5-vcs-run \

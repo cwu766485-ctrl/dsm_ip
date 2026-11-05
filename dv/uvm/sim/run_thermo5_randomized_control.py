@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[3]
 SIM_DIR = ROOT / "dv/uvm/sim"
 PY_DIR = ROOT / "dv/uvm/refmodel/python"
 VECTORS = ROOT / "runs/uvm_thermo5_i2_d1/vectors"
+VECTOR_GENERATOR = PY_DIR / "generate_thermo5_frontend_vectors.py"
 TRACE_CHECKER = PY_DIR / "check_thermo5_monitor_trace.py"
 
 
@@ -109,7 +110,7 @@ def run_reset_case(simv: Path, env: dict[str, str], out: Path,
 
 
 def run_commit_case(simv: Path, env: dict[str, str], out: Path,
-                    seed: int, after_first_boundary: bool) -> dict:
+                    vectors: Path, seed: int, after_first_boundary: bool) -> dict:
     logs, traces, vdbs = out / "logs", out / "traces", out / "commit_vdb"
     trace = traces / f"commit_{seed}.jsonl"
     uvm_log = logs / f"commit_{seed}.log"
@@ -118,7 +119,7 @@ def run_commit_case(simv: Path, env: dict[str, str], out: Path,
     vdb = vdbs / f"commit_{seed}.vdb"
     command = [
         str(simv), "+UVM_TESTNAME=thermo5_sku_axil_random_dpd_bittrue_test",
-        "+UVM_VERBOSITY=UVM_LOW", "+VEC_DIR=" + str(VECTORS),
+        "+UVM_VERBOSITY=UVM_LOW", "+VEC_DIR=" + str(vectors),
         "+ntb_random_seed=" + str(seed), "+CORE_WORDS=56",
         "+THERMO5_EXPECT_FRAME_STARTS=3", "+THERMO5_DPD_C1_RE_Q14=16384",
         "+THERMO5_DPD_C1_IM_Q14=0", "+THERMO5_DPD_C3_RE_Q14=0",
@@ -192,6 +193,19 @@ def main() -> int:
     if not simv.is_file():
         raise RuntimeError("VCS compile completed without creating simv")
 
+    commit_vectors = out / "commit_vectors"
+    vector_command = [
+        sys.executable, str(VECTOR_GENERATOR), "--output-dir", str(commit_vectors),
+        "--words", "56", "--seed", str(args.schedule_seed ^ 0x54483544),
+        "--profile", "random", "--interp-mode", "centered_cubic",
+        "--dpd-profile", "identity", "--step", "5120", "--tidsm-order", "2",
+        "--frame-start-words", "1,15,36", "--frame-gains", "16384,16384,16384",
+    ]
+    vector_log = out / "logs/commit_vector_generation.log"
+    vector_output = run(vector_command, env=env, log=vector_log)
+    if "THERMO5_PYTHON_VECTORS=PASS" not in vector_output:
+        raise RuntimeError("Python did not produce EF2 reference vectors for COMMIT tests")
+
     schedule = random.Random(args.schedule_seed)
     reset_params = [
         (args.seed_base + index, schedule.randint(1, 15),
@@ -212,7 +226,8 @@ def main() -> int:
     for seed, prefix, coefficient in reset_params:
         results.append(run_reset_case(simv, env, out, seed, prefix, coefficient))
     for seed, after_boundary in commit_params:
-        results.append(run_commit_case(simv, env, out, seed, after_boundary))
+        results.append(run_commit_case(simv, env, out, commit_vectors, seed,
+                                       after_boundary))
 
     reset_report, commit_report = out / "reset_urg", out / "commit_urg"
     reset_vdbs = [ROOT / row["vdb"] for row in results if row["kind"] == "reset_pending_commit"]
@@ -255,6 +270,9 @@ def main() -> int:
         "compile_command": shlex.join(compile_command),
         "compile_log": str((out / "logs/compile.log").relative_to(ROOT)),
         "compile_log_sha256": sha256(out / "logs/compile.log"),
+        "commit_vector_generation_command": shlex.join(vector_command),
+        "commit_vector_generation_log_sha256": sha256(vector_log),
+        "commit_vector_directory": str(commit_vectors.relative_to(ROOT)),
         "results": results,
         "tool_versions": {"python": sys.version.split()[0], "vcs_home": vcs_home},
         "urg_reports": {"reset": str(reset_report.relative_to(ROOT)),

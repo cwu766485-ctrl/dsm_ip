@@ -1,3 +1,81 @@
+# 2026-11-05 17:30 SGT - Refresh TX Raw coverage and audit waiver candidates
+
+- Re-ran URG on the current retained product inventory (195 unique test-VDB
+  paths plus one design VDB; dashboard reports 193 test records). Raw project
+  RTL coverage is Line 3317/3796 (87.38%), Condition 631/849 (74.32%), Branch
+  503/637 (78.96%), Toggle 82308/104480 (78.78%), FSM states 13/13 and
+  transitions 15/22 (68.18%); DUT assertions are 13 successes, 2 uncovered,
+  2 without attempts and zero failures.
+- Audited all 371 waiver rows against current Raw bins and native URG entries.
+  Generated a non-approved Adjusted report from the same VDB input set with
+  84 exact Condition and 14 exact Branch exclusions; Adjusted is Condition
+  631/765 (82.48%), Branch 503/623 (80.74%), with Line/Toggle/FSM/Assertions
+  unchanged. URG dashboard score is 77.76% Raw / 79.42% Adjusted.
+- The official waiver ledger remains unchanged: 371 PENDING, zero approved,
+  zero official active exclusions; gate remains `RAW_100_OPEN`. Kept 88 EF2
+  Branch candidates OPEN after URG checksum warnings, 37 Line candidates OPEN
+  after a 37-directive probe reduced the denominator by 153, 141 candidates
+  OPEN due no unique native mapping, 4 stale Formal candidates OPEN and 3 CDC
+  Formal candidates OPEN pending parent mapping review. These are not counted
+  in the Adjusted report.
+- Added `docs/verification/thermo5-tx-coverage-waiver-review-round10-20261105.md`,
+  its JSON evidence and the row-by-row CSV review ledger. Updated the execution
+  frontier. Product RTL and frozen algorithm were not changed; RX and AI-DPD
+  were not touched.
+- Checks: Raw and Adjusted URG V-2023.12-SP1 completed with exit 0. Final
+  Adjusted URG log has no `UCAPI-EL-MCM`/Warning entries. The isolated Line
+  scope probe completed with exit 0 and no warnings. VCS simulations were not
+  rerun; existing VDBs were reused. The 195-input/193-URG-test accounting
+  difference and mixed-campaign provenance remain open.
+- Run evidence and hashes are recorded in
+  `docs/verification/data/thermo5-tx-coverage-waiver-review-round10-20261105.json`;
+  VDBs and URG reports remain in ignored `runs/thermo5_tx_closure_current/`.
+
+# 2026-11-05 16:30 SGT - Isolate outstanding underflow Formal goal
+
+- Re-ran the product-bound underflow guard as a single fully qualified Formal property. VC Formal returned `INCONCLUSIVE(depth=56)` after 304 seconds; the targeted Cover was not requested and no reachability conclusion was made. The guard remains OPEN. The full combined counter harness remains `INCONCLUSIVE` with both target Covers unresolved.
+- Reconciled the two available full-product Raw snapshots in the Round 2 report: the accepted integrated report baseline is 524/637 Branch, 657/849 Condition, 3338/3796 Line, 91112/104480 Toggle; a distinct retained Round 9 mixed-provenance VDB package reports 525/637, 658/849, 3351/3796, 84340/104480. Neither is silently merged into the new scenario VDBs.
+- Evidence and hashes are recorded in `docs/verification/data/thermo5-tx-open-closure-round2-20261105.json`. No RTL or algorithm changes.
+
+# 2026-11-05 16:18 SGT - Close named TX scenario crosses and refresh Formal root cause
+
+- Added three event-sampled system cross covergroups for source-gap/PA-stall/FIFO-full, RUN/prefill/source-gap, and STOP/TLAST/Drain. VCS/URG system-random campaign passed 110/110 and reported each exact new cross as 1 expected, 0 uncovered, 1 covered. Combined with Round 1 exact DPD/gain/profile, COMMIT/boundary/stall, Reset/pending-COMMIT, and STATUS/COMMIT/STOP bins, all seven named scenario families are closed for the exercised matrix; this is not every Cartesian combination.
+- Live independent Python EF2 checking passed 178 legal UVM cases with zero lane mismatches; expected-negative EF2 mutation was detected. Python tests passed 62/62.
+- Fresh legal Centered-Cubic frame-marker Formal proved both `q1_tail` assertion antecedents unreachable for both product interpolation stages, with non-vacuous legal-context proofs and positive legal frame/tail witnesses. No URG Exclusion or Waiver was approved; simulation assertion attempts remain absent.
+- Re-ran product-bound outstanding-counter Formal. Runner returned INCONCLUSIVE: assertions and two target guard Covers did not resolve at depths 34-50, though source/core/output activity and arbitrary source-bubble Covers were witnessed. Counter guard bins remain OPEN. Full-chain DPD Identity proof also remains INCONCLUSIVE/OPEN.
+- Canonical full-product Raw/Adjusted inventory was not merged with these scenario VDBs. Coverage remains Branch 524/637, Condition 657/849, Line 3338/3796, Toggle 91112/104480; 371 waiver candidates pending, zero approved, zero active exclusions; `RAW_100_OPEN`.
+- Real XPM, GT Wizard, Vivado PPA/timing, and physical RF/QAM256 checks remain NOT_RUN. Product RTL, frozen algorithm, RX and AI-DPD were unchanged.
+- Evidence: `docs/verification/thermo5-tx-open-closure-round2-20261105.md` and `docs/verification/data/thermo5-tx-open-closure-round2-20261105.json`; run details under ignored `runs/thermo5_open_closure_round2_20261105/`, `runs/thermo5_q1_tail_formal_20261105/`, and `runs/thermo5_axil_outstanding_round2_20261105/`.
+
+# 2026-11-05 15:42 SGT - Close live EF2 checks and refresh TX scenarios
+
+- Added independent Python-generated EF2 lane sidecars to the UVM Unified
+  Scoreboard. Online comparison passed across 110 system-random packets, 60
+  DPD/gain/profile cases and 8 COMMIT-boundary cases; a mutated expected EF2
+  lane was detected by the checker in a separate expected-negative run.
+- Updated COMMIT runners to generate the EF2 sidecars their online checker
+  requires. Repaired the long STOP test to send one 64-beat packet and apply
+  PA partial-ready stall only after accepted TLAST while Drain remains active.
+- VCS system-random campaign passed 110/110 with URG merge PASS; DPD matrix
+  closed 60/60 exact cross bins; randomized control passed 8 Reset and 8
+  COMMIT cases with exact URG crosses 4/4, 2/2 and STATUS/COMMIT/STOP 1/1.
+  Long STOP passed 64 source beats and drained 112 PA words; independent Python
+  trace replay matched CDC, EF2 and PA 112/112 with no underflow.
+- Python tests passed 62/62. No product RTL, frozen algorithm, RX or AI-DPD was
+  changed. Canonical Raw/Adjusted coverage was not refreshed because this
+  round's VDBs were not merged with the full canonical inventory; it remains
+  Branch 524/637, Condition 657/849, Line 3338/3796, Toggle 91112/104480.
+  Waivers remain 371 pending / 0 approved; `RAW_100_OPEN` remains active.
+- P2 is still partial: source-gap/PA-stall/FIFO-full and RUN/prefill/source-gap
+  are trace-observed but not exact URG cross bins; STOP/TLAST/Drain has directed
+  checking but no dedicated three-way URG bin. P3 remains open: two DUT
+  `q1_tail` assertions have no attempts, DPD Identity and outstanding-counter
+  Formal remain inconclusive, and vendor/physical RFSoC validation is not run.
+- Evidence: `docs/verification/thermo5-tx-open-closure-round1-20261105.md` and
+  `docs/verification/data/thermo5-tx-open-closure-round1-20261105.json`. Raw
+  logs, traces, VDBs and URG reports are SHA-indexed under ignored
+  `runs/thermo5_open_closure_round1_20261105/`.
+
 # 2026-11-05 00:06 SGT - Integrate staged TX Oracle and refresh final status
 
 - Added an independent trace-stage Oracle for source-to-CDC samples and

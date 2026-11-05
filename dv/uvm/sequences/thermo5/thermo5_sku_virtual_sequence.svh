@@ -62,7 +62,14 @@ class thermo5_sku_axil_packet_vseq extends uvm_sequence #(uvm_sequence_item);
     source_seq.mark_last=1;
     source_seq.packet_beats=packet_beats;
     source_seq.random_gap_max_cycles=random_gap_max_cycles;
+    // Random bubbles stay in the pre-RUN prefill. A separate bounded gap at
+    // the prefill boundary is observed while the accepted FIFO backlog is
+    // consumed after RUN, giving the temporal cross a deterministic witness.
     source_seq.random_gap_limit_beats=(prefill_beats!=0) ? prefill_beats : '1;
+    if (prefill_beats!=0) begin
+      source_seq.gap_before_beat=prefill_beats;
+      source_seq.gap_cycles=8;
+    end
     if (prefill_beats!=0) begin
       if (prefill_beats>=p_sequencer.cfg.source_beats)
         `uvm_fatal("VSEQ_PREFILL","Prefill must be smaller than the packet stream")

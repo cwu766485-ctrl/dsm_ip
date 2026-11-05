@@ -1,6 +1,63 @@
 # Execution frontier
 
-## Current execution state: TX final integration and staged Oracle (2026-11-04)
+## Current execution state: TX Round 10 Raw / Waiver review (2026-11-05)
+
+Working branch `codex/thermo5-final-integration`, base HEAD before this local
+work `6bef1cbd66a55bbec5601a5d36fa4c86f85bfd26`. This local worktree is dirty
+and uncommitted. Product RTL, the frozen TX algorithm, RX and AI-DPD are
+unchanged.
+
+Status:
+
+- **P1: CLOSED for the exercised legal paths.** The online Python EF2 sidecar
+  checker passed 178 UVM cases (110 system-random, 60 DPD/gain/profile, 8
+  COMMIT-boundary), with zero lane mismatches. The intentional EF2 mutation
+  was detected. Reset-truncated epochs retain independent trace replay.
+- **P2: CLOSED for the seven named scenario families, not the full Cartesian
+  space.** All seven requested crosses have exact URG counts across Round 1/2:
+  DPD/gain/profile 60/60; COMMIT/boundary/stall 2/2; Reset/pending COMMIT 4/4;
+  STATUS/COMMIT/STOP 1/1; source gap/PA stall/FIFO full 1/1; RUN/prefill/source
+  gap 1/1; STOP/TLAST/Drain 1/1. The 110-case VCS campaign and long STOP/Drain
+  test pass; details are in the Round 2 report.
+- **P3: OPEN.** The Round 10 full-product Raw inventory was regenerated from
+  195 unique existing test-VDB paths plus one design VDB. Product RTL-only
+  results: Line 3317/3796 (87.38%), Condition 631/849 (74.32%), Branch
+  503/637 (78.96%), Toggle 82308/104480 (78.78%), FSM states 13/13 and
+  transitions 15/22 (68.18%). DUT assertions: 13 successes, 2 uncovered,
+  2 without attempts, zero failures. URG records 193 tests for the 195 input
+  VDB paths; reconcile this before final signoff. The merged VDBs are from
+  multiple campaigns; simulation was not rerun for this report.
+- **Waiver review is analysis-only.** A same-input Adjusted URG was produced
+  with 84 exact Condition and 14 exact Branch candidates, giving Condition
+  631/765 (82.48%) and Branch 503/623 (80.74%); Line, Toggle, FSM and
+  Assertions are unchanged. URG score is 77.76% Raw / 79.42% Adjusted.
+  These 98 exclusions are not official approvals. The official 371-row CSV
+  remains PENDING, approved=0 and active exclusions=0; `RAW_100_OPEN` remains.
+  Another 273 candidates remain OPEN: 88 EF2 Branch checksum mismatches, 37
+  Line block-scope issues (a line-only probe dropped 153 denominator bins),
+  141 native-URG mapping gaps, 4 stale Formal source contexts and 3 CDC
+  parent-mapping reviews. Details and hashes are in
+  `docs/verification/thermo5-tx-coverage-waiver-review-round10-20261105.md`
+  and `docs/verification/data/thermo5-tx-coverage-waiver-review-round10-20261105.json`.
+- Fresh legal-metadata Formal proves both `q1_tail` assertion
+  antecedents unreachable in the exact product frame-marker contract with
+  non-vacuous legal witnesses. This is a root-cause disposition, not a waiver
+  or Raw exclusion. Outstanding-counter Formal remains INCONCLUSIVE; full-chain
+  DPD Identity Formal remains INCONCLUSIVE/OPEN. Round 10 numbers supersede
+  the older coverage snapshots only for this stated VDB set; they are not a
+  single-source freshly compiled signoff package.
+- Real XPM, GT Wizard, Vivado PPA/routed timing, and physical RF/QAM256 remain
+  NOT_RUN and outside Linux signoff.
+
+Round 2 scenario report and source/tool/run hashes:
+`docs/verification/thermo5-tx-open-closure-round2-20261105.md` and
+`docs/verification/data/thermo5-tx-open-closure-round2-20261105.json`.
+The Round 2 scenario result remains separate from this Round 10 coverage
+merge. Next Linux work is to reconcile the VDB/test count, close reachable
+code bins, resolve/decompose the counter and DPD Identity proof roots, and
+obtain independent review for any official waiver approval.
+
+## Previous execution snapshot: TX final integration and staged Oracle (2026-11-04)
 
 Working branch `codex/thermo5-final-integration` now has implementation commit
 `7e1ab1930921be1b293d8c59323611ef0b3f9359`, based on integrated branch head

@@ -15,6 +15,8 @@ class thermo5_unified_scoreboard extends uvm_component;
   bit expected_end_samples[$];
   logic signed [15:0] expected_gain_samples[$];
   int unsigned expected_frame_ids[$];
+  logic signed [15:0] expected_ef2_i_samples[$];
+  logic signed [15:0] expected_ef2_q_samples[$];
 
   longint unsigned expected_event_id;
   int unsigned active_epoch;
@@ -29,6 +31,8 @@ class thermo5_unified_scoreboard extends uvm_component;
   int unsigned source_beats, cdc_words, pa_words, axil_writes, axil_reads;
   int unsigned dsp_snapshots, ef2_words, ef2_stalls, reset_events;
   int unsigned cdc_data_mismatches, cdc_metadata_mismatches;
+  int unsigned ef2_data_mismatches;
+  bit ef2_reference_loaded;
   int unsigned negative_frame_metadata_skips;
   int unsigned event_id_gaps, epoch_mismatches, index_mismatches;
   bit have_epoch, have_event_id;
@@ -45,6 +49,51 @@ class thermo5_unified_scoreboard extends uvm_component;
     super.build_phase(phase);
     if (!uvm_config_db#(thermo5_sku_config)::get(this,"","cfg",cfg))
       `uvm_fatal("UNIFIED_SCOREBOARD_CFG","Unified scoreboard requires SKU configuration")
+    if (cfg.ef2_reference_enable) load_ef2_reference();
+  endfunction
+
+  function void load_ef2_reference();
+    integer fd;
+    integer scan_result;
+    logic [15:0] word;
+    string path;
+    int unsigned expected_samples;
+    expected_samples=cfg.core_words*32;
+
+    path=$sformatf("%s/tid32_thermo5_frontend_ef2_i.mem",cfg.vector_dir);
+    fd=$fopen(path,"r");
+    if (fd==0) `uvm_fatal("EF2_REFERENCE_OPEN",$sformatf("Cannot open %s",path))
+    scan_result=$fscanf(fd,"%h",word);
+    while (scan_result==1) begin
+      expected_ef2_i_samples.push_back($signed(word));
+      scan_result=$fscanf(fd,"%h",word);
+    end
+    $fclose(fd);
+    if (scan_result!=-1)
+      `uvm_fatal("EF2_REFERENCE_FORMAT",$sformatf("Invalid hex data in %s",path))
+
+    path=$sformatf("%s/tid32_thermo5_frontend_ef2_q.mem",cfg.vector_dir);
+    fd=$fopen(path,"r");
+    if (fd==0) `uvm_fatal("EF2_REFERENCE_OPEN",$sformatf("Cannot open %s",path))
+    scan_result=$fscanf(fd,"%h",word);
+    while (scan_result==1) begin
+      expected_ef2_q_samples.push_back($signed(word));
+      scan_result=$fscanf(fd,"%h",word);
+    end
+    $fclose(fd);
+    if (scan_result!=-1)
+      `uvm_fatal("EF2_REFERENCE_FORMAT",$sformatf("Invalid hex data in %s",path))
+
+    if (expected_ef2_i_samples.size()!=expected_samples ||
+        expected_ef2_q_samples.size()!=expected_samples)
+      `uvm_fatal("EF2_REFERENCE_SIZE",
+        $sformatf("Expected %0d EF2 samples per component, got I=%0d Q=%0d",
+          expected_samples,expected_ef2_i_samples.size(),
+          expected_ef2_q_samples.size()))
+    ef2_reference_loaded=1;
+    `uvm_info("EF2_REFERENCE",
+      $sformatf("Loaded %0d independently modeled I/Q samples from %s",
+        expected_samples,cfg.vector_dir),UVM_LOW)
   endfunction
 
   function void clear_epoch_state(input int unsigned next_epoch);
@@ -135,13 +184,50 @@ class thermo5_unified_scoreboard extends uvm_component;
       THERMO5_EVENT_AXIL_READ: axil_reads++;
       THERMO5_EVENT_DSP_OBSERVATION: check_dsp(tr);
       THERMO5_EVENT_EF2_WORD: begin
-        if (tr.local_index!=ef2_words)
-          index_error("EF2",tr.local_index,ef2_words);
-        ef2_words++;
+        check_ef2(tr);
       end
       THERMO5_EVENT_EF2_STALL: ef2_stalls++;
       default: begin end
     endcase
+  endfunction
+
+  function void check_ef2(thermo5_transaction_event tr);
+    logic signed [15:0] expected_i, expected_q;
+    logic signed [15:0] observed_i, observed_q;
+    int unsigned sample_index;
+    int first_bad_lane;
+    bit word_mismatch;
+    if (tr.local_index!=ef2_words)
+      index_error("EF2",tr.local_index,ef2_words);
+    word_mismatch=0;
+    first_bad_lane=-1;
+    if (cfg.ef2_reference_enable) begin
+      if (!ef2_reference_loaded)
+        `uvm_fatal("EF2_REFERENCE_MISSING","Online EF2 comparison enabled without a loaded reference")
+      for (int lane=0;lane<32;lane++) begin
+        sample_index=tr.local_index*32+lane;
+        expected_i=expected_ef2_i_samples[sample_index];
+        expected_q=expected_ef2_q_samples[sample_index];
+        observed_i=$signed(tr.ef2_i[lane*16+:16]);
+        observed_q=$signed(tr.ef2_q[lane*16+:16]);
+        if (observed_i!==expected_i || observed_q!==expected_q) begin
+          ef2_data_mismatches++;
+          if (!word_mismatch) first_bad_lane=lane;
+          word_mismatch=1;
+        end
+      end
+      if (word_mismatch) begin
+        sample_index=tr.local_index*32+first_bad_lane;
+        `uvm_error("UNIFIED_EF2_DATA",
+          $sformatf("epoch=%0d word=%0d lane=%0d I=%0d expected=%0d Q=%0d expected=%0d",
+            active_epoch,tr.local_index,first_bad_lane,
+            $signed(tr.ef2_i[first_bad_lane*16+:16]),
+            expected_ef2_i_samples[sample_index],
+            $signed(tr.ef2_q[first_bad_lane*16+:16]),
+            expected_ef2_q_samples[sample_index]))
+      end
+    end
+    ef2_words++;
   endfunction
 
   function void check_source(thermo5_transaction_event tr);
@@ -370,10 +456,11 @@ class thermo5_unified_scoreboard extends uvm_component;
   function void report_phase(uvm_phase phase);
     super.report_phase(phase);
     `uvm_info("THERMO5_UNIFIED_SCOREBOARD",
-      $sformatf("epoch=%0d source_beats=%0d source_samples=%0d cdc_words=%0d cdc_samples=%0d queued_samples=%0d discarded_on_reset=%0d pa_words=%0d axil_wr=%0d axil_rd=%0d dsp_snapshots=%0d ef2_words=%0d ef2_stalls=%0d resets=%0d cdc_data_mismatch=%0d cdc_metadata_mismatch=%0d negative_frame_metadata_skips=%0d event_id_gaps=%0d epoch_mismatch=%0d index_mismatch=%0d",
+      $sformatf("epoch=%0d source_beats=%0d source_samples=%0d cdc_words=%0d cdc_samples=%0d queued_samples=%0d discarded_on_reset=%0d pa_words=%0d axil_wr=%0d axil_rd=%0d dsp_snapshots=%0d ef2_words=%0d ef2_stalls=%0d ef2_reference_loaded=%b ef2_data_mismatches=%0d resets=%0d cdc_data_mismatch=%0d cdc_metadata_mismatch=%0d negative_frame_metadata_skips=%0d event_id_gaps=%0d epoch_mismatch=%0d index_mismatch=%0d",
         active_epoch,source_beats,source_samples,cdc_words,cdc_samples,
         expected_i_samples.size(),reset_discarded_samples,pa_words,
-        axil_writes,axil_reads,dsp_snapshots,ef2_words,ef2_stalls,reset_events,
+        axil_writes,axil_reads,dsp_snapshots,ef2_words,ef2_stalls,
+        ef2_reference_loaded,ef2_data_mismatches,reset_events,
         cdc_data_mismatches,cdc_metadata_mismatches,
         negative_frame_metadata_skips,event_id_gaps,
         epoch_mismatches,index_mismatches),UVM_NONE)
