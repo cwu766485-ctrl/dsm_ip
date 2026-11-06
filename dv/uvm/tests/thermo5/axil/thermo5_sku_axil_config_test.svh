@@ -655,7 +655,9 @@ class thermo5_sku_axil_reset_release_source_test extends thermo5_sku_axil_produc
 
   virtual function void configure_case();
     super.configure_case();
-    cfg.frame_starts=1;
+    // The shared 56-word Golden vector contains three legal frame-start
+    // markers. Keep the configuration aligned with that immutable vector;
+    // this test exercises one AXIS packet spanning those DSP frames.
     if (cfg.core_words!=56 || cfg.source_beats!=32)
       `uvm_fatal("RESET_EDGE_WORDS",
         "Use CORE_WORDS=56 for one legal 32-beat product packet")
