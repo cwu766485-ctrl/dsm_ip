@@ -1,3 +1,44 @@
+# 2026-11-06 18:49 SGT - Thermo5 TX Linux DV closure Round 12
+
+- Rechecked the integrated `thermo5` base `73577475230a9c4e51273ac7071437f0a7373d48`.
+  The closure branch source `a03c2ddf2b997a3aff7ea54acdd2f6e2f6cdcce0` is three
+  verification-only commits ahead; all 21 product RTL hashes match the base.
+- Closed Gate 1 functional criteria at the tested source: 230 legal and two
+  expected-negative product tests pass; System Random 110/110, DPD/Gain/Profile
+  60/60, randomized Reset/COMMIT 24/24 each, Python 64/64, all 436 legal
+  functional bins across 16 groups, seven system crosses, empty Expected
+  Queues, and six direct SV scoreboard mutations detected.
+- Rebound the Waiver Pipeline after refreshing its audit and regenerated Raw
+  and Adjusted URG from the same 232 test VDBs plus the product DUT VDB. Results
+  remain identical with no active Exclusions: Branch 524/637, Condition
+  657/849, Line 3338/3796, Toggle 91288/104480; FSM states 13/13 and
+  transitions 22/22. The gate remains `RAW_100_OPEN`.
+- Reclassified two historical waiver rows as covered by current Raw URG and
+  archived them. Of the 369 remaining candidates, 0 are approved, 0 rejected,
+  and 0 Exclusions are active. Independent Reviewer approval has not occurred.
+- Refreshed the current-source gap ledger: 13,955 open exact records in 415
+  root-cause tasks. The plan's inherited task count is 416; this discrepancy
+  remains open. Legal-only assertion regression has zero failures; two
+  `q1_tail` properties remain without attempts.
+- Ran VC Formal at the current source: DPD counter budget is PASS in its scoped
+  harness; AXI-Lite outstanding saturation/underflow remains INCONCLUSIVE;
+  clean-worktree DPD Identity output-under-stall composition passes at local
+  one-tap scope (41 lemmas, four assertions, four Covers), not full-chain.
+- Changed files: Waiver audit utility/test and current ledger; Round 12 source,
+  compile, VDB, URG, gate, assertion, Formal and candidate evidence; final
+  closure report; execution frontier. No product RTL or frozen algorithm was
+  changed. VDBs and full simulator logs remain under ignored `runs/`.
+- The candidate audit now binds fixed-configuration source context to the
+  product Compile Manifest and writes the waiver ledger with LF endings. The
+  compile manifest, candidate audit, waiver pipeline and same-input dual URG
+  were regenerated after this correction; the 232 test VDBs and design VDB are
+  unchanged.
+- Checks: `python3.12 -m unittest tools.hw.tests.test_thermo5_tx_waiver_candidate_audit tools.hw.tests.test_thermo5_tx_coverage_gate` — 10 tests PASS; fail-closed Coverage Gate rerun — `RAW_100_OPEN` as expected (exit 0); all Round 12 evidence JSON parses; all indexed artifact hashes match; `git -c core.whitespace=-blank-at-eof diff HEAD --check` PASS. `blank-at-eof` is excluded only because the source-bound Formal snapshots are byte-for-byte copies of the archived proof text. The Gate was not invoked with `--require-closed`, because open code/assertion bins and unapproved waiver candidates remain.
+- Signoff: Functional Gate 1 PASS; Full Linux DV remains OPEN. Real XPM/GT
+  Wizard, integrated CDC/RDC, Vivado PPA/timing/power and physical RF/QAM256
+  are NOT_RUN.
+- Report: `docs/verification/thermo5-tx-linux-final-closure-round12-20261106.md`.
+
 # 2026-11-06 15:18 SGT - Complete Thermo5 branch consolidation
 
 - Merged PR #40 (`f8b14df743eeb6facfd0378b402f1670a6cf9b0f`) and PR #41
