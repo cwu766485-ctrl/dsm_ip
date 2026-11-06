@@ -25,6 +25,18 @@ Exclusions. There are 13,955 open code-bin records grouped into 415 OPEN
 root-cause tasks; the inherited plan says 416, so the task-ledger discrepancy
 remains explicit. The fail-closed gate is `RAW_100_OPEN`.
 
+Separate Round 12 What-if analysis (not official coverage/signoff) used the
+same one Design VDB + 232 Test VDBs and a strict analysis-only `.el` containing
+361 exact candidate bins (normalized SHA-256
+`9a4c29b2ec8ac8392057621a0d65f43fdd9a40abdda9140623e9a94702ee7fbb`). The final
+Raw/Adjusted inventories were rerun and matched. URG reports show Branch 524/536,
+Condition 657/741, Line 3338/3644, Toggle 91288/104480, FSM states 13/13 and
+transitions 22/22. The remaining exact OPEN set is 13,594 bins: Branch 12,
+Condition 84, Line 306, Toggle 13,192. GitHub has 371 waiver rows versus 369
+local; the two remote-only rows are current Raw HITs, not missing candidates.
+No official waiver status or exclusion changed. Full report:
+`docs/verification/thermo5-tx-round12-waiver-what-if-20261106.md`.
+
 Waiver audit: two old candidates are archived as Raw hits; 369 remain PENDING
 (361 configuration candidates, four Formal candidates, four stale-context
 unresolved), 0 approved, 0 rejected. The generated `.el` has no active
@@ -44,9 +56,13 @@ Full report and machine evidence:
 `docs/verification/data/thermo5-r12/`. VDBs and tool logs are under ignored
 `runs/thermo5_linux_dv_signoff_gate1/source_a03c2/`.
 
-Next: reconcile the 415/416 root-cause task count, close reachable code bins,
-obtain independent exact-bin waiver review, and split the outstanding-counter
-proof into product-bound lemmas without strengthening legal stimulus
+Next: review the 361 What-if candidates and the 13,594-bin root-cause ledger;
+start with the 12 remaining Branch bins, then targeted Conditions and Lines.
+Audit the 8,312 fixed-configuration Toggle candidates before proposing any
+exact exclusions; keep the high-counter and 130 CDC residual Toggle bins
+open pending stimulus or reachability evidence. Reconcile the 415/416 task
+count, obtain independent exact-bin waiver approval, and split the outstanding
+counter proof into product-bound lemmas without strengthening legal stimulus
 assumptions. Keep full-chain Commit/DPD and the two `q1_tail` attempts open.
 
 ## Previous execution state: Thermo5 Branch Consolidation (2026-11-06)

@@ -1,3 +1,43 @@
+# 2026-11-06 20:59 SGT - Thermo5 Round 12 waiver What-if coverage audit
+
+- Compared the current GitHub `thermo5` waiver CSV (371 rows, Git blob SHA
+  `d3e7eebefb61fef68089101779db70ee647f68fa`) with the local 369-row candidate
+  list. The only remote-only IDs, `W-75530ed17d5b396a4e9b` and
+  `W-d7cb262894a5aae016b6`, are already Raw URG HITs and remain archived as
+  no-waiver-required; there are no local-only IDs.
+- Audited all 369 candidates against current source file hashes, product SHA,
+  product parameters, exact bin IDs and native URG mapping. Classification:
+  361 ELIGIBLE for What-if only, 4 NEEDS_REPROOF, 4 UNRESOLVED, 0 MAPPING_ERROR,
+  0 classified REACHABLE. No official row was approved or changed.
+- Generated an analysis-only `.el` with 361 exact bins (245 native URG objects)
+  and reran Raw and strict What-if URG over the identical Round 12 VDB set (one
+  design + 232 tests). Both final jobs exited 0, generated dashboards, had no
+  warning lines, and used the same VDB path-list SHA. After normalizing the copied
+  analysis `.el` to remove three generated trailing blank lines, strict Adjusted
+  URG was rerun with SHA-256
+  `9a4c29b2ec8ac8392057621a0d65f43fdd9a40abdda9140623e9a94702ee7fbb`; Raw and
+  Adjusted inventories still match the reported counts. The final local execution
+  record is `runs/thermo5_tx_round12_waiver_whatif_20261106/final_pair_execution_manifest.json`
+  and a portable command/log hash summary is tracked with the evidence.
+- What-if results: Branch 524/536 (97.7612%), Condition 657/741 (88.6640%),
+  Line 3338/3644 (91.6026%), Toggle 91288/104480 (87.3737%), FSM states 13/13
+  and transitions 22/22. Exact remaining OPEN bins: 13,594 (12 Branch, 84
+  Condition, 306 Line, 13,192 Toggle). The 13,192 Toggle bins were audited by
+  root cause; no URG range/counting artifact was confirmed. Fixed pair-1 and
+  active-tap groups remain only review candidates and were not excluded.
+- Added the comprehensive What-if report and row-level candidate, exact-bin,
+  toggle, reconciliation, and SHA evidence under
+  `docs/verification/thermo5-tx-round12-waiver-what-if-20261106.md` and
+  `docs/verification/data/thermo5-r12-whatif-20261106/`. Updated the active
+  execution frontier. Product RTL, test set, compile settings, official waiver
+  CSV and official `.el` are unchanged.
+- Checks: current source SHA matched all 369 candidate source hashes; exact
+  URG denominator deltas matched 101 Branch + 108 Condition + 152 Line bins;
+  the post-What-if ledger reconciled to 13,594 bins. Final URG Raw and Adjusted
+  each exited 0 with dashboards and zero warnings. No VCS regression rerun was
+  needed; existing Round 12 VDBs were reused unchanged. Full Linux DV remains
+  OPEN and this What-if is NOT OFFICIAL SIGNOFF.
+
 # 2026-11-06 18:49 SGT - Thermo5 TX Linux DV closure Round 12
 
 - Rechecked the integrated `thermo5` base `73577475230a9c4e51273ac7071437f0a7373d48`.
