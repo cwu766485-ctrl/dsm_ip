@@ -1,3 +1,23 @@
+# 2026-11-07 00:00 SGT - Thermo5 Round 14 integration and clean baseline
+
+- Merged PR #42 into `thermo5` as `42960c12cc381a7c58dddc501d4a851bbead13ec`,
+  then retargeted and merged PR #43 as
+  `253268f38783c37b3bbb19479654b236fff3f732`. The published target HEAD is
+  `253268f38783c37b3bbb19479654b236fff3f732`.
+- Created an isolated Round 14 worktree at
+  `/tmp/dsm_ip_thermo5_round14`; preserved the original checkout and its
+  existing line-ending-only CSV changes.
+- Confirmed the PR #42/#43 diff contains no product RTL changes. Previous
+  Round 13 VDB/coverage figures are carry-forward only and are not represented
+  as a fresh Round 14 result.
+- Checks so far: pre-merge Python hardware/coverage utilities 47/47 PASS;
+  direct SV scoreboard mutation regression detected all six injected fault
+  classes. Post-merge product regressions and Raw URG have not yet run.
+- Remaining: freeze merged compile inputs and tool versions; run the product
+  regression and targeted scenarios; regenerate a homogeneous Raw URG; continue
+  exact-bin, waiver-review, and Formal closure. Waivers remain unapproved and
+  Linux DV signoff remains OPEN.
+
 # 2026-11-07 00:00 SGT - Thermo5 Final Coverage Closure Round 13 audit
 
 - Audited PR #42 (`644458deaf7481673c80177f1621efbff9252419`) against the
