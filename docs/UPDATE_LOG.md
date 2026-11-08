@@ -1,3 +1,20 @@
+# 2026-11-09 — Thermo5 Round 17 DPD Identity staged-proof follow-up
+
+- Ran the repository VC Formal Identity runner with `--auto-lemmas` on the
+  current PR #47 source tree. The VCF process completed with zero black boxes
+  and no SAT counterexample; the runner returned `INCONCLUSIVE_OR_FAIL` because
+  23 of 24 final assertions remained inconclusive. `a_valid_latency` is proven
+  and the four endpoint/stall/recovery Covers are reached.
+- Recorded individual original-property status, engine-ID reporting limits,
+  timeout warnings, local S7–S10 proof reports and the S7 transfer replay
+  discrepancy. Exploratory hand-composed results are not used to close the
+  automatic proof gate.
+- Archived the five stage-activity Cover harness/TCL inputs and added a compact
+  machine-readable evidence summary and Formal report.
+- Checks: repository Formal runner (expected gate exit 1), JSON parse,
+  `git diff --check`. No product RTL, algorithm, parameter, coverage database,
+  Waiver approval or Exclusion changed. Linux DV signoff remains OPEN.
+
 # 2026-11-08 — Thermo5 Round 17 Identity Formal decomposition follow-up
 
 - Added 14 non-vacuous I/Q data-alignment assertions for DPD pipeline stages
