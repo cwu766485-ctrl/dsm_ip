@@ -1,3 +1,23 @@
+# 2026-11-08 — Thermo5 Round 17 Identity Formal decomposition follow-up
+
+- Added 14 non-vacuous I/Q data-alignment assertions for DPD pipeline stages
+  S0–S6 to the existing Identity Formal Harness. VC Formal V-2023.12-SP2
+  proved all 14; staged composition also proved the gain-identity Lemma.
+- The final arbitrary-stall composition still leaves payload identity, I/Q
+  no-saturation, saturation-count-zero, and eight intermediate arithmetic
+  assertions INCONCLUSIVE. No SAT counterexample or black box was reported;
+  this is not a full-chain Identity signoff.
+- Recorded the five original Identity property states/engine-source caveat,
+  current Formal depths, log/property hashes, Outstanding Counter result,
+  exact URG assertion classification, and the limitation that no new 551-VDB
+  URG run was possible from the one-test smoke database.
+- Checks: VC Formal run with staged lemma promotion (206.63 s; runner
+  INCONCLUSIVE as expected), AXI-Lite register-access VCS/URG smoke PASS,
+  targeted waiver/formal Python tests 22/22 PASS, JSON validation and
+  `git diff --check`.
+- Product RTL, product parameters, Raw coverage, Waiver approvals, and URG
+  Exclusions are unchanged. Linux DV final signoff remains OPEN.
+
 # 2026-11-08 — Thermo5 post-merge audit artifact normalization
 
 - Normalized generated Round 17 audit CSV line endings to the repository LF
