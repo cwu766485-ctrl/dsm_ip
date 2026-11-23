@@ -1,3 +1,31 @@
+# 2026-11-23 22:28 SGT — Round 7 consolidated CDC/RDC report, OPEN
+
+- Worktree/branch: `/home/ray/workspace/dsm_ip_cdc_rdc`,
+  `work/thermo5-linux-cdc-rdc`; Round 6 evidence HEAD is `0c87190`, product
+  source baseline is `2901ccd`. The worktree was clean at task start.
+- P0: the final free-`epoch_n` VC Formal run reports one reset setup violation;
+  all 7 assertions prove, all 4 covers hit (including abort/restart and
+  payload-after-abort), and the six vacuity-checked assertions are non-vacuous.
+  `epoch_n` remains unconstrained. Setup is still FAIL, so P0 remains OPEN.
+- P1: added a compile-time product reset-under-stall UVM test, independent
+  56-word Golden scoreboard checks, source/PA stall stability checks, and a
+  VCS runner for EF1/MASH. Both compile attempts are NOT RUN because VCS rejects
+  the current WSL kernel before compilation. No Round 7 simulation result is
+  claimed.
+- P2: Tcl now fail-closes on unmatched/empty XPM Gray pointer groups and emits
+  all expected routed timing/skew/CDC/exception reports plus an endpoint TSV.
+  Static XDC/Tcl review and Tcl completeness check pass; routed P2 is NOT RUN
+  because the Vivado Linux launcher lacks `prodversion`.
+- P3: all 9,542 native RDC paths, 16 CDC IDs, and seven root-cause families
+  remain OPEN. Their counts, representative native flops, reset domains,
+  qualifiers, evidence gaps, and hash ledgers are consolidated in the report.
+  Separate Round 7 JSON/CSV report artifacts were removed after consolidation;
+  Round 6 exact path inventory and Round 7 raw run logs remain available.
+- Report: `docs/verification/thermo5-linux-cdc-rdc-round7.md`.
+- Next: resolve the VC Formal reset setup finding without fixing `epoch_n`, run
+  P1 on supported VCS, run P2 on complete Vivado, and close each native ID only
+  with family-specific safety proof or a counterexample-driven ECO.
+
 # 2026-11-23 20:29 SGT — Round 6 CDC/RDC closure checkpoint, OPEN
 
 - Branch/source HEAD: `work/thermo5-linux-cdc-rdc` / `2901ccd493f259fe2627f985703074d81b5d9ab4`. No product RTL or constraint change was made; only the 466-bit XPM reset/epoch test and evidence files were added.

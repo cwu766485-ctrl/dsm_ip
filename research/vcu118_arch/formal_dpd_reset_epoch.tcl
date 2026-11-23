@@ -14,6 +14,16 @@ set_fml_var fml_max_time 5m
 set_fml_var fml_property_time_limit 3m
 set_fml_var fml_max_mem 2GB
 check_fv_setup -check {reset clock comb_loop glitch multi_driver osc_loop osc_seq} -block
-report_fv_setup -list > [file join $out setup.txt]
+set setup_file [file join $out setup.txt]
+report_fv_setup -list > $setup_file
+set fd [open $setup_file r]
+set setup_text [read $fd]
+close $fd
+# Preserve the setup report as an independent result. A free run-time
+# asynchronous epoch_n reset is intentionally not declared with create_reset:
+# VC Formal would hold a declared reset inactive throughout proof. Continue to
+# property solving with the setup finding visible, and do not report setup as
+# clean or use it as closure evidence.
 check_fv -block
 report_fv -list > [file join $out properties.txt]
+exit

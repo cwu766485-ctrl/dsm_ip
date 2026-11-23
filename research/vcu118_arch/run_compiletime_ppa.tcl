@@ -13,6 +13,12 @@ if {[file exists $out]} {error "refusing to overwrite output directory"}
 set repo [file normalize [file join [file dirname [info script]] ../..]]
 set timing_xdc [file join $repo research vcu118_arch compiletime_timing_budget.xdc]
 if {![file isfile $timing_xdc]} {error "timing XDC not found: $timing_xdc"}
+set xdc_fd [open $timing_xdc r]
+set timing_xdc_text [read $xdc_fd]
+close $xdc_fd
+if {[regexp -nocase {(^|\n)[[:space:]]*set_clock_groups([[:space:]]|$)} $timing_xdc_text]} {
+  error "compile-time timing XDC must not cut asynchronous clock groups"
+}
 file mkdir $out
 cd $out
 create_project -in_memory -part xcvu9p-flga2104-2L-e
@@ -216,36 +222,86 @@ set_bus_skew 4.571428571 \
   -to [get_pins -of_objects $cfg_dst -filter {REF_PIN_NAME == D}]
 puts "DPD_MAILBOX_BOUNDED src_cells=[llength $cfg_src] dst_cells=[llength $cfg_dst] limit_ns=4.571428571"
 
-# Preserve Gray-pointer physical ordering bounds for each XPM async FIFO.
+# Preserve Gray-pointer physical ordering bounds for all four XPM pointer
+# groups: normal write/read pointers and their FWFT extended-pointer forms.
+# A missing or unmatched group is fatal; this audit must not silently skip an
+# expected endpoint group.
 set gray_sources [get_cells -hier -filter {NAME =~ *src_gray_ff_reg*}]
 set gray_dest_all [get_cells -hier -filter {NAME =~ *dest_graysync_ff_reg*}]
 if {[llength $gray_sources] == 0 || [llength $gray_dest_all] == 0} {error "XPM Gray pointer synchronizers not found"}
-set gray_pairs 0
-set gray_seen {}
+set gray_source_instances {}
+set gray_dest_instances {}
 foreach src_cell $gray_sources {
   set src_name [get_property NAME $src_cell]
   regsub {/src_gray_ff_reg.*$} $src_name "" inst
-  if {[lsearch -exact $gray_seen $inst] >= 0} {continue}
-  lappend gray_seen $inst
+  if {$inst eq $src_name} {error "cannot identify XPM Gray source instance for $src_name"}
+  if {[lsearch -exact $gray_source_instances $inst] < 0} {lappend gray_source_instances $inst}
+}
+foreach dst_cell $gray_dest_all {
+  set dst_name [get_property NAME $dst_cell]
+  if {![regexp {dest_graysync_ff_reg\[0\]($|\[)} $dst_name]} {continue}
+  regsub {/dest_graysync_ff_reg.*$} $dst_name "" inst
+  if {[lsearch -exact $gray_dest_instances $inst] < 0} {lappend gray_dest_instances $inst}
+}
+if {[llength $gray_source_instances] != 4} {
+  error "expected four XPM Gray pointer groups (2 regular + 2 extended), found [llength $gray_source_instances]"
+}
+if {[llength $gray_dest_instances] != [llength $gray_source_instances]} {
+  error "unmatched XPM Gray destination groups: sources=[llength $gray_source_instances] destinations=[llength $gray_dest_instances]"
+}
+set gray_regular_groups 0
+set gray_extended_groups 0
+set gray_audit_groups {}
+foreach inst $gray_source_instances {
   set dst_cells {}
   foreach dst_cell $gray_dest_all {
     set dst_name [get_property NAME $dst_cell]
     if {[string match "${inst}/dest_graysync_ff_reg*" $dst_name] &&
         [regexp {dest_graysync_ff_reg\[0\]($|\[)} $dst_name]} {lappend dst_cells $dst_cell}
   }
-  if {[llength $dst_cells] == 0} {continue}
+  if {[llength $dst_cells] == 0} {error "unmatched XPM Gray source group has no stage-zero destination: $inst"}
   set src_group [get_cells -hier -filter "NAME =~ ${inst}/src_gray_ff_reg*"]
+  set src_q [get_pins -of_objects $src_group -filter {REF_PIN_NAME == Q}]
   set src_c [get_pins -of_objects $src_group -filter {REF_PIN_NAME == C}]
   set dst_d [get_pins -of_objects $dst_cells -filter {REF_PIN_NAME == D}]
   set clocks [get_clocks -of_objects $src_c]
-  if {[llength $clocks] != 1 || [llength $src_c] == 0 || [llength $dst_d] == 0} {error "cannot resolve Gray pointer constraints: $inst"}
+  if {[llength $src_group] == 0 || [llength $src_q] == 0 ||
+      [llength $src_c] == 0 || [llength $dst_d] == 0} {
+    error "cannot resolve non-empty XPM Gray endpoint group: $inst"
+  }
+  if {[llength $src_q] != [llength $src_group] ||
+      [llength $dst_d] != [llength $src_group]} {
+    error "XPM Gray source/stage-zero bit count mismatch at $inst: src_cells=[llength $src_group] src_q=[llength $src_q] dst_d=[llength $dst_d]"
+  }
+  set extended [string match {*_dc_inst*} $inst]
+  set expected_width [expr {$extended ? 5 : 4}]
+  if {[llength $src_group] != $expected_width} {
+    error "XPM Gray pointer width mismatch at $inst: expected=$expected_width actual=[llength $src_group]"
+  }
+  if {[llength $clocks] != 1} {error "expected one launch clock for XPM Gray group $inst; found [llength $clocks]"}
   set bound [get_property PERIOD [lindex $clocks 0]]
-  set_max_delay -datapath_only $bound -from $src_c -to $dst_d
-  set_bus_skew $bound -from $src_c -to $dst_d
-  incr gray_pairs
-  puts "XPM_GRAY_BOUNDED instance=$inst period_ns=$bound dest_bits=[llength $dst_d]"
+  set_max_delay -datapath_only $bound -from $src_q -to $dst_d
+  set_bus_skew $bound -from $src_q -to $dst_d
+  set label [file tail $inst]
+  lappend gray_audit_groups [list $label $inst $src_q $dst_d $bound $expected_width]
+  if {$extended} {
+    incr gray_extended_groups
+    set class extended
+  } else {
+    incr gray_regular_groups
+    set class regular
+  }
+  puts "XPM_GRAY_BOUNDED instance=$inst class=$class launch_clock=[get_property NAME [lindex $clocks 0]] period_ns=$bound bits=$expected_width"
 }
-if {$gray_pairs == 0} {error "no XPM Gray pointer groups paired"}
+foreach inst $gray_dest_instances {
+  if {[lsearch -exact $gray_source_instances $inst] < 0} {
+    error "unmatched XPM Gray stage-zero destination group: $inst"
+  }
+}
+if {$gray_regular_groups != 2 || $gray_extended_groups != 2} {
+  error "expected 2 normal and 2 extended XPM Gray groups; normal=$gray_regular_groups extended=$gray_extended_groups"
+}
+puts "XPM_GRAY_GROUP_MATCH_PASS total=4 regular=2 extended=2"
 
 report_cdc -file synthesized_cdc.rpt
 report_cdc -details -file synthesized_cdc_details.rpt
@@ -277,6 +333,32 @@ if {$do_route} {
   report_clock_interaction -delay_type min_max -file routed_clock_interaction.rpt
   report_exceptions -file routed_exceptions.rpt
   report_bus_skew -file routed_bus_skew.rpt
+  set endpoint_file [open routed_xpm_gray_endpoints.tsv w]
+  puts $endpoint_file "instance\tclass\tdestination_pin\tstartpoint_pin\tendpoint_pin\tlaunch_period_ns\tslack_ns\tdatapath_delay_ns"
+  foreach group $gray_audit_groups {
+    lassign $group label inst src_q dst_d bound width
+    set extended [string match {*_dc_inst*} $inst]
+    set class [expr {$extended ? "extended" : "regular"}]
+    report_timing -delay_type max -from $src_q -to $dst_d -max_paths 100 \
+      -nworst 100 -file ${label}_routed_timing.rpt
+    report_bus_skew -from $src_q -to $dst_d -file ${label}_routed_bus_skew.rpt
+    foreach end_pin $dst_d {
+      set destination_pin [get_property NAME $end_pin]
+      set paths [get_timing_paths -quiet -from $src_q -to $end_pin -max_paths 1 -nworst 1]
+      if {[llength $paths] != 1} {
+        close $endpoint_file
+        error "unmatched or untimed routed XPM Gray endpoint: $inst endpoint=$destination_pin"
+      }
+      set path [lindex $paths 0]
+      set startpoint [get_property STARTPOINT_PIN $path]
+      set endpoint [get_property ENDPOINT_PIN $path]
+      set slack [get_property SLACK $path]
+      set data_delay [get_property DATAPATH_DELAY $path]
+      puts $endpoint_file "$inst\t$class\t$destination_pin\t$startpoint\t$endpoint\t$bound\t$slack\t$data_delay"
+    }
+    puts "XPM_GRAY_ROUTED_ENDPOINTS_PASS instance=$inst class=$class bits=$width period_ns=$bound"
+  }
+  close $endpoint_file
   report_power -file power_default_activity.rpt
   puts "COMPILETIME_PPA_ROUTE_PASS DSM_ARCH=$arch OUT=$out"
 } else {

@@ -48,9 +48,12 @@ module thermo5_compiletime_uvm_tb;
   );
 
   initial begin
+    string selected_test;
     uvm_config_db#(virtual thermo5_runtime_if)::set(null,"uvm_test_top*","vif",bus);
     uvm_config_db#(int)::set(null,"uvm_test_top","static_arch",STATIC_ARCH);
-    run_test("thermo5_compiletime_bittrue_test");
+    if (!$value$plusargs("THERMO5_COMPILETIME_TEST=%s", selected_test))
+      selected_test = "thermo5_compiletime_bittrue_test";
+    run_test(selected_test);
   end
   initial begin #10000000; $fatal(1,"Compile-time product watchdog"); end
 endmodule

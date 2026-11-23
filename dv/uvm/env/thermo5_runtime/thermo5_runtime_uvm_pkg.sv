@@ -111,4 +111,5 @@ package thermo5_runtime_uvm_pkg;
 
   `include "thermo5_runtime_switch_test.svh"
   `include "thermo5_compiletime_bittrue_test.svh"
+  `include "thermo5_compiletime_reset_epoch_test.svh"
 endpackage

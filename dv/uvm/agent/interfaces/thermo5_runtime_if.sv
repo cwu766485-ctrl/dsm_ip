@@ -22,4 +22,15 @@ interface thermo5_runtime_if(input logic src_clk,core_clk,axil_clk);
     input core_rst_n,pa_valid,pa_ready,pa_mask,pa_data,arch,weighted;
     input frame_start,frame_end,tail,config_id,tx_active,underflow,protocol_error;
   endclocking
+
+  // The compile-time reset epoch test deliberately reaches both source and PA
+  // backpressure before asynchronous abort. Keep the source AXI payload stable
+  // until acceptance; reset assertion terminates this obligation.
+  property p_source_hold_while_stalled;
+    @(posedge src_clk) disable iff (!src_rst_n)
+      src_valid && !src_ready |=> src_valid &&
+        $stable({src_last,src_start,src_gain,src_i,src_q});
+  endproperty
+  a_source_hold_while_stalled: assert property (p_source_hold_while_stalled)
+    else $fatal(1,"SOURCE_STABILITY: source VALID/payload changed before acceptance");
 endinterface

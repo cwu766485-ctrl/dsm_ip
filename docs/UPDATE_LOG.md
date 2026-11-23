@@ -1,3 +1,32 @@
+## 2026-11-23 22:28 SGT — Round 7 consolidated CDC/RDC report, OPEN
+
+- Files: `research/vcu118_arch/formal_dpd_reset_epoch.sv/.tcl`,
+  `research/vcu118_arch/run_compiletime_ppa.tcl`, compile-time reset-epoch UVM
+  test/interface/runner, the consolidated
+  `docs/verification/thermo5-linux-cdc-rdc-round7.md`, and the execution
+  frontier. The separate Round 7 evidence JSON/CSV files were folded into the
+  report and removed at the user's request; raw run logs remain under `runs/`.
+- Reason: continue from Round 6 source `2901ccd`, retain runtime `epoch_n`,
+  prepare a whole compile-time product reset-under-stall replay, audit routed
+  XPM Gray endpoints, disposition all seven RDC families, and consolidate the
+  Round 7 report artifacts into one readable file.
+- Checks: VC Formal retains one reset setup violation with free `epoch_n`, but
+  ran all properties: 7/7 assertions proved, 4/4 abort/restart/payload/stall
+  covers hit, and all six vacuity checks were non-vacuous. The single POR
+  initialization constraint is recorded separately; `epoch_n` remains free.
+  The rejected fixed-epoch experiment is not counted as evidence. EF1/MASH VCS
+  attempts stopped at tool startup because WSL kernel 6.6 is unsupported;
+  simulation is NOT RUN. P2 Tcl completeness and static exception review
+  passed, but Vivado routed reports are NOT RUN because `prodversion` is
+  missing. Final `git diff --check` **PASS** after documentation updates.
+- Remaining: P0 is OPEN because setup is FAIL; P1 simulation is NOT RUN, P2
+  route audit is NOT RUN, and all 9,542 RDC paths and 16 CDC native IDs remain
+  OPEN. The consolidated report embeds source/tool/raw-log hashes, all 16 CDC
+  ID dispositions, and the 12 architecture-family summaries. No product
+  RTL/SGDC/XDC ECO, waiver, rule suppression, merge, global
+  false path, quasi-static assumption, or permanent dynamic-reset constraint
+  was applied.
+
 ## 2026-11-23 20:29 SGT — Round 6 CDC/RDC evidence and reset phase tests
 
 - Files: `dv/verif/axis/tb_thermo5_xpm_reset_epoch_random.sv`,
