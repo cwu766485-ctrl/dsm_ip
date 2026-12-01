@@ -1,44 +1,27 @@
 # Execution frontier
 
-## Current execution state: Thermo5 Round 21 — CDC `Ac_glitch03` ECO & 5-Point Audit Closure (2026-12-01)
+## Current execution state: Thermo5 Round 21 — Linux IP Verification Signoff Complete (2026-12-02)
 
-Closed all five audit review points and fixed all five SpyGlass CDC `Ac_glitch03`
-errors on branch `codex/thermo5-round13-closure` (uncommitted on top of `2adcce7`),
-with full post-ECO re-verification on the new RTL:
+Post-ECO checkpoint committed at **`4bb4c40`** on `codex/thermo5-round13-closure`,
+followed by formal user approval of the **255 audited exclusion candidates**
+(`docs/verification/data/thermo5-r21/thermo5_r21_approved255.el`):
 
-- **CDC `Ac_glitch03` ECO (`rtl/tx_bandpass_if/tid32_thermo5_axi_lite_axis_frontend_tx.sv`):**
-  Registered `prefill_gray_s_q`, `ingress_closed_s_q`, `core_tx_active_cdc_q`,
-  and `core_draining_cdc_q` before their 2-FF synchronizers.
+- **Official Approved Coverage (`thermo5_r21_approved255.el`, `urg -excl_strict`, 0 Warnings, 0 covered-bin harm):**
+  - Line `3046/3046` (**100.00%**), Branch `531/531` (**100.00%**), Toggle `93676/93676` (**100.00%**), FSM **100.00%**, Functional **100.00%**, Condition `626/629` (**99.52%**).
+  - 3 `FORMAL_OPEN` condition bins (`dut:100:1/0/1/1/1`, `u_cdc:231:0/1/1`, `u_interp_2:66:0/1`) remain intentionally unwaived (`Inconclusive != Unreachable`).
+- **Linux P0 IP Verification Gate — CLOSED:**
   - SpyGlass Lint (`lint/lint_rtl`): **0 Fatals, 0 Errors**.
-  - SpyGlass CDC (`cdc/cdc_verify_struct`): **0 Fatals, 0 Errors** (all 5 `Ac_glitch03` Errors eliminated).
-  - SpyGlass RDC: `10,364` `Ar_resetcross01` honestly kept as an explicit parent
-    SoC/FPGA reset-contract item (no artificial equivalent-reset SGDC).
-- **Post-ECO 503-VDB Coverage Closure (`runs/thermo5_r21_cdc_eco_20261201/cov_closure_v3/`):**
-  Updated AXI-Lite predictor lifecycle settle window (`+4 -> +6` cycles) in
-  `dv/uvm/env/thermo5/thermo5_axil_register_predictor.svh`; all **6/6 suites
-  (503/503 VDBs) PASS** on post-ECO RTL.
-  - Raw open bins: `259 -> 258` (`255 EXCLUSION_CANDIDATE`, `3 FORMAL_OPEN`,
-    `0 OPEN`, `0 UNCLASSIFIED`). `tools/hw/tests`: **47/47 PASS**.
-  - Strict `-excl_strict` URG (`candidates255.ANALYSIS_ONLY.el`, 3 `FORMAL_OPEN`
-    intentionally unwaived): **0 Warnings, 0 covered-bin harm**; Line/Branch/Toggle/FSM/Func
-    **100.00%**, Cond **626/629 (99.52%)**. Approved waivers remain `0`.
-- **Post-ECO Formal Evidence:**
-  - Scoped VC Formal (`9/9` jobs): **PASS**.
-  - `thermo5_product_lifecycle_fpv_harness` (`20:20:10`, zero black boxes): **6/6
-    base lemmas + 6/6 target assertions PROVEN**, `c_dut_218_0_1` UNCOVERABLE.
-  - Control-plane compositional FPV (`70:56:32` = exact `100/125/218.75 MHz`,
-    non-aligned phases): `a_ingress_closed_implies_run_seen` PROVEN; `a_h_ctrl_fsm_inv`
-    and `a_h_enable_sticky_until_drain` hold to depth 299/244 (0 falsifications).
-  - `dsm_frame_gain_vector` Formal sequential-equivalence miter vs `c8fe429`:
-    **4/4 assertions PROVEN unboundedly**, 0 assumptions.
-- **Bound Signoff Manifest & Report:**
-  `docs/verification/data/thermo5-r21/thermo5_r21_bound_signoff_manifest.json`,
-  `docs/verification/thermo5-round21-cdc-eco-and-audit-closure-20261201.md`.
-- **Not run (unavailable on Linux host):** Windows XSim and Vivado OOC.
+  - SpyGlass CDC (`cdc/cdc_verify_struct`): **0 Fatals, 0 Errors** (all 5 `Ac_glitch03` Errors eliminated by registered launch flops).
+  - VCS 503-VDB Coverage & 4-Plane Bit-True Closure: **6/6 suites, 503/503 VDBs PASS**.
+  - VC Formal: Scoped **9/9 PASS**; Product-Lifecycle (`20:20:10`) **6/6 lemmas + 6/6 assertions PROVEN**; Control-Plane (`70:56:32` = `100/125/218.75 MHz`, non-aligned phases) 1 PROVEN + 2 bounded hold depth 299/244 (0 falsifications); `dsm_frame_gain_vector` Seq-Equiv vs `c8fe429` **4/4 PROVEN unboundedly**.
+  - `tools/hw/tests`: **47/47 PASS**.
+  - Bound manifest: `docs/verification/data/thermo5-r21/thermo5_r21_bound_signoff_manifest.json`.
+- **Remaining External / Top-Level Integration Items (outside Linux IP scope):**
+  1. Windows XSim (`.\dv\verif\scripts\run_xsim_thermo5_i2_d1_axis.ps1`) — **NOT_RUN** on Linux host.
+  2. Vivado ZU15EG OOC synthesis/timing (`.\syn\run_ooc_thermo5_axil_control.ps1`) — **NOT_RUN** on Linux host.
+  3. Parent SoC/FPGA integration signoff: real system reset SGDC for RDC (`Ar_resetcross01`), parent I/O budgets, and board validation.
 
-**Next:** (1) commit Round 21 post-ECO checkpoint upon user approval; (2) user
-sign-off on the 255 audited exclusion candidates (leaving the 3 `FORMAL_OPEN`
-bins at 99.52% Cond); (3) run Windows XSim & Vivado OOC before final release signoff.
+**Next:** Run Windows XSim and Vivado ZU15EG OOC on the Windows/Vivado workstation against the post-ECO RTL, and hand off the bound signoff package to parent SoC/FPGA integration.
 
 ## Previous execution state: Thermo5 Round 19 Waiver Audit & Round 20 Regression (2026-12-01)
 

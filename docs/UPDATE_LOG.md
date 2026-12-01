@@ -6569,3 +6569,15 @@ Do not rerun the completed multi-hour synthesis just for the FM option fix.
   - `dsm_frame_gain_vector` Formal sequential-equivalence miter vs `c8fe429`: PASS (4/4 assertions PROVEN unboundedly, 0 assumptions).
   - `tools/hw/tests`: PASS (47/47 unit tests).
 - **Remaining limitations:** Windows XSim and Vivado OOC were not run (unavailable on this Linux host); SpyGlass RDC `Ar_resetcross01` remains an open parent SoC/FPGA reset-contract item (no artificial equivalent-reset SGDC); 3 `FORMAL_OPEN` bins remain unwaived; approved waivers remain `0` pending explicit user sign-off.
+
+## 2026-12-02 00:59 CST — Thermo5 Round 21 Official Waiver Approval (`approved255.el`)
+
+- **Changed files:**
+  - `docs/verification/data/thermo5-r21/thermo5_r21_approved255.el`
+  - `docs/verification/data/thermo5-r21/thermo5_r21_bound_signoff_manifest.json`
+  - `docs/exec-plans/active/execution-frontier.md`
+  - `docs/UPDATE_LOG.md`
+- **Reason for change:** Explicit project-owner sign-off promoting the 255 audited exclusion candidates (bound to frozen SKU and post-ECO checkpoint commit `4bb4c40`) to the official `thermo5_r21_approved255.el`, while keeping the 3 `FORMAL_OPEN` condition bins unwaived (Cond = `626/629 = 99.52%`).
+- **Checks run:**
+  - `urg -full64 -elfile docs/verification/data/thermo5-r21/thermo5_r21_approved255.el -excl_strict` against post-ECO 503 VDBs: **PASS** (`0` warnings, `0` errors, `0` covered-bin harm; Line `3046/3046`, Branch `531/531`, Toggle `93676/93676`, FSM `100%`, Functional `100%`, Cond `626/629 = 99.52%`).
+- **Remaining limitations:** Windows XSim, Vivado ZU15EG OOC synthesis/timing, and parent SoC/FPGA RDC/integration signoff remain outside this Linux IP signoff environment.
