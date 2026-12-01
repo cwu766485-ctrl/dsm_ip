@@ -83,12 +83,14 @@ module tid32_thermo5_axi_lite_axis_frontend_tx #(
   localparam int SOURCE_BEATS_PER_QUANTUM = 32;
   logic [4:0] source_phase_q;
   logic ingress_closed_s;
+  logic ingress_closed_s_q;
+  logic core_tx_active_cdc_q, core_draining_cdc_q;
   (* ASYNC_REG = "TRUE" *) logic source_error_c1, source_error_c2;
   (* ASYNC_REG = "TRUE" *) logic [1:0] prefill_gray_c1, prefill_gray_c2;
   (* ASYNC_REG = "TRUE" *) logic run_s2_c1, run_s2_c2;
   (* ASYNC_REG = "TRUE" *) logic core_active_s1, core_active_s2;
   logic [1:0] prefill_count_s;
-  wire logic [1:0] prefill_gray_s = prefill_count_s ^ (prefill_count_s >> 1);
+  logic [1:0] prefill_gray_s_q;
   wire logic startup_prefill_done = run_s2_c2 && (prefill_gray_c2 == 2'b11);
   wire logic source_legal_last = s_axis_tlast &&
       (source_phase_q == SOURCE_BEATS_PER_QUANTUM-1);
@@ -99,6 +101,10 @@ module tid32_thermo5_axi_lite_axis_frontend_tx #(
                               (outstanding_words_q == 0) && !core_valid && !(|pa_valid);
   wire logic source_ingress_open = run_s2 || !run_seen_s || source_frame_open_q;
   assign ingress_closed_s = !run_s2 && run_seen_s && !source_frame_open_q;
+  wire logic [1:0] prefill_count_s_next =
+      (run_seen_s && ingress_closed_s && !core_active_s2) ? 2'd0 :
+      (source_accept && prefill_count_s < 2) ? (prefill_count_s + 2'd1) :
+      prefill_count_s;
 
   // Before the first RUN, preserve FIFO prefill. After RUN falls, continue
   // accepting only the already-open AXIS packet through its legal TLAST.
@@ -110,6 +116,8 @@ module tid32_thermo5_axi_lite_axis_frontend_tx #(
       run_s1 <= 1'b0;
       run_s2 <= 1'b0;
       prefill_count_s <= '0;
+      prefill_gray_s_q <= '0;
+      ingress_closed_s_q <= 1'b0;
       core_active_s1 <= 1'b0;
       core_active_s2 <= 1'b0;
       run_seen_s <= 1'b0;
@@ -119,18 +127,17 @@ module tid32_thermo5_axi_lite_axis_frontend_tx #(
     end else begin
       run_s1 <= run_request_async;
       run_s2 <= run_s1;
-      core_active_s1 <= core_tx_active;
+      core_active_s1 <= core_tx_active_cdc_q;
       core_active_s2 <= core_active_s1;
+      ingress_closed_s_q <= ingress_closed_s;
 
       // Accumulate startup prefill before the first RUN. After a completed
       // STOP/drain, clear the count only when ingress is closed and the core
       // activity status has crossed back into the source domain. The next RUN
       // therefore waits for two newly accepted beats before starting the
       // 14:8 gearbox from an empty FIFO.
-      if (run_seen_s && ingress_closed_s && !core_active_s2)
-        prefill_count_s <= '0;
-      else if (source_accept && prefill_count_s < 2)
-        prefill_count_s <= prefill_count_s + 1'b1;
+      prefill_count_s <= prefill_count_s_next;
+      prefill_gray_s_q <= prefill_count_s_next ^ (prefill_count_s_next >> 1);
 
       if (run_s2) run_seen_s <= 1'b1;
 
@@ -164,7 +171,7 @@ module tid32_thermo5_axi_lite_axis_frontend_tx #(
     end else begin
       source_error_c1 <= source_frame_error_q;
       source_error_c2 <= source_error_c1;
-      prefill_gray_c1 <= prefill_gray_s;
+      prefill_gray_c1 <= prefill_gray_s_q;
       prefill_gray_c2 <= prefill_gray_c1;
       run_s2_c1 <= run_s2;
       run_s2_c2 <= run_s2_c1;
@@ -187,7 +194,7 @@ module tid32_thermo5_axi_lite_axis_frontend_tx #(
       ingress_closed_c2 <= 1'b0;
       ingress_closed_c3 <= 1'b0;
     end else begin
-      ingress_closed_c1 <= ingress_closed_s;
+      ingress_closed_c1 <= ingress_closed_s_q;
       ingress_closed_c2 <= ingress_closed_c1;
       ingress_closed_c3 <= ingress_closed_c2;
     end
@@ -199,6 +206,8 @@ module tid32_thermo5_axi_lite_axis_frontend_tx #(
   always_ff @(posedge core_clk or negedge core_aresetn) begin
     if (!core_aresetn) begin
       core_tx_active_q <= 1'b0;
+      core_tx_active_cdc_q <= 1'b0;
+      core_draining_cdc_q <= 1'b0;
       outstanding_words_q <= '0;
     end else begin
       case ({core_accept, output_accept})
@@ -211,6 +220,9 @@ module tid32_thermo5_axi_lite_axis_frontend_tx #(
         core_tx_active_q <= 1'b1;
       else if (core_tx_active_q && drain_complete)
         core_tx_active_q <= 1'b0;
+
+      core_tx_active_cdc_q <= core_tx_active;
+      core_draining_cdc_q <= core_draining;
     end
   end
 
@@ -227,8 +239,8 @@ module tid32_thermo5_axi_lite_axis_frontend_tx #(
     .s_axil_araddr(s_axil_araddr), .s_axil_arvalid(s_axil_arvalid), .s_axil_arready(s_axil_arready),
     .s_axil_rdata(s_axil_rdata), .s_axil_rresp(s_axil_rresp), .s_axil_rvalid(s_axil_rvalid), .s_axil_rready(s_axil_rready),
     .core_clk(core_clk), .core_aresetn(core_aresetn),
-    .dpd_config_boundary(dpd_config_boundary), .core_tx_active(core_tx_active),
-    .core_draining(core_draining), .core_enable(core_enable),
+    .dpd_config_boundary(dpd_config_boundary), .core_tx_active(core_tx_active_cdc_q),
+    .core_draining(core_draining_cdc_q), .core_enable(core_enable),
     .run_request(run_request_async),
     .dpd_active_taps(dpd_active_taps), .c1_re(c1_re), .c1_im(c1_im),
     .c3_re(c3_re), .c3_im(c3_im), .c5_re(c5_re), .c5_im(c5_im),

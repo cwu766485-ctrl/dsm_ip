@@ -1,6 +1,79 @@
 # Execution frontier
 
-## Current execution state: Thermo5 code-coverage closure Round 17 (2026-12-01)
+## Current execution state: Thermo5 Round 21 — CDC `Ac_glitch03` ECO & 5-Point Audit Closure (2026-12-01)
+
+Closed all five audit review points and fixed all five SpyGlass CDC `Ac_glitch03`
+errors on branch `codex/thermo5-round13-closure` (uncommitted on top of `2adcce7`),
+with full post-ECO re-verification on the new RTL:
+
+- **CDC `Ac_glitch03` ECO (`rtl/tx_bandpass_if/tid32_thermo5_axi_lite_axis_frontend_tx.sv`):**
+  Registered `prefill_gray_s_q`, `ingress_closed_s_q`, `core_tx_active_cdc_q`,
+  and `core_draining_cdc_q` before their 2-FF synchronizers.
+  - SpyGlass Lint (`lint/lint_rtl`): **0 Fatals, 0 Errors**.
+  - SpyGlass CDC (`cdc/cdc_verify_struct`): **0 Fatals, 0 Errors** (all 5 `Ac_glitch03` Errors eliminated).
+  - SpyGlass RDC: `10,364` `Ar_resetcross01` honestly kept as an explicit parent
+    SoC/FPGA reset-contract item (no artificial equivalent-reset SGDC).
+- **Post-ECO 503-VDB Coverage Closure (`runs/thermo5_r21_cdc_eco_20261201/cov_closure_v3/`):**
+  Updated AXI-Lite predictor lifecycle settle window (`+4 -> +6` cycles) in
+  `dv/uvm/env/thermo5/thermo5_axil_register_predictor.svh`; all **6/6 suites
+  (503/503 VDBs) PASS** on post-ECO RTL.
+  - Raw open bins: `259 -> 258` (`255 EXCLUSION_CANDIDATE`, `3 FORMAL_OPEN`,
+    `0 OPEN`, `0 UNCLASSIFIED`). `tools/hw/tests`: **47/47 PASS**.
+  - Strict `-excl_strict` URG (`candidates255.ANALYSIS_ONLY.el`, 3 `FORMAL_OPEN`
+    intentionally unwaived): **0 Warnings, 0 covered-bin harm**; Line/Branch/Toggle/FSM/Func
+    **100.00%**, Cond **626/629 (99.52%)**. Approved waivers remain `0`.
+- **Post-ECO Formal Evidence:**
+  - Scoped VC Formal (`9/9` jobs): **PASS**.
+  - `thermo5_product_lifecycle_fpv_harness` (`20:20:10`, zero black boxes): **6/6
+    base lemmas + 6/6 target assertions PROVEN**, `c_dut_218_0_1` UNCOVERABLE.
+  - Control-plane compositional FPV (`70:56:32` = exact `100/125/218.75 MHz`,
+    non-aligned phases): `a_ingress_closed_implies_run_seen` PROVEN; `a_h_ctrl_fsm_inv`
+    and `a_h_enable_sticky_until_drain` hold to depth 299/244 (0 falsifications).
+  - `dsm_frame_gain_vector` Formal sequential-equivalence miter vs `c8fe429`:
+    **4/4 assertions PROVEN unboundedly**, 0 assumptions.
+- **Bound Signoff Manifest & Report:**
+  `docs/verification/data/thermo5-r21/thermo5_r21_bound_signoff_manifest.json`,
+  `docs/verification/thermo5-round21-cdc-eco-and-audit-closure-20261201.md`.
+- **Not run (unavailable on Linux host):** Windows XSim and Vivado OOC.
+
+**Next:** (1) commit Round 21 post-ECO checkpoint upon user approval; (2) user
+sign-off on the 255 audited exclusion candidates (leaving the 3 `FORMAL_OPEN`
+bins at 99.52% Cond); (3) run Windows XSim & Vivado OOC before final release signoff.
+
+## Previous execution state: Thermo5 Round 19 Waiver Audit & Round 20 Regression (2026-12-01)
+
+Traceable Round 17 checkpoint committed at **`2adcce7`** on
+`codex/thermo5-round13-closure`. Completed the 5-point waiver audit and all
+Linux-available P0 regressions on `2adcce7`:
+
+- **Round 19 Waiver Audit (`docs/verification/data/thermo5-r17/thermo5_r17_waiver_audit.json`):**
+  PASS. 256/256 candidates have traceable evidence; 503/503 VDBs and 10/10
+  modified RTL SHA-256 hashes match R16; zero covered-bin harm (`-excl_strict`
+  0 warnings); Formal harness scope and per-SKU isolation explicitly audited.
+  Approved waivers remain 0 pending user sign-off.
+- **Round 20 P0 Regressions on `2adcce7` (`runs/thermo5_r20_closure_20261201/`):**
+  - VCS AXI-Lite Product & Generic EF2 bit-true regressions: **PASS** (`RC=0`).
+  - Scoped VC Formal (`9/9` jobs): **PASS** (`errors=[]`).
+  - Formality RTL-to-RTL LEC vs `c8fe429`: `dpd_vector16_memory_poly` (35,242
+    pts), `dsm_interp_x2_centered_cubic_vector`, `tid32_cartesian_ef2_fs4_gt_tx`,
+    `thermo5_dpd_axi_lite_cfg` **PASS**; `dsm_frame_gain_vector` 260/260 ports
+    PASS (4 internal DFFs differ only on unreachable `s0_valid=0` state).
+  - SpyGlass Lint (`lint/lint_rtl`): **PASS** (0 Fatals, 0 Errors).
+  - SpyGlass CDC (`cdc/cdc_verify_struct`): **0 unsync**, **5 pre-existing
+    `Ac_glitch03` Errors** (combinational launch into 2-FF syncs:
+    `tx_active_sync1`, `draining_sync1`, `core_active_s1`, `prefill_gray_c1[0]`,
+    `ingress_closed_c1`).
+  - SpyGlass RDC (`rdc/rdc_verify_struct`): `10,364` `Ar_resetcross01` without
+    parent common-epoch reset SGDC.
+  - Windows XSim & Vivado OOC (P1): **NOT_RUN** (unavailable on Linux host).
+- **Report:** `docs/verification/thermo5-round19-20-audit-and-regression-20261201.md`.
+
+**Next:** (1) decide whether to register the 5 combinational CDC launch nets to
+close SpyGlass `Ac_glitch03`; (2) user sign-off on the 256 exclusion candidates
+to promote Approved `.el`; (3) run Windows XSim & Vivado OOC before final
+signoff commit.
+
+## Previous execution state: Thermo5 code-coverage closure Round 17 (2026-12-01)
 
 Verification-only round (no product RTL changed). Closed 31 of the 34 remaining
 non-candidate bins from Round 16 (3 via legal deterministic VCS witnesses; 28

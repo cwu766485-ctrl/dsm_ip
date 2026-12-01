@@ -1,0 +1,32 @@
+{
+  "checkpoint_commit": "2adcce7",
+  "total_open_raw": 259,
+  "exclusion_candidates": 256,
+  "formal_open_bounded": 3,
+  "candidates_missing_evidence": 0,
+  "candidates_by_category": {
+    "SPEC_CONSTANT_TAP_COUNT": 144,
+    "FORMAL_PROVEN_EF2_OBSERVER": 24,
+    "PARAM_CONSTANT_STAGE2_NO_TAIL": 20,
+    "PARAM_CONSTANT_STAGE1_TAIL_INPUT": 19,
+    "OUTSTANDING_COUNTER_BOUND": 9,
+    "ENABLE_LIFECYCLE_INVARIANT": 8,
+    "INTEGRATION_GATED_OPERAND": 6,
+    "CHECKER_CODE_IMPOSSIBLE_TERM": 6,
+    "PARAM_CONSTANT_TIED_META": 4,
+    "FORMAL_PROVEN_CDC_DEFAULT_ARM": 3,
+    "FORMAL_PROVEN_AXIL_CFG_R17": 3,
+    "FORMAL_PROVEN_PRODUCT_LIFECYCLE_R17": 3,
+    "LEGAL_TAIL_ASSERTION_CONTEXT": 2,
+    "FORMAL_PROVEN_CDC_DATA_EMPTY": 2,
+    "FORMAL_PROVEN_CDC_RESIDUAL_EVEN": 2,
+    "STAGE2_TAIL_PROTOCOL": 1
+  },
+  "vdb_count": 503,
+  "missing_vdbs": [],
+  "r16_to_r17_rtl_sha256_checked": 10,
+  "r16_to_r17_rtl_sha256_mismatches": [],
+  "covered_numerator_mismatches": [],
+  "sku_scope": "tid32_thermo5_axi_lite_axis_frontend_tx (Centered-Cubic x2+x2, EF2 ORDER=2 STEP=5120, DPD_MAX_TAPS=1, Generic FIFO); NOT generalized to EF1, MASH, DPD_MAX_TAPS>1, or XPM FIFO",
+  "pass": true
+}

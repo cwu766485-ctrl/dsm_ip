@@ -1,3 +1,19 @@
+## 2026-12-01 23:10 SGT — Round 19 waiver audit & Round 20 Linux P0 regressions on checkpoint `2adcce7`
+
+- Files: `docs/verification/data/thermo5-r17/thermo5_r17_waiver_audit.json`,
+  `docs/verification/thermo5-round19-20-audit-and-regression-20261201.md`,
+  `docs/exec-plans/active/execution-frontier.md`.
+- Checkpoint commit: `2adcce7` on `codex/thermo5-round13-closure`.
+- Checks: 5-point waiver audit PASS (256/256 candidates, 503 VDBs, 10/10 RTL
+  SHA-256, 0 covered-bin harm); VCS AXI-Lite Product & Generic EF2 bit-true
+  PASS; Scoped VC Formal 9/9 PASS; Formality RTL-to-RTL LEC vs `c8fe429` 4/5
+  PASS + `dsm_frame_gain_vector` 260/260 ports PASS; SpyGlass Lint 0 Errors;
+  SpyGlass CDC 0 unsync / 5 pre-existing `Ac_glitch03` combinational-launch
+  errors; SpyGlass RDC 10,364 `Ar_resetcross01` (needs parent reset SGDC).
+- Remaining: fix/waive 5 SpyGlass CDC `Ac_glitch03` findings + RDC SGDC; user
+  approval of 256 exclusion candidates; Windows XSim & Vivado OOC (NOT_RUN on
+  Linux host).
+
 ## 2026-12-01 22:13 SGT — Round 17 coverage closure: directed witnesses and compositional product formal
 
 - Files: `dv/uvm/sim/run_thermo5_code_coverage_closure.py` (3 deterministic legal
@@ -6526,3 +6542,30 @@ Do not rerun the completed multi-hour synthesis just for the FM option fix.
   `docs/verification/thermo5-uvm-new-hardware-closure-round14-20261124.md` and
   `docs/verification/data/thermo5-r14/thermo5_uvm_frame_tail_closure_manifest.json`.
   Product RTL and formal harnesses were unchanged; no merge was performed.
+
+## 2026-12-02 00:38 CST — Thermo5 Round 21 CDC `Ac_glitch03` ECO & 5-Point Audit Closure
+
+- **Changed files:**
+  - `rtl/tx_bandpass_if/tid32_thermo5_axi_lite_axis_frontend_tx.sv`
+  - `dv/uvm/env/thermo5/thermo5_axil_register_predictor.svh`
+  - `dv/uvm/formal/thermo5_product_lifecycle_fpv_harness.sv`
+  - `tools/hw/thermo5_r15_open_bin_disposition.py`
+  - `docs/verification/thermo5-round21-cdc-eco-and-audit-closure-20261201.md`
+  - `docs/verification/data/thermo5-r21/thermo5_r21_bound_signoff_manifest.json`
+  - `docs/verification/data/thermo5-r21/thermo5_r21_open_bin_disposition.csv`
+  - `docs/verification/data/thermo5-r21/thermo5_r21_whatif_bin_mapping.csv`
+  - `docs/verification/data/thermo5-r21/thermo5_r21_candidates255.ANALYSIS_ONLY.el`
+  - `docs/exec-plans/active/execution-frontier.md`
+  - `docs/UPDATE_LOG.md`
+- **Reason for change:** Eliminate all 5 SpyGlass CDC `Ac_glitch03` errors by registering the 4 combinational launch signals (`prefill_gray_s_q`, `ingress_closed_s_q`, `core_tx_active_cdc_q`, `core_draining_cdc_q`) before their 2-FF synchronizers, and close all 5 audit review points with complete post-ECO re-verification and bound evidence manifest.
+- **Checks run (all on post-ECO RTL):**
+  - SpyGlass Lint (`lint/lint_rtl`): PASS (0 Fatals, 0 Errors).
+  - SpyGlass CDC (`cdc/cdc_verify_struct`): PASS (0 Fatals, 0 Errors, 0 `Ac_glitch03`).
+  - VCS 503-VDB code-coverage & bit-true closure (`run_thermo5_code_coverage_closure.py`): PASS (6/6 suites, 503/503 VDBs, 258 raw open bins = 255 `EXCLUSION_CANDIDATE` + 3 `FORMAL_OPEN`).
+  - Strict URG (`-excl_strict` on `candidates255.ANALYSIS_ONLY.el`): PASS (0 Warnings, 0 covered-bin harm; Line/Branch/Toggle/FSM/Func 100.00%, Cond 626/629 = 99.52%).
+  - Scoped VC Formal (`9/9` jobs): PASS.
+  - Product-lifecycle VC Formal (`20:20:10`, zero black boxes): PASS (6/6 base lemmas + 6/6 target assertions PROVEN, `c_dut_218_0_1` uncoverable).
+  - Control-plane compositional Formal (`70:56:32` = `100/125/218.75 MHz`, non-aligned phases): 1 PROVEN, 2 bounded hold depth 299/244, 0 falsifications.
+  - `dsm_frame_gain_vector` Formal sequential-equivalence miter vs `c8fe429`: PASS (4/4 assertions PROVEN unboundedly, 0 assumptions).
+  - `tools/hw/tests`: PASS (47/47 unit tests).
+- **Remaining limitations:** Windows XSim and Vivado OOC were not run (unavailable on this Linux host); SpyGlass RDC `Ar_resetcross01` remains an open parent SoC/FPGA reset-contract item (no artificial equivalent-reset SGDC); 3 `FORMAL_OPEN` bins remain unwaived; approved waivers remain `0` pending explicit user sign-off.

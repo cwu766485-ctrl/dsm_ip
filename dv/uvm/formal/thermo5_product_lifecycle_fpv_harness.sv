@@ -232,23 +232,26 @@ module thermo5_product_lifecycle_fpv_harness (
     assert property (@(posedge core_clk) disable iff (!rst_n)
       ((sw_state == SW_IDLE) -> (!dut.u_cfg.run_request_q && !dut.u_cfg.run_sync1 &&
                                  !dut.u_cfg.run_sync2 && !dut.core_tx_active_q &&
+                                 !dut.core_tx_active_cdc_q &&
                                  !dut.u_cfg.tx_active_sync1 && !dut.u_cfg.tx_active_sync2 &&
                                  !wr_busy)) &&
       ((sw_state == SW_WAIT_ACTIVE) -> (dut.u_cfg.run_request_q || (wr_busy && run_bit_q))) &&
       ((sw_state == SW_RUNNING) -> (dut.u_cfg.run_request_q && dut.u_cfg.run_sync1 &&
                                     dut.u_cfg.run_sync2 && dut.core_tx_active_q &&
+                                    dut.core_tx_active_cdc_q &&
                                     dut.u_cfg.tx_active_sync1 && dut.u_cfg.tx_active_sync2 &&
                                     !wr_busy)) &&
       ((sw_state == SW_WAIT_DRAIN) -> (!dut.u_cfg.run_request_q || (wr_busy && !run_bit_q))) &&
       ((sw_state == SW_WAIT_DRAIN && dut.core_tx_active_q) ->
-         (dut.u_cfg.tx_active_sync1 && dut.u_cfg.tx_active_sync2)) &&
+         (dut.core_tx_active_cdc_q && dut.u_cfg.tx_active_sync1 && dut.u_cfg.tx_active_sync2)) &&
       ((dut.core_tx_active_q && !dut.core_enable) ->
          (sw_state == SW_WAIT_DRAIN && !dut.u_cfg.run_request_q && !dut.u_cfg.run_sync1)) &&
       ((dut.core_enable && dut.u_cfg.run_sync1 && dut.u_cfg.run_request_q && dut.run_s2_c2) ->
          (dut.run_s2_c1 && dut.run_s2 && dut.run_s1)) &&
       ((dut.core_enable && dut.u_cfg.run_sync1 && dut.u_cfg.run_request_q &&
         (dut.prefill_gray_c2 == 2'b11)) ->
-         ((dut.prefill_gray_c1 == 2'b11) && (dut.prefill_count_s == 2'd2))));
+         ((dut.prefill_gray_c1 == 2'b11) && (dut.prefill_gray_s_q == 2'b11) &&
+          (dut.prefill_count_s == 2'd2))));
 
   // Base Lemma 4b: core_datapath_enable never falls until !core_enable && drain_complete
   a_h_enable_sticky_until_drain:
