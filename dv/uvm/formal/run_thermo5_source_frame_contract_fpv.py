@@ -23,6 +23,7 @@ SOURCES = (
     "rtl/interp/dsm_interp_x2_centered_cubic_vector.sv",
     "rtl/interp/dsm_interp_x2_polyphase_vector.sv",
     "rtl/dpd/dpd_poly.v",
+    "rtl/dpd/dpd_memory_poly_core.v",
     "rtl/dpd/dpd_memory_poly.v",
     "rtl/dpd/dpd_vector16_memory_poly.sv",
     "rtl/gt/gt_tx_user_bridge.sv",

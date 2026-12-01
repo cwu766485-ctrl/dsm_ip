@@ -16,9 +16,9 @@ module gt_tx_user_bridge #(
   input  wire logic                    gt_ready,
   output logic [GT_USER_W-1:0]         gt_data
 );
-  initial begin
-    if (PARALLEL_W != GT_USER_W)
-      $error("Current bridge requires PARALLEL_W == GT_USER_W; use a dedicated gearbox otherwise");
+  // Elaboration-selected guard: present only for an unsupported width pair.
+  if (PARALLEL_W != GT_USER_W) begin : g_param_guard
+    initial $error("Current bridge requires PARALLEL_W == GT_USER_W; use a dedicated gearbox otherwise");
   end
 
   assign in_ready = !gt_valid || gt_ready;

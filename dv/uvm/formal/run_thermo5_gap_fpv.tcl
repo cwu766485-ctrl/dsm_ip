@@ -15,16 +15,19 @@ switch -- $top {
   }
   thermo5_counter_gap_harness - thermo5_counter_unbounded_harness {
     set sources [list [file join $repo rtl dpd dpd_poly.v] \
+      [file join $repo rtl dpd dpd_memory_poly_core.v] \
       [file join $repo rtl dpd dpd_memory_poly.v] \
       [file join $repo dv uvm formal thermo5_dpd_counter_harness.sv]]
   }
   thermo5_identity_harness {
     set sources [list [file join $repo rtl dpd dpd_poly.v] \
+      [file join $repo rtl dpd dpd_memory_poly_core.v] \
       [file join $repo rtl dpd dpd_memory_poly.v] \
       [file join $repo dv uvm formal thermo5_dpd_identity_harness.sv]]
   }
   thermo5_identity_saturation_harness {
     set sources [list [file join $repo rtl dpd dpd_poly.v] \
+      [file join $repo rtl dpd dpd_memory_poly_core.v] \
       [file join $repo rtl dpd dpd_memory_poly.v] \
       [file join $repo dv uvm formal thermo5_dpd_identity_saturation_harness.sv]]
   }

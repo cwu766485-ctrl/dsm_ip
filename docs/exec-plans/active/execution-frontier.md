@@ -1,6 +1,181 @@
 # Execution frontier
 
-## Current execution state: Thermo5 TX Round 14 — integration and baseline in progress (2026-11-07)
+## Current execution state: Thermo5 code-coverage closure Round 17 (2026-12-01)
+
+Verification-only round (no product RTL changed). Closed 31 of the 34 remaining
+non-candidate bins from Round 16 (3 via legal deterministic VCS witnesses; 28
+via non-vacuous VC Formal proofs with zero black boxes).
+
+- **Raw code coverage (503 VDBs = 500 R16 + 3 R17 legal witnesses, same RTL):**
+  262 → **259** Raw open bins (Line 3041/3053 = 99.61%, Branch 531/536 = 99.07%,
+  Condition 621/673 = 92.27%, Toggle 93666/93856 = 99.80%, FSM 100%, Functional
+  100%). Approved waivers remain 0 (official Raw = Adjusted).
+- **3 new legal Raw hits** (added to `DIRECT_CASES` in
+  `dv/uvm/sim/run_thermo5_code_coverage_closure.py`):
+  - `u_interp_1:66:0/1` (`fr_b33_g11_rp3`: `frame_replacement_test` beat-33/11-cycle gap, `run_phase=3`)
+  - `u_cdc:127:1/1/0/1` (`gs_b25_g20`: `graceful_stop_test` mid-packet beat-25/20-cycle gap, 0 underflow)
+  - `u_cfg:333:1/0/1` (`bp_s10_o24`: `boundary_phase_test` on 112-word 3-frame stream, `start_after_beats=10, offset=24`)
+- **28 newly proven unreachable bins (VC Formal V-2023.12-SP2, zero black boxes):**
+  - `thermo5_product_lifecycle_fpv_harness`: 6/6 base+conservation lemmas PROVEN
+    (exact per-stage real-word conservation `outstanding_words_q == real_words_in_flight <= 28`),
+    6/6 target assertions PROVEN non-vacuous, `c_dut_218_0_1` UNCOVERABLE ->
+    closes 9 `OUTSTANDING_COUNTER_BOUND`, 8 `ENABLE_LIFECYCLE_INVARIANT`,
+    `dut:98:1/1/1/1/0`, `dut:130:0/1/1`, `dut:218:0/1` (**20 bins**).
+  - `thermo5_frontend_tail_metadata_fpv_harness`: 8/8 compositional 1-cycle
+    inductive metadata lemmas across full `tid32_thermo5_frontend_tx` (including
+    elastic FIFOs + 11-stage DPD) PROVEN; 3/3 target assertions PROVEN, 3/3 target
+    covers UNCOVERABLE -> closes 2 `LEGAL_TAIL_ASSERTION_CONTEXT` + 1
+    `STAGE2_TAIL_PROTOCOL` (**3 bins**).
+  - `thermo5_axil_cfg_r17_harness`: 3/3 assertions PROVEN non-vacuous, 3/3 target
+    covers UNCOVERABLE -> closes `u_cfg:190` default branch, `u_cfg:93:0/1/1`,
+    `u_cfg:333:0/1/1` (**3 bins**).
+  - `thermo5_cdc_data_empty_harness` (Generic FIFO `fifo_rd_valid == !fifo_rd_empty`):
+    closes `u_cdc:127:0/1/1/1` and `127:1/0/1/1` (**2 bins**).
+- **Disposition (`docs/verification/data/thermo5-r17/thermo5_r17_open_bin_disposition_summary.json`):**
+  **256 `EXCLUSION_CANDIDATE`**, **3 `FORMAL_OPEN`** (bounded unreachable to
+  depth 59–75 in product formal, zero counterexamples: `u_cdc:231:0/1/1`,
+  `dut:98:1/0/1/1/1`, `u_interp_2:66:0/1`), **0 `OPEN`**.
+- **Strict `-excl_strict` URG what-if (0 warnings, `runs/thermo5_r17_closure_20261201/`):**
+  - 256-candidate `.el`: Line **100%** (3041/3041), Branch **100%** (531/531),
+    Toggle **100%** (93666/93666), FSM **100%**, Condition **99.52%** (621/624; 3 open).
+  - 259-bin `.el`: **100.00%** across every DUT code metric (0 open bins).
+- **Checks:** 47/47 `tools/hw/tests` Python unit tests PASS; 3 VC Formal suites
+  PASS; 503-VDB URG Raw + 2 strict `-excl_strict` URG runs PASS (0 warnings).
+- **Not run / remaining:** Independent review & approval of the 256 exclusion
+  candidates (waivers applied = 0); unbounded proof for the 3 bounded-depth
+  `FORMAL_OPEN` bins; Windows XSim, Vivado OOC, SpyGlass, LEC on the Round 15/16
+  RTL revision. Nothing committed.
+- **Report:** Section 11 of
+  `docs/verification/thermo5-code-coverage-closure-round15-20261126.md`;
+  evidence `docs/verification/data/thermo5-r17/`.
+
+## Previous execution state: Thermo5 code-coverage closure follow-up (2026-11-27)
+
+Builds on Round 15 and the qualified-TLAST follow-up (298 open bins). Product
+RTL changed again (behavior-preserving for contract-legal input): CDC
+frame-end counter → pending flag; redundant `have_head` term removed from the
+centered-cubic interpolator. New deterministic `cadence` suite found the
+first legal product witness for single-entry pop+push (beat 32, 11-cycle gap).
+
+- `run_thermo5_code_coverage_closure.py`: 500/500 VDBs PASS; Raw open bins
+  298 → 262 (Line 12, Branch 5, Cond 55, Toggle 190). Approved waivers 0.
+- Disposition: 228 EXCLUSION_CANDIDATE, 20 FORMAL_OPEN, 14 OPEN.
+- Strict URG what-if on the same 500 test VDBs: 34 bins remain after
+  hypothetical removal of the 228 candidates; removing all 262 yields
+  100% for each DUT code metric. Exact per-instance denominator deltas
+  reconciled with no covered bins removed. Official status remains open.
+  See Round 15 report Section 10 and
+  `runs/thermo5_r16_waiver_whatif_20261127_nmFtum/`.
+- Checks: refactor miter 0 mismatches (19 parameterizations, contract-legal
+  CDC stimulus); generic-FIFO EF2 SKU regression PASS; DC elaboration PASS;
+  Python 47/47; scoped CDC formal PASS; CDC frame-end contract FPV PASS_PROVEN.
+- Not run on this revision: Windows XSim, Vivado OOC, SpyGlass, LEC.
+- Report: Section 9 of
+  `docs/verification/thermo5-code-coverage-closure-round15-20261126.md`;
+  evidence `docs/verification/data/thermo5-r16/`. Nothing committed.
+
+**Next:** (1) product-lifecycle formal with per-stage occupancy helper
+invariants (outstanding bound + enable-low-implies-empty; 17 bins);
+(2) legal witnesses or proofs for the 14 OPEN timing bins; (3) independent
+review of the 228 exclusion candidates, then strict `.el` + Adjusted URG;
+(4) XSim and Vivado OOC on this RTL revision before commit.
+
+## Previous execution state — qualified early TLAST follow-up (2026-11-27)
+
+- In the Thermo5 AXI-Lite wrapper, early TLAST sets the sticky error and
+  payload continues in the current packet. Only legal 32-beat-boundary
+  markers enter the CDC. UVM checks enforce exact frame tails and packet drain.
+- Five directed VCS cases and the generic VCS regression passed. XSim passed
+  the generic parallel causal EF1 and AXI-Lite centered-cubic EF2 tests.
+- The 322-VDB frozen EF2 product remerge has 298 Raw open bins. See
+  [the Round 15 follow-up](../../verification/thermo5-code-coverage-closure-round15-20261126.md#8-qualified-tlast-follow-up--2026-11-27)
+  and `runs/thermo5_early_tlast_filter_20261127/coverage_followup/` for exact
+  counts. The extra reset/COMMIT and cadence tests did not change the gaps.
+- CDC end-remaining proof passed with continuous source and ready; the
+  arbitrary-stall experiment was INCONCLUSIVE at depth 124. Scoped
+  interpolator metadata/reset proofs passed, and product composition still
+  needs evidence. The product outstanding-counter proof was INCONCLUSIVE.
+- Next, prove FIFO phase-to-residual alignment and counter capacity with
+  local invariants, then replay product witnesses for queue/lifecycle corners.
+  The 226 exclusion candidates require independent review and final approval.
+  Applied waivers remain zero. Vivado OOC routed timing is pending.
+
+## Earlier execution state: Thermo5 TX code-coverage closure Round 15 (2026-11-26)
+
+Working checkout: `/home/ray/workspace/dsm_ip`, branch
+`codex/thermo5-round13-closure`, base HEAD
+`c8fe4299e4d87ead3daca41800ce6c331e6c0ea6` plus the uncommitted Round 14
+testbench changes. **Product RTL changed (structural, behavior-preserving);**
+algorithm parameters, product interfaces, waivers, and exclusions are
+unchanged. Nothing committed or merged.
+
+- RTL: parameter-dead logic is no longer elaborated (DPD core/wrapper split
+  with `MAX_TAPS>1`-only pair-1 sum and history; EF2 `PAIR_LOOKAHEAD`
+  alternatives in generate blocks; 12-slot CDC residual and removal of the
+  impossible immediate-end arm; interpolator tail state only for
+  `APPEND_TAIL_VECTOR=1`; generate-selected disable policies; elaboration-time
+  parameter guards). DPD lane status counters moved to the UVM/XSim TB tops.
+- Refactor equivalence vs `c8fe429` RTL: 19 parameterizations, 11,524,835
+  cycle compares, 0 mismatches. Product closure regression 248/248 PASS;
+  generic-FIFO EF2 SKU regression, EF2 pair look-ahead, 1/4-tap nonlinear DPD
+  bit-true, DPD block tests, DC elaboration, Python 47/47 PASS. Scoped formal
+  PASS except DPD identity (still INCONCLUSIVE, as in Round 13).
+- Raw code coverage (same runner, `run_thermo5_code_coverage_closure.py`):
+  13,984 → 296 open bins; Line 98.99%, Cond 91.34%, Toggle 99.79%, Branch
+  98.52%, FSM 100%. Raw = Adjusted; approved waivers 0. 296 bins classified:
+  226 EXCLUSION_CANDIDATE, 11 DECISION_PENDING, 13 FORMAL_OPEN, 46 OPEN.
+- Finding: an early (illegal) TLAST at gearbox residual phase 0/6/4 places
+  `core_frame_end` 1-2 core words late versus the TB sample-accurate model
+  (pre-existing; legal TLAST exact). Needs a design decision.
+- Not run: XSim, Vivado OOC timing/resources, SpyGlass, XPM formal, LEC.
+- Report: `docs/verification/thermo5-code-coverage-closure-round15-20261126.md`;
+  evidence: `docs/verification/data/thermo5-r15/`.
+
+**Next:** (1) decide early-TLAST frame-end behavior; (2) independent review of
+the 226 exclusion candidates, then strict `.el` + Adjusted URG; (3) complete
+the outstanding-counter and stage-2 tail proofs; (4) legal witnesses or proofs
+for the 46 OPEN interpolator-cadence/lifecycle bins; (5) Windows XSim and
+Vivado OOC rerun on the changed RTL before any commit.
+
+## Previous execution state: Thermo5 UVM new-hardware addendum (2026-11-24)
+
+Working checkout: `/home/ray/workspace/dsm_ip`, branch
+`codex/thermo5-round13-closure`, base HEAD
+`c8fe4299e4d87ead3daca41800ce6c331e6c0ea6`. This task made verification-only
+changes; product RTL, algorithm parameters, waivers, and exclusions are
+unchanged. No PR was merged.
+
+- Added read-only probes for the centered-cubic x2+x2 tail flow and strengthened
+  the 112-word, two-frame AXI-Lite test. It requires two stage-1 tail fires,
+  two stage-2 tail accepts, two stage-2 tail drops, zero incorrect observed
+  `q1_tail` contexts, and an independent four-plane bit-true scoreboard pass.
+- Added this scenario to `thermo5-axil-product-vcs-regression`. The legal URG
+  merge now excludes expected-negative VDBs; those VDBs are merged into a
+  separate negative-only report.
+- Fresh VCS regression results: Generic FIFO 6 legal tests plus the expected
+  negative test PASS; AXI-Lite Product Top 8 legal scenarios, 2 expected-
+  negative scenarios, parameter guard, legal URG merge, and negative URG
+  merge PASS. The new tail case observed `2/2/2` fire/accept/drop events and
+  compared 112 output words across all four PA planes.
+- The legal URG report contains no assertion failures, but the two legal
+  `q1_tail` properties still have zero attempts. The negative-only report
+  records one expected failure per interpolator. The optional queue
+  pop/push optimization event also remains unhit in the directed tail test.
+- Full Round 13 Raw code-coverage baseline remains 13,955 uncovered bins.
+  This focused regression did not refresh the homogeneous 232-VDB signoff set.
+  Real XPM, GT/board integration, Vivado physical closure, and Formal were not
+  run.
+- Report:
+  `docs/verification/thermo5-uvm-new-hardware-closure-round14-20261124.md`.
+  Machine-readable source/vector/raw-log hashes:
+  `docs/verification/data/thermo5-r14/thermo5_uvm_frame_tail_closure_manifest.json`.
+
+**Next:** retain the legal `q1_tail` attempt status as OPEN; pursue only a
+legitimate product scenario or supported proof that closes that obligation.
+Continue the separate raw-code, real-XPM, physical integration, and Formal
+workstreams without treating this targeted UVM pass as full signoff.
+
+## Previous execution state: Thermo5 TX Round 14 integration preflight (2026-11-07)
 
 The requested order is PR #42, then PR #43, followed by a single-source
 regression and refreshed Raw URG baseline. Neither PR has been merged yet.

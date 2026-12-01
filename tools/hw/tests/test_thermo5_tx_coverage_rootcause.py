@@ -3,6 +3,9 @@ from collections import Counter
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
+
+from tools.hw.tests.audited_source import audited_tree
 
 from tools.hw.thermo5_tx_coverage_rootcause import (
     branch_path_context,
@@ -86,11 +89,13 @@ class BranchPathContextTests(unittest.TestCase):
         self.assertIn("independent checker", action)
 
     def test_parameter_branch_uses_exact_source_expression(self):
+        # The procedural LANES guard exists only in the Round 13 audited source.
+        interp = "rtl/interp/dsm_interp_x2_centered_cubic_vector.sv"
+        audited_root = audited_tree(self, [interp])
         predicates = '1:294 if (LANES < 2) $error("centered cubic interpolator requires LANES >= 2");'
         context = branch_path_context("1", predicates)
-        context = source_bound_branch_context(
-            context, predicates, "rtl/interp/dsm_interp_x2_centered_cubic_vector.sv"
-        )
+        with patch("tools.hw.thermo5_tx_coverage_rootcause.ROOT", audited_root):
+            context = source_bound_branch_context(context, predicates, interp)
         row = {
             "metric": "branch",
             "source_files": "rtl/interp/dsm_interp_x2_centered_cubic_vector.sv",

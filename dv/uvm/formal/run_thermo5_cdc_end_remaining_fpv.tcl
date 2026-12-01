@@ -27,5 +27,5 @@ check_fv -block
 report_fv -list > [file join $out properties.txt]
 report_fml_engines -list -no_summary > [file join $out engines.txt]
 save_trace -dir [file join $out traces] -full
-fvtrace -property {thermo5_cdc_end_remaining_harness.c_target_false_arm} \
-  -file [file join $out traces c_target_false_arm.fsdb]
+fvtrace -property {thermo5_cdc_end_remaining_harness.c_end_word} \
+  -file [file join $out traces c_end_word.fsdb]

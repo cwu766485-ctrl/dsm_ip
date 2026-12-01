@@ -136,8 +136,8 @@ def inventory(report):
                             branches.append(dict(instance=instance, ownership=audit.ownership(instance),
                                 line=line, decisions='/'.join(cells[:-1]), predicates='; '.join(predicates),
                                 status=cells[-1], disposition=disposition(instance, 'branch', line)))
-    if not denominators or not lines or not branches:
-        raise RuntimeError('Incomplete denominator/line/branch inventory')
+    if not denominators:
+        raise RuntimeError('Missing DUT coverage denominators')
     # Ensure no raw line bin disappeared during extraction.
     if sum(r['missing'] for r in lines) != sum(r['missing'] for r in denominators if r['metric']=='line'):
         by_detail=Counter()
@@ -214,8 +214,14 @@ def main():
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     totals, lines, branches = inventory(args.report)
-    for name, rows in (('denominators', totals), ('line_gaps', lines), ('branch_arms', branches)):
-        audit.write_csv(args.out/(name+'.csv'), list(rows[0]), rows)
+    for name, fields, rows in (
+        ('denominators', ('instance', 'ownership', 'metric', 'total', 'covered', 'missing'), totals),
+        ('line_gaps', ('instance', 'ownership', 'line', 'covered', 'total', 'missing',
+                       'statement', 'disposition'), lines),
+        ('branch_arms', ('instance', 'ownership', 'line', 'decisions', 'predicates',
+                         'status', 'disposition'), branches),
+    ):
+        audit.write_csv(args.out/(name+'.csv'), fields, rows)
     fsms=fsm_inventory(args.report)
     if fsms: audit.write_csv(args.out/'fsm_denominators.csv',list(fsms[0]),fsms)
     assertions=audit.assertion_rows(args.report/'asserts.html')

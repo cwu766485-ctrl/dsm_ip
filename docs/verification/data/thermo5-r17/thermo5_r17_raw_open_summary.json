@@ -1,0 +1,54 @@
+{
+  "open_bins": 259,
+  "open_by_metric": {
+    "line": 12,
+    "branch": 5,
+    "cond": 52,
+    "toggle": 190
+  },
+  "metric_totals": {
+    "line": {
+      "total": 3053,
+      "covered": 3041,
+      "missing": 12
+    },
+    "cond": {
+      "total": 673,
+      "covered": 621,
+      "missing": 52
+    },
+    "toggle": {
+      "total": 93856,
+      "covered": 93666,
+      "missing": 190
+    },
+    "branch": {
+      "total": 536,
+      "covered": 531,
+      "missing": 5
+    }
+  },
+  "open_by_file_metric": {
+    "rtl/dpd/dpd_memory_poly_core.v|toggle": 96,
+    "rtl/interp/dsm_interp_x2_centered_cubic_vector.sv|cond": 36,
+    "rtl/tx_bandpass_if/thermo5_dpd_axi_lite_cfg.sv|toggle": 30,
+    "rtl/interp/dsm_interp_x2_centered_cubic_vector.sv|toggle": 16,
+    "rtl/tx_bandpass_if/tid32_cartesian_ef2_fs4_gt_tx.sv|toggle": 16,
+    "rtl/tx_bandpass_if/tid32_thermo5_frontend_tx.sv|toggle": 12,
+    "rtl/tx_bandpass_if/tid32_thermo5_axi_lite_axis_frontend_tx.sv|toggle": 12,
+    "rtl/tx_bandpass_if/tid32_cartesian_ef2_fs4_gt_tx.sv|line": 8,
+    "rtl/tx_bandpass_if/tid32_thermo5_axi_lite_axis_frontend_tx.sv|cond": 6,
+    "rtl/dpd/dpd_vector16_memory_poly.sv|toggle": 6,
+    "rtl/axis/dsm_axis14_to_core8_cdc.sv|cond": 4,
+    "rtl/interp/dsm_interp_x2_centered_cubic_vector.sv|line": 2,
+    "rtl/axis/dsm_axis14_to_core8_cdc.sv|line": 2,
+    "rtl/tx_bandpass_if/tid32_thermo5_axi_lite_axis_frontend_tx.sv|branch": 2,
+    "rtl/frontend/dsm_frame_gain_vector.sv|cond": 2,
+    "rtl/tx_bandpass_if/thermo5_dpd_axi_lite_cfg.sv|cond": 2,
+    "rtl/tx_bandpass_if/tid32_thermo5_frontend_tx.sv|cond": 2,
+    "rtl/axis/dsm_axis14_to_core8_cdc.sv|toggle": 2,
+    "rtl/tx_bandpass_if/thermo5_dpd_axi_lite_cfg.sv|branch": 1,
+    "rtl/interp/dsm_interp_x2_centered_cubic_vector.sv|branch": 1,
+    "rtl/axis/dsm_axis14_to_core8_cdc.sv|branch": 1
+  }
+}

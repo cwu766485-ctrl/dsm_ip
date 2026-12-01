@@ -1,5 +1,5 @@
 #!/usr/bin/env python3.12
-"""Check CDC end_remaining coverage reachability for legal TX packet lengths."""
+"""Prove the CDC frame-end contract (frame-end beat read at residual 2) for legal TX packet lengths."""
 
 from __future__ import annotations
 
@@ -72,14 +72,14 @@ def main() -> int:
         "thermo5_cdc_end_remaining_harness.a_source_ready_low_during_internal_reset",
         "thermo5_cdc_end_remaining_harness.a_no_product_protocol_error",
         "thermo5_cdc_end_remaining_harness.a_product_frame_start_aligned",
-        "thermo5_cdc_end_remaining_harness.a_end_remaining_false_arm_unreachable",
+        "thermo5_cdc_end_remaining_harness.a_frame_end_read_at_residual_2",
+        "thermo5_cdc_end_remaining_harness.a_pending_end_has_residual",
     }
     expected_covers = {
-        "thermo5_cdc_end_remaining_harness.c_target_false_arm",
-        "thermo5_cdc_end_remaining_harness.c_target_false_arm_protocol_clean",
+        "thermo5_cdc_end_remaining_harness.c_frame_end_pop",
         "thermo5_cdc_end_remaining_harness.c_product_frame_start_pop",
         "thermo5_cdc_end_remaining_harness.c_valid_during_internal_source_reset",
-        "thermo5_cdc_end_remaining_harness.c_legal_end_arm",
+        "thermo5_cdc_end_remaining_harness.c_end_word",
         "thermo5_cdc_end_remaining_harness.c_64beat_packet_end",
         "thermo5_cdc_end_remaining_harness.c_completed_legal_frame",
     }
@@ -90,25 +90,18 @@ def main() -> int:
     no_tautology = not re.search(r"Warning-\[SVAC-TAUT-(?:PROPERTY|COVER)\]", banner)
     expected_sets_present = set(observed_assertions) == expected_assertions and set(observed_covers) == expected_covers
     support_covers_hit = all(observed_covers.get(name) == "covered" for name in (
-        "thermo5_cdc_end_remaining_harness.c_legal_end_arm",
+        "thermo5_cdc_end_remaining_harness.c_end_word",
         "thermo5_cdc_end_remaining_harness.c_product_frame_start_pop",
         "thermo5_cdc_end_remaining_harness.c_valid_during_internal_source_reset",
         "thermo5_cdc_end_remaining_harness.c_64beat_packet_end",
         "thermo5_cdc_end_remaining_harness.c_completed_legal_frame",
     ))
     assertions_proven = all(observed_assertions.get(name) == "proven" for name in expected_assertions)
-    target_cover = observed_covers.get("thermo5_cdc_end_remaining_harness.c_target_false_arm")
-    clean_target_cover = observed_covers.get(
-        "thermo5_cdc_end_remaining_harness.c_target_false_arm_protocol_clean")
     if (run.returncode == 0 and expected_sets_present and setup_clean and blackboxes
             and all(n == "0" for n in blackboxes) and no_tautology and support_covers_hit
-            and assertions_proven and target_cover == "uncoverable"):
-        status = "PASS_PROVEN_UNREACHABLE"
-    elif (run.returncode == 0 and expected_sets_present and target_cover == "covered"
-          and observed_assertions.get("thermo5_cdc_end_remaining_harness.a_end_remaining_false_arm_unreachable") == "falsified"
-          and setup_clean and blackboxes and all(n == "0" for n in blackboxes)):
-        status = ("TARGET_REACHABLE_PROTOCOL_CLEAN" if clean_target_cover == "covered"
-                  else "TARGET_REACHABLE_CONTEXT_UNRESOLVED")
+            and observed_covers.get("thermo5_cdc_end_remaining_harness.c_frame_end_pop") == "covered"
+            and assertions_proven):
+        status = "PASS_PROVEN"
     else:
         status = "INCONCLUSIVE_OR_FAIL"
     trace_dir = work / "traces"
@@ -149,7 +142,7 @@ def main() -> int:
     }
     (out / "formal_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps({"status": status, "manifest": str(out / "formal_summary.json")}))
-    return 0 if status in {"PASS_PROVEN_UNREACHABLE", "TARGET_REACHABLE_PROTOCOL_CLEAN"} else 1
+    return 0 if status == "PASS_PROVEN" else 1
 
 
 if __name__ == "__main__":

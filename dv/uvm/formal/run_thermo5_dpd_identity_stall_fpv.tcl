@@ -8,6 +8,7 @@ fv_setup_config -check reset -disable
 fv_setup_config -check {clock comb_loop glitch multi_driver osc_loop osc_seq} -enable -severity error -verbosity verbose
 read_file -top $top -format sverilog -sva -vcs [list \
   $repo/rtl/dpd/dpd_poly.v \
+  $repo/rtl/dpd/dpd_memory_poly_core.v \
   $repo/rtl/dpd/dpd_memory_poly.v \
   $repo/dv/uvm/formal/$top.sv]
 create_clock clk -period 10

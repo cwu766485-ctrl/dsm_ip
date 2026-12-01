@@ -15,7 +15,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 TOP = "thermo5_dpd_identity_stall_harness"
-RTL = ["rtl/dpd/dpd_poly.v", "rtl/dpd/dpd_memory_poly.v"]
+RTL = ["rtl/dpd/dpd_poly.v", "rtl/dpd/dpd_memory_poly_core.v", "rtl/dpd/dpd_memory_poly.v"]
 FORMAL = [
     "dv/uvm/formal/thermo5_dpd_identity_stall_harness.sv",
     "dv/uvm/formal/run_thermo5_dpd_identity_stall_fpv.tcl",

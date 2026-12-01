@@ -49,6 +49,11 @@ interface thermo5_sku_if(input logic src_clk, core_clk);
   // Read-only exact event probes for the centered-cubic two-entry queues.
   logic interp1_centered_pop_push, interp2_centered_pop_push;
   logic [7:0] interp1_centered_state, interp2_centered_state;
+  // Read-only frame-tail transaction probes for the centered-cubic product
+  // stages. These expose protocol events, not DUT controls.
+  logic interp1_tail_fire, interp2_tail_accept, interp2_tail_drop;
+  logic interp1_tail_assert_context, interp2_tail_assert_context;
+  logic interp1_q1_tail, interp2_q1_tail;
   wire [31:0] dpd_sample_count[0:15], dpd_saturation_count[0:15];
   // Read-only observation of real EF2 saturation, held input, and state.
   logic centered_cubic_enabled;

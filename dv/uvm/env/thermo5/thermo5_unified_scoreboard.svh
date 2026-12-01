@@ -240,6 +240,7 @@ class thermo5_unified_scoreboard extends uvm_component;
   endfunction
 
   function void check_source(thermo5_transaction_event tr);
+    bit legal_end;
     if (tr.frame_start) begin
       if (have_source_frame_id) source_frame_id++;
       else have_source_frame_id=1;
@@ -250,11 +251,12 @@ class thermo5_unified_scoreboard extends uvm_component;
       index_error("AXIS",tr.local_index,expected_source_index);
     expected_source_index++;
     source_beats++;
+    legal_end=tr.tlast && (!cfg.axil_control || source_beats%32==0);
     for (int lane=0;lane<14;lane++) begin
       expected_i_samples.push_back($signed(tr.source_i[lane*16+:16]));
       expected_q_samples.push_back($signed(tr.source_q[lane*16+:16]));
       expected_start_samples.push_back((lane==0) && tr.frame_start);
-      expected_end_samples.push_back((lane==13) && tr.tlast);
+      expected_end_samples.push_back((lane==13) && legal_end);
       expected_gain_samples.push_back(tr.frame_gain);
       expected_frame_ids.push_back(tr.frame_id);
     end

@@ -1,0 +1,333 @@
+{
+  "schema_version": 1,
+  "round": "R15 code-coverage closure",
+  "date": "2026-11-26",
+  "source_head": "c8fe4299e4d87ead3daca41800ce6c331e6c0ea6",
+  "worktree_dirty": true,
+  "product": "AXI-Lite product top; Centered-Cubic x2+x2; EF2 ORDER=2 STEP=5120; DPD_MAX_TAPS=1 identity reset image; Generic FIFO",
+  "tools": {
+    "vcs": "V-2023.12-SP1_Full64",
+    "urg": "V-2023.12-SP1",
+    "vc_formal": "V-2023.12-SP2",
+    "python": "3.12.13"
+  },
+  "coverage_scope": "dv/uvm/sim/thermo5_product_dut_coverage.hier (+tree thermo5_sku_uvm_tb.dut); line+cond+fsm+tgl+branch+assert",
+  "command": "python3.12 dv/uvm/sim/run_thermo5_code_coverage_closure.py --out runs/thermo5_cov_closure_r15_iter4",
+  "exclusions_applied": 0,
+  "approved_waivers": 0,
+  "baseline_same_flow_pre_rtl_change": {
+    "vdb_count": 231,
+    "metric_totals": {
+      "line": {
+        "total": 3796,
+        "covered": 3335,
+        "missing": 461
+      },
+      "cond": {
+        "total": 849,
+        "covered": 650,
+        "missing": 199
+      },
+      "toggle": {
+        "total": 104480,
+        "covered": 91272,
+        "missing": 13208
+      },
+      "branch": {
+        "total": 637,
+        "covered": 521,
+        "missing": 116
+      }
+    },
+    "open_bins": 13984,
+    "note": "Same runner on the pre-change RTL (HEAD c8fe429 RTL + Round 14 TB), legal-only merge (no error-injection VDBs); Round 13 official 233-VDB Raw had 13,955 open bins."
+  },
+  "final": {
+    "vdb_count": 248,
+    "suites": {
+      "closure": 15,
+      "axil_product": 15,
+      "control": 48,
+      "dpd_matrix": 60,
+      "system_random": 110
+    },
+    "metric_totals": {
+      "line": {
+        "total": 3059,
+        "covered": 3028,
+        "missing": 31
+      },
+      "cond": {
+        "total": 681,
+        "covered": 622,
+        "missing": 59
+      },
+      "toggle": {
+        "total": 93864,
+        "covered": 93666,
+        "missing": 198
+      },
+      "branch": {
+        "total": 539,
+        "covered": 531,
+        "missing": 8
+      }
+    },
+    "open_bins": 296,
+    "open_by_metric": {
+      "line": 31,
+      "branch": 8,
+      "cond": 59,
+      "toggle": 198
+    },
+    "fsm": "100.00% (URG dashboard)",
+    "covergroups": "100.00% (URG dashboard)",
+    "elapsed_s": 142.0
+  },
+  "changed_rtl_sha256": {
+    "rtl/axis/dsm_axis14_to_core8_cdc.sv": "41e3b552d8e0b86ea264a0681d154ecfe20126af5f564b68e1d8c4130d7b8d2a",
+    "rtl/dpd/dpd_memory_poly.v": "fd098db0237cfa33dfc5ca80f8e788e8cd84697ead27107b61b7bcfa33cb2ae1",
+    "rtl/dpd/dpd_memory_poly_core.v": "2d85bbaee2755d356a2773fa677ce17e0bec44ea1b7349e3e22d1a25743fe726",
+    "rtl/dpd/dpd_vector16_memory_poly.sv": "6d43b2d132c47187aca87b1fe9365fe30c9966ecb1ecdc8f659689e0e2c49d4f",
+    "rtl/frontend/dsm_frame_gain_vector.sv": "ca48484e0a3dace44fb2e2221ed2d9cc9951f54aed9136ae1ff764ae86a4f05f",
+    "rtl/gt/gt_tx_user_bridge.sv": "2b4ba81ead241aeede000886fe41640a90f54170935244de7eac33ab34ed2f98",
+    "rtl/interp/dsm_interp_x2_centered_cubic_vector.sv": "c85568f3a0fd71b1de01b7e6672b112b9dcba7d3dcd6948cbec001815fa5a934",
+    "rtl/tx_bandpass_if/thermo5_dpd_axi_lite_cfg.sv": "05ed22d75693a800630a183b1d3e60f4f97f5986df5282070586a4461c478cf3",
+    "rtl/tx_bandpass_if/tid32_cartesian_ef2_fs4_gt_tx.sv": "b0ad4044d73df7a5e3a5f622bedbe379d33d48c40438d50ce4b52b356c25388e",
+    "rtl/tx_bandpass_if/tid32_thermo5_axi_lite_axis_frontend_tx.sv": "d91f5e8f130b62002b57da5b4ddd8284ffe2b27e624f42d748103a18daaa5fd2"
+  },
+  "product_filelist_sha256": {
+    "dv/uvm/agent/interfaces/thermo5_sku_if.sv": "bafb696fc71b64096dc3c10fa3e413c373e9ee7752d7226a8740ea5c1b8ea926",
+    "dv/uvm/agent/interfaces/thermo5_axil_if.sv": "9e5e2c979e324de6ef8cffdc3f4ba316d551302cc837ba6d254f1a4a9d40e984",
+    "rtl/axis/dsm_reset_sync.sv": "106db4f838c8cc4274718c326c4637f149f41f473389b34bb034c58fe9b36e1f",
+    "rtl/axis/dsm_frame_power_ctrl.sv": "52704291f8653e42fdb541df2017043618901137d86f53ba6a892623fad13fd7",
+    "rtl/axis/dsm_async_fifo.sv": "3bc75fefda23b2661bd3c95a147191a02df7162fc0104c037ede6fca5a08c7fc",
+    "rtl/axis/dsm_xpm_async_fifo.sv": "53c6143ca99ac2743a64c9c1cf09b1463ef51262d8fcd82e89362eee70fa174b",
+    "rtl/axis/dsm_axis14_to_core8_cdc.sv": "41e3b552d8e0b86ea264a0681d154ecfe20126af5f564b68e1d8c4130d7b8d2a",
+    "rtl/frontend/dsm_frame_gain_vector.sv": "ca48484e0a3dace44fb2e2221ed2d9cc9951f54aed9136ae1ff764ae86a4f05f",
+    "rtl/gt/gt_tx_user_bridge.sv": "2b4ba81ead241aeede000886fe41640a90f54170935244de7eac33ab34ed2f98",
+    "rtl/gt/gt_tx_raw64_boundary.sv": "9db0a4c767f7c8e0f496357d9b19785380c46af4ce77f568e0acbeeca46f4a4e",
+    "rtl/dpd/dpd_poly.v": "d694fcfd6a47f66f0e3fd23e3de84afc3092740ba8457d9df4abc576701a8e3a",
+    "rtl/dpd/dpd_memory_poly_core.v": "2d85bbaee2755d356a2773fa677ce17e0bec44ea1b7349e3e22d1a25743fe726",
+    "rtl/dpd/dpd_memory_poly.v": "fd098db0237cfa33dfc5ca80f8e788e8cd84697ead27107b61b7bcfa33cb2ae1",
+    "rtl/dpd/dpd_vector16_memory_poly.sv": "6d43b2d132c47187aca87b1fe9365fe30c9966ecb1ecdc8f659689e0e2c49d4f",
+    "rtl/dpd/dpd_vector_elastic_buffer.sv": "f125e11aaa97b0ac52e5d013948dec32eb6587aaee883ec011bcb5544ea0d38d",
+    "rtl/interp/dsm_interp_x2_centered_cubic_vector.sv": "c85568f3a0fd71b1de01b7e6672b112b9dcba7d3dcd6948cbec001815fa5a934",
+    "rtl/interp/dsm_interp_x2_polyphase_vector.sv": "74dac42f69e8c8e5e859d3afddf9facaa66439398967984f1bc3001588977309",
+    "rtl/tx_bandpass_if/tid32_cartesian_fs4_gt_tx.sv": "0ff8b1f6ddc0285bb61c068088b79dea3c0045402a7c0b451b78e9ea84cc19cf",
+    "rtl/tx_bandpass_if/tid32_cartesian_ef2_fs4_gt_tx.sv": "b0ad4044d73df7a5e3a5f622bedbe379d33d48c40438d50ce4b52b356c25388e",
+    "rtl/tx_bandpass_if/tid32_thermo5_fs4_multipa_tx.sv": "65dbc541221b304778066365e5c1cac37a94c5e4bc680cc4ca451b734e262ea4",
+    "rtl/tx_bandpass_if/tid32_thermo5_frontend_tx.sv": "6585ebf3b19f5313e79b4b1a3483b0c4ca923d4c78c67a67876d1ffae4e61f9d",
+    "rtl/tx_bandpass_if/tid32_thermo5_axis_frontend_tx.sv": "9141a1510ea9527f4b0a20c4347f925892c8d52baf389810af5bc57753118c2a",
+    "rtl/tx_bandpass_if/thermo5_dpd_axi_lite_cfg.sv": "05ed22d75693a800630a183b1d3e60f4f97f5986df5282070586a4461c478cf3",
+    "rtl/tx_bandpass_if/tid32_thermo5_axi_lite_axis_frontend_tx.sv": "d91f5e8f130b62002b57da5b4ddd8284ffe2b27e624f42d748103a18daaa5fd2",
+    "dv/uvm/tests/thermo5/axil/thermo5_sku_outstanding_guard_sva.sv": "b7bf82de592033725776160419367de214300474fc554dbfcec57960472f0c61",
+    "dv/uvm/env/thermo5/thermo5_sku_uvm_pkg.sv": "df05af13550d34da6f628668e157e4c6d2ee3a0c2465973c2850faddf39d5f73",
+    "dv/uvm/tb/thermo5_sku_uvm_tb.sv": "a025d833675fb605165d8d0f9b5654d399e8f028eafc19481d6867ae252286a0"
+  },
+  "urg_dashboard_sha256": "83d5af4c8def110887f82e3e77b79fc8e3c418a86c3dfe8462d2aaedb52b3986",
+  "open_bins_csv_sha256": "32488d823b872cb744aff710fe1b4c49d084d8a055fa93319267420c7032af8e",
+  "verification_checks": {
+    "refactor_equivalence": {
+      "command": "dv/verif/integration/refactor_equiv/run_round15_refactor_equiv_vcs.sh c8fe4299e4d87ead3daca41800ce6c331e6c0ea6 200000",
+      "result": "PASS",
+      "compares": 11524835,
+      "mismatches": 0,
+      "parameterizations": 19
+    },
+    "closure_regression": {
+      "tests": 248,
+      "result": "PASS"
+    },
+    "generic_fifo_ef2_sku_regression": "PASS (thermo5-centered-cubic-ef2-vcs-regression incl. expected-negative and STOP/restart)",
+    "ef2_pair_lookahead_vcs": "PASS (4096 cycles)",
+    "nonlinear_dpd_bittrue_tap4": "PASS (56 and 112 words)",
+    "nonlinear_dpd_bittrue_default": "PASS (56 and 112 words)",
+    "dpd_block_identity_exhaustive": "PASS (196608 samples)",
+    "dpd_block_random_protocol": "PASS (173 samples) after fixing the pre-existing repo-root path in run_memory_poly_random_vcs.sh",
+    "dc_elaborate_gtech": "PASS (product top DPD_MAX_TAPS=1/4; EF2 PAIR 0/1; interpolator APPEND x HOLD; frame gain HOLD 0/1; dpd_memory_poly external/history x 1/4 taps); warnings 603 -> 520, one new benign VER-104 (CDC generate guard initial $error ignored)",
+    "python_hw_tests": "47/47 PASS",
+    "python_refmodel_tests": "PASS",
+    "scoped_formal": {
+      "reset": {
+        "top": "thermo5_reset_gap_harness",
+        "status": "PASS",
+        "assertions": {
+          "a_reset_low_clears_output": "proven",
+          "a_reset_low_clears_stage0": "proven",
+          "a_stage0_required_for_output": "proven"
+        },
+        "covers": {
+          "c_collision_bin": "uncoverable",
+          "c_first_release_sample": "covered",
+          "c_released": "covered",
+          "c_reset_held": "covered",
+          "c_runtime_reassert": "covered"
+        }
+      },
+      "counter": {
+        "top": "thermo5_counter_gap_harness",
+        "status": "PASS",
+        "assertions": {
+          "a_count_matches_acceptances": "proven",
+          "a_budget_bound": "proven",
+          "a_high_bits_zero_in_budget": "proven"
+        },
+        "covers": {
+          "c_accept": "covered",
+          "c_count_changes": "covered",
+          "c_stall": "covered",
+          "c_stall_recovery": "covered"
+        }
+      },
+      "identity": {
+        "top": "thermo5_identity_harness",
+        "status": "FAIL",
+        "assertions": {
+          "a_valid_latency": "proven"
+        },
+        "covers": {
+          "c_max_endpoint": "covered",
+          "c_min_endpoint": "covered",
+          "c_recovery": "covered",
+          "c_stall": "covered"
+        },
+        "inconclusive": [
+          "a_identity_payload",
+          "a_no_saturation_i",
+          "a_no_saturation_q",
+          "a_saturation_count_zero"
+        ],
+        "note": "Same as Round 13: a_valid_latency proven, four properties INCONCLUSIVE (depth 177); not counted as proven."
+      },
+      "cdc_residual": {
+        "top": "thermo5_cdc_residual_harness",
+        "status": "PASS",
+        "assertions": {
+          "a_axis_stable": "proven",
+          "a_frame_marker_has_valid": "proven",
+          "a_residual_bound": "proven",
+          "a_residual_even": "proven",
+          "a_residual_legal": "proven"
+        },
+        "covers": {
+          "c_core_accept": "covered",
+          "c_core_stall": "covered",
+          "g_residual[0].c_residual": "covered",
+          "g_residual[1].c_residual": "covered",
+          "g_residual[2].c_residual": "covered",
+          "g_residual[3].c_residual": "covered",
+          "g_residual[4].c_residual": "covered",
+          "g_residual[5].c_residual": "covered",
+          "g_residual[6].c_residual": "covered"
+        },
+        "note": "Re-run after the runner's expected-assertion count was updated 7 -> 5 (unused residual-slot properties removed with the 12-slot residual registers)."
+      },
+      "cdc_data_empty": {
+        "top": "thermo5_cdc_data_empty_harness",
+        "status": "PASS",
+        "assertions": {
+          "a_empty_excludes_valid": "proven",
+          "a_nonempty_implies_valid": "proven",
+          "a_public_empty_uses_all_stages": "proven"
+        },
+        "covers": {
+          "c_core_data_empty": "covered",
+          "c_exact_raw_bin": "uncoverable",
+          "c_fifo_nonempty_valid": "covered",
+          "c_source_accept": "covered"
+        }
+      },
+      "cdc_end_branch": {
+        "top": "thermo5_cdc_end_branch_harness",
+        "status": "PASS",
+        "assertions": {
+          "a_immediate_end_arm_unreachable": "proven"
+        },
+        "covers": {
+          "c_completed_legal_frame": "covered",
+          "c_immediate_end_arm": "uncoverable",
+          "c_product_end_branch_context": "covered"
+        }
+      },
+      "ef2": {
+        "top": "thermo5_ef2_stability_harness",
+        "status": "PASS",
+        "assertions": {
+          "a_intermediates_do_not_wrap": "proven",
+          "a_intermediates_obey_inductive_bounds": "proven",
+          "a_output_captures_accepted_word": "proven",
+          "a_output_stable_when_stalled": "proven",
+          "a_state_holds_without_accept": "proven",
+          "a_state_updates_match_accepted_word": "proven"
+        },
+        "covers": {
+          "c_gt_stall": "covered",
+          "c_gt_transfer": "covered",
+          "c_input_accepted": "covered"
+        }
+      },
+      "ef2_pair": {
+        "top": "thermo5_ef2_pair_equiv_harness",
+        "status": "PASS",
+        "assertions": {
+          "a_candidate_bounds": "proven",
+          "a_candidate_no_wrap": "proven",
+          "a_ready_equivalent": "proven",
+          "a_sample0_quantizers_equivalent": "proven",
+          "a_sample1_quantizers_equivalent": "proven",
+          "a_state_equivalent": "proven",
+          "a_valid_equivalent": "proven"
+        },
+        "covers": {
+          "c_back_to_back_accept": "covered",
+          "c_gt_stall": "covered",
+          "c_gt_transfer": "covered",
+          "c_input_accepted": "covered"
+        }
+      },
+      "frame_tail": {
+        "top": "thermo5_frame_tail_harness",
+        "status": "PASS",
+        "assertions": {
+          "a_append_no_input_tail": "proven",
+          "a_append_tail_clears": "proven",
+          "a_append_tail_consistent": "proven",
+          "a_plain_tail_disabled": "proven",
+          "a_plain_tail_fire_disabled": "proven",
+          "a_plain_tail_pending_never_set": "proven"
+        },
+        "covers": {
+          "c_append_frame_end": "covered",
+          "c_append_single_pop_push": "covered",
+          "c_append_tail_head_drop_unreachable": "uncoverable",
+          "c_append_tail_transfer": "covered",
+          "c_plain_append_tail_arm_unreachable": "uncoverable",
+          "c_plain_frame_end": "covered",
+          "c_plain_single_pop_push": "covered",
+          "c_plain_tail_fire_unreachable": "uncoverable",
+          "c_plain_tail_unreachable": "uncoverable"
+        }
+      },
+      "ef2_product_params": {
+        "top": "thermo5_ef2_product_params_harness",
+        "status": "PASS",
+        "assertions": {
+          "a_product_pair_lookahead_disabled": "proven",
+          "a_product_parameter_guard_inactive": "proven"
+        },
+        "covers": {
+          "c_invalid_parameter_guard": "uncoverable",
+          "c_pair_lookahead_arm_enabled": "uncoverable"
+        }
+      }
+    },
+    "not_run": [
+      "XSim (PowerShell unavailable)",
+      "Vivado OOC synthesis/timing (Vivado unavailable)",
+      "SpyGlass",
+      "XPM formal harness",
+      "Formality LEC"
+    ]
+  }
+}

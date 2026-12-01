@@ -31,6 +31,7 @@ set sources [list \
   [file join $repo rtl gt gt_tx_user_bridge.sv] \
   [file join $repo rtl gt gt_tx_raw64_boundary.sv] \
   [file join $repo rtl dpd dpd_poly.v] \
+  [file join $repo rtl dpd dpd_memory_poly_core.v] \
   [file join $repo rtl dpd dpd_memory_poly.v] \
   [file join $repo rtl dpd dpd_vector16_memory_poly.sv] \
   [file join $repo rtl dpd dpd_vector_elastic_buffer.sv] \

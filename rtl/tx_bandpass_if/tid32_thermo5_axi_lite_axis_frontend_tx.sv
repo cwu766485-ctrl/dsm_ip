@@ -90,6 +90,8 @@ module tid32_thermo5_axi_lite_axis_frontend_tx #(
   logic [1:0] prefill_count_s;
   wire logic [1:0] prefill_gray_s = prefill_count_s ^ (prefill_count_s >> 1);
   wire logic startup_prefill_done = run_s2_c2 && (prefill_gray_c2 == 2'b11);
+  wire logic source_legal_last = s_axis_tlast &&
+      (source_phase_q == SOURCE_BEATS_PER_QUANTUM-1);
   wire logic source_accept = s_axis_tvalid && s_axis_tready;
   wire logic core_accept = core_valid && core_ready;
   wire logic output_accept = (&pa_valid) && (&pa_ready);
@@ -133,12 +135,12 @@ module tid32_thermo5_axi_lite_axis_frontend_tx #(
       if (run_s2) run_seen_s <= 1'b1;
 
       if (source_accept) begin
-        if (s_axis_tlast && source_phase_q == SOURCE_BEATS_PER_QUANTUM-1)
+        if (source_legal_last)
           source_frame_open_q <= 1'b0;
         else
           source_frame_open_q <= 1'b1;
 
-        if (s_axis_tlast && source_phase_q != SOURCE_BEATS_PER_QUANTUM-1)
+        if (s_axis_tlast && !source_legal_last)
           source_frame_error_q <= 1'b1;
 
         if (source_phase_q == SOURCE_BEATS_PER_QUANTUM-1)
@@ -242,7 +244,7 @@ module tid32_thermo5_axi_lite_axis_frontend_tx #(
     .s_axis_tvalid(cdc_s_valid), .s_axis_tready(cdc_s_ready),
     .s_axis_i_vec(s_axis_i_vec), .s_axis_q_vec(s_axis_q_vec),
     .s_axis_tuser_frame_start(s_axis_tuser_frame_start),
-    .s_axis_tlast(s_axis_tlast),
+    .s_axis_tlast(source_legal_last),
     .s_axis_tuser_frame_gain(s_axis_tuser_frame_gain), .s_axis_fifo_full(s_axis_fifo_full),
     .core_clk(core_clk), .core_aresetn(core_aresetn),
     .core_enable(core_datapath_enable), .core_drain(core_draining),
@@ -270,9 +272,9 @@ module tid32_thermo5_axi_lite_axis_frontend_tx #(
     .dpd_config_boundary(dpd_config_boundary), .pa_ready(pa_ready)
   );
 
-  initial begin
-    if (DPD_MAX_TAPS < 1 || DPD_MAX_TAPS > 4)
-      $error("DPD_MAX_TAPS must be in [1,4]; got %0d", DPD_MAX_TAPS);
+  // Elaboration-selected guard: present only for an illegal parameter value.
+  if (DPD_MAX_TAPS < 1 || DPD_MAX_TAPS > 4) begin : g_param_guard
+    initial $error("DPD_MAX_TAPS must be in [1,4]; got %0d", DPD_MAX_TAPS);
   end
 
 endmodule

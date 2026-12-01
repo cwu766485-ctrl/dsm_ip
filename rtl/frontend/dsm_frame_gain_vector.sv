@@ -67,69 +67,36 @@ module dsm_frame_gain_vector #(
     end
   endfunction
 
-  always_ff @(posedge clk) begin : p_gain
+  // Control: valid and frame markers (plus the captured s0 vectors, which
+  // are consumed only behind s0_valid). A stage's frame markers are only set
+  // together with its valid bit, so later stages copy them directly.
+  task automatic clear_ctrl();
+    s0_valid <= 1'b0;
+    s0_frame_start <= 1'b0;
+    s0_frame_end <= 1'b0;
+    s1_valid <= 1'b0;
+    s1_frame_start <= 1'b0;
+    s1_frame_end <= 1'b0;
+    out_valid <= 1'b0;
+    out_frame_start <= 1'b0;
+    out_frame_end <= 1'b0;
+  endtask
+
+  always_ff @(posedge clk) begin : p_gain_ctrl
     if (!rst_n) begin
-      s0_valid <= 1'b0;
-      s0_frame_start <= 1'b0;
-      s0_frame_end <= 1'b0;
-      s1_valid <= 1'b0;
-      s1_frame_start <= 1'b0;
-      s1_frame_end <= 1'b0;
-      out_valid <= 1'b0;
-      out_frame_start <= 1'b0;
-      out_frame_end <= 1'b0;
-      active_gain <= RESET_GAIN;
-      s0_gain <= RESET_GAIN;
-      s1_prod_i <= '0;
-      s1_prod_q <= '0;
-      out_i_vec <= '0;
-      out_q_vec <= '0;
+      clear_ctrl();
     end else if (!enable) begin
-      s0_valid <= 1'b0;
-      s0_frame_start <= 1'b0;
-      s0_frame_end <= 1'b0;
-      s1_valid <= 1'b0;
-      s1_frame_start <= 1'b0;
-      s1_frame_end <= 1'b0;
-      out_valid <= 1'b0;
-      out_frame_start <= 1'b0;
-      out_frame_end <= 1'b0;
-      if (!HOLD_STATE_ON_DISABLE) begin
-        active_gain <= RESET_GAIN;
-        s0_gain <= RESET_GAIN;
-        s1_prod_i <= '0;
-        s1_prod_q <= '0;
-        out_i_vec <= '0;
-        out_q_vec <= '0;
-      end
+      clear_ctrl();
     end else begin
-      // Product and round/saturate are deliberately in separate elastic
-      // stages.  At 218.75 MHz this prevents a DSP multiply, signed round,
-      // saturation comparison, and vector output register from sharing one
-      // cycle.  The frame contract and arithmetic are otherwise unchanged.
       if (s2_ready) begin
         out_valid <= s1_valid;
-        out_frame_start <= s1_valid && s1_frame_start;
-        out_frame_end <= s1_valid && s1_frame_end;
-        if (s1_valid) begin
-          for (int lane = 0; lane < LANES; lane = lane + 1) begin
-            out_i_vec[lane*W +: W] <= round_sat(s1_prod_i[lane*PROD_W +: PROD_W]);
-            out_q_vec[lane*W +: W] <= round_sat(s1_prod_q[lane*PROD_W +: PROD_W]);
-          end
-        end
+        out_frame_start <= s1_frame_start;
+        out_frame_end <= s1_frame_end;
       end
       if (s1_ready) begin
         s1_valid <= s0_valid;
-        s1_frame_start <= s0_valid && s0_frame_start;
-        s1_frame_end <= s0_valid && s0_frame_end;
-        if (s0_valid) begin
-          for (int lane = 0; lane < LANES; lane = lane + 1) begin
-            s1_prod_i[lane*PROD_W +: PROD_W] <=
-              $signed(s0_i_vec[lane*W +: W]) * $signed(s0_gain);
-            s1_prod_q[lane*PROD_W +: PROD_W] <=
-              $signed(s0_q_vec[lane*W +: W]) * $signed(s0_gain);
-          end
-        end
+        s1_frame_start <= s0_frame_start;
+        s1_frame_end <= s0_frame_end;
       end
       if (s0_ready) begin
         s0_valid <= in_valid;
@@ -138,10 +105,62 @@ module dsm_frame_gain_vector #(
         if (in_valid) begin
           s0_i_vec <= in_i_vec;
           s0_q_vec <= in_q_vec;
-          s0_gain <= in_frame_start ? in_frame_gain : active_gain;
-          if (in_frame_start) active_gain <= in_frame_gain;
         end
       end
+    end
+  end
+
+  // Product and round/saturate are deliberately in separate elastic stages.
+  // At 218.75 MHz this prevents a DSP multiply, signed round, saturation
+  // comparison, and vector output register from sharing one cycle. The
+  // frame contract and arithmetic are otherwise unchanged.
+  task automatic advance_data();
+    if (s2_ready) begin
+      if (s1_valid) begin
+        for (int lane = 0; lane < LANES; lane = lane + 1) begin
+          out_i_vec[lane*W +: W] <= round_sat(s1_prod_i[lane*PROD_W +: PROD_W]);
+          out_q_vec[lane*W +: W] <= round_sat(s1_prod_q[lane*PROD_W +: PROD_W]);
+        end
+      end
+    end
+    if (s1_ready) begin
+      if (s0_valid) begin
+        for (int lane = 0; lane < LANES; lane = lane + 1) begin
+          s1_prod_i[lane*PROD_W +: PROD_W] <=
+            $signed(s0_i_vec[lane*W +: W]) * $signed(s0_gain);
+          s1_prod_q[lane*PROD_W +: PROD_W] <=
+            $signed(s0_q_vec[lane*W +: W]) * $signed(s0_gain);
+        end
+      end
+    end
+    if (s0_ready) begin
+      if (in_valid) begin
+        s0_gain <= in_frame_start ? in_frame_gain : active_gain;
+        if (in_frame_start) active_gain <= in_frame_gain;
+      end
+    end
+  endtask
+
+  task automatic reset_data();
+    active_gain <= RESET_GAIN;
+    s0_gain <= RESET_GAIN;
+    s1_prod_i <= '0;
+    s1_prod_q <= '0;
+    out_i_vec <= '0;
+    out_q_vec <= '0;
+  endtask
+
+  // Data: only the selected disable policy is elaborated.
+  if (HOLD_STATE_ON_DISABLE) begin : g_hold_on_disable
+    always_ff @(posedge clk) begin : p_gain_data
+      if (!rst_n) reset_data();
+      else if (enable) advance_data();
+    end
+  end else begin : g_clear_on_disable
+    always_ff @(posedge clk) begin : p_gain_data
+      if (!rst_n) reset_data();
+      else if (!enable) reset_data();
+      else advance_data();
     end
   end
 endmodule

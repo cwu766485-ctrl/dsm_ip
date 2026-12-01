@@ -1,0 +1,158 @@
+{
+  "assertion_results": {
+    "expected_negative_q1_tail_stage1": {
+      "attempts": 1,
+      "failures": 1,
+      "status": "PASS_EXPECTED_FAILURE"
+    },
+    "expected_negative_q1_tail_stage2": {
+      "attempts": 1,
+      "failures": 1,
+      "status": "PASS_EXPECTED_FAILURE"
+    },
+    "legal_product_q1_tail_stage1": {
+      "attempts": 0,
+      "failures": 0,
+      "status": "OPEN"
+    },
+    "legal_product_q1_tail_stage2": {
+      "attempts": 0,
+      "failures": 0,
+      "status": "OPEN"
+    },
+    "note": "Legal and expected-negative URG inputs are separated. The legal UVM tail-flow check does not make the q1_tail assertion antecedents reachable."
+  },
+  "branch": "codex/thermo5-round13-closure",
+  "changes": [
+    "Added read-only centered-cubic tail transaction and q1_tail-context probes to the UVM interface/testbench.",
+    "Strengthened the existing 112-word two-frame product scenario to require exactly one tail generated, accepted, and discarded per frame and to check any q1_tail assertion context.",
+    "Integrated the scenario into the AXI-Lite product regression and its legal URG merge.",
+    "Separated expected-negative coverage VDBs from the legal product URG merge; generated a distinct negative coverage report."
+  ],
+  "evidence_id": "thermo5-uvm-round14-frame-tail-closure",
+  "executed_on": "2026-11-24",
+  "head_before_changes": "c8fe4299e4d87ead3daca41800ce6c331e6c0ea6",
+  "open_items": [
+    {
+      "item": "The two legal q1_tail assertion antecedents remain without attempts.",
+      "status": "OPEN"
+    },
+    {
+      "item": "The centered queue single-entry pop/push optimization event remained unhit in the directed 112-word run.",
+      "status": "OPEN"
+    },
+    {
+      "item": "Official full Raw DUT code coverage closure is not claimed; the Round 13 baseline had 13,955 uncovered bins and this run is a targeted regression, not a same-manifest full coverage refresh.",
+      "status": "OPEN"
+    },
+    {
+      "item": "Real XPM FIFO model, GT/Wizard, board integration, physical CDC/STA, and FPGA routed signoff are outside these Generic-FIFO UVM runs.",
+      "status": "NOT_RUN"
+    },
+    {
+      "item": "The entire historical 232-VDB functional matrix was not rerun.",
+      "status": "NOT_RUN"
+    }
+  ],
+  "product_configuration": {
+    "centered_cubic_stages": "2",
+    "coefficient_config": "one tap unity Q14",
+    "dpd_max_taps": 1,
+    "dpd_profile": "identity",
+    "fifo": "Generic",
+    "state_width_bits": 20,
+    "step": 5120,
+    "tidsm_order": 2,
+    "top": "tid32_thermo5_axi_lite_axis_frontend_tx"
+  },
+  "product_rtl_changed": false,
+  "raw_log_sha256": {
+    "runs/thermo5_uvm_round14/generic/compile.log": "19d69965b877d969f558347e40eeab95c860a931c40af25be173cd2a590377f6",
+    "runs/thermo5_uvm_round14/generic/illegal_frame_seed4.log": "21798ed5bc5b3a3e28f6ce6db4a335eda07dbc1a33f2da4b1605104dda8b2947",
+    "runs/thermo5_uvm_round14/generic/thermo5_sku_bittrue_test_seed1.log": "8f4ed068ad50fdd2ba06c6cd8e307469165fe768869e8c7ef81cdc851d1c838a",
+    "runs/thermo5_uvm_round14/generic/thermo5_sku_bubble_backpressure_test_seed2.log": "48edf57e30a9989b09edfb479128147c3dda40aaec2182f2bbd93ce96b7b0c0f",
+    "runs/thermo5_uvm_round14/generic/thermo5_sku_fifo_boundary_test_seed2.log": "522ec76f10961ae00e0dc526dd61970a8fc8ca41548ba03dac24e696ab8e7c23",
+    "runs/thermo5_uvm_round14/generic/thermo5_sku_fifo_empty_test_seed5.log": "96fd2553a31fce86b902a4cadd48a2b821649c57c29525f669e99a111619e17f",
+    "runs/thermo5_uvm_round14/generic/thermo5_sku_reset_sweep_test_seed6.log": "5ffe6868de88b6e3fd32f275e82b4a58a97dc2bf7d9fe0f1a66662f51eae1b71",
+    "runs/thermo5_uvm_round14/generic/thermo5_sku_reset_test_seed3.log": "dbb127b9225bda1eb866c027e73b8a590302dc16984ff548f6eb46230a0fd545",
+    "runs/thermo5_uvm_round14/product_final/axil_illegal_frame_seed420102.log": "26a6bb5d26aa49096a1387359d773b22bfa6cf2acd940d5b6bb5c62175b6f61c",
+    "runs/thermo5_uvm_round14/product_final/axil_mailbox_fault_seed420103.log": "2ef7dc47a99c8c450823f2b9c5ca7ed72d79d09dc6d9333b628bba0f9965c1fc",
+    "runs/thermo5_uvm_round14/product_final/compile.log": "c589d118e47a80a1dc674b754344cafed1bbd6915653edda74d53b4e41a23ce9",
+    "runs/thermo5_uvm_round14/product_final/negative_coverage_merge.log": "b425da552c096b97a4a91af79f46e8a7b2af593ed416a4e0518ea5185335930a",
+    "runs/thermo5_uvm_round14/product_final/parameter_guard/compile.log": "cb1cc0552e852714f4f12257cfc8f08f07251734b993e169256ca034d7ac5485",
+    "runs/thermo5_uvm_round14/product_final/parameter_guard/run.log": "6d0eb70aa34d8b05aefd5d1bb58c550531807c0dca43d82cdff3a291b9387b39",
+    "runs/thermo5_uvm_round14/product_final/product_coverage_merge.log": "265042bc582faaa749d3632d48bb0b4725ffa356529c0e909e503ff82090c88d",
+    "runs/thermo5_uvm_round14/product_final/thermo5_sku_axil_boundary_phase_test_seed420107.log": "30066ce1ad89ad38c1df291cc45dbf7f9e87eb7eb0d87c96aa98bec9b5279dcf",
+    "runs/thermo5_uvm_round14/product_final/thermo5_sku_axil_boundary_phase_test_seed420110.log": "9b78d2479c7bac5eb18424f688a38be7d32ab5b13b3029ed831249afe7a3c4c2",
+    "runs/thermo5_uvm_round14/product_final/thermo5_sku_axil_coeff_transport_test_seed420104.log": "8e4baf3edafb769aaf35d9e51ca19a270dc3d5a570d5d631289b3f3bd3109bdb",
+    "runs/thermo5_uvm_round14/product_final/thermo5_sku_axil_config_test_seed420101.log": "987ba16a4e2658e64dd7989d31e3070ba01e53809f5e4437823daee988403ad1",
+    "runs/thermo5_uvm_round14/product_final/thermo5_sku_axil_frame_replacement_test_seed420113.log": "dcc3cb44951b19c328e19ccf01fadd995c778e1248fd62e62f51017a6e40a346",
+    "runs/thermo5_uvm_round14/product_final/thermo5_sku_axil_graceful_stop_test_seed420108.log": "e36f3cc29ec36b82cd10729afc036c3267c15b656819758fdc1db13241364624",
+    "runs/thermo5_uvm_round14/product_final/thermo5_sku_axil_nonlinear_dpd_test_seed420105.log": "ed262635fb8318f720274e3a7c86c31d62d27209e6a65ed7b9e2be0b06143300",
+    "runs/thermo5_uvm_round14/product_final/thermo5_sku_axil_register_access_test_seed420100.log": "f6323d28b6188ed1933433395db64aa3d9db8ee5500d61d91e47fa5ddcfa91d4"
+  },
+  "regressions": {
+    "axil_product": {
+      "command": "make -C dv/uvm/sim thermo5-axil-product-vcs-regression VCS_HOME=/opt/Synopsys/vcs/V-2023.12-SP1 THERMO5_OUT=runs/thermo5_uvm_round14/product_final THERMO5_VECTORS=runs/thermo5_uvm_round14/product_final/base_vectors",
+      "expected_negative_scenarios": 2,
+      "frame_tail_log": "runs/thermo5_uvm_round14/product_final/thermo5_sku_axil_frame_replacement_test_seed420113.log",
+      "frame_tail_summary": "frames=2 tail_fire=2 tail_accept=2 tail_drop=2 assert_context=0/0 source=64 output=112 four_planes=bittrue",
+      "legal_coverage_report": "runs/thermo5_uvm_round14/product_final/product_coverage",
+      "legal_scenarios": 8,
+      "negative_coverage_report": "runs/thermo5_uvm_round14/product_final/negative_coverage",
+      "status": "PASS"
+    },
+    "generic_fifo": {
+      "command": "make -C dv/uvm/sim thermo5-vcs-regression THERMO5_OUT=runs/thermo5_uvm_round14/generic THERMO5_VECTORS=runs/thermo5_uvm_round14/product/base_vectors",
+      "expected_negative_log": "runs/thermo5_uvm_round14/generic/illegal_frame_seed4.log",
+      "legal_test_logs": [
+        "runs/thermo5_uvm_round14/generic/thermo5_sku_bittrue_test_seed1.log",
+        "runs/thermo5_uvm_round14/generic/thermo5_sku_bubble_backpressure_test_seed2.log",
+        "runs/thermo5_uvm_round14/generic/thermo5_sku_fifo_boundary_test_seed2.log",
+        "runs/thermo5_uvm_round14/generic/thermo5_sku_fifo_empty_test_seed5.log",
+        "runs/thermo5_uvm_round14/generic/thermo5_sku_reset_test_seed3.log",
+        "runs/thermo5_uvm_round14/generic/thermo5_sku_reset_sweep_test_seed6.log"
+      ],
+      "status": "PASS"
+    }
+  },
+  "schema_version": 1,
+  "source_sha256": {
+    "dv/uvm/agent/interfaces/thermo5_sku_if.sv": "bafb696fc71b64096dc3c10fa3e413c373e9ee7752d7226a8740ea5c1b8ea926",
+    "dv/uvm/sim/Makefile": "bc74e97d91f45097483ee69ce6a76cb5995099fe4f9b53e41907aa57ef3b9a56",
+    "dv/uvm/tb/thermo5_sku_uvm_tb.sv": "60db910d302634c9afc2baf874dd25ee0074d0ea5d809f4bac6eb5b0c30550f9",
+    "dv/uvm/tests/thermo5/axil/README.md": "02dc761d61130117a8d92dc248d71ae7cccf36339a43c411730a4573e3e871ac",
+    "dv/uvm/tests/thermo5/axil/thermo5_sku_axil_frame_replacement_test.svh": "191f3fcd1e2598bce987534de0e15a1c7b6c4e9264c055ddc6db92a431739f84"
+  },
+  "tool_environment": {
+    "coverage_tool": "/opt/Synopsys/vcs/V-2023.12-SP1/bin/urg",
+    "os_kernel": "6.6.87.2-microsoft-standard-WSL2",
+    "python": "3.12.13",
+    "simulator": "Synopsys VCS V-2023.12-SP1_Full64",
+    "uname": "Linux LAPTOP-KNBVGAN8 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux",
+    "vcs_arch_override": "unset"
+  },
+  "vector_sha256": {
+    "runs/thermo5_uvm_round14/product_final/base_vectors/tid32_thermo5_frontend_ef2_i.mem": "4c3b67efb4ccde43440f467710c70cf9055a38541ce2c757fda66282bc212bb2",
+    "runs/thermo5_uvm_round14/product_final/base_vectors/tid32_thermo5_frontend_ef2_q.mem": "f8a507a63fcfddb9ed8d306c80b7e1043535dffbbf0e658fb531cfe7e69021dc",
+    "runs/thermo5_uvm_round14/product_final/base_vectors/tid32_thermo5_frontend_frame_gain.mem": "023f8010589b9d76003fdac748fb2c12bf7b592fc344e9cc697062c07f901811",
+    "runs/thermo5_uvm_round14/product_final/base_vectors/tid32_thermo5_frontend_frame_start.mem": "a544490f60a4807444889abd49ee4f65153775725cc71ea68306e4e9889f4a33",
+    "runs/thermo5_uvm_round14/product_final/base_vectors/tid32_thermo5_frontend_i.mem": "a6c4f4f93622fdd1f2d26dbda0a1968634912a8372781677c1b9da8ed5b1cc7c",
+    "runs/thermo5_uvm_round14/product_final/base_vectors/tid32_thermo5_frontend_pa0.mem": "ad1e62068f1fa8b1b3fe0acfd63c66d25cd58766e5115bd0ad88476188aa1856",
+    "runs/thermo5_uvm_round14/product_final/base_vectors/tid32_thermo5_frontend_pa1.mem": "5c29c516878e11b0fa7e1e598a5e800545a48eab28812a066d215a22f55edb34",
+    "runs/thermo5_uvm_round14/product_final/base_vectors/tid32_thermo5_frontend_pa2.mem": "d9829c916a2213a5a4bbbf650f560a1faeb00f9010d247f233936f62b468ab22",
+    "runs/thermo5_uvm_round14/product_final/base_vectors/tid32_thermo5_frontend_pa3.mem": "1d822c2932b3ed60f06134b9c05c368019d4b7c7a9363b185524f09b7d9d4ad7",
+    "runs/thermo5_uvm_round14/product_final/base_vectors/tid32_thermo5_frontend_q.mem": "c2b10a8895ffc2cc651fcf1ce2170374b2f6849ec10ae50fb2c7de7ede888b82",
+    "runs/thermo5_uvm_round14/product_final/frame_tail_vectors/tid32_thermo5_frontend_ef2_i.mem": "f83462b9982f360cd59dac6c53e015a76a8ba4aa0a22883d2a956c138dde9b94",
+    "runs/thermo5_uvm_round14/product_final/frame_tail_vectors/tid32_thermo5_frontend_ef2_q.mem": "f619c886fd24b53aad30fe0492a05933928f329079fd5f17cf1f2a6906b176c0",
+    "runs/thermo5_uvm_round14/product_final/frame_tail_vectors/tid32_thermo5_frontend_frame_gain.mem": "868677178744c95f898a8f42d31bf8f9057369fffa702635db03688230b056dd",
+    "runs/thermo5_uvm_round14/product_final/frame_tail_vectors/tid32_thermo5_frontend_frame_start.mem": "3368b3597dd1e2814ac44cfc6c8a969c5b188a546418a386e250d376e82b060f",
+    "runs/thermo5_uvm_round14/product_final/frame_tail_vectors/tid32_thermo5_frontend_i.mem": "39f46f290b3b2d603996d5b5921177d322a9f770c341d4b24ccf317c64a1baa4",
+    "runs/thermo5_uvm_round14/product_final/frame_tail_vectors/tid32_thermo5_frontend_pa0.mem": "bbee6b1cb104a9a06a4b8e344531d029081f7dfc4b16edee17c7a9ba13ea839a",
+    "runs/thermo5_uvm_round14/product_final/frame_tail_vectors/tid32_thermo5_frontend_pa1.mem": "5d53dbdbd8f0174883238da20a4dcac2c5d3613219285e239262ee5b426c267d",
+    "runs/thermo5_uvm_round14/product_final/frame_tail_vectors/tid32_thermo5_frontend_pa2.mem": "60293abeb026e102a09d351c61d34ab581f6cf0b90c758c25f27bdb099eb3320",
+    "runs/thermo5_uvm_round14/product_final/frame_tail_vectors/tid32_thermo5_frontend_pa3.mem": "a5003d65762cce2402404eb2338c6e19c8be89f04ed03d11ca5faf01d7ff5b3d",
+    "runs/thermo5_uvm_round14/product_final/frame_tail_vectors/tid32_thermo5_frontend_q.mem": "8239fc06bad5dd34bf0bdb497607cb6ad737f1e1a00a3d68dc08b25d1b6881f6"
+  },
+  "workspace": "/home/ray/workspace/dsm_ip"
+}

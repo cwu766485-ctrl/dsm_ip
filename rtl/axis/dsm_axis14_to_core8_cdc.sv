@@ -46,7 +46,7 @@ module dsm_axis14_to_core8_cdc #(
 );
   localparam int FIFO_W = 2*SRC_LANES*W + 2 + GAIN_W;
   localparam int COUNT_W = $clog2(SRC_LANES + 1);
-  localparam int END_COUNT_W = $clog2(SRC_LANES + CORE_LANES + 1);
+  // A legal frame end arrives on the fourth beat of a 56-sample group.
 
   logic s_rst_n, c_rst_n;
   logic [FIFO_W-1:0] fifo_wr_data, fifo_rd_data;
@@ -54,17 +54,29 @@ module dsm_axis14_to_core8_cdc #(
   logic signed [SRC_LANES*W-1:0] fifo_i, fifo_q;
   logic fifo_frame_start, fifo_frame_end;
   logic signed [GAIN_W-1:0] fifo_frame_gain;
-  logic signed [SRC_LANES*W-1:0] rem_i_q, rem_q_q;
+  localparam int RES_LANES = 12;  // 14:8 never retains more than 12 residual samples
+  logic signed [RES_LANES*W-1:0] rem_i_q, rem_q_q;
   logic [COUNT_W-1:0] rem_count_q;
   logic out_valid_q, out_frame_start_q, out_frame_end_q;
   logic signed [CORE_LANES*W-1:0] out_i_q, out_q_q;
   logic signed [GAIN_W-1:0] out_frame_gain_q;
   logic stream_started_q;
+  // Frame-end contract: s_axis_tlast may be asserted only on the fourth beat
+  // of a 56-sample group (the AXI-Lite wrapper forwards only quantum-final
+  // TLASTs). Such a beat is always read at residual 2, so its last eight
+  // samples form the next, residual-only (rem=8) word, which carries
+  // core_frame_end. end_pending_q is set when the frame-end beat is read and
+  // cleared by that word. A TLAST on any other beat violates the contract;
+  // its frame end is then emitted with the next rem=8 word (sample placement
+  // is not defined for that input). Formerly a residual-distance counter
+  // tracked the illegal phases; it was always 8 for legal input.
   logic end_pending_q;
-  logic [END_COUNT_W-1:0] end_remaining_q;
 
   dsm_reset_sync u_s_reset (.clk(s_axis_aclk), .arst_n(s_axis_aresetn), .srst_n(s_rst_n));
   dsm_reset_sync u_c_reset (.clk(core_clk), .arst_n(core_aresetn), .srst_n(c_rst_n));
+  // The repacking datapath below is written for the fixed 14:8 contract.
+  if (SRC_LANES != 14 || CORE_LANES != 8) begin : g_param_guard
+    initial $error("dsm_axis14_to_core8_cdc requires SRC_LANES=14 and CORE_LANES=8"); end
 
   // Do not expose the FIFO's optimistic ready value while its source-domain
   // reset synchronizer is still active. This prevents a legal AXI-stream
@@ -110,8 +122,10 @@ module dsm_axis14_to_core8_cdc #(
   // FIFO/gearbox boundary.  The FIFO empty flag is core-clock synchronized;
   // include the FWFT/read-valid view, residual lanes, and output register so
   // a graceful-stop controller cannot stop on a transient empty observation.
+  // A pending frame end always has residual samples (rem != 0), so the
+  // residual term also covers it.
   assign core_data_empty = fifo_rd_empty && !fifo_rd_valid &&
-                           (rem_count_q == 0) && !out_valid_q && !end_pending_q;
+                           (rem_count_q == 0) && !out_valid_q;
   assign core_i_vec = out_i_q;
   assign core_q_vec = out_q_q;
   assign core_frame_start = out_frame_start_q;
@@ -131,7 +145,6 @@ module dsm_axis14_to_core8_cdc #(
       out_frame_gain_q <= '0;
       stream_started_q <= 1'b0;
       end_pending_q <= 1'b0;
-      end_remaining_q <= '0;
       core_underflow <= 1'b0;
       core_protocol_error <= 1'b0;
     end else begin
@@ -142,17 +155,11 @@ module dsm_axis14_to_core8_cdc #(
         out_frame_start_q <= 1'b0;
         out_frame_end_q <= 1'b0;
         out_frame_gain_q <= '0;
-        if ((rem_count_q >= CORE_LANES) && end_pending_q) begin
-          if (end_remaining_q <= CORE_LANES) begin
-            out_frame_end_q <= 1'b1;
-            end_pending_q <= 1'b0;
-            end_remaining_q <= '0;
-          end else begin
-            end_remaining_q <= end_remaining_q - CORE_LANES;
-          end
-        end
         case (rem_count_q)
           8: begin
+            // Residual-only word that completes the frame-end beat.
+            out_frame_end_q <= end_pending_q;
+            end_pending_q <= 1'b0;
             out_i_q <= rem_i_q[CORE_LANES*W-1:0];
             out_q_q <= rem_q_q[CORE_LANES*W-1:0];
             rem_i_q <= '0;
@@ -182,45 +189,38 @@ module dsm_axis14_to_core8_cdc #(
                 0: begin
                   out_i_q <= fifo_i[CORE_LANES*W-1:0];
                   out_q_q <= fifo_q[CORE_LANES*W-1:0];
-                  rem_i_q <= fifo_i >> (CORE_LANES*W);
-                  rem_q_q <= fifo_q >> (CORE_LANES*W);
+                  rem_i_q <= (RES_LANES*W)'(fifo_i >> (CORE_LANES*W));
+                  rem_q_q <= (RES_LANES*W)'(fifo_q >> (CORE_LANES*W));
                   rem_count_q <= 6;
                 end
                 2: begin
                   out_i_q <= {fifo_i[6*W-1:0], rem_i_q[2*W-1:0]};
                   out_q_q <= {fifo_q[6*W-1:0], rem_q_q[2*W-1:0]};
-                  rem_i_q <= fifo_i >> (6*W);
-                  rem_q_q <= fifo_q >> (6*W);
+                  rem_i_q <= (RES_LANES*W)'(fifo_i >> (6*W));
+                  rem_q_q <= (RES_LANES*W)'(fifo_q >> (6*W));
                   rem_count_q <= 8;
                 end
                 4: begin
                   out_i_q <= {fifo_i[4*W-1:0], rem_i_q[4*W-1:0]};
                   out_q_q <= {fifo_q[4*W-1:0], rem_q_q[4*W-1:0]};
-                  rem_i_q <= fifo_i >> (4*W);
-                  rem_q_q <= fifo_q >> (4*W);
+                  rem_i_q <= (RES_LANES*W)'(fifo_i >> (4*W));
+                  rem_q_q <= (RES_LANES*W)'(fifo_q >> (4*W));
                   rem_count_q <= 10;
                 end
                 default: begin // rem_count_q == 6
                   out_i_q <= {fifo_i[2*W-1:0], rem_i_q[6*W-1:0]};
                   out_q_q <= {fifo_q[2*W-1:0], rem_q_q[6*W-1:0]};
-                  rem_i_q <= fifo_i >> (2*W);
-                  rem_q_q <= fifo_q >> (2*W);
+                  rem_i_q <= (RES_LANES*W)'(fifo_i >> (2*W));
+                  rem_q_q <= (RES_LANES*W)'(fifo_q >> (2*W));
                   rem_count_q <= 12;
                 end
               endcase
               out_frame_start_q <= fifo_frame_start && (rem_count_q == 0);
               out_frame_gain_q <= fifo_frame_gain;
               out_valid_q <= 1'b1;
-              if (fifo_frame_end) begin
-                if (rem_count_q + SRC_LANES <= CORE_LANES) begin
-                  out_frame_end_q <= 1'b1;
-                  end_pending_q <= 1'b0;
-                  end_remaining_q <= '0;
-                end else begin
-                  end_pending_q <= 1'b1;
-                  end_remaining_q <= rem_count_q + SRC_LANES - CORE_LANES;
-                end
-              end
+              // The frame end is emitted with the residual-only rem=8 word.
+              if (fifo_frame_end)
+                end_pending_q <= 1'b1;
               if (fifo_frame_start && (rem_count_q != 0))
                 core_protocol_error <= 1'b1;
             end else begin

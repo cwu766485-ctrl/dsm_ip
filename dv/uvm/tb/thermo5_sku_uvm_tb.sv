@@ -200,10 +200,27 @@ module thermo5_sku_uvm_tb;
         dut.u_cfg.cfg_pending_valid,bus.dpd_config_boundary);
   end
 `endif
-  // Verification-only observation point for reset-state closure.
+  // Verification-only DPD lane status counters. They mirror the scalar
+  // dpd_memory_poly counters (accepted samples; saturated output samples)
+  // from the lane core handshake and live in the testbench, outside the
+  // DUT coverage hierarchy. The product vector DPD does not carry them.
   for(genvar lane=0;lane<16;lane++) begin : g_dpd_observe
-    assign bus.dpd_sample_count[lane]=dut.u_frontend.g_memory_dpd.u_memory_dpd.g_lane[lane].u_dpd.sample_count;
-    assign bus.dpd_saturation_count[lane]=dut.u_frontend.g_memory_dpd.u_memory_dpd.g_lane[lane].u_dpd.saturation_count;
+    logic [31:0] sample_count_q, saturation_count_q;
+    always @(posedge dut.u_frontend.g_memory_dpd.u_memory_dpd.g_lane[lane].u_dpd.clk or
+             negedge dut.u_frontend.g_memory_dpd.u_memory_dpd.g_lane[lane].u_dpd.rst_n) begin
+      if (!dut.u_frontend.g_memory_dpd.u_memory_dpd.g_lane[lane].u_dpd.rst_n) begin
+        sample_count_q <= 32'd0;
+        saturation_count_q <= 32'd0;
+      end else if (dut.u_frontend.g_memory_dpd.u_memory_dpd.g_lane[lane].u_dpd.in_ready) begin
+        if (dut.u_frontend.g_memory_dpd.u_memory_dpd.g_lane[lane].u_dpd.in_valid)
+          sample_count_q <= sample_count_q + 32'd1;
+        if (dut.u_frontend.g_memory_dpd.u_memory_dpd.g_lane[lane].u_dpd.out_valid &&
+            dut.u_frontend.g_memory_dpd.u_memory_dpd.g_lane[lane].u_dpd.sat_out)
+          saturation_count_q <= saturation_count_q + 32'd1;
+      end
+    end
+    assign bus.dpd_sample_count[lane]=sample_count_q;
+    assign bus.dpd_saturation_count[lane]=saturation_count_q;
   end
   assign bus.cdc_residual = dut.u_cdc.rem_count_q;
   assign bus.cdc_core_valid = dut.core_valid;
@@ -214,15 +231,16 @@ module thermo5_sku_uvm_tb;
   assign bus.cdc_core_q_vec = dut.core_q_vec;
   assign bus.cdc_core_frame_gain = dut.core_frame_gain;
   assign bus.cdc_end_pending = dut.u_cdc.end_pending_q;
-  assign bus.cdc_end_remaining = dut.u_cdc.end_remaining_q;
+  // Round 15: the CDC keeps only a pending flag; a pending legal frame end
+  // always has exactly eight residual samples left.
+  assign bus.cdc_end_remaining = dut.u_cdc.end_pending_q ? 5'd8 : 5'd0;
   assign bus.cdc_source_reset_released = dut.u_cdc.s_rst_n;
   assign bus.ef2_input_valid = dut.u_frontend.i2_fifo_valid;
   assign bus.ef2_input_ready = dut.u_frontend.tid_ready;
   assign bus.ef2_input_i_vec = dut.u_frontend.i2_fifo_i;
   assign bus.ef2_input_q_vec = dut.u_frontend.i2_fifo_q;
-  assign bus.cdc_end_false_arm = dut.u_cdc.advance &&
-    (dut.u_cdc.rem_count_q >= 8) && dut.u_cdc.end_pending_q &&
-    (dut.u_cdc.end_remaining_q > 8);
+  // The former end_remaining > 8 arm no longer exists in the CDC.
+  assign bus.cdc_end_false_arm = 1'b0;
 `ifdef THERMO5_XPM_FIFO
   // Monitor only: expose the exact XPM FWFT state and synchronous read reset.
   assign bus.xpm_fwft_state = dut.u_cdc.g_xpm_fifo.u_async_fifo.u_xpm_fifo_async.gnuram_async_fifo.xpm_fifo_base_inst.curr_fwft_state;
@@ -267,6 +285,32 @@ module thermo5_sku_uvm_tb;
       dut.u_frontend.g_interp2_centered.u_interp_2.in_valid,
       dut.u_frontend.g_interp2_centered.u_interp_2.in_ready,
       dut.u_frontend.g_interp2_centered.u_interp_2.out_ready};
+  assign bus.interp1_tail_fire =
+      dut.u_frontend.g_interp1_centered.u_interp_1.tail_fire;
+  assign bus.interp2_tail_accept =
+      dut.u_frontend.g_interp2_centered.u_interp_2.push_input &&
+      dut.u_frontend.g_interp2_centered.u_interp_2.in_tail;
+  assign bus.interp2_tail_drop =
+      dut.u_frontend.g_interp2_centered.u_interp_2.drop_head_tail;
+  assign bus.interp1_tail_assert_context =
+      (dut.u_frontend.g_interp1_centered.u_interp_1.q_count == 2) &&
+      dut.u_frontend.g_interp1_centered.u_interp_1.q0_end &&
+      !dut.u_frontend.g_interp1_centered.u_interp_1.q1_start;
+  assign bus.interp2_tail_assert_context =
+      (dut.u_frontend.g_interp2_centered.u_interp_2.q_count == 2) &&
+      dut.u_frontend.g_interp2_centered.u_interp_2.q0_end &&
+      !dut.u_frontend.g_interp2_centered.u_interp_2.q1_start;
+  assign bus.interp1_q1_tail = dut.u_frontend.g_interp1_centered.u_interp_1.q1_tail;
+  // Report-only counts of the single-entry pop+push queue event, used to
+  // find legal product schedules that reach it.
+  int unsigned interp1_pop_push_hits = 0, interp2_pop_push_hits = 0;
+  always @(posedge dut.u_frontend.clk) begin
+    if (bus.interp1_centered_pop_push) interp1_pop_push_hits++;
+    if (bus.interp2_centered_pop_push) interp2_pop_push_hits++;
+  end
+  final $display("THERMO5_INTERP_POP_PUSH_HITS i1=%0d i2=%0d",
+                 interp1_pop_push_hits, interp2_pop_push_hits);
+  assign bus.interp2_q1_tail = dut.u_frontend.g_interp2_centered.u_interp_2.q1_tail;
 `else
   assign bus.interp1_empty_blocked = !dut.u_frontend.g_interp1_causal.u_interp_1.s2_valid &&
                                      !dut.u_frontend.g_interp1_causal.u_interp_1.s3_ready;
@@ -297,6 +341,13 @@ module thermo5_sku_uvm_tb;
   assign bus.interp2_centered_pop_push = 1'b0;
   assign bus.interp1_centered_state = '0;
   assign bus.interp2_centered_state = '0;
+  assign bus.interp1_tail_fire = 1'b0;
+  assign bus.interp2_tail_accept = 1'b0;
+  assign bus.interp2_tail_drop = 1'b0;
+  assign bus.interp1_tail_assert_context = 1'b0;
+  assign bus.interp2_tail_assert_context = 1'b0;
+  assign bus.interp1_q1_tail = 1'b0;
+  assign bus.interp2_q1_tail = 1'b0;
 `endif
   initial begin
     string testname;

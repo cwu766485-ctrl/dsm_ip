@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "round": "R16 follow-up: CDC frame-end simplification and cadence witness",
+  "date": "2026-11-27",
+  "source_head": "c8fe4299e4d87ead3daca41800ce6c331e6c0ea6",
+  "worktree_dirty": true,
+  "command": "python3.12 dv/uvm/sim/run_thermo5_code_coverage_closure.py --out runs/thermo5_cov_closure_r16",
+  "exclusions_applied": 0,
+  "approved_waivers": 0,
+  "starting_point": {
+    "open_bins": 298,
+    "note": "Round 15 qualified-TLAST follow-up (322-VDB merge)"
+  },
+  "final": {
+    "vdb_count": 500,
+    "suites": {
+      "closure": 19,
+      "axil_product": 15,
+      "control": 48,
+      "dpd_matrix": 60,
+      "cadence": 248,
+      "system_random": 110
+    },
+    "metric_totals": {
+      "line": {
+        "total": 3053,
+        "covered": 3041,
+        "missing": 12
+      },
+      "cond": {
+        "total": 673,
+        "covered": 618,
+        "missing": 55
+      },
+      "toggle": {
+        "total": 93856,
+        "covered": 93666,
+        "missing": 190
+      },
+      "branch": {
+        "total": 536,
+        "covered": 531,
+        "missing": 5
+      }
+    },
+    "open_bins": 262,
+    "open_by_metric": {
+      "line": 12,
+      "branch": 5,
+      "cond": 55,
+      "toggle": 190
+    },
+    "elapsed_s": 135.7
+  },
+  "disposition": {
+    "EXCLUSION_CANDIDATE": 228,
+    "OPEN": 14,
+    "FORMAL_OPEN": 20
+  },
+  "cadence": {
+    "schedules": 310,
+    "passed": 248,
+    "starvation_excluded": 62,
+    "witness": "g32_c11"
+  },
+  "checks": {
+    "refactor_equivalence": "EQUIV_SUMMARY checks=11524835 mismatches=0",
+    "generic_fifo_ef2_sku_regression": "PASS",
+    "dc_elaborate": "PASS (14 elaborations)",
+    "python_hw_tests": "47/47 PASS",
+    "scoped_formal_cdc": {
+      "cdc_residual": "PASS",
+      "cdc_data_empty": "PASS",
+      "cdc_end_branch": "PASS"
+    },
+    "cdc_frame_end_contract_fpv": {
+      "status": "PASS_PROVEN",
+      "assertions": [
+        [
+          "proven",
+          "thermo5_cdc_end_remaining_harness.a_frame_end_read_at_residual_2"
+        ],
+        [
+          "proven",
+          "thermo5_cdc_end_remaining_harness.a_no_product_protocol_error"
+        ],
+        [
+          "proven",
+          "thermo5_cdc_end_remaining_harness.a_pending_end_has_residual"
+        ],
+        [
+          "proven",
+          "thermo5_cdc_end_remaining_harness.a_product_frame_start_aligned"
+        ],
+        [
+          "proven",
+          "thermo5_cdc_end_remaining_harness.a_product_residual_legal"
+        ],
+        [
+          "proven",
+          "thermo5_cdc_end_remaining_harness.a_source_ready_low_during_internal_reset"
+        ]
+      ],
+      "covers": [
+        [
+          "covered",
+          "thermo5_cdc_end_remaining_harness.c_64beat_packet_end"
+        ],
+        [
+          "covered",
+          "thermo5_cdc_end_remaining_harness.c_completed_legal_frame"
+        ],
+        [
+          "covered",
+          "thermo5_cdc_end_remaining_harness.c_end_word"
+        ],
+        [
+          "covered",
+          "thermo5_cdc_end_remaining_harness.c_frame_end_pop"
+        ],
+        [
+          "covered",
+          "thermo5_cdc_end_remaining_harness.c_product_frame_start_pop"
+        ],
+        [
+          "covered",
+          "thermo5_cdc_end_remaining_harness.c_valid_during_internal_source_reset"
+        ]
+      ],
+      "scope": "continuous source, core_enable=1, core_ready=1"
+    }
+  },
+  "changed_rtl_sha256": {
+    "rtl/axis/dsm_axis14_to_core8_cdc.sv": "b87a2a287f6311841131e96751fb6cdb61dcb44e1360c4d3966f91c2674d6a14",
+    "rtl/dpd/dpd_memory_poly.v": "fd098db0237cfa33dfc5ca80f8e788e8cd84697ead27107b61b7bcfa33cb2ae1",
+    "rtl/dpd/dpd_memory_poly_core.v": "2d85bbaee2755d356a2773fa677ce17e0bec44ea1b7349e3e22d1a25743fe726",
+    "rtl/dpd/dpd_vector16_memory_poly.sv": "6d43b2d132c47187aca87b1fe9365fe30c9966ecb1ecdc8f659689e0e2c49d4f",
+    "rtl/frontend/dsm_frame_gain_vector.sv": "ca48484e0a3dace44fb2e2221ed2d9cc9951f54aed9136ae1ff764ae86a4f05f",
+    "rtl/gt/gt_tx_user_bridge.sv": "2b4ba81ead241aeede000886fe41640a90f54170935244de7eac33ab34ed2f98",
+    "rtl/interp/dsm_interp_x2_centered_cubic_vector.sv": "4c39feb14530547f991e8dcbc9d8c063460d3e64347f4aa6d3a649fa93428926",
+    "rtl/tx_bandpass_if/thermo5_dpd_axi_lite_cfg.sv": "05ed22d75693a800630a183b1d3e60f4f97f5986df5282070586a4461c478cf3",
+    "rtl/tx_bandpass_if/tid32_cartesian_ef2_fs4_gt_tx.sv": "b0ad4044d73df7a5e3a5f622bedbe379d33d48c40438d50ce4b52b356c25388e",
+    "rtl/tx_bandpass_if/tid32_thermo5_axi_lite_axis_frontend_tx.sv": "86098e131dea9be7f7cbaf0c036cce91014e1de7b11f1f02b14db7b0c39962e1"
+  },
+  "open_bins_csv_sha256": "fc70ec3fc57d019ee39d4dc9e1ec471ec233a3ad6cf7c8d6777a40a8aaaafd4b",
+  "urg_dashboard_sha256": "efd1eec5bfc6edae4a9867864a23f58e6db69134bc77056c7e5be9ba3f1f8cad",
+  "not_run": [
+    "Windows XSim on this RTL revision",
+    "Vivado OOC timing/resources",
+    "SpyGlass",
+    "Formality LEC"
+  ]
+}

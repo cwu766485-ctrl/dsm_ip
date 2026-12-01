@@ -9,7 +9,7 @@ if [[ -z "${DSM_VCS_INTERACTIVE_ENV:-}" ]]; then
   exec bash -ic 'exec "$@"' bash "$0" "$@"
 fi
 
-repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
+repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && pwd)"
 work="$repo/runs/dpd_memory_poly_random_vcs"
 mkdir -p "$work"
 
@@ -18,6 +18,7 @@ mkdir -p "$work"
 vcs -full64 -sverilog -timescale=1ns/1ps \
   -o "$work/simv" \
   "$repo/rtl/dpd/dpd_poly.v" \
+  "$repo/rtl/dpd/dpd_memory_poly_core.v" \
   "$repo/rtl/dpd/dpd_memory_poly.v" \
   "$repo/dv/verif/block/dpd/tb/tb_dpd_memory_poly_random_protocol.sv" \
   -l "$work/compile.log"

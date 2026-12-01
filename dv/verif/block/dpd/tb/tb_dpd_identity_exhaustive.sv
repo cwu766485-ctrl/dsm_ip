@@ -44,12 +44,12 @@ module tb_dpd_identity_exhaustive;
       if (read_index >= write_index)
         $fatal(1, "Output without accepted input at %0d", read_index);
       if (i_out !== expected_i[read_index] ||
-          q_out !== expected_q[read_index] || dut.sat_i || dut.sat_q)
+          q_out !== expected_q[read_index] || dut.u_core.sat_i || dut.u_core.sat_q)
         $fatal(1, "Identity mismatch at %0d: got (%0d,%0d) expected (%0d,%0d) sat=%b%b",
                read_index, i_out, q_out, expected_i[read_index],
-               expected_q[read_index], dut.sat_i, dut.sat_q);
+               expected_q[read_index], dut.u_core.sat_i, dut.u_core.sat_q);
       read_index++;
-    end else if (dut.sat_i || dut.sat_q) begin
+    end else if (dut.u_core.sat_i || dut.u_core.sat_q) begin
       invalid_sat_slots++;
     end
     if (send) begin

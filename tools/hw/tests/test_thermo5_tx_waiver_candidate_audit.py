@@ -3,6 +3,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from tools.hw.tests.audited_source import audited_tree
+
 from tools.hw.thermo5_tx_waiver_candidate_audit import (
     CandidateAuditError,
     _classify,
@@ -70,9 +72,10 @@ class FormalCandidateStalenessTests(unittest.TestCase):
         self.assertNotIn("evidence_files", result)
 
     def test_fixed_parameter_candidate_requires_compile_bound_parent(self):
-        repo_root = Path(__file__).resolve().parents[3]
+        # The PAIR_LOOKAHEAD waiver rule binds the Round 13 audited source lines.
         source_file = "rtl/tx_bandpass_if/tid32_cartesian_ef2_fs4_gt_tx.sv"
         parent_file = "rtl/tx_bandpass_if/tid32_thermo5_fs4_multipa_tx.sv"
+        repo_root = audited_tree(self, [source_file, parent_file])
         source_sha = hashlib.sha256((repo_root / source_file).read_bytes()).hexdigest()
         parent_sha = hashlib.sha256((repo_root / parent_file).read_bytes()).hexdigest()
         waiver = {
