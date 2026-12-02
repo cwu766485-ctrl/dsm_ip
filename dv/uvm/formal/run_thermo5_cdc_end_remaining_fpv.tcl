@@ -56,5 +56,5 @@ if {$scope ne $top} {
   }
 }
 save_trace -dir [file join $out traces] -full
-fvtrace -property "${scope}.c_target_false_arm" \
-  -file [file join $out traces c_target_false_arm.fsdb]
+fvtrace -property "${scope}.c_end_word" \
+  -file [file join $out traces c_end_word.fsdb]

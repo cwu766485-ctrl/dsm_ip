@@ -47,6 +47,7 @@ THERMO5_NONLINEAR_LONG_VECTORS ?= $(ROOT)/runs/thermo5_centered_nonlinear_long_v
 THERMO5_NONLINEAR_TAP4_SHORT_VECTORS ?= $(ROOT)/runs/thermo5_centered_nonlinear_tap4_short_vectors
 THERMO5_NONLINEAR_TAP4_LONG_VECTORS ?= $(ROOT)/runs/thermo5_centered_nonlinear_tap4_long_vectors
 THERMO5_STOP_RESTART_VECTORS ?= $(ROOT)/runs/thermo5_centered_stop_restart_vectors
+THERMO5_FRAME_TAIL_VECTORS ?= $(THERMO5_OUT)/frame_tail_vectors
 THERMO5_STOP_RESTART_TIDSM_ORDER ?= 2
 THERMO5_STOP_RESTART_STEP ?= 5120
 THERMO5_FILELIST := $(UVM_ROOT)/sim/thermo5_sku_filelist.f
@@ -114,6 +115,7 @@ GT_PARENT_FAULT_SRCS := \
 	rtl/axis/dsm_axis14_to_core8_cdc.sv \
 	rtl/frontend/dsm_frame_gain_vector.sv \
 	rtl/dpd/dpd_poly.v \
+	rtl/dpd/dpd_memory_poly_core.v \
 	rtl/dpd/dpd_memory_poly.v \
 	rtl/dpd/dpd_vector16_memory_poly.sv \
 	rtl/dpd/dpd_vector_elastic_buffer.sv \
@@ -170,6 +172,7 @@ UVM_ARGS := +UVM_TESTNAME=$(UVM_TESTNAME) \
         thermo5-tx-reset-pending-commit \
         thermo5-axil-long-frame-vcs-run \
         thermo5-axil-coeff-transport-vcs-run \
+        thermo5-axil-frame-tail-vcs-run \
         thermo5-axil-nonlinear-dpd-vcs-run thermo5-axil-tap4-identity-vcs-run \
         thermo5-centered-cubic-vcs thermo5-centered-cubic-low-power-vcs \
         thermo5-centered-cubic-ef2-vcs-regression thermo5-ef2-qualification thermo5-axil-ef2-qualification thermo5-ef2-pair-vcs thermo5-ef2-serdes-vcs \
@@ -217,6 +220,7 @@ help:
 	@echo "  make thermo5-axil-long-frame-vcs-run  Run 64-beat/two-quantum TLAST and drain test"
 	@echo "  make thermo5-axil-register-access-vcs-run  Run AXI-Lite register/protocol-only test"
 	@echo "  make thermo5-axil-coeff-transport-vcs-run  Run coefficient mailbox transport case"
+	@echo "  make thermo5-axil-frame-tail-vcs-run  Run two-frame centered-cubic tail/metadata check"
 	@echo "  make thermo5-axil-nonlinear-dpd-vcs-run  Run nonlinear DPD coefficient case"
 	@echo "  make thermo5-axil-tap4-identity-vcs-run  Run legal four-tap identity case"
 	@echo "  make thermo5-axil-boundary-phase-vcs-run  Run commit/frame-boundary phase case"
@@ -816,7 +820,6 @@ thermo5-axil-vcs-negative:
 		-l $(THERMO5_OUT)/axil_illegal_frame_seed420102.log; \
 	status=$$?; set -e; \
 	grep -q 'DSM frame_start was not aligned to a 56-sample boundary' $(THERMO5_OUT)/axil_illegal_frame_seed420102.log; \
-	grep -q 'centered cubic frame-end vector was followed by same-frame data' $(THERMO5_OUT)/axil_illegal_frame_seed420102.log; \
 	grep -q 'THERMO5_AXIL_ILLEGAL_FRAME_OBSERVED' $(THERMO5_OUT)/axil_illegal_frame_seed420102.log; \
 	grep -q 'THERMO5_AXIL_ILLEGAL_FRAME_UVM_PASS' $(THERMO5_OUT)/axil_illegal_frame_seed420102.log; \
 	grep -q 'UVM_WARNING *: *0' $(THERMO5_OUT)/axil_illegal_frame_seed420102.log; \
@@ -948,6 +951,8 @@ thermo5-axil-product-vcs-regression:
 	  THERMO5_USE_AXIL=1 THERMO5_DPD_MAX_TAPS=1 THERMO5_CENTERED_CUBIC=1 \
 	  THERMO5_TIDSM_ORDER=2 THERMO5_STEP=5120 \
 	  THERMO5_TESTNAME=thermo5_sku_axil_boundary_phase_test
+	@$(MAKE) --no-print-directory thermo5-axil-frame-tail-vcs-run \
+	  THERMO5_OUT=$(THERMO5_OUT) THERMO5_FRAME_TAIL_VECTORS=$(THERMO5_OUT)/frame_tail_vectors
 	@$(MAKE) --no-print-directory thermo5-vcs-run-only UVM_SEED=420110 \
 	  THERMO5_USE_AXIL=1 THERMO5_DPD_MAX_TAPS=1 THERMO5_CENTERED_CUBIC=1 \
 	  THERMO5_TIDSM_ORDER=2 THERMO5_STEP=5120 \
@@ -971,13 +976,40 @@ thermo5-axil-product-vcs-regression:
 	  $(THERMO5_OUT)/cov_thermo5_sku_axil_coeff_transport_test_seed420104.vdb \
 	  $(THERMO5_OUT)/cov_thermo5_sku_axil_nonlinear_dpd_test_seed420105.vdb \
 	  $(THERMO5_OUT)/cov_thermo5_sku_axil_boundary_phase_test_seed420107.vdb \
-	  $(THERMO5_OUT)/cov_axil_illegal_frame_seed420102.vdb \
-	  $(THERMO5_OUT)/cov_axil_mailbox_fault_seed420103.vdb \
+	  $(THERMO5_OUT)/cov_thermo5_sku_axil_frame_replacement_test_seed420113.vdb \
 	  -report $(THERMO5_OUT)/product_coverage -dbname thermo5_axil_product_merged \
 	  > $(THERMO5_OUT)/product_coverage_merge.log 2>&1
 	@! grep -Eq 'Error-|Design Not Loaded' $(THERMO5_OUT)/product_coverage_merge.log || \
 	  { echo "ERROR: product AXI-Lite URG merge failed; inspect product_coverage_merge.log"; exit 1; }
+	@$(URG) -full64 -dir $(THERMO5_OUT)/simv.vdb \
+	  $(THERMO5_OUT)/cov_axil_illegal_frame_seed420102.vdb \
+	  $(THERMO5_OUT)/cov_axil_mailbox_fault_seed420103.vdb \
+	  -report $(THERMO5_OUT)/negative_coverage -dbname thermo5_axil_negative_merged \
+	  > $(THERMO5_OUT)/negative_coverage_merge.log 2>&1
+	@! grep -Eq 'Error-|Design Not Loaded' $(THERMO5_OUT)/negative_coverage_merge.log || \
+	  { echo "ERROR: negative AXI-Lite URG merge failed; inspect negative_coverage_merge.log"; exit 1; }
 	@echo "THERMO5_AXIL_PRODUCT_COVERAGE_MERGE_PASS report=$(THERMO5_OUT)/product_coverage"
+
+# Exercise two legal centered-cubic DSP frames through the actual AXI-Lite
+# Product Top. The independent UVM scoreboard checks 112 output words on all
+# PA planes; probes also check generated/accepted/dropped tail transactions
+# and validate any q1_tail assertion context that occurs.
+thermo5-axil-frame-tail-vcs-run:
+	@$(PYTHON) $(ROOT)/dv/uvm/refmodel/python/generate_thermo5_frontend_vectors.py \
+	  --output-dir $(THERMO5_FRAME_TAIL_VECTORS) --words 112 --seed 420113 \
+	  --profile random --interp-mode centered_cubic --dpd-profile identity \
+	  --step 5120 --tidsm-order 2 --frame-start-words 1,57 \
+	  --frame-gains 16384,16384
+	@$(MAKE) --no-print-directory thermo5-vcs THERMO5_USE_AXIL=1 \
+	  THERMO5_DPD_MAX_TAPS=1 THERMO5_CENTERED_CUBIC=1 \
+	  THERMO5_TIDSM_ORDER=2 THERMO5_STEP=5120 \
+	  THERMO5_VECTORS=$(THERMO5_FRAME_TAIL_VECTORS)
+	@$(MAKE) --no-print-directory thermo5-vcs-run-only UVM_SEED=420113 \
+	  THERMO5_USE_AXIL=1 THERMO5_DPD_MAX_TAPS=1 THERMO5_CENTERED_CUBIC=1 \
+	  THERMO5_TIDSM_ORDER=2 THERMO5_STEP=5120 \
+	  THERMO5_VECTORS=$(THERMO5_FRAME_TAIL_VECTORS) \
+	  THERMO5_TESTNAME=thermo5_sku_axil_frame_replacement_test \
+	  THERMO5_EXTRA_ARGS='+CORE_WORDS=112 +PACKET_BEATS=32'
 
 thermo5-axil-stop-restart-vcs-run:
 	@$(PYTHON) $(ROOT)/dv/uvm/refmodel/python/generate_thermo5_frontend_vectors.py \
@@ -1121,7 +1153,7 @@ thermo5-dpd-bittrue-vcs:
 	@cd $(ROOT) && $(VCS) -full64 -sverilog -timescale=1ns/1ps \
 	  -top tb_thermo5_fitted_dpd -Mdir=$(THERMO5_DPD_BITTRUE_OUT)/csrc \
 	  -o $(THERMO5_DPD_BITTRUE_OUT)/simv \
-	  rtl/dpd/dpd_poly.v rtl/dpd/dpd_memory_poly.v \
+	  rtl/dpd/dpd_poly.v rtl/dpd/dpd_memory_poly_core.v rtl/dpd/dpd_memory_poly.v \
 	  rtl/dpd/dpd_vector16_memory_poly.sv \
 	  dv/verif/block/dpd/tb/tb_thermo5_fitted_dpd.sv \
 	  -l $(THERMO5_DPD_BITTRUE_OUT)/compile.log
@@ -1145,7 +1177,7 @@ thermo5-ef2-serdes-vcs:
 	  -top tb_tid32_thermo5_frontend_serdes_loopback -o simv \
 	  $(ROOT)/rtl/frontend/dsm_frame_gain_vector.sv \
 	  $(ROOT)/rtl/gt/gt_tx_user_bridge.sv $(ROOT)/rtl/gt/gt_tx_raw64_boundary.sv \
-	  $(ROOT)/rtl/dpd/dpd_poly.v $(ROOT)/rtl/dpd/dpd_memory_poly.v \
+	  $(ROOT)/rtl/dpd/dpd_poly.v $(ROOT)/rtl/dpd/dpd_memory_poly_core.v $(ROOT)/rtl/dpd/dpd_memory_poly.v \
 	  $(ROOT)/rtl/dpd/dpd_vector16_memory_poly.sv \
 	  $(ROOT)/rtl/dpd/dpd_vector_elastic_buffer.sv \
 	  $(ROOT)/rtl/interp/dsm_interp_x2_centered_cubic_vector.sv \

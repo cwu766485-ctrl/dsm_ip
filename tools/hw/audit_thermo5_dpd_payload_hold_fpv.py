@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 TOP = "thermo5_dpd_payload_hold_harness"
 RTL_SOURCES = (
     "rtl/dpd/dpd_poly.v",
+    "rtl/dpd/dpd_memory_poly_core.v",
     "rtl/dpd/dpd_memory_poly.v",
     "rtl/dpd/dpd_vector16_memory_poly.sv",
 )

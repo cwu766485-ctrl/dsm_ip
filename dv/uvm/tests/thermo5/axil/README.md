@@ -105,8 +105,17 @@ Run a focused VCS scenario after compiling with `THERMO5_USE_AXIL=1` by setting
 | Non-identity image transport and application (not nonlinear arithmetic bit-true) | `thermo5_sku_axil_nonlinear_dpd_test` |
 | Legal maximum tap-count identity | `thermo5_sku_axil_tap4_identity_test` |
 | Commit phase relative to DPD frame boundary | `thermo5_sku_axil_boundary_phase_test` |
+| Two consecutive 56-word centered-cubic frames, generated/accepted/dropped tail markers, and full four-plane bit-true replay | `thermo5_sku_axil_frame_replacement_test` |
 | Mailbox payload fault and reset recovery | `thermo5_sku_axil_mailbox_fault_test` |
 | Illegal AXI frame and sticky-error reset recovery | `thermo5_sku_axil_illegal_frame_test` |
+
+The AXI-Lite product regression runs the two-frame tail test with a fixed
+112-word oracle. It requires one synthetic tail transaction per DSP frame at
+each intended stage boundary and checks any sampled `q1_tail` assertion
+context. A zero assertion-context count remains an OPEN assertion-attempt
+item; the test does not claim to make an unreachable assertion antecedent
+non-vacuous. The separate queue pop/push optimization witness is reported as
+optional and remains OPEN when the legal packet schedule does not produce it.
 
 Run the dedicated generic or XPM regression with the
 `thermo5-axil-vcs-regression` target from `dv/uvm/sim/Makefile`. A focused

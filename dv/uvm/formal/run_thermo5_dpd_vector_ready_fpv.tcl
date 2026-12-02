@@ -8,6 +8,7 @@ fv_setup_config -check {clock comb_loop glitch multi_driver osc_loop osc_seq} -e
 lappend sources -assert svaext
 read_file -top $top -format sverilog -sva -vcs [list \
   $repo/rtl/dpd/dpd_poly.v \
+  $repo/rtl/dpd/dpd_memory_poly_core.v \
   $repo/rtl/dpd/dpd_memory_poly.v \
   $repo/rtl/dpd/dpd_vector16_memory_poly.sv \
   $repo/dv/uvm/formal/thermo5_dpd_vector_ready_harness.sv]

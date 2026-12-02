@@ -4,6 +4,7 @@ rtl/axis/dsm_async_fifo.sv
 rtl/axis/dsm_axis14_to_core8_cdc.sv
 rtl/frontend/dsm_frame_gain_vector.sv
 rtl/dpd/dpd_poly.v
+rtl/dpd/dpd_memory_poly_core.v
 rtl/dpd/dpd_memory_poly.v
 rtl/dpd/dpd_vector16_memory_poly.sv
 rtl/dpd/dpd_vector_elastic_buffer.sv

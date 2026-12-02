@@ -9,7 +9,7 @@ import subprocess
 import time
 
 ROOT=Path(__file__).resolve().parents[3]
-SOURCES=('rtl/axis/dsm_reset_sync.sv','rtl/dpd/dpd_poly.v','rtl/dpd/dpd_memory_poly.v',
+SOURCES=('rtl/axis/dsm_reset_sync.sv','rtl/dpd/dpd_poly.v','rtl/dpd/dpd_memory_poly_core.v', 'rtl/dpd/dpd_memory_poly.v',
          'rtl/interp/dsm_interp_x2_centered_cubic_vector.sv',
          'rtl/axis/dsm_async_fifo.sv','rtl/axis/dsm_axis14_to_core8_cdc.sv',
          'dv/uvm/formal/thermo5_reset_harness.sv',
@@ -126,7 +126,9 @@ def main():
             assertions=re.findall(r'^\s*\[\s*\d+\]\s+(\w+)\s+.*? -\s+(\S*\.a_\S+)',properties,re.M)
             covers=re.findall(r'^\s*\[\s*\d+\]\s+(covered|uncoverable|inconclusive|undetermined|unprocessed)\s+.*? -\s+(\S*\.c_\S+)',properties,re.M)
             expected_covers=5 if kind=='reset' else 9 if kind=='cdc_residual' else 4 if kind=='cdc_data_empty' else 3 if kind=='cdc_end_branch' else 4 if kind=='ef2_pair' else 3 if kind=='ef2' else 2 if kind=='ef2_product_params' else 9 if kind=='frame_tail' else 8 if kind=='frame_tail_legal_metadata' else 8 if kind=='frame_tail_reset_condition' else 4
-            expected_assertions=35 if kind=='counter_unbounded' else 5 if kind=='identity' else 3 if kind=='cdc_data_empty' else 7 if kind in ('cdc_residual','ef2_pair') else 6 if kind=='ef2' else 2 if kind=='ef2_product_params' else 6 if kind=='frame_tail' else 2 if kind=='frame_tail_legal_metadata' else 2 if kind=='frame_tail_reset_condition' else 1 if kind=='cdc_end_branch' else 3
+            # cdc_residual: the two unused-residual-slot properties were removed in
+            # Round 15 because the residual registers are now 12 slots wide.
+            expected_assertions=35 if kind=='counter_unbounded' else 5 if kind=='identity' else 3 if kind=='cdc_data_empty' else 5 if kind=='cdc_residual' else 7 if kind=='ef2_pair' else 6 if kind=='ef2' else 2 if kind=='ef2_product_params' else 6 if kind=='frame_tail' else 2 if kind=='frame_tail_legal_metadata' else 2 if kind=='frame_tail_reset_condition' else 1 if kind=='cdc_end_branch' else 3
             ok=code==0 and len(assertions)==expected_assertions and all(s=='proven' for s,n in assertions)
             if kind=='cdc_data_empty':
                 expected_cover_states={'c_source_accept':'covered',

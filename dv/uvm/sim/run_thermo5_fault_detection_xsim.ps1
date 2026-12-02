@@ -28,6 +28,7 @@ $relativeRtl = @(
   'rtl\tx_bandpass_if\tid32_thermo5_frontend_tx.sv',
   'rtl\tx_bandpass_if\tid32_thermo5_axis_frontend_tx.sv',
   'rtl\dpd\dpd_poly.v',
+  'rtl\dpd\dpd_memory_poly_core.v',
   'rtl\dpd\dpd_memory_poly.v',
   'rtl\dpd\dpd_vector16_memory_poly.sv',
   'rtl\dpd\dpd_vector_elastic_buffer.sv',

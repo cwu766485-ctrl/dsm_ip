@@ -741,7 +741,7 @@ class thermo5_sku_coverage extends uvm_component;
           // including short Generic-FIFO frames used by the starvation test.
           // Packet-quantum coverage remains separately gated by the legal
           // 32-beat boundary in source_cg above.
-          if (accepted_last) begin
+          if (accepted_last && (!cfg.axil_control || sampled_packet_quanta!=0)) begin
             pending_tlast_output_targets.push_back(
               (accepted_source_beats_epoch*7)/4);
             pending_tlast_cdc_output_targets.push_back(

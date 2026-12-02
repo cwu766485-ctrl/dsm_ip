@@ -30,7 +30,7 @@ def project_source_line(instance, line_no):
     elif "u_interp_" in instance:
         source = root / "rtl/interp/dsm_interp_x2_polyphase_vector.sv"
     elif "u_dpd" in instance:
-        source = root / "rtl/dpd/dpd_memory_poly.v"
+        source = root / "rtl/dpd/dpd_memory_poly_core.v"
     elif ".u_tid" in instance:
         source = root / "rtl/tx_bandpass_if/tid32_cartesian_fs4_gt_tx.sv"
     else:
@@ -83,7 +83,10 @@ def condition_rows(directory, include_covered_toggles=False):
         page = file.read_text(encoding="utf-8", errors="replace")
         for tag_name, block, single in instance_blocks(page):
             name = re.search(r"(?:Module Instance|Line Coverage for Instance)\s*:\s*<a[^>]*>(.*?)</a>", block, re.S)
-            if not name or not name[1].startswith("thermo5_sku_uvm_tb.dut"):
+            if not name:
+                continue
+            instance = html.unescape(re.sub(r"<[^>]+>", "", name[1])).strip()
+            if not instance.startswith("thermo5_sku_uvm_tb.dut"):
                 continue
             prefix='' if single else tag_name+'_'
             anchor = re.search(r'<a name="%sCond"></a>' % re.escape(prefix), block)
@@ -99,26 +102,26 @@ def condition_rows(directory, include_covered_toggles=False):
                     if cells and cells[-1] in {"Covered", "Not Covered"}:
                         disposition = "MERGED_TEST_HIT"
                         if cells[-1] == "Not Covered":
-                            if "u_dpd" in name[1] and condition[1] == "140":
+                            if "u_dpd" in instance and condition[1] == "140":
                                 disposition = "OPEN_FULL_CHAIN_BLOCK_TEST_COVERS"
-                            elif "u_dpd" in name[1] and condition[1] == "336":
+                            elif "u_dpd" in instance and condition[1] == "336":
                                 disposition = ("PROOF_IDENTITY_INVALID_SLOT_SAT_UNREACHABLE_XSIM" if cells[0] == "0"
                                                and "EXPRESSION" in expression and "SUB" not in expression
                                                else "PROOF_IDENTITY_VALID_SAT_UNREACHABLE_XSIM")
-                            elif "u_interp_" in name[1]:
+                            elif "u_interp_" in instance:
                                 disposition = ("OPEN_REACHABLE_STAGE1_EMPTY_BLOCKED" if condition[1] == "71"
                                                else "OPEN_REACHABLE_STAGE0_HOLD" if condition[1] == "72"
                                                else "OPEN_RESET_WITH_ENABLE_BLOCK_ONLY")
-                            elif name[1]=='thermo5_sku_uvm_tb.dut' and condition[1] in ('54','58'):
+                            elif instance=='thermo5_sku_uvm_tb.dut' and condition[1] in ('54','58'):
                                 disposition='FIXED_LOW_POWER_DISABLED_CONSTANT_OPERAND'
-                            elif name[1].endswith('.u_cdc') and condition[1]=='190' and cells[:-1]==['1','1','0']:
+                            elif instance.endswith('.u_cdc') and condition[1]=='190' and cells[:-1]==['1','1','0']:
                                 disposition='FIXED_CORE_DRAIN0_CONSTANT_OPERAND'
                             else:
                                 disposition = "OPEN_RESET_RELEASE_REVIEW"
-                        rows.append(dict(module_file=file.name, instance=name[1],
+                        rows.append(dict(module_file=file.name, instance=instance,
                                          line=condition[1], expression=" ".join(expression.split()),
                                          operand_bin="/".join(cells[:-1]), status=cells[-1],
-                                         disposition=disposition, ownership=ownership(name[1])))
+                                         disposition=disposition, ownership=ownership(instance)))
             toggle_anchor = re.search(r'<a name="%sToggle"></a>' % re.escape(prefix), block)
             branch_anchor = re.search(r'<a name="%sBranch"></a>' % re.escape(prefix), block)
             if toggle_anchor:
@@ -129,22 +132,22 @@ def condition_rows(directory, include_covered_toggles=False):
                                  for cell in cell_re.findall(raw_row)]
                         if len(cells) >= 4 and (include_covered_toggles or "No" in cells[1:4]):
                             signal = cells[0]
-                            if "u_dpd" in name[1] and re.match(r"(?:active_taps|c[135]_(?:re|im))\[", signal):
+                            if "u_dpd" in instance and re.match(r"(?:active_taps|c[135]_(?:re|im))\[", signal):
                                 disposition = "SKU_FIXED_DPD1_IDENTITY_PORT_PROOF_TB"
-                            elif "u_dpd" in name[1] and "pair1" in signal:
+                            elif "u_dpd" in instance and "pair1" in signal:
                                 disposition = "SKU_MAX_TAPS1_PARAMETER_PROOF"
-                            elif "u_dpd" in name[1] and signal.startswith("sample_count["):
+                            elif "u_dpd" in instance and signal.startswith("sample_count["):
                                 disposition = "OPEN_LONGER_VALID_STREAM_COUNTER_WRAP"
-                            elif "u_dpd" in name[1] and (signal.startswith("saturation_count[") or signal in {"sat_i", "sat_q"}):
+                            elif "u_dpd" in instance and (signal.startswith("saturation_count[") or signal in {"sat_i", "sat_q"}):
                                 disposition = "PROOF_IDENTITY_NO_SATURATION_XSIM"
-                            elif ".u_tid" in name[1]:
+                            elif ".u_tid" in instance:
                                 disposition = "OPEN_TID_INPUT_RANGE_STRESS"
                             else:
                                 disposition = "OPEN_TOGGLE_BIT_REVIEW"
-                            toggle_rows.append(dict(module_file=file.name, instance=name[1],
+                            toggle_rows.append(dict(module_file=file.name, instance=instance,
                                                     kind=detail[1], signal=signal,
                                                     toggle=cells[1], one_to_zero=cells[2], zero_to_one=cells[3],
-                                                    disposition=disposition, ownership=ownership(name[1])))
+                                                    disposition=disposition, ownership=ownership(instance)))
             if branch_anchor:
                 branch_section = block[branch_anchor.end():]
                 source_text = ""
@@ -162,31 +165,31 @@ def condition_rows(directory, include_covered_toggles=False):
                     branch_section, re.S):
                     if int(covered) < int(total):
                         statement = source_lines.get(line_no, "")
-                        project_statement = project_source_line(name[1], line_no)
+                        project_statement = project_source_line(instance, line_no)
                         if project_statement:
                             statement = project_statement
-                        if "u_bridge" in name[1] and "PARALLEL_W != GT_USER_W" in statement:
+                        if "u_bridge" in instance and "PARALLEL_W != GT_USER_W" in statement:
                             disposition = "SKU_PARALLEL_WIDTH_EQUALS_GT_WIDTH_PROOF"
-                        elif ".u_tid" in name[1] and "CHANNELS < 2" in statement:
+                        elif ".u_tid" in instance and "CHANNELS < 2" in statement:
                             disposition = "SKU_TID_CHANNELS_VALID_PARAMETER_PROOF"
-                        elif "u_interp_" in name[1] and "INTERP_TAPS < 2" in statement:
+                        elif "u_interp_" in instance and "INTERP_TAPS < 2" in statement:
                             disposition = "SKU_INTERP_TAPS2_LEGAL_PARAMETER_PROOF"
-                        elif "u_interp_" in name[1] and "INTERP_TAPS == 2" in statement:
+                        elif "u_interp_" in instance and "INTERP_TAPS == 2" in statement:
                             disposition = "SKU_INTERP_TAPS2_PARAMETER_GUARD_PROOF"
-                        elif "u_interp_" in name[1] and "rounded > maxv" in statement:
+                        elif "u_interp_" in instance and "rounded > maxv" in statement:
                             disposition = "PROOF_INTERP2_CONVEX_AVERAGE_NO_SATURATION"
-                        elif "u_interp_" in name[1] and "rounded < minv" in statement:
+                        elif "u_interp_" in instance and "rounded < minv" in statement:
                             disposition = "PROOF_INTERP2_CONVEX_AVERAGE_NO_SATURATION"
                         else:
                             disposition = "OPEN_BRANCH_ARM_DIRECTION_UNRESOLVED"
-                        branch_rows.append(dict(module_file=file.name, instance=name[1], line=line_no,
+                        branch_rows.append(dict(module_file=file.name, instance=instance, line=line_no,
                                                 total=total, covered=covered, missing=str(int(total)-int(covered)),
-                                                disposition=disposition, ownership=ownership(name[1])))
+                                                disposition=disposition, ownership=ownership(instance)))
                         branch_gap_rows.append(dict(
-                            module_file=file.name, instance=name[1], line=line_no,
+                            module_file=file.name, instance=instance, line=line_no,
                             branch_kind="IF", source_statement=statement,
                             total=total, covered=covered, missing=str(int(total)-int(covered)),
-                            disposition=disposition, ownership=ownership(name[1])))
+                            disposition=disposition, ownership=ownership(instance)))
     return rows, toggle_rows, branch_rows, branch_gap_rows
 
 

@@ -2,7 +2,10 @@
 
 ## DUT and retained tests
 
-- `rtl/dpd/dpd_memory_poly.v`: pipelined C1/C3/C5 Memory-Poly datapath.
+- `rtl/dpd/dpd_memory_poly_core.v`: pipelined C1/C3/C5 Memory-Poly datapath
+  (external tap window; used directly by the packed vector DPD).
+- `rtl/dpd/dpd_memory_poly.v`: port-compatible scalar wrapper (core plus
+  sample history and sample/saturation counters).
 - `tb/tb_dpd_identity_exhaustive.sv`: exhaustive 16-bit identity-domain check.
 - `tb/tb_dpd_memory_poly_bittrue.sv`: MATLAB-vector arithmetic comparison.
 - `tb/tb_dpd_memory_poly_random_protocol.sv`: ordering, output stability,

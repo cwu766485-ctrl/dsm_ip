@@ -182,7 +182,6 @@ def validate_fixed_parameter_source_chain(source_texts: dict[str, str]) -> None:
 
     checks = (
         (top, r"`ifdef\s+THERMO5_CENTERED_CUBIC\s+localparam\s+bit\s+USE_CENTERED_CUBIC\s*=\s*1'b1"),
-        (top, r"`ifdef\s+THERMO5_TIDSM_ORDER\s+localparam\s+int\s+USE_TIDSM_ORDER\s*=\s*`THERMO5_TIDSM_ORDER"),
         (top, r"`ifdef\s+THERMO5_STEP\s+localparam\s+int\s+USE_STEP\s*=\s*`THERMO5_STEP"),
         (top, r"`ifdef\s+THERMO5_DPD_MAX_TAPS\s+localparam\s+int\s+USE_DPD_MAX_TAPS\s*=\s*`THERMO5_DPD_MAX_TAPS"),
         (top, r"`ifdef\s+THERMO5_AXIL_CONTROL(?:(?!`else).)*?\.INTERP_CENTERED_CUBIC\(USE_CENTERED_CUBIC\)(?:(?!`else).)*?\.DPD_MAX_TAPS\(USE_DPD_MAX_TAPS\)"),
@@ -192,8 +191,8 @@ def validate_fixed_parameter_source_chain(source_texts: dict[str, str]) -> None:
         (cfg, r"if\s*\(MAX_TAPS\s*<\s*1\s*\|\|\s*MAX_TAPS\s*>\s*4\)"),
         (frontend, r"parameter\s+bit\s+HOLD_STATE_ON_DISABLE\s*=\s*1'b0"),
         (interp, r"parameter\s+int\s+COEFF_FRAC\s*=\s*14\b"),
-        (interp, r"if\s*\(LANES\s*<\s*2\)\s*\$error\(\"centered cubic interpolator requires LANES >= 2\"\)"),
-        (interp, r"if\s*\(COEFF_FRAC\s*!=\s*14\)\s*\$error\(\"centered cubic coefficients require Q14\"\)"),
+        (interp, r"if\s*\(LANES\s*<\s*2\)\s*begin\s*:\s*g_lanes_guard\s*initial\s*\$error\(\"centered cubic interpolator requires LANES >= 2\"\)"),
+        (interp, r"if\s*\(COEFF_FRAC\s*!=\s*14\)\s*begin\s*:\s*g_coeff_guard\s*initial\s*\$error\(\"centered cubic coefficients require Q14\"\)"),
         (frontend, r"tid32_thermo5_fs4_multipa_tx\s*#\s*\(\s*\.W\(W\),\s*\.CHANNELS\(2\*DPD_LANES\),\s*\.STEP\(STEP\),\s*\.TIDSM_ORDER\(TIDSM_ORDER\)\s*\)\s*u_tid"),
         (ef2, r"if\s*\(W\s*<\s*2\s*\|\|\s*CHANNELS\s*<\s*2\s*\|\|\s*\(CHANNELS\s*%\s*2\)\s*!=\s*0\)"),
         (ef2, r"gt_tx_raw64_boundary\s*#\s*\(\.DATA_W\(2\*CHANNELS\)\)\s+u_raw_boundary"),
@@ -203,6 +202,25 @@ def validate_fixed_parameter_source_chain(source_texts: dict[str, str]) -> None:
     for text, pattern in checks:
         if not re.search(pattern, text, re.S):
             fail("fixed product parameter chain changed; missing reviewed source relation: " + pattern)
+
+    legacy_order = (
+        r"`ifdef\s+THERMO5_TIDSM_ORDER\s+localparam\s+int\s+"
+        r"USE_TIDSM_ORDER\s*=\s*`THERMO5_TIDSM_ORDER"
+    )
+    if not re.search(legacy_order, top):
+        architecture_checks = (
+            (top, r"`ifdef\s+THERMO5_TIDSM_ORDER\s+module thermo5_sku_uvm_tb\s*"
+                  r"#\(parameter int DSM_ARCH=`THERMO5_TIDSM_ORDER\)"),
+            (top, r"localparam int USE_TIDSM_ORDER\s*=\s*\(DSM_ARCH == 1\) \? 1 : 2;"),
+            (parameter_body(top, "tid32_thermo5_axi_lite_axis_frontend_tx", "dut"),
+             r"\.TIDSM_ORDER\(USE_TIDSM_ORDER\),\s*\.DSM_ARCH\(DSM_ARCH\)"),
+            (axil, r"\.DSM_ARCH\(DSM_ARCH\)"),
+            (frontend, r"else if \(DSM_ARCH == 0 \|\| DSM_ARCH == 1 \|\| DSM_ARCH == 2\)"
+                       r"\s*begin\s*:\s*g_tidsm_product\s*tid32_thermo5_fs4_multipa_tx"),
+        )
+        for text, pattern in architecture_checks:
+            if not re.search(pattern, text):
+                fail("fixed product architecture chain changed: " + pattern)
 
     axil_frontend_params = parameter_body(axil, "tid32_thermo5_frontend_tx", "u_frontend")
     for pattern in (

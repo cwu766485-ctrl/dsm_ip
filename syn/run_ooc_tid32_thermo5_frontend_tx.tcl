@@ -9,6 +9,7 @@ foreach file [list \
   [file join $root rtl gt gt_tx_user_bridge.sv] \
   [file join $root rtl gt gt_tx_raw64_boundary.sv] \
   [file join $root rtl dpd dpd_poly.v] \
+  [file join $root rtl dpd dpd_memory_poly_core.v] \
   [file join $root rtl dpd dpd_memory_poly.v] \
   [file join $root rtl dpd dpd_vector16_memory_poly.sv] \
   [file join $root rtl interp dsm_interp_x2_centered_cubic_vector.sv] \

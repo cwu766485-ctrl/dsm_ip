@@ -219,6 +219,7 @@ class thermo5_axil_register_predictor extends uvm_component;
             $sformatf("unexpected accepted TLAST after %0d packet beats; expected a multiple of 32",
               accepted_packet_beats_model))
         end
+        return;
       end
       expected_pa_words_model += (accepted_packet_beats_model * 14) / 8;
       accepted_packet_beats_model=0;
@@ -244,17 +245,20 @@ class thermo5_axil_register_predictor extends uvm_component;
     active=0;
     draining=0;
     stable=1;
+    // Registered CDC launch flops (ingress_closed_s_q, core_tx_active_cdc_q,
+    // core_draining_cdc_q) plus 2-FF synchronizers add up to ~5-6 AXI cycles
+    // across async clock ratios before STATUS[4:3] settles.
     if (run_request_model) begin
       active=1;
-      stable=(cycle >= run_request_cycle_model + 4);
+      stable=(cycle >= run_request_cycle_model + 6);
     end else if (ever_run_model && !drain_output_complete_model) begin
       active=1;
       draining=1;
-      stable=(cycle >= stop_request_cycle_model + 4);
+      stable=(cycle >= stop_request_cycle_model + 6);
     end else if (ever_run_model) begin
       active=0;
       draining=0;
-      stable=(cycle >= drain_complete_cycle_model + 4);
+      stable=(cycle >= drain_complete_cycle_model + 6);
     end
     return {draining,active};
   endfunction

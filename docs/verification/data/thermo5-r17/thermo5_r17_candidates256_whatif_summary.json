@@ -1,0 +1,33 @@
+{
+  "open_bins": 3,
+  "open_by_metric": {
+    "cond": 3
+  },
+  "metric_totals": {
+    "line": {
+      "total": 3041,
+      "covered": 3041,
+      "missing": 0
+    },
+    "cond": {
+      "total": 624,
+      "covered": 621,
+      "missing": 3
+    },
+    "toggle": {
+      "total": 93666,
+      "covered": 93666,
+      "missing": 0
+    },
+    "branch": {
+      "total": 531,
+      "covered": 531,
+      "missing": 0
+    }
+  },
+  "open_by_file_metric": {
+    "rtl/interp/dsm_interp_x2_centered_cubic_vector.sv|cond": 1,
+    "rtl/tx_bandpass_if/tid32_thermo5_axi_lite_axis_frontend_tx.sv|cond": 1,
+    "rtl/axis/dsm_axis14_to_core8_cdc.sv|cond": 1
+  }
+}

@@ -31,22 +31,22 @@ module thermo5_identity_saturation_harness(
   default clocking cb @(posedge clk); endclocking
 
   a_identity_i_no_positive_saturation:
-    assert property (disable iff (!rst_n) !(dut.u_sat_i.din > 64'sd32767));
+    assert property (disable iff (!rst_n) !(dut.u_core.u_sat_i.din > 64'sd32767));
   a_identity_i_no_negative_saturation:
-    assert property (disable iff (!rst_n) !(dut.u_sat_i.din < -64'sd32768));
+    assert property (disable iff (!rst_n) !(dut.u_core.u_sat_i.din < -64'sd32768));
   a_identity_q_no_positive_saturation:
-    assert property (disable iff (!rst_n) !(dut.u_sat_q.din > 64'sd32767));
+    assert property (disable iff (!rst_n) !(dut.u_core.u_sat_q.din > 64'sd32767));
   a_identity_q_no_negative_saturation:
-    assert property (disable iff (!rst_n) !(dut.u_sat_q.din < -64'sd32768));
+    assert property (disable iff (!rst_n) !(dut.u_core.u_sat_q.din < -64'sd32768));
 
   c_accept_input: cover property (disable iff (!rst_n) in_valid && in_ready);
   c_produce_output: cover property (disable iff (!rst_n) out_valid);
   c_i_positive_clamp_bin:
-    cover property (disable iff (!rst_n) dut.u_sat_i.din > 64'sd32767);
+    cover property (disable iff (!rst_n) dut.u_core.u_sat_i.din > 64'sd32767);
   c_i_negative_clamp_bin:
-    cover property (disable iff (!rst_n) dut.u_sat_i.din < -64'sd32768);
+    cover property (disable iff (!rst_n) dut.u_core.u_sat_i.din < -64'sd32768);
   c_q_positive_clamp_bin:
-    cover property (disable iff (!rst_n) dut.u_sat_q.din > 64'sd32767);
+    cover property (disable iff (!rst_n) dut.u_core.u_sat_q.din > 64'sd32767);
   c_q_negative_clamp_bin:
-    cover property (disable iff (!rst_n) dut.u_sat_q.din < -64'sd32768);
+    cover property (disable iff (!rst_n) dut.u_core.u_sat_q.din < -64'sd32768);
 endmodule

@@ -117,9 +117,9 @@ module tb_thermo5_ef2_pair_lookahead;
         // The directed final pair creates u0=0. The EF2 convention is a
         // negative quantizer decision at the exact tie, so
         // e[0]=u+Q_ONE=+32768 for this W=16 configuration.
-        if (u_candidate.pair_i.u0 == 0) begin
-          if (u_candidate.pair_i.q0_positive !== 1'b0 ||
-              u_candidate.pair_i.e0_state !== 20'sd32768)
+        if (u_candidate.g_pair_lookahead.pair_i.u0 == 0) begin
+          if (u_candidate.g_pair_lookahead.pair_i.q0_positive !== 1'b0 ||
+              u_candidate.g_pair_lookahead.pair_i.e0_state !== 20'sd32768)
             $fatal(1, "exact quantizer tie did not select the negative rule");
           negative_tie_decisions++;
         end

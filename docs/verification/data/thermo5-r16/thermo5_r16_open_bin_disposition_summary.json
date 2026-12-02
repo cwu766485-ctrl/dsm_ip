@@ -1,0 +1,37 @@
+{
+  "open_bins": 262,
+  "by_status": {
+    "EXCLUSION_CANDIDATE": 228,
+    "OPEN": 14,
+    "FORMAL_OPEN": 20
+  },
+  "by_category": {
+    "SPEC_CONSTANT_TAP_COUNT": 144,
+    "FORMAL_PROVEN_EF2_OBSERVER": 24,
+    "PARAM_CONSTANT_STAGE2_NO_TAIL": 20,
+    "PARAM_CONSTANT_STAGE1_TAIL_INPUT": 19,
+    "LIFECYCLE_TIMING_CORNER": 12,
+    "OUTSTANDING_COUNTER_BOUND": 9,
+    "ENABLE_LIFECYCLE_INVARIANT": 8,
+    "INTEGRATION_GATED_OPERAND": 6,
+    "CHECKER_CODE_IMPOSSIBLE_TERM": 6,
+    "PARAM_CONSTANT_TIED_META": 4,
+    "FORMAL_PROVEN_CDC_DEFAULT_ARM": 3,
+    "QUEUE_CADENCE_OR_ENABLE_CORNER": 2,
+    "LEGAL_TAIL_ASSERTION_CONTEXT": 2,
+    "FORMAL_PROVEN_CDC_RESIDUAL_EVEN": 2,
+    "STAGE2_TAIL_PROTOCOL": 1
+  },
+  "by_status_metric": {
+    "EXCLUSION_CANDIDATE|branch": 2,
+    "EXCLUSION_CANDIDATE|cond": 30,
+    "EXCLUSION_CANDIDATE|line": 12,
+    "EXCLUSION_CANDIDATE|toggle": 184,
+    "FORMAL_OPEN|branch": 2,
+    "FORMAL_OPEN|cond": 12,
+    "FORMAL_OPEN|toggle": 6,
+    "OPEN|branch": 1,
+    "OPEN|cond": 13
+  },
+  "note": "Review queues only; no exclusion applied. Approved exclusions = 0."
+}

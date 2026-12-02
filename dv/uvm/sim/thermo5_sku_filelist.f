@@ -16,6 +16,7 @@ rtl/frontend/dsm_frame_gain_vector.sv
 rtl/gt/gt_tx_user_bridge.sv
 rtl/gt/gt_tx_raw64_boundary.sv
 rtl/dpd/dpd_poly.v
+rtl/dpd/dpd_memory_poly_core.v
 rtl/dpd/dpd_memory_poly.v
 rtl/dpd/dpd_vector16_memory_poly.sv
 rtl/dpd/dpd_vector_elastic_buffer.sv

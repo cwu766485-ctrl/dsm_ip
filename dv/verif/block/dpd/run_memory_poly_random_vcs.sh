@@ -19,6 +19,7 @@ vcs -full64 -sverilog -timescale=1ns/1ps \
   -cm line+cond+tgl+branch \
   -o "$work/simv" \
   "$repo/rtl/dpd/dpd_poly.v" \
+  "$repo/rtl/dpd/dpd_memory_poly_core.v" \
   "$repo/rtl/dpd/dpd_memory_poly.v" \
   "$repo/dv/verif/block/dpd/tb/tb_dpd_memory_poly_random_protocol.sv" \
   -l "$work/compile.log"

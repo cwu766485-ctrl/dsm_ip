@@ -1,6 +1,9 @@
 `timescale 1ns/1ps
-// Product-bound TLAST/end_remaining proof. The source may end a frame only
-// after any positive number of 32-beat quanta, matching the AXI-Lite contract.
+// Product-bound TLAST frame-end contract proof. The source may end a frame
+// only after any positive number of 32-beat quanta, matching the AXI-Lite
+// contract. Round 15 replaced the former residual-distance counter with a
+// single pending flag; this harness proves its premise: every frame-end beat
+// is read at residual 2, so the next residual-only (rem=8) word ends the frame.
 module thermo5_cdc_end_remaining_harness #(
   parameter bit VARIABLE_CORE_CONTROL = 1'b0,
   parameter bit ALLOW_SOURCE_GAPS = 1'b0
@@ -92,10 +95,9 @@ module thermo5_cdc_end_remaining_harness #(
   wire source_reset_active = !dut.s_rst_n;
   wire frame_start_pop = dut.fifo_rd_valid && dut.fifo_rd_ready &&
                          dut.fifo_frame_start;
-  wire end_check_context = dut.advance &&
-    (dut.rem_count_q >= dut.CORE_LANES) && dut.end_pending_q;
-  wire target_false_arm = end_check_context &&
-    (dut.end_remaining_q > dut.CORE_LANES);
+  wire frame_end_pop = dut.fifo_rd_valid && dut.fifo_rd_ready &&
+                       dut.fifo_frame_end;
+  wire end_word = dut.advance && (dut.rem_count_q == 8) && dut.end_pending_q;
 
   a_product_residual_legal: assert property (
     disable iff (!dut.c_rst_n) residual_legal);
@@ -107,8 +109,10 @@ module thermo5_cdc_end_remaining_harness #(
   a_product_frame_start_aligned: assert property (
     disable iff (!dut.c_rst_n) frame_start_pop |->
       (dut.rem_count_q == 0));
-  a_end_remaining_false_arm_unreachable: assert property (
-    disable iff (!dut.c_rst_n) !target_false_arm);
+  a_frame_end_read_at_residual_2: assert property (
+    disable iff (!dut.c_rst_n) frame_end_pop |-> (dut.rem_count_q == 2));
+  a_pending_end_has_residual: assert property (
+    disable iff (!dut.c_rst_n) dut.end_pending_q |-> (dut.rem_count_q == 8));
 
   if (ALLOW_SOURCE_GAPS) begin : g_source_gaps
     c_gap_mid_packet: cover property (@(posedge s_axis_aclk)
@@ -132,21 +136,18 @@ module thermo5_cdc_end_remaining_harness #(
     c_end_pending_disabled: cover property (
       disable iff (!dut.c_rst_n) dut.end_pending_q && !core_enable);
     c_end_during_drain: cover property (
-      disable iff (!dut.c_rst_n) end_check_context && core_drain);
+      disable iff (!dut.c_rst_n) end_word && core_drain);
   end
 
-  c_target_false_arm: cover property (
-    disable iff (!dut.c_rst_n) target_false_arm);
-  c_target_false_arm_protocol_clean: cover property (
-    disable iff (!dut.c_rst_n) target_false_arm && !core_protocol_error);
+  c_frame_end_pop: cover property (
+    disable iff (!dut.c_rst_n) frame_end_pop);
   c_product_frame_start_pop: cover property (
     disable iff (!dut.c_rst_n) frame_start_pop);
   c_valid_during_internal_source_reset: cover property (
     @(posedge s_axis_aclk) disable iff (!rst_n)
       source_valid && source_reset_active);
-  c_legal_end_arm: cover property (
-    disable iff (!dut.c_rst_n) end_check_context &&
-      (dut.end_remaining_q <= dut.CORE_LANES));
+  c_end_word: cover property (
+    disable iff (!dut.c_rst_n) end_word);
   c_64beat_packet_end: cover property (@(posedge s_axis_aclk)
     disable iff (!rst_n) source_valid && source_ready && source_last &&
       (prior_quanta_q == 2'd1));

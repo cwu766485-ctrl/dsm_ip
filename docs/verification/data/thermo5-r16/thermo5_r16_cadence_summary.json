@@ -1,0 +1,6 @@
+{
+  "schedules": 310,
+  "passed": 248,
+  "starvation_excluded": 62,
+  "witness": "g32_c11"
+}

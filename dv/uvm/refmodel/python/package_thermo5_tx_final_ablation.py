@@ -52,6 +52,7 @@ SOURCE_INPUTS = (
     "dv/verif/block/dpd/tb/tb_thermo5_fitted_dpd.sv",
     "dv/verif/integration/thermo5_ef2_pair_lookahead/tb_thermo5_ef2_pair_lookahead.sv",
     "rtl/dpd/dpd_poly.v",
+    "rtl/dpd/dpd_memory_poly_core.v",
     "rtl/dpd/dpd_memory_poly.v",
     "rtl/dpd/dpd_vector16_memory_poly.sv",
     "rtl/tx_bandpass_if/tid32_cartesian_ef2_fs4_gt_tx.sv",

@@ -31,6 +31,13 @@ class thermo5_sku_axil_frame_replacement_test extends thermo5_sku_axil_base_test
     int interp2_single_end=0;
     int interp1_single_end_pop=0;
     int interp2_single_end_pop=0;
+    int interp1_tail_fires=0;
+    int interp2_tail_accepts=0;
+    int interp2_tail_drops=0;
+    int interp1_tail_contexts=0;
+    int interp2_tail_contexts=0;
+    int interp1_tail_context_failures=0;
+    int interp2_tail_context_failures=0;
     int run_phase_cycles=0;
     int source_start_delay_cycles=0;
     int expected_dpd_words;
@@ -98,6 +105,17 @@ class thermo5_sku_axil_frame_replacement_test extends thermo5_sku_axil_base_test
                   env.coverage.frame_starts,env.scoreboard.checked,
                   vif.protocol_error,vif.underflow,env.coverage.underflow_cycles,
                   env.coverage.underflow_before_last_source))
+            if (interp1_tail_fires!=cfg.frame_starts ||
+                interp2_tail_accepts!=cfg.frame_starts ||
+                interp2_tail_drops!=cfg.frame_starts)
+              `uvm_fatal("FRAME_TAIL_FLOW",
+                $sformatf("tail flow mismatch frames=%0d stage1_fire=%0d stage2_accept=%0d stage2_drop=%0d",
+                  cfg.frame_starts,interp1_tail_fires,interp2_tail_accepts,
+                  interp2_tail_drops))
+            if (interp1_tail_context_failures!=0 || interp2_tail_context_failures!=0)
+              `uvm_fatal("FRAME_TAIL_METADATA",
+                $sformatf("bad q1_tail metadata context stage1=%0d stage2=%0d",
+                  interp1_tail_context_failures,interp2_tail_context_failures))
             for (int lane=0;lane<16;lane++)
               if (vif.dpd_sample_count[lane]!==expected_dpd_words ||
                   vif.dpd_saturation_count[lane]!==0)
@@ -106,8 +124,8 @@ class thermo5_sku_axil_frame_replacement_test extends thermo5_sku_axil_base_test
                     lane,vif.dpd_sample_count[lane],expected_dpd_words,
                     vif.dpd_saturation_count[lane]))
             if (interp1_hits==0 || interp2_hits==0)
-              `uvm_info("FRAME_REPLACEMENT_BIN_OPEN",
-                $sformatf("Stream oracle passed but target pop/push remains unhit: stage1=%0d/%0d/%0d stage2=%0d/%0d/%0d run_phase=%0d source_phase=%0d",
+              `uvm_info("FRAME_REPLACEMENT_OPTIONAL_BIN_OPEN",
+                $sformatf("Transaction and frame-tail checks passed; queue pop/push optimization event remains unhit: stage1=%0d/%0d/%0d stage2=%0d/%0d/%0d run_phase=%0d source_phase=%0d",
                   interp1_hits,interp1_single_end_pop,interp1_single_end,
                   interp2_hits,interp2_single_end_pop,interp2_single_end,
                   run_phase_cycles,source_start_delay_cycles),UVM_NONE)
@@ -120,8 +138,10 @@ class thermo5_sku_axil_frame_replacement_test extends thermo5_sku_axil_base_test
             if (!drain_complete)
               `uvm_fatal("AXIL_DRAIN","Back-to-back frames did not drain")
             `uvm_info("SKU_PASS",
-              $sformatf("THERMO5_AXIL_FRAME_REPLACEMENT_UVM_PASS stage1=%0d stage2=%0d source=%0d output=%0d four_planes=bittrue",
-                interp1_hits,interp2_hits,cfg.source_beats,env.scoreboard.checked),
+              $sformatf("THERMO5_AXIL_FRAME_TAIL_UVM_PASS frames=%0d tail_fire=%0d tail_accept=%0d tail_drop=%0d assert_context=%0d/%0d source=%0d output=%0d four_planes=bittrue",
+                cfg.frame_starts,interp1_tail_fires,interp2_tail_accepts,
+                interp2_tail_drops,interp1_tail_contexts,interp2_tail_contexts,
+                cfg.source_beats,env.scoreboard.checked),
               UVM_NONE)
           end
         join
@@ -140,6 +160,17 @@ class thermo5_sku_axil_frame_replacement_test extends thermo5_sku_axil_base_test
               interp2_single_end++;
             if (vif.interp2_centered_state[7:5]==3'b011 &&
                 vif.interp2_centered_state[4]) interp2_single_end_pop++;
+            if (vif.interp1_tail_fire) interp1_tail_fires++;
+            if (vif.interp2_tail_accept) interp2_tail_accepts++;
+            if (vif.interp2_tail_drop) interp2_tail_drops++;
+            if (vif.interp1_tail_assert_context) begin
+              interp1_tail_contexts++;
+              if (!vif.interp1_q1_tail) interp1_tail_context_failures++;
+            end
+            if (vif.interp2_tail_assert_context) begin
+              interp2_tail_contexts++;
+              if (!vif.interp2_q1_tail) interp2_tail_context_failures++;
+            end
           end
         end
       end

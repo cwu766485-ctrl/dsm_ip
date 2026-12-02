@@ -1,0 +1,43 @@
+{
+  "open_bins": 296,
+  "by_status": {
+    "FORMAL_OPEN": 13,
+    "OPEN": 46,
+    "EXCLUSION_CANDIDATE": 226,
+    "DECISION_PENDING": 11
+  },
+  "by_category": {
+    "SPEC_CONSTANT_TAP_COUNT": 144,
+    "QUEUE_CADENCE_OR_ENABLE_CORNER": 32,
+    "FORMAL_PROVEN_EF2_OBSERVER": 24,
+    "PARAM_CONSTANT_STAGE2_NO_TAIL": 20,
+    "PARAM_CONSTANT_STAGE1_TAIL_INPUT": 17,
+    "LIFECYCLE_TIMING_CORNER": 14,
+    "CDC_EARLY_TLAST_PHASE": 11,
+    "OUTSTANDING_COUNTER_BOUND": 9,
+    "INTEGRATION_GATED_OPERAND": 6,
+    "CHECKER_CODE_IMPOSSIBLE_TERM": 6,
+    "STAGE2_TAIL_PROTOCOL": 4,
+    "PARAM_CONSTANT_TIED_META": 4,
+    "FORMAL_PROVEN_CDC_DEFAULT_ARM": 3,
+    "FORMAL_PROVEN_CDC_RESIDUAL_EVEN": 2
+  },
+  "by_status_metric": {
+    "DECISION_PENDING|branch": 1,
+    "DECISION_PENDING|cond": 1,
+    "DECISION_PENDING|line": 1,
+    "DECISION_PENDING|toggle": 8,
+    "EXCLUSION_CANDIDATE|branch": 2,
+    "EXCLUSION_CANDIDATE|cond": 28,
+    "EXCLUSION_CANDIDATE|line": 12,
+    "EXCLUSION_CANDIDATE|toggle": 184,
+    "FORMAL_OPEN|branch": 2,
+    "FORMAL_OPEN|cond": 1,
+    "FORMAL_OPEN|line": 4,
+    "FORMAL_OPEN|toggle": 6,
+    "OPEN|branch": 3,
+    "OPEN|cond": 29,
+    "OPEN|line": 14
+  },
+  "note": "Review queues only; no exclusion applied. Approved exclusions = 0."
+}

@@ -120,11 +120,27 @@ module tb_thermo5_i2_d1_axis_bittrue #(
   assign cfg_busy=1'b0; assign cfg_done=1'b0; assign cfg_error=1'b0;
   assign dpd_active_taps_probe=3'd1; assign dpd_config_boundary_probe=1'b0;
 `endif
-  for (genvar lane=0;lane<16;lane++) begin : g_dpd_observe
-    assign dpd_sample_count[lane] =
-      dut.u_frontend.g_memory_dpd.u_memory_dpd.g_lane[lane].u_dpd.sample_count;
-    assign dpd_saturation_count[lane] =
-      dut.u_frontend.g_memory_dpd.u_memory_dpd.g_lane[lane].u_dpd.saturation_count;
+  // Verification-only DPD lane status counters. They mirror the scalar
+  // dpd_memory_poly counters (accepted samples; saturated output samples)
+  // from the lane core handshake and live in the testbench, outside the
+  // DUT coverage hierarchy. The product vector DPD does not carry them.
+  for(genvar lane=0;lane<16;lane++) begin : g_dpd_observe
+    logic [31:0] sample_count_q, saturation_count_q;
+    always @(posedge dut.u_frontend.g_memory_dpd.u_memory_dpd.g_lane[lane].u_dpd.clk or
+             negedge dut.u_frontend.g_memory_dpd.u_memory_dpd.g_lane[lane].u_dpd.rst_n) begin
+      if (!dut.u_frontend.g_memory_dpd.u_memory_dpd.g_lane[lane].u_dpd.rst_n) begin
+        sample_count_q <= 32'd0;
+        saturation_count_q <= 32'd0;
+      end else if (dut.u_frontend.g_memory_dpd.u_memory_dpd.g_lane[lane].u_dpd.in_ready) begin
+        if (dut.u_frontend.g_memory_dpd.u_memory_dpd.g_lane[lane].u_dpd.in_valid)
+          sample_count_q <= sample_count_q + 32'd1;
+        if (dut.u_frontend.g_memory_dpd.u_memory_dpd.g_lane[lane].u_dpd.out_valid &&
+            dut.u_frontend.g_memory_dpd.u_memory_dpd.g_lane[lane].u_dpd.sat_out)
+          saturation_count_q <= saturation_count_q + 32'd1;
+      end
+    end
+    assign dpd_sample_count[lane] = sample_count_q;
+    assign dpd_saturation_count[lane] = saturation_count_q;
   end
 
   task automatic axil_write(input logic [7:0] addr, input logic [31:0] data,
@@ -244,8 +260,8 @@ module tb_thermo5_i2_d1_axis_bittrue #(
         if(sent!=SRC_BEATS || protocol_error || (stalls==0 && $test$plusargs("STRESS_PA_READY")))
           $fatal(1,"closure sent=%0d/%0d protocol=%b stalls=%0d",sent,SRC_BEATS,protocol_error,stalls);
         for(int lane=0;lane<16;lane++)
-          if(dpd_sample_count[lane]!==CORE_WORDS || dpd_saturation_count[lane]!==0)
-            $fatal(1,"DPD lane%0d count=%0d/%0d saturation=%0d",lane,dpd_sample_count[lane],CORE_WORDS,dpd_saturation_count[lane]);
+          if(dpd_sample_count[lane]!==expected_dpd_samples || dpd_saturation_count[lane]!==0)
+            $fatal(1,"DPD lane%0d count=%0d/%0d saturation=%0d",lane,dpd_sample_count[lane],expected_dpd_samples,dpd_saturation_count[lane]);
         axil_write(8'h00,32'd0,0,0,axil_response);
         core_enable=0;
         $display("THERMO5_AXIL_CONFIG_BITTRUE_PASS source=%0d output=%0d taps=%0d identity=1",sent,got,dpd_active_taps_probe);
@@ -290,18 +306,18 @@ module tb_thermo5_i2_d1_axis_bittrue #(
 `ifndef THERMO5_CENTERED_CUBIC
       if ($test$plusargs("TRACE_INTERP") && core_enable && cycles<180)
         $display("I1_TRACE cycle=%0d sent=%0d ready=%h i1=%b%b%b%b i1outready=%b i1s2ready=%b i2=%b%b%b%b got=%0d",cycles,sent,pa_ready,
-          dut.u_frontend.u_interp_1.s0_valid,dut.u_frontend.u_interp_1.s1_valid,
-          dut.u_frontend.u_interp_1.s2_valid,dut.u_frontend.u_interp_1.out_valid,
-          dut.u_frontend.u_interp_1.out_ready,dut.u_frontend.u_interp_1.s2_ready,
-          dut.u_frontend.u_interp_2.s0_valid,dut.u_frontend.u_interp_2.s1_valid,
-          dut.u_frontend.u_interp_2.s2_valid,dut.u_frontend.u_interp_2.out_valid,got);
+          dut.u_frontend.g_interp1_causal.u_interp_1.s0_valid,dut.u_frontend.g_interp1_causal.u_interp_1.s1_valid,
+          dut.u_frontend.g_interp1_causal.u_interp_1.s2_valid,dut.u_frontend.g_interp1_causal.u_interp_1.out_valid,
+          dut.u_frontend.g_interp1_causal.u_interp_1.out_ready,dut.u_frontend.g_interp1_causal.u_interp_1.s2_ready,
+          dut.u_frontend.g_interp2_causal.u_interp_2.s0_valid,dut.u_frontend.g_interp2_causal.u_interp_2.s1_valid,
+          dut.u_frontend.g_interp2_causal.u_interp_2.s2_valid,dut.u_frontend.g_interp2_causal.u_interp_2.out_valid,got);
       if ($test$plusargs("INTERP1_GAP_STALL") && core_enable &&
-          !dut.u_frontend.u_interp_1.s1_valid &&
-          !dut.u_frontend.u_interp_1.s2_ready) begin
+          !dut.u_frontend.g_interp1_causal.u_interp_1.s1_valid &&
+          !dut.u_frontend.g_interp1_causal.u_interp_1.s2_ready) begin
         interp1_empty_blocked_hits++;
         if (interp1_empty_blocked_hits==1)
           $display("THERMO5_INTERP1_EMPTY_BLOCKED_HIT cycle=%0d u_interp_1.s1_valid=%b s2_ready=%b",cycles,
-                   dut.u_frontend.u_interp_1.s1_valid,dut.u_frontend.u_interp_1.s2_ready);
+                   dut.u_frontend.g_interp1_causal.u_interp_1.s1_valid,dut.u_frontend.g_interp1_causal.u_interp_1.s2_ready);
       end
 `endif
       if(stalled) begin
