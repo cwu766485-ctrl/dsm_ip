@@ -1,6 +1,22 @@
 # Execution frontier
 
-## Current execution state: Thermo5 Round 22 final conditions (2026-12-02)
+## Current execution state: Thermo5 V1.5 Round 1 (2026-12-02)
+
+EF1 and four-plane MASH11 share the retained digital core and the new
+`thermo5_asic_tx_top` boundary. Migration checkpoint `118b452` and ASIC
+implementation `58a6fe6` preserve the V1.4 production RTL bytes. Both VCS
+parallel FPGA elaborations, original core regressions and ASIC directed
+and 256-QAM smoke checks passed. The legacy SpyGlass source list is repaired
+and lint still reports `InferLatch` in the unchanged AXI-Stream wrapper.
+Vivado/XSim and physical FPGA/RF verification remain NOT_RUN.
+
+Round 1 physical FPGA and static acceptance remain open. The next planned
+design stage is Round 2 SDC. Its input requirements are in the
+[Digital/RF contract](../../interface/THERMO5_DIGITAL_RF_INTERFACE_SPEC.md).
+See the [Round 1 report](../../asic/THERMO5_V15_ROUND1_REPORT.md) for exact
+evidence and current blockers.
+
+## Previous execution state: Thermo5 Round 22 final conditions (2026-12-02)
 
 Round 22 uses V1.4 merge `7f65486` and the frozen EF2 AXI-Lite configuration.
 Six current-source VCS suites produced 503 VDBs. Native strict URG replay

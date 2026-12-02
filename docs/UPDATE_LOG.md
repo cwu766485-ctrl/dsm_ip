@@ -1,3 +1,17 @@
+## 2026-12-02 13:58 SGT — Thermo5 V1.5 Round 1 directory and ASIC interface
+
+- Moved product RTL, UVM, directed tests, MATLAB models and inherited
+  ASIC collateral. Added EF1/MASH11 manifests, canonical filelists and
+  root validation targets. Existing production HDL hashes are unchanged.
+- Added the Digital/RF specification, shared ASIC Top, ideal serializer,
+  and dual-SKU bit-true integration smoke. Implementation `58a6fe6`.
+- VCS passed both Generic-FIFO FPGA parallel elaborations, inherited core
+  regression and ASIC directed/QAM checks. Infrastructure passed 49 tests.
+  VC Formal scoped FIFO data-empty passed.
+- SpyGlass source load now resolves, and its inherited lint run reports
+  one InferLatch error. Vivado/XSim and physical timing remain NOT_RUN.
+  See the Round 1 report for historical evidence boundaries and SDC inputs.
+
 ## 2026-12-02 10:34 SGT — Thermo5 EF2 Round 22 condition closure investigation
 
 - Added scoped Stage 2, front-end and product Formal harnesses, a sequential
