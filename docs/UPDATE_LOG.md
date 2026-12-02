@@ -6581,3 +6581,27 @@ Do not rerun the completed multi-hour synthesis just for the FM option fix.
 - **Checks run:**
   - `urg -full64 -elfile docs/verification/data/thermo5-r21/thermo5_r21_approved255.el -excl_strict` against post-ECO 503 VDBs: **PASS** (`0` warnings, `0` errors, `0` covered-bin harm; Line `3046/3046`, Branch `531/531`, Toggle `93676/93676`, FSM `100%`, Functional `100%`, Cond `626/629 = 99.52%`).
 - **Remaining limitations:** Windows XSim, Vivado ZU15EG OOC synthesis/timing, and parent SoC/FPGA RDC/integration signoff remain outside this Linux IP signoff environment.
+
+## 2026-12-02 11:10 CST — Thermo5 Round 23 Final 3 Condition Bins (C3, C2, C1) & Audit Closure
+
+- **Changed files:**
+  - `dv/uvm/formal/make_thermo5_round23_c3_variants.py`
+  - `dv/uvm/formal/thermo5_round23_c3_ctrl_miter.sv`
+  - `dv/uvm/formal/run_thermo5_round23_c3_ctrl_miter.tcl`
+  - `dv/uvm/formal/thermo5_round23_c2_fifo_vis_harness.sv`
+  - `dv/uvm/formal/run_thermo5_round23_c2_fifo_vis.tcl`
+  - `dv/uvm/formal/thermo5_round23_c1_decomp_harness.sv`
+  - `dv/uvm/formal/run_thermo5_round23_c1_decomp.tcl`
+  - `docs/verification/thermo5-round23-final3-closure-20261202.md`
+  - `docs/verification/data/thermo5-r23/thermo5_r23_final3_waiver_candidates.csv`
+  - `docs/verification/data/thermo5-r23/thermo5_r23_candidates258.ANALYSIS_ONLY.el`
+  - `docs/exec-plans/active/execution-frontier.md`
+  - `docs/UPDATE_LOG.md`
+- **Reason for change:** Close the final 3 `FORMAL_OPEN` Condition bins (`C3`, `C2`, `C1`) via COI-reduced compositional Formal proofs and audit the 623/629 vs 626/629 legal-vs-negative condition difference (production RTL unchanged).
+- **Checks run:**
+  - Task 1 (`task1_c3_ctrl_miter`): **22/22 assertions PROVEN unboundedly, 4/4 covers HIT** (`0` assumptions, exact `W=16, LANES=16, APPEND_TAIL_VECTOR=0`).
+  - Task 2 (`task2_c2_v3_20_20_10` / `task2_c2_prod_p0`): **8/8 assertions PROVEN unboundedly, `c_c2` UNCOVERABLE** (`20:20:10`, zero FIFO visibility assumptions); bounded hold depth 75 (`70:56:32`, 0 falsifications).
+  - Task 3 (`task3_c1_20_20_10` / `task3_c1_prod_p0`): **7/7 assertions PROVEN unboundedly, 5/5 covers UNCOVERABLE** (`20:20:10`); bounded hold depth 69–93 (`70:56:32`, 0 falsifications).
+  - Task 4 (`task4_audit`): 501-VDB vs 503-VDB URG diff confirms all 3 extra Condition bins come solely from expected-pass `thermo5_sku_axil_illegal_frame_test` (`UVM_ERROR=0, UVM_FATAL=0`).
+  - Strict URG `-excl_strict` on `thermo5_r23_candidates258.ANALYSIS_ONLY.el`: **PASS** (`0` warnings, `0` covered-bin harm; Line/Branch/Cond/Toggle/FSM/Func all **100.00%**).
+- **Remaining limitations:** Official approved waivers remain `255` pending explicit user approval of the 3 Round 23 candidates; `70:56:32` (`LCM=1120`) C1/C2 cross-checks are bounded holds (depths 69–93 / 75, 0 falsifications) while `20:20:10` proofs are unbounded; Windows XSim and Vivado OOC remain `NOT_RUN` on this Linux host.
