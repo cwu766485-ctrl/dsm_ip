@@ -72,11 +72,16 @@ module tid32_thermo5_axis_frontend_tx #(
   // Centered interpolation requires an accepted TLAST to synthesize and drain
   // the frame lookahead. If RUN falls mid-packet, finish that packet before
   // closing ingress; do not admit the next packet until RUN is requested again.
-  always_ff @(posedge s_axis_aclk or negedge s_axis_aresetn) begin
-    if (!s_axis_aresetn)
-      lp_source_frame_open_q <= 1'b0;
-    else if (ENABLE_LOW_POWER_CTRL && INTERP_CENTERED_CUBIC && lp_source_accept)
-      lp_source_frame_open_q <= !s_axis_tlast;
+  if (ENABLE_LOW_POWER_CTRL && INTERP_CENTERED_CUBIC) begin : g_lp_packet_tracking
+    always_ff @(posedge s_axis_aclk or negedge s_axis_aresetn) begin
+      if (!s_axis_aresetn)
+        lp_source_frame_open_q <= 1'b0;
+      else if (lp_source_accept)
+        lp_source_frame_open_q <= !s_axis_tlast;
+    end
+  end else begin : g_no_lp_packet_tracking
+    // This SKU has no packet-open state or consumer.
+    assign lp_source_frame_open_q = 1'b0;
   end
 
   generate

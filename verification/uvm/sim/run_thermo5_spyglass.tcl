@@ -5,17 +5,39 @@ set run [file normalize $::env(THERMO5_LINT_RUN)]
 file mkdir $run
 new_project $run/thermo5_frozen.prj
 set_option enableSV yes
-set_option top thermo5_frozen_asic
+set_option enableSV09 yes
 # TID has 1024 x 17-bit architectural state: elaborate the real memory.
 set_option mthresh 32768
-set fd [open $ROOT/syn/asic/thermo_frontend_dc_sources.f r]
-set sources {}
-foreach line [split [read $fd] \n] {
-  set line [string trim $line]
-  if {$line ne ""} {lappend sources $ROOT/$line}
+
+proc read_sources {root filelist} {
+  set fd [open [file join $root $filelist] r]
+  set contents [read $fd]
+  close $fd
+  set sources {}
+  foreach line [split $contents "\n"] {
+    set line [string trim $line]
+    if {$line eq "" || [string match "#*" $line]} {continue}
+    if {[string match "-f *" $line]} {
+      lappend sources {*}[read_sources $root [lindex $line 1]]
+    } elseif {[string match "+define+*" $line]} {
+      set_option define [string range $line 8 end]
+    } else {
+      lappend sources [file join $root $line]
+    }
+  }
+  return $sources
 }
-close $fd
-lappend sources $ROOT/syn/rtl/thermo5_frozen_asic.sv
+
+if {[info exists ::env(THERMO5_LINT_SKU)]} {
+  set sku $::env(THERMO5_LINT_SKU)
+  if {$sku ni {ef1 mash11}} {error "Unknown Thermo5 lint SKU: $sku"}
+  set_option top thermo5_asic_tx_top
+  set sources [read_sources $ROOT filelists/${sku}_asic.f]
+} else {
+  set_option top thermo5_frozen_asic
+  set sources [read_sources $ROOT asic/legacy_frozen/thermo_frontend_dc_sources.f]
+  lappend sources $ROOT/syn/rtl/thermo5_frozen_asic.sv
+}
 read_file -type verilog $sources
 current_goal lint/lint_rtl
 run_goal

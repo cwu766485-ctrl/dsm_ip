@@ -1,3 +1,20 @@
+## 2026-12-02 15:15 SGT — Thermo5 V1.5 Round 1 InferLatch fix and dual-SKU lint closure
+
+- Fixed `InferLatch` on `lp_source_frame_open_q` in
+  `rtl/interface/axis/tid32_thermo5_axis_frontend_tx.sv` (lines 75–85) by
+  gating the sequential block with `if (ENABLE_LOW_POWER_CTRL && INTERP_CENTERED_CUBIC)`
+  and tying the disabled branch to `1'b0` (100% bit-true preserving).
+- Extended `verification/uvm/sim/run_thermo5_spyglass.tcl` to support
+  `THERMO5_LINT_SKU=ef1|mash11` on `thermo5_asic_tx_top` with SV09 enabled,
+  and updated `tests/infrastructure/test_v15_filelists.py` to check migration
+  byte-identity against checkpoint `118b452`.
+- Checks: SpyGlass `lint/lint_rtl` 0 Fatals / 0 Errors / 0 InferLatch across
+  legacy (`thermo5_frozen_asic`), EF1 ASIC Top, and MASH11 ASIC Top;
+  `make v15-infrastructure` 49/49 PASS; `make v15-core-regression` PASS;
+  `make v15-asic-smoke` PASS (EF1 + MASH11 directed & 256-QAM OFDM).
+- Remaining: Windows XSim / Vivado FPGA GT (non-blocking for ASIC); Round 2
+  SDC, Round 3 DC synthesis, and Round 4–5 PrimeTime multi-corner STA next.
+
 ## 2026-12-02 13:58 SGT — Thermo5 V1.5 Round 1 directory and ASIC interface
 
 - Moved product RTL, UVM, directed tests, MATLAB models and inherited

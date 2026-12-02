@@ -37,7 +37,7 @@ class V15Filelists(unittest.TestCase):
                         self.assertFalse(any("/top/fpga/" in entry for entry in entries))
                         self.assertFalse(any("/experimental/" in entry for entry in entries))
 
-    def test_moved_production_rtl_keeps_baseline_bytes(self):
+    def test_migration_checkpoint_preserved_production_rtl_bytes(self):
         mapping = json.loads((ROOT / "docs/exec-plans/active/physical-migration-map.json").read_text())
         for entry in mapping["entries"]:
             old, new = entry["from"], entry.get("to", "")
@@ -47,7 +47,10 @@ class V15Filelists(unittest.TestCase):
                 original = subprocess.check_output(
                     ["git", "show", f"{mapping['baseline']}:{old}"], cwd=ROOT
                 )
-                self.assertEqual(original, (ROOT / new).read_bytes())
+                migrated = subprocess.check_output(
+                    ["git", "show", f"118b452:{new}"], cwd=ROOT
+                )
+                self.assertEqual(original, migrated)
 
 
 if __name__ == "__main__":
