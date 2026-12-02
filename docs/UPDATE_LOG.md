@@ -1,3 +1,26 @@
+## 2026-12-03 00:22 SGT — Thermo5 V1.5 Round 7: Historical MASH11 recovery & unified 0.9V dual-SKU ASIC closure
+
+- Recovered historical FPGA timing-closed Firmansyah L=32 pipelined MASH 1-1
+  core (`thermo5_mash_cartesian_stage.sv`, `thermo5_mash11_core.sv` from
+  `005a4bb`), added lossless 4-plane `[-3,-1,+1,+3]` encoder
+  (`thermo5_mash_fourplane_encoder.sv`), updated `tid32_mash11_weighted_pa_tx.sv`
+  (preserving legacy unrolled RTL as `tid32_mash11_weighted_pa_tx_unrolled.sv`),
+  and updated `filelists/mash11_backend.f`, `thermo5_sku_filelist.f`, and Python
+  oracle `thermo5_mash.py` / `thermo5.py`.
+- Added `DSM_ASIC_MIN_STDCELL_DB` (`set_min_library`) support to
+  `asic/dc/run_dc_thermo5_asic.tcl`.
+- Verified: `v15-infrastructure` 49/49 PASS, `v15-asic-smoke` EF1 + MASH11
+  PASS (incl. 1,232-word 256-QAM), `v15-core-regression` EF1 + MASH11 UVM PASS,
+  SpyGlass `lint/lint_rtl` 0 Fatals / 0 Errors on both SKUs, 256-QAM RF SNDR
+  39.78 dB (0/2336 sym errors) for recovered MASH11 vs 31.97 dB for EF1.
+- Unified 0.9V DC synthesis (`ssg0p81vm40c` + `min ffg0p99vm40c`, `compile_ultra`):
+  both EF1 (`647,977 µm²`, `110.32 mW` prelim) and MASH11 (`471,336 µm²`,
+  `69.34 mW` prelim) achieved `0.00 ns` Setup and `0.00 ns` Hold (`0` unmapped,
+  `0` latches). MASH11 5-corner 0.9V PT completed; EF1 Round 7 PT rerun blocked
+  by `lmgrd` stop after host restart (Round 6 EF1 0.9V PT evidence retained).
+- Added `docs/asic/THERMO5_V15_ROUND7_DUAL_SKU_CLOSURE_REPORT.md` and
+  `docs/asic/data/thermo5-v15-round7-release-manifest.json`.
+
 ## 2026-12-02 20:25 SGT — Thermo5 V1.5 Round 6: MASH11 FPGA/ASIC reconciliation and EF1 0.9V cleanup
 
 - Completed Tasks A–C forensic reconciliation proving historical FPGA

@@ -25,6 +25,9 @@ rtl/datapath/interpolation/dsm_interp_x2_polyphase_vector.sv
 rtl/datapath/dsm/ef1/tid32_cartesian_fs4_gt_tx.sv
 rtl/datapath/dsm/experimental/ef2/tid32_cartesian_ef2_fs4_gt_tx.sv
 rtl/datapath/ti_duc/tid32_thermo5_fs4_multipa_tx.sv
+rtl/datapath/dsm/mash11/thermo5_mash_cartesian_stage.sv
+rtl/datapath/dsm/mash11/thermo5_mash11_core.sv
+rtl/datapath/dsm/mash11/thermo5_mash_fourplane_encoder.sv
 rtl/datapath/dsm/mash11/tid32_mash11_weighted_pa_tx.sv
 rtl/core/tid32_thermo5_frontend_tx.sv
 rtl/interface/axis/tid32_thermo5_axis_frontend_tx.sv

@@ -42,8 +42,21 @@ if {![file exists $db]} {
   error "Target library .db not found: $db"
 }
 
+set min_db ""
+if {[info exists ::env(DSM_ASIC_MIN_STDCELL_DB)] && $::env(DSM_ASIC_MIN_STDCELL_DB) ne ""} {
+  set min_db [file normalize $::env(DSM_ASIC_MIN_STDCELL_DB)]
+  if {![file exists $min_db]} {
+    error "Min library .db not found: $min_db"
+  }
+}
+
 set_app_var target_library [list $db]
-set_app_var link_library [list * $db]
+if {$min_db ne ""} {
+  set_app_var link_library [list * $db $min_db]
+  set_min_library $db -min_version $min_db
+} else {
+  set_app_var link_library [list * $db]
+}
 set_app_var symbol_library {}
 set_app_var hdlin_check_no_latch true
 set_app_var verilogout_no_tri true

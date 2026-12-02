@@ -1,0 +1,74 @@
+{
+  "format": 1,
+  "release_stage": "V1.5_Round7_Dual_SKU_Synthesis_and_STA",
+  "branches": [
+    "integration/thermo5-v1.5_asic_syn_pt_sta",
+    "origin/dsm_v1.5_asic_syn_pt_sta"
+  ],
+  "top_module": "thermo5_asic_tx_top",
+  "technology_logical": "28nm_HPCplus_7T_RVT_NLDM_0p9V",
+  "tools": {
+    "dc_shell": "V-2023.12-SP1",
+    "pt_shell": "V-2023.12-SP2",
+    "spyglass": "V-2023.12-SP1",
+    "vcs": "V-2023.12-SP1"
+  },
+  "golden_rtl_and_constraints_sha256": {
+    "rtl/top/asic/thermo5_asic_tx_top.sv": "72dccdafb090112b75ec3c82e4775894c763bb3622d747b902d5cef7cd793a6f",
+    "rtl/datapath/dsm/mash11/thermo5_mash_cartesian_stage.sv": "28019eca9478e76a4a1a183c3a14c6af9e147fd1c1c03cd1aee8c60b70039639",
+    "rtl/datapath/dsm/mash11/thermo5_mash11_core.sv": "1628869010f44925670ed835ab082940536a510283421e10ef5d17f6c8251b7d",
+    "rtl/datapath/dsm/mash11/thermo5_mash_fourplane_encoder.sv": "154970306df41b974495e57f9c2fcb54fc5601474a2f21bf334bcf7c141c8060",
+    "rtl/datapath/dsm/mash11/tid32_mash11_weighted_pa_tx.sv": "85f327da5e2d95dcbde2b2bdfdcb10adbc9b4b0b464d44089c0413e38fb303f7",
+    "rtl/datapath/dsm/mash11/tid32_mash11_weighted_pa_tx_unrolled.sv": "4cde13b626fdc7133b2056645805ab02fae3436e3165a60b7487564099d39aee",
+    "asic/constraints/thermo5_asic_tx_top.sdc": "0bef2d9c6277c47a11e5156c8097e5fef50902096cfaac3134618c20d562aea5",
+    "filelists/ef1_asic.f": "631eea579b33242a1fcf3e6459a7291d55a102c0b41096f333698f5e02972bd9",
+    "filelists/mash11_asic.f": "491d2dde24ca56e9c39837ad73f64b702bff1fec9b403913df814d18fd37f6dc",
+    "filelists/mash11_backend.f": "976c356236bed6ec644ce364b08a8f230bc80c46170bd86e5ed57d9fb144ab65"
+  },
+  "local_v16_lec_handoff_artifacts_sha256": {
+    "runs/v15_r7_dc_0p9v/ef1/netlist/thermo5_asic_ef1_syn.v": "bb01dd793a042d49ccc204e0fe94efca3a985a3b4f3b00a9bbb76936292eb639",
+    "runs/v15_r7_dc_0p9v/ef1/netlist/thermo5_asic_ef1.svf": "7e287c3607df6360a70798da43ac30f0a14581bfc16f4af91621ab0ff73e4d34",
+    "runs/v15_r7_dc_0p9v/mash11/netlist/thermo5_asic_mash11_syn.v": "918df59f160a2caa488b4be2ff6db6d2e92a271921b90ad7a797d145f5bd7c73",
+    "runs/v15_r7_dc_0p9v/mash11/netlist/thermo5_asic_mash11.svf": "7cd2b8220e95ee58a951788e1fe2b50b7771bbdb29ed8a6cb99e8ad581f622f4"
+  },
+  "verification": {
+    "v15_infrastructure": "PASS (49/49)",
+    "v15_asic_smoke_ef1": "PASS",
+    "v15_asic_smoke_mash11": "PASS (directed 112w + 256-QAM 1232w)",
+    "v15_core_regression_ef1_and_mash11": "PASS",
+    "spyglass_lint_ef1": "PASS (0 Fatals, 0 Errors)",
+    "spyglass_lint_mash11": "PASS (0 Fatals, 0 Errors)",
+    "rf_256qam_4sym_evm_sndr": {
+      "ef1": {"evm_pct": 2.521, "sndr_db": 31.97, "symbol_errors": 6, "ber": 0.000642},
+      "mash11_unrolled_legacy": {"evm_pct": 6.590, "sndr_db": 23.62, "symbol_errors": 474, "ber": 0.049176},
+      "mash11_pipelined_recovered": {"evm_pct": 1.025, "sndr_db": 39.78, "symbol_errors": 0, "ber": 0.0}
+    }
+  },
+  "dc_0p9v_unified_qor": {
+    "ef1": {
+      "unmapped": 0,
+      "latches": 0,
+      "core_clk_wns_ns": 0.0,
+      "hold_wns_ns": 0.0,
+      "cell_area_um2": 647976.59,
+      "leaf_cells": 725890,
+      "sequential_cells": 186388,
+      "preliminary_vectorless_power_mw": 110.32
+    },
+    "mash11": {
+      "unmapped": 0,
+      "latches": 0,
+      "core_clk_wns_ns": 0.0,
+      "hold_wns_ns": 0.0,
+      "cell_area_um2": 471336.49,
+      "leaf_cells": 534384,
+      "sequential_cells": 119477,
+      "preliminary_vectorless_power_mw": 69.34
+    }
+  },
+  "pt_0p9v_multicorner_status": {
+    "mash11_round7": "COMPLETED (0 sync setup viols on 4/5 corners; -0.22ns +5% OCV on ssg0p81vm40c; -3.4ps/-0.9ps 0.95 OCV hold; pre-CTS reset tree recovery open for P&R)",
+    "ef1_round6_pt": "COMPLETED (ssg0p81vm40c +0.318ns PASS, ssg0p81v125c +0.875ns PASS, 0 max_trans/max_cap/reset-removal)",
+    "ef1_round7_post_min_lib_pt": "NOT_RUN (blocked by local lmgrd stop after host restart)"
+  }
+}

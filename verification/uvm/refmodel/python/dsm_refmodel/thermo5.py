@@ -9,6 +9,7 @@ import random
 from pathlib import Path
 
 from .mash11 import Mash11Fixed
+from .thermo5_mash import corrected_fourplane_words
 
 
 LANES_IN = 8
@@ -562,6 +563,18 @@ def run_centered_cubic_frontend(i_words, q_words, frame_starts, frame_gains,
     continuous across frame boundaries, as in the RTL.
     """
     if dsm_mode == "mash11":
+        ef2_words = run_centered_cubic_ef2_inputs(
+            i_words, q_words, frame_starts, frame_gains,
+            dpd_coefficients=dpd_coefficients,
+            dpd_active_taps=dpd_active_taps,
+            dpd_configs_by_frame=dpd_configs_by_frame)
+        iq_stream = [
+            (sample_i, sample_q)
+            for block_i, block_q in ef2_words
+            for sample_i, sample_q in zip(block_i, block_q)
+        ]
+        return corrected_fourplane_words(iq_stream)
+    if dsm_mode == "mash11_unrolled":
         ef2_words = run_centered_cubic_ef2_inputs(
             i_words, q_words, frame_starts, frame_gains,
             dpd_coefficients=dpd_coefficients,

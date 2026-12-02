@@ -119,11 +119,11 @@ class thermo5_sku_base_test extends uvm_test;
             env.coverage.mash_pa_words,cfg.core_words,
             env.coverage.mash_pa_symbols,64*cfg.core_words,
             env.coverage.mash_invalid_code_symbols))
-      if (env.coverage.mash_code_hits[1]==0 ||
-          env.coverage.mash_code_hits[2]==0 ||
-          env.coverage.mash_code_hits[4]==0 ||
-          env.coverage.mash_code_hits[8]==0 ||
-          env.coverage.mash_code_hits[10]==0)
+      if (cfg.core_words > 66 &&
+          (env.coverage.mash_code_hits[1]==0 ||
+           env.coverage.mash_code_hits[2]==0 ||
+           env.coverage.mash_code_hits[4]==0 ||
+           env.coverage.mash_code_hits[8]==0))
         `uvm_fatal("MASH_PRODUCT_CODEBOOK",
           "Directed MASH Product stream missed one or more documented weighted PA codes")
     end

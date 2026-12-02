@@ -190,12 +190,12 @@ module thermo5_sku_uvm_tb #(parameter int DSM_ARCH=2);
     if (DSM_ARCH == 2) begin : g_selected_ef2_state
       assign bus.tidsm_state_zero = bus.ef2_state_zero;
     end else if (DSM_ARCH == 3) begin : g_selected_mash_state
-      wire mash_i_zero = (dut.u_frontend.g_mash11_product.u_mash11.state_i_q.e1 == '0) &&
-                         (dut.u_frontend.g_mash11_product.u_mash11.state_i_q.e2 == '0) &&
-                         (dut.u_frontend.g_mash11_product.u_mash11.state_i_q.e1_to_stage2 == '0);
-      wire mash_q_zero = (dut.u_frontend.g_mash11_product.u_mash11.state_q_q.e1 == '0) &&
-                         (dut.u_frontend.g_mash11_product.u_mash11.state_q_q.e2 == '0) &&
-                         (dut.u_frontend.g_mash11_product.u_mash11.state_q_q.e1_to_stage2 == '0);
+      wire mash_i_zero = (dut.u_frontend.g_mash11_product.u_mash11.u_mash_core.u_stage1.v_i[0] == '0) &&
+                         (dut.u_frontend.g_mash11_product.u_mash11.u_mash_core.u_stage2.v_i[0] == '0) &&
+                         (dut.u_frontend.g_mash11_product.u_mash11.fifo_count_q == '0);
+      wire mash_q_zero = (dut.u_frontend.g_mash11_product.u_mash11.u_mash_core.u_stage1.v_q[0] == '0) &&
+                         (dut.u_frontend.g_mash11_product.u_mash11.u_mash_core.u_stage2.v_q[0] == '0) &&
+                         (dut.u_frontend.g_mash11_product.u_mash11.core_pending_q == '0);
       assign bus.tidsm_state_zero = {2'b11,mash_q_zero,mash_i_zero};
     end else begin : g_selected_ef1_state
       for (genvar b = 0; b < 4; b = b + 1) begin : g_branch_state

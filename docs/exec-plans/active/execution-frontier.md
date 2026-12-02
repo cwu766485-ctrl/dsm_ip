@@ -1,6 +1,41 @@
 # Execution frontier
 
-## Current execution state: Thermo5 V1.5 Round 6 Complete — MASH11 Baseline Reconciled & EF1 0.9V Cleaned (2026-12-02)
+## Current execution state: Thermo5 V1.5 Round 7 Complete — Historical MASH11 Recovered & Unified 0.9V Dual-SKU Synthesis Closed (2026-12-03)
+
+Recovered the historical FPGA timing-closed **Firmansyah L=32 two-stage
+pipelined MASH 1-1 core** (`005a4bb`) into `rtl/datapath/dsm/mash11/` with a
+new lossless 4-plane `[-3,-1,+1,+3]` encoder (`thermo5_mash_fourplane_encoder.sv`)
+and credit-FIFO product wrapper (`tid32_mash11_weighted_pa_tx.sv`, archiving
+legacy unrolled RTL as `tid32_mash11_weighted_pa_tx_unrolled.sv`):
+
+- **Verification & RF 256-QAM:** `make v15-infrastructure` (49/49 PASS),
+  `make v15-asic-smoke` (EF1 + MASH11 directed & 1,232-word 256-QAM PASS),
+  `make v15-core-regression` (EF1 + MASH11 UVM PASS), SpyGlass `lint/lint_rtl`
+  **0 Fatals / 0 Errors / 0 InferLatch** on both SKUs. Ideal 256-QAM RF SNDR:
+  **MASH11 `39.78 dB` (`1.025%` EVM, `0/2336` sym errors)** vs EF1 `31.97 dB`
+  (`2.521%` EVM) vs legacy unrolled MASH11 `23.62 dB`.
+- **Unified 0.9V DC Synthesis (`ssg0p81vm40c` + `min ffg0p99vm40c`, `compile_ultra`):**
+  - **EF1:** `0` unmapped, `0` latches, **`0.00 ns` Setup / `0.00 ns` Hold**,
+    `647,977 µm²` (`725,890` cells, `186,388` seq), prelim vectorless power `110.32 mW`.
+  - **MASH11:** `0` unmapped, `0` latches, **`0.00 ns` Setup / `0.00 ns` Hold**
+    (critical path moved out of MASH into shared DPD `70` levels),
+    **`471,336 µm²` (-27.3% vs EF1)** (`534,384` cells, `119,477` seq),
+    prelim vectorless power **`69.34 mW` (-37.1% vs EF1)**.
+- **PrimeTime 5-Corner 0.9V STA (±5% OCV):**
+  - **MASH11 (Round 7):** Completed; 0 sync setup viols on 4/5 corners (`-0.22 ns`
+    +5% OCV on `ssg0p81vm40c`), hold `+0.013` to `+0.031 ns` on SSG/TT and
+    `-3.4 ps / -0.9 ps` under 0.95 OCV on FFG; pre-CTS reset tree recovery
+    handed off to P&R HFNS.
+  - **EF1:** Round 6 0.9V PT closed `ssg0p81vm40c` (`+0.318 ns` PASS) and
+    `ssg0p81v125c` (`+0.875 ns` PASS); Round 7 post-`min_library` PT rerun is
+    `NOT_RUN` (local `lmgrd` stopped after host restart).
+
+**Next:** Restart `lmgrd` and run EF1's Round 7 5-corner PT rerun (`~4 min`),
+then enter **V1.6 (Formality LEC + Activity-based Power Analysis)** using the
+archived Netlist/SVF manifest (`docs/asic/data/thermo5-v15-round7-release-manifest.json`).
+See [Round 7 Report](../../asic/THERMO5_V15_ROUND7_DUAL_SKU_CLOSURE_REPORT.md).
+
+## Previous execution state: Thermo5 V1.5 Round 6 Complete — MASH11 Baseline Reconciled & EF1 0.9V Cleaned (2026-12-02)
 
 - **MASH11 FPGA/ASIC Reconciliation (Tasks A–C):** Proved that all historical
   218.75 MHz FPGA timing-closed MASH11 builds (ZU15EG `+1.315 ns` `20260916`,

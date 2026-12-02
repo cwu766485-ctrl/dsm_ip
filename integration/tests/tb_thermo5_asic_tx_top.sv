@@ -229,7 +229,7 @@ module tb_thermo5_asic_tx_top;
       // next word, and requalification alone cannot reopen this epoch.
       accepted=0;
       fork
-        send_packet(0, 16);
+        send_packet(0, 32);
         begin
           wait (accepted >= 12);
           axil_write(8'h00, 1);
