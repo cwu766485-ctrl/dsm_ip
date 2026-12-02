@@ -1,3 +1,20 @@
+## 2026-12-02 19:32 SGT — Thermo5 V1.5 Rounds 2–5: SDC, DC Synthesis, and PrimeTime Multi-Corner STA
+
+- Added pure-SDC 2.1 constraints (`asic/constraints/thermo5_asic_tx_top.sdc`),
+  dual-SKU Design Compiler flow (`asic/dc/run_dc_thermo5_asic.tcl`), and
+  PrimeTime multi-corner STA runner (`asic/pt/run_pt_thermo5_asic.tcl`,
+  `asic/pt/run_pt_multicorner.py`).
+- Completed DC synthesis (`ssg0p72v125c`, 0 unmapped, 0 latches) and PrimeTime
+  multi-corner STA for both EF1 and MASH11 SKUs:
+  - **EF1:** `649,638 µm²`, DC `0.00 ns` WNS (`ssg0p72v125c`), PT 0.9V nominal
+    rail closes 218.75 MHz with ±5% OCV (`ssg0p81vm40c` `+0.318 ns`,
+    `ssg0p81v125c` `+0.875 ns`), 0 `reg->reg` hold violations across all corners.
+  - **MASH11:** `434,970 µm²`, 0 `reg->reg` hold violations, architectural setup
+    blocker (`687` logic levels in 32-sample unrolled `tid32_mash11_weighted_pa_tx.sv`,
+    `-19.09 ns` WNS medium / `-8.15 ns` observed `compile_ultra`).
+- Added `docs/asic/THERMO5_V15_ROUND2_5_SDC_DC_PT_REPORT.md` and
+  `docs/asic/data/thermo5-v15-round2-5-evidence.json`.
+
 ## 2026-12-02 15:15 SGT — Thermo5 V1.5 Round 1 InferLatch fix and dual-SKU lint closure
 
 - Fixed `InferLatch` on `lp_source_frame_open_q` in

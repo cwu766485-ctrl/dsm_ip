@@ -1,6 +1,40 @@
 # Execution frontier
 
-## Current execution state: Thermo5 V1.5 Round 1 Static Closure Complete (2026-12-02)
+## Current execution state: Thermo5 V1.5 Rounds 2–5 (SDC + DC Synthesis + PrimeTime Multi-Corner STA) Complete (2026-12-02)
+
+Completed V1.5 Rounds 2–5 on `integration/thermo5-v1.5_asic_syn_pt_sta` for
+both `ef1` (`DSM_ARCH=1`) and `mash11` (`DSM_ARCH=3`) on `thermo5_asic_tx_top`
+using TSMC 28nm HPC+ 7T RVT NLDM libraries:
+
+- **Round 2 (SDC):** `asic/constraints/thermo5_asic_tx_top.sdc` (100 / 125 /
+  218.75 MHz, async clock groups, provisional I/O budgets, recovery/removal
+  retained). PrimeTime `check_timing`: **0 warnings, 0 unconstrained endpoints**.
+- **Round 3 (DC Synthesis, `ssg0p72v125c`):**
+  - **EF1 (`compile_ultra`):** `0` unmapped, `0` latches, `649,638 µm²`
+    (`724,269` cells, `186,388` seq), `core_clk` WNS `0.00 ns` (68 levels),
+    Hold `0.00 ns`, `0` max_cap / `1` minor max_trans (`0.26` vs `0.25 ns`).
+  - **MASH11 (`medium` effort):** `0` unmapped, `0` latches, `434,970 µm²`
+    (`534,321` cells, `52,602` seq), Hold `0.00 ns`, `0` DRC viols, but
+    `core_clk` WNS **`-19.09 ns`** (`687` logic levels; `-8.15 ns` observed in
+    `compile_ultra`) due to the 32-sample unrolled combinational `mash_advance()`
+    loop in `tid32_mash11_weighted_pa_tx.sv`.
+- **Round 4–5 (PrimeTime Multi-Corner STA, OCV ±5%):**
+  - **EF1 (0.9V nominal rail):** **PASS** at `ssg0p81vm40c` (`+0.318 ns` WNS)
+    and `ssg0p81v125c` (`+0.875 ns` WNS); **0 `reg->reg` hold violations** across
+    all corners. (At 0.8V rail: nominal `ssg0p72v125c` `+0.000016 ns` PASS;
+    ±5% OCV `-0.221 ns`; `-40°C` cold inversion `ssg0p72vm40c` `-2.119 ns`).
+  - **MASH11:** Architectural setup failure across all 5 corners (`-8.22 ns`
+    even at `ffg0p88v125c`); **0 `reg->reg` hold violations**.
+  - Minor `-0.010` to `-0.098 ns` min-path flags on both SKUs are solely
+    external `core_aresetn -> link_fault_q_reg/CDN` removal checks from the
+    provisional `0.100 ns` min input delay budget.
+
+**Next:** Proceed to **V1.6 (Formality LEC + Power Analysis)** for EF1, and
+schedule microarchitectural pipelining/lookahead reformulation for MASH11 if
+218.75 MHz ASIC closure is required. See
+[Round 2–5 Report](../../asic/THERMO5_V15_ROUND2_5_SDC_DC_PT_REPORT.md).
+
+## Previous execution state: Thermo5 V1.5 Round 1 Static Closure Complete (2026-12-02)
 
 EF1 and four-plane MASH11 share the retained digital core and the new
 `thermo5_asic_tx_top` boundary. Migration checkpoint `118b452` preserved all
