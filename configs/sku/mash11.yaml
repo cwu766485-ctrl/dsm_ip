@@ -1,0 +1,31 @@
+sku: Thermo5-MASH11
+architecture: MASH 1-1
+reference:
+  revision: fc6912aa
+  target: dsm-v13-mash11-axil-config
+  configuration_source: verification/uvm/sim/Makefile
+  four_plane_contract: docs/dsm_v13_mash11_product_contract.md
+  historical_research_revision: 964ed986c3ae4811ccb92b2f5beae21bbc5aabda
+  historical_fpga_scope: different two-PA weighted candidate, no transferred timing signoff
+fpga_parallel_top: tid32_thermo5_axis_frontend_tx
+asic_top: thermo5_asic_tx_top
+parameters:
+  DSM_ARCH: 3
+  TIDSM_ORDER: 2  # Unused by the generated MASH backend.
+  STEP: 5120      # Unused by the generated MASH backend.
+  W: 16
+  GAIN_W: 16
+  MASH_ACC_W: 18
+  MASH_IN_SHIFT: 0
+  MASH_SATURATE: true
+  DPD_MAX_TAPS: 1
+  INTERP_TAPS: 2
+  INTERP_CENTERED_CUBIC: true
+  BYPASS_DPD: false
+  FPGA_USE_XPM_FIFO: false
+interpolation: [2, 2]
+dpd_reset_image: one_tap_identity
+fifo: {implementation: generic_gray_pointer, depth_beats: 16}
+clocks_mhz: {axi_lite: 100, axi_stream: 125, core_and_rf_parallel: 218.75}
+output: {planes: 4, bits_per_plane: 64, complex_samples_per_word: 32, serial_bits_per_lane_per_word: 64}
+filelists: {fpga_parallel: filelists/mash11_fpga.f, asic: filelists/mash11_asic.f}

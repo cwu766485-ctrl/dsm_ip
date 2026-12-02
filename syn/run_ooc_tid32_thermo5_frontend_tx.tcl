@@ -5,19 +5,19 @@ set part [lindex $argv 0]; set target_mhz [expr {double([lindex $argv 1])}]
 set out_dir [file normalize [lindex $argv 2]]; set period_ns [expr {1000.0/$target_mhz}]
 file mkdir $out_dir; cd $out_dir; create_project -in_memory -part $part
 foreach file [list \
-  [file join $root rtl frontend dsm_frame_gain_vector.sv] \
-  [file join $root rtl gt gt_tx_user_bridge.sv] \
-  [file join $root rtl gt gt_tx_raw64_boundary.sv] \
-  [file join $root rtl dpd dpd_poly.v] \
-  [file join $root rtl dpd dpd_memory_poly_core.v] \
-  [file join $root rtl dpd dpd_memory_poly.v] \
-  [file join $root rtl dpd dpd_vector16_memory_poly.sv] \
-  [file join $root rtl interp dsm_interp_x2_centered_cubic_vector.sv] \
-  [file join $root rtl interp dsm_interp_x2_polyphase_vector.sv] \
-  [file join $root rtl tx_bandpass_if tid32_cartesian_fs4_gt_tx.sv] \
-  [file join $root rtl tx_bandpass_if tid32_cartesian_ef2_fs4_gt_tx.sv] \
-  [file join $root rtl tx_bandpass_if tid32_thermo5_fs4_multipa_tx.sv] \
-  [file join $root rtl tx_bandpass_if tid32_thermo5_frontend_tx.sv] \
+  [file join $root rtl datapath dsm_frame_gain_vector.sv] \
+  [file join $root rtl rf_interface gt_tx_user_bridge.sv] \
+  [file join $root rtl rf_interface gt_tx_raw64_boundary.sv] \
+  [file join $root rtl datapath dpd dpd_poly.v] \
+  [file join $root rtl datapath dpd dpd_memory_poly_core.v] \
+  [file join $root rtl datapath dpd dpd_memory_poly.v] \
+  [file join $root rtl datapath dpd dpd_vector16_memory_poly.sv] \
+  [file join $root rtl datapath interpolation dsm_interp_x2_centered_cubic_vector.sv] \
+  [file join $root rtl datapath interpolation dsm_interp_x2_polyphase_vector.sv] \
+  [file join $root rtl datapath dsm ef1 tid32_cartesian_fs4_gt_tx.sv] \
+  [file join $root rtl datapath dsm experimental ef2 tid32_cartesian_ef2_fs4_gt_tx.sv] \
+  [file join $root rtl datapath ti_duc tid32_thermo5_fs4_multipa_tx.sv] \
+  [file join $root rtl core tid32_thermo5_frontend_tx.sv] \
   [file join $root syn rtl tid32_thermo5_frontend_tx_ooc.sv]] { read_verilog -sv $file }
 set_param general.maxThreads 1; set_param synth.maxThreads 1
 synth_design -top tid32_thermo5_frontend_tx_ooc -part $part -mode out_of_context -flatten_hierarchy none -directive AreaOptimized_high

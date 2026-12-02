@@ -11,25 +11,25 @@ foreach xpm_file [list \
   [file join $::env(XILINX_VIVADO) data ip xpm xpm_memory hdl xpm_memory.sv] \
   [file join $::env(XILINX_VIVADO) data ip xpm xpm_fifo hdl xpm_fifo.sv]] { add_files -norecurse $xpm_file }
 foreach file [list \
-  [file join $root rtl axis dsm_reset_sync.sv] \
-  [file join $root rtl axis dsm_frame_power_ctrl.sv] \
-  [file join $root rtl axis dsm_xpm_async_fifo.sv] \
-  [file join $root rtl axis dsm_axis14_to_core8_cdc.sv] \
-  [file join $root rtl frontend dsm_frame_gain_vector.sv] \
-  [file join $root rtl gt gt_tx_user_bridge.sv] \
-  [file join $root rtl gt gt_tx_raw64_boundary.sv] \
-  [file join $root rtl dpd dpd_poly.v] \
-  [file join $root rtl dpd dpd_memory_poly_core.v] \
-  [file join $root rtl dpd dpd_memory_poly.v] \
-  [file join $root rtl dpd dpd_vector16_memory_poly.sv] \
-  [file join $root rtl dpd dpd_vector_elastic_buffer.sv] \
-  [file join $root rtl interp dsm_interp_x2_centered_cubic_vector.sv] \
-  [file join $root rtl interp dsm_interp_x2_polyphase_vector.sv] \
-  [file join $root rtl tx_bandpass_if tid32_cartesian_fs4_gt_tx.sv] \
-  [file join $root rtl tx_bandpass_if tid32_cartesian_ef2_fs4_gt_tx.sv] \
-  [file join $root rtl tx_bandpass_if tid32_thermo5_fs4_multipa_tx.sv] \
-  [file join $root rtl tx_bandpass_if tid32_thermo5_frontend_tx.sv] \
-  [file join $root rtl tx_bandpass_if tid32_thermo5_axis_frontend_tx.sv] \
+  [file join $root rtl common reset dsm_reset_sync.sv] \
+  [file join $root rtl control dsm_frame_power_ctrl.sv] \
+  [file join $root rtl top fpga dsm_xpm_async_fifo.sv] \
+  [file join $root rtl datapath gearbox dsm_axis14_to_core8_cdc.sv] \
+  [file join $root rtl datapath dsm_frame_gain_vector.sv] \
+  [file join $root rtl rf_interface gt_tx_user_bridge.sv] \
+  [file join $root rtl rf_interface gt_tx_raw64_boundary.sv] \
+  [file join $root rtl datapath dpd dpd_poly.v] \
+  [file join $root rtl datapath dpd dpd_memory_poly_core.v] \
+  [file join $root rtl datapath dpd dpd_memory_poly.v] \
+  [file join $root rtl datapath dpd dpd_vector16_memory_poly.sv] \
+  [file join $root rtl datapath dpd dpd_vector_elastic_buffer.sv] \
+  [file join $root rtl datapath interpolation dsm_interp_x2_centered_cubic_vector.sv] \
+  [file join $root rtl datapath interpolation dsm_interp_x2_polyphase_vector.sv] \
+  [file join $root rtl datapath dsm ef1 tid32_cartesian_fs4_gt_tx.sv] \
+  [file join $root rtl datapath dsm experimental ef2 tid32_cartesian_ef2_fs4_gt_tx.sv] \
+  [file join $root rtl datapath ti_duc tid32_thermo5_fs4_multipa_tx.sv] \
+  [file join $root rtl core tid32_thermo5_frontend_tx.sv] \
+  [file join $root rtl interface axis tid32_thermo5_axis_frontend_tx.sv] \
   [file join $root syn rtl tid32_thermo_axis_frontend_ooc.sv]] { add_files -norecurse $file }
 add_files -fileset constrs_1 -norecurse [file join $here constraints.xdc]
 set_property top tid32_thermo5_axis_frontend_tx_lp_ooc [current_fileset]

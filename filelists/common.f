@@ -1,0 +1,14 @@
+rtl/common/reset/dsm_reset_sync.sv
+rtl/common/fifo/dsm_async_fifo.sv
+rtl/datapath/gearbox/dsm_axis14_to_core8_cdc.sv
+rtl/datapath/dsm_frame_gain_vector.sv
+rtl/datapath/dpd/dpd_poly.v
+rtl/datapath/dpd/dpd_memory_poly_core.v
+rtl/datapath/dpd/dpd_memory_poly.v
+rtl/datapath/dpd/dpd_vector16_memory_poly.sv
+rtl/datapath/dpd/dpd_vector_elastic_buffer.sv
+rtl/datapath/interpolation/dsm_interp_x2_centered_cubic_vector.sv
+rtl/datapath/interpolation/dsm_interp_x2_polyphase_vector.sv
+rtl/core/tid32_thermo5_frontend_tx.sv
+rtl/core/tid32_thermo5_axi_lite_axis_frontend_tx.sv
+rtl/interface/axi_lite/thermo5_dpd_axi_lite_cfg.sv

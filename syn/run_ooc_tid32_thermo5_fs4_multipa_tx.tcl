@@ -9,11 +9,11 @@ set period_ns [expr {1000.0 / $target_mhz}]
 file mkdir $out_dir
 cd $out_dir
 create_project -in_memory -part $part
-read_verilog -sv [file join $root rtl gt gt_tx_user_bridge.sv]
-read_verilog -sv [file join $root rtl gt gt_tx_raw64_boundary.sv]
-read_verilog -sv [file join $root rtl tx_bandpass_if tid32_cartesian_fs4_gt_tx.sv]
-read_verilog -sv [file join $root rtl tx_bandpass_if tid32_cartesian_ef2_fs4_gt_tx.sv]
-read_verilog -sv [file join $root rtl tx_bandpass_if tid32_thermo5_fs4_multipa_tx.sv]
+read_verilog -sv [file join $root rtl rf_interface gt_tx_user_bridge.sv]
+read_verilog -sv [file join $root rtl rf_interface gt_tx_raw64_boundary.sv]
+read_verilog -sv [file join $root rtl datapath dsm ef1 tid32_cartesian_fs4_gt_tx.sv]
+read_verilog -sv [file join $root rtl datapath dsm experimental ef2 tid32_cartesian_ef2_fs4_gt_tx.sv]
+read_verilog -sv [file join $root rtl datapath ti_duc tid32_thermo5_fs4_multipa_tx.sv]
 read_verilog -sv [file join $root syn rtl tid32_thermo5_fs4_multipa_tx_ooc.sv]
 set_param general.maxThreads 1
 set_param synth.maxThreads 1
