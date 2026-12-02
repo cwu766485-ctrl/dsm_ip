@@ -1,3 +1,20 @@
+## 2026-12-02 20:25 SGT — Thermo5 V1.5 Round 6: MASH11 FPGA/ASIC reconciliation and EF1 0.9V cleanup
+
+- Completed Tasks A–C forensic reconciliation proving historical FPGA
+  218.75 MHz timing-closed MASH11 (`ZU15EG +1.315 ns`, `VCU118 +0.037 ns`
+  in `005a4bb`) used the two-stage Firmansyah L=32 pipelined core
+  (`thermo5_mash11_core.sv` + `thermo5_mash_cartesian_stage.sv`), whereas
+  `tid32_mash11_weighted_pa_tx.sv` (`dbc531d`) was never FPGA timing-closed.
+- Completed Task E (EF1 0.9V cleanup): updated
+  `asic/constraints/thermo5_asic_tx_top.sdc` (`0.250 ns` min input delay on
+  synchronized reset ports) and `asic/pt/run_pt_multicorner.py` (`--rail 0p9v`).
+  EF1 0.9V ±5% OCV PrimeTime STA passed `ssg0p81vm40c` (`+0.318 ns` setup /
+  `+0.017 ns` hold / 0 viols) and `ssg0p81v125c` (`+0.875 ns` setup /
+  `+0.013 ns` hold / 0 viols) with 0 max_trans, 0 max_cap, and 0 external
+  reset removal violations across all 5 corners.
+- Added `docs/asic/THERMO5_V15_ROUND6_MASH11_RECONCILIATION_REPORT.md` and
+  updated `execution-frontier.md`.
+
 ## 2026-12-02 19:32 SGT — Thermo5 V1.5 Rounds 2–5: SDC, DC Synthesis, and PrimeTime Multi-Corner STA
 
 - Added pure-SDC 2.1 constraints (`asic/constraints/thermo5_asic_tx_top.sdc`),

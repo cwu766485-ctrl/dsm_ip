@@ -15,13 +15,22 @@ ROOT = Path(__file__).resolve().parents[2]
 PT_TCL = ROOT / "asic" / "pt" / "run_pt_thermo5_asic.tcl"
 DEFAULT_SDC = ROOT / "asic" / "constraints" / "thermo5_asic_tx_top.sdc"
 
-DEFAULT_CORNERS = [
-    ("ssg0p72v125c", "tcbn28hpcplusbwp7t40p140ssg0p72v125c.db"),
-    ("ssg0p72vm40c", "tcbn28hpcplusbwp7t40p140ssg0p72vm40c.db"),
-    ("tt0p8v25c", "tcbn28hpcplusbwp7t40p140tt0p8v25c.db"),
-    ("ffg0p88vm40c", "tcbn28hpcplusbwp7t40p140ffg0p88vm40c.db"),
-    ("ffg0p88v125c", "tcbn28hpcplusbwp7t40p140ffg0p88v125c.db"),
-]
+CORNER_SETS = {
+    "0p9v": [
+        ("ssg0p81vm40c", "tcbn28hpcplusbwp7t40p140ssg0p81vm40c.db"),
+        ("ssg0p81v125c", "tcbn28hpcplusbwp7t40p140ssg0p81v125c.db"),
+        ("tt0p9v25c", "tcbn28hpcplusbwp7t40p140tt0p9v25c.db"),
+        ("ffg0p99vm40c", "tcbn28hpcplusbwp7t40p140ffg0p99vm40c.db"),
+        ("ffg0p99v125c", "tcbn28hpcplusbwp7t40p140ffg0p99v125c.db"),
+    ],
+    "0p8v": [
+        ("ssg0p72v125c", "tcbn28hpcplusbwp7t40p140ssg0p72v125c.db"),
+        ("ssg0p72vm40c", "tcbn28hpcplusbwp7t40p140ssg0p72vm40c.db"),
+        ("tt0p8v25c", "tcbn28hpcplusbwp7t40p140tt0p8v25c.db"),
+        ("ffg0p88vm40c", "tcbn28hpcplusbwp7t40p140ffg0p88vm40c.db"),
+        ("ffg0p88v125c", "tcbn28hpcplusbwp7t40p140ffg0p88v125c.db"),
+    ],
+}
 
 
 def parse_summary(summary_path: Path, constraints_path: Path, check_timing_path: Path) -> dict:
@@ -53,6 +62,7 @@ def main() -> int:
     parser.add_argument("--sdc", default=DEFAULT_SDC, type=Path)
     parser.add_argument("--nldm-dir", default=os.environ.get("TSMC28_STD_NLDM", ""), type=Path)
     parser.add_argument("--out-dir", required=True, type=Path)
+    parser.add_argument("--rail", default="0p9v", choices=["0p9v", "0p8v"])
     parser.add_argument("--ocv-early", default="0.95")
     parser.add_argument("--ocv-late", default="1.05")
     args = parser.parse_args()
@@ -65,7 +75,7 @@ def main() -> int:
     results = []
     overall_pass = True
 
-    for corner_name, db_file in DEFAULT_CORNERS:
+    for corner_name, db_file in CORNER_SETS[args.rail]:
         db_path = args.nldm_dir / db_file
         if not db_path.exists():
             print(f"ERROR: Missing corner .db: {db_path}", file=sys.stderr)

@@ -75,19 +75,25 @@ set core_out_ports [get_ports { \
 
 # -----------------------------------------------------------------------------
 # 3. Provisional Boundary Input / Output Delays (~20% of respective clock period)
+#    Synchronized active-low reset releases use a 0.250 ns min input delay
+#    (modeling the parent reset-synchronizer flop clk->q + routing floor) while
+#    retaining full recovery/removal checks.
 # -----------------------------------------------------------------------------
 set_input_delay  -max 2.000 -clock [get_clocks s_axil_aclk] $axil_in_ports
 set_input_delay  -min 0.200 -clock [get_clocks s_axil_aclk] $axil_in_ports
+set_input_delay  -min 0.250 -clock [get_clocks s_axil_aclk] [get_ports s_axil_aresetn]
 set_output_delay -max 2.000 -clock [get_clocks s_axil_aclk] $axil_out_ports
 set_output_delay -min 0.200 -clock [get_clocks s_axil_aclk] $axil_out_ports
 
 set_input_delay  -max 1.600 -clock [get_clocks s_axis_aclk] $axis_in_ports
 set_input_delay  -min 0.150 -clock [get_clocks s_axis_aclk] $axis_in_ports
+set_input_delay  -min 0.250 -clock [get_clocks s_axis_aclk] [get_ports s_axis_aresetn]
 set_output_delay -max 1.600 -clock [get_clocks s_axis_aclk] $axis_out_ports
 set_output_delay -min 0.150 -clock [get_clocks s_axis_aclk] $axis_out_ports
 
 set_input_delay  -max 0.900 -clock [get_clocks core_clk] $core_in_ports
 set_input_delay  -min 0.100 -clock [get_clocks core_clk] $core_in_ports
+set_input_delay  -min 0.250 -clock [get_clocks core_clk] [get_ports core_aresetn]
 set_output_delay -max 0.900 -clock [get_clocks core_clk] $core_out_ports
 set_output_delay -min 0.100 -clock [get_clocks core_clk] $core_out_ports
 

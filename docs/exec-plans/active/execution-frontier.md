@@ -1,6 +1,29 @@
 # Execution frontier
 
-## Current execution state: Thermo5 V1.5 Rounds 2–5 (SDC + DC Synthesis + PrimeTime Multi-Corner STA) Complete (2026-12-02)
+## Current execution state: Thermo5 V1.5 Round 6 Complete — MASH11 Baseline Reconciled & EF1 0.9V Cleaned (2026-12-02)
+
+- **MASH11 FPGA/ASIC Reconciliation (Tasks A–C):** Proved that all historical
+  218.75 MHz FPGA timing-closed MASH11 builds (ZU15EG `+1.315 ns` `20260916`,
+  VCU118 `+0.037 ns` `005a4bb`/`a69824d`) used the **two-stage Firmansyah L=32
+  pipelined TIDSM core** (`thermo5_mash11_core.sv` +
+  `thermo5_mash_cartesian_stage.sv`, 1-adder feedback loop), **not**
+  `tid32_mash11_weighted_pa_tx.sv` (`dbc531d`), which was never FPGA
+  timing-closed. Task D skipped per owner approval (Option A).
+- **EF1 0.9V Nominal Cleanup (Task E):** Added synchronized-reset min input
+  delay (`0.250 ns`) in `asic/constraints/thermo5_asic_tx_top.sdc` and
+  `--rail 0p9v` in `asic/pt/run_pt_multicorner.py`. Under 0.9V ±5% OCV:
+  `ssg0p81vm40c` (`+0.318 ns` setup / `+0.017 ns` hold / **0 viols PASS**),
+  `ssg0p81v125c` (`+0.875 ns` setup / `+0.013 ns` hold / **0 viols PASS**),
+  **0** max_trans / **0** max_cap / **0** external reset removal violations
+  across all 5 corners (only `-4` to `-16 ps` pre-CTS zero-wireload
+  back-to-back flop hold at `tt0p9v`/`ffg0p99v`).
+
+**Next:** (1) EF1 is ready for V1.6 (Formality LEC + Power Analysis); (2) for
+MASH11, replace the unrolled loop in `tid32_mash11_weighted_pa_tx.sv` with
+the proven Firmansyah L=32 pipelined core + four-plane `[-3,-1,+1,+3]` encoder.
+See [Round 6 Report](../../asic/THERMO5_V15_ROUND6_MASH11_RECONCILIATION_REPORT.md).
+
+## Previous execution state: Thermo5 V1.5 Rounds 2–5 (SDC + DC Synthesis + PrimeTime Multi-Corner STA) Complete (2026-12-02)
 
 Completed V1.5 Rounds 2–5 on `integration/thermo5-v1.5_asic_syn_pt_sta` for
 both `ef1` (`DSM_ARCH=1`) and `mash11` (`DSM_ARCH=3`) on `thermo5_asic_tx_top`
