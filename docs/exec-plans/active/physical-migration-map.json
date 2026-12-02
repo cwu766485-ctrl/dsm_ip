@@ -15,11 +15,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/agent/README.md",
@@ -31,11 +32,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/agent/axi_lite_thermo5/thermo5_axil_agent.svh",
@@ -56,11 +58,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/agent/axi_lite_thermo5/thermo5_axil_driver.svh",
@@ -81,11 +84,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/agent/axi_lite_thermo5/thermo5_axil_item.svh",
@@ -106,11 +110,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/agent/axi_lite_thermo5/thermo5_axil_monitor.svh",
@@ -137,11 +142,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/agent/axi_lite_thermo5/thermo5_axil_sequencer.svh",
@@ -162,11 +168,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/agent/axis/thermo5_source_agent.svh",
@@ -187,11 +194,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/agent/axis/thermo5_source_driver.svh",
@@ -212,11 +220,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/agent/axis/thermo5_source_item.svh",
@@ -237,11 +246,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/agent/axis/thermo5_source_monitor.svh",
@@ -263,11 +273,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/agent/axis/thermo5_source_sequencer.svh",
@@ -288,11 +299,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/agent/interfaces/mash11_sku_if.sv",
@@ -307,11 +319,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/agent/interfaces/thermo5_axil_if.sv",
@@ -336,11 +349,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/agent/interfaces/thermo5_sku_if.sv",
@@ -375,11 +389,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/agent/rf/thermo5_pa_monitor.svh",
@@ -400,11 +415,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/agent/rf/thermo5_pa_sink_agent.svh",
@@ -421,11 +437,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/agent/rf/thermo5_pa_sink_driver.svh",
@@ -441,11 +458,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/env/README.md",
@@ -457,11 +475,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/env/mash11/mash11_sku_uvm_pkg.sv",
@@ -475,11 +494,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/env/thermo5/thermo5_axil_register_predictor.svh",
@@ -498,11 +518,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/env/thermo5/thermo5_cdc_core_monitor.svh",
@@ -517,11 +538,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/env/thermo5/thermo5_control_agent.svh",
@@ -537,11 +559,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/env/thermo5/thermo5_dsp_boundary_monitor.svh",
@@ -556,11 +579,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/env/thermo5/thermo5_ef2_input_monitor.svh",
@@ -575,11 +599,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/env/thermo5/thermo5_pa_scoreboard.svh",
@@ -603,11 +628,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/env/thermo5/thermo5_sku_config.svh",
@@ -631,11 +657,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/env/thermo5/thermo5_sku_coverage.svh",
@@ -673,11 +700,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/env/thermo5/thermo5_sku_env.svh",
@@ -700,11 +728,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/env/thermo5/thermo5_sku_uvm_pkg.sv",
@@ -741,11 +770,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/env/thermo5/thermo5_sku_virtual_sequencer.svh",
@@ -761,11 +791,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/env/thermo5/thermo5_trace_recorder.svh",
@@ -782,11 +813,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/env/thermo5/thermo5_transaction_event.svh",
@@ -801,11 +833,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/env/thermo5/thermo5_transaction_event_bus.svh",
@@ -820,11 +853,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/env/thermo5/thermo5_unified_scoreboard.svh",
@@ -841,11 +875,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/env/thermo5/thermo5_unified_scoreboard_mutation_test.svh",
@@ -859,11 +894,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/README.md",
@@ -878,11 +914,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/dsm_v13_mash11_reachability_harness.sv",
@@ -901,11 +938,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/make_thermo5_round22_cubic_variant.py",
@@ -917,11 +955,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/run_dsm_v13_mash11_reachability_fpv.py",
@@ -939,11 +978,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/run_dsm_v13_mash11_reachability_fpv.tcl",
@@ -962,11 +1002,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/uvm/formal/run_thermo5_axil_cfg_coverage.py",
@@ -980,11 +1021,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/run_thermo5_axil_cfg_coverage.tcl",
@@ -1014,11 +1056,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/uvm/formal/run_thermo5_axil_cfg_line93_fpv.tcl",
@@ -1036,11 +1079,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/uvm/formal/run_thermo5_axil_cfg_r17_fpv.tcl",
@@ -1050,11 +1094,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/uvm/formal/run_thermo5_axil_outstanding_fpv.py",
@@ -1074,11 +1119,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/run_thermo5_axil_outstanding_fpv.tcl",
@@ -1095,11 +1141,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/uvm/formal/run_thermo5_cdc_default_branch_fpv.py",
@@ -1130,11 +1177,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/run_thermo5_cdc_default_branch_fpv.tcl",
@@ -1163,11 +1211,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/uvm/formal/run_thermo5_cdc_end_branch_fpv.tcl",
@@ -1185,11 +1234,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/uvm/formal/run_thermo5_cdc_end_remaining_fpv.py",
@@ -1215,11 +1265,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/run_thermo5_cdc_end_remaining_fpv.tcl",
@@ -1246,11 +1297,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/uvm/formal/run_thermo5_cdc_frame_end_threshold_fpv.py",
@@ -1277,11 +1329,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/run_thermo5_cdc_frame_end_threshold_fpv.tcl",
@@ -1307,11 +1360,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/uvm/formal/run_thermo5_cdc_frame_start_alignment_fpv.py",
@@ -1327,11 +1381,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/run_thermo5_cdc_frame_start_alignment_fpv.tcl",
@@ -1346,11 +1401,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/uvm/formal/run_thermo5_convergence.py",
@@ -1366,11 +1422,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/run_thermo5_convergence.tcl",
@@ -1385,11 +1442,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/uvm/formal/run_thermo5_dpd_identity_stall_fpv.py",
@@ -1406,11 +1464,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/run_thermo5_dpd_identity_stall_fpv.tcl",
@@ -1426,11 +1485,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/uvm/formal/run_thermo5_dpd_payload_hold_fpv.py",
@@ -1445,11 +1505,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/run_thermo5_dpd_payload_hold_fpv.tcl",
@@ -1464,11 +1525,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/uvm/formal/run_thermo5_dpd_vector_ready_fpv.tcl",
@@ -1485,11 +1547,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/uvm/formal/run_thermo5_frontend_tail_metadata_fpv.tcl",
@@ -1499,11 +1562,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/uvm/formal/run_thermo5_gap_fpv.tcl",
@@ -1536,11 +1600,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/uvm/formal/run_thermo5_product_lifecycle_fpv.tcl",
@@ -1550,11 +1615,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/uvm/formal/run_thermo5_r17_last3_fpv.tcl",
@@ -1564,11 +1630,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/uvm/formal/run_thermo5_round22_fpv.tcl",
@@ -1581,11 +1648,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/uvm/formal/run_thermo5_round6_cubic_fpv.tcl",
@@ -1597,11 +1665,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/uvm/formal/run_thermo5_scoped_formal.py",
@@ -1651,11 +1720,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/run_thermo5_single_tap_coverage.tcl",
@@ -1669,11 +1739,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/uvm/formal/run_thermo5_source_frame_contract_fpv.py",
@@ -1688,11 +1759,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/run_thermo5_source_frame_contract_fpv.tcl",
@@ -1706,11 +1778,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/uvm/formal/run_thermo5_v14_cubic_chain_fpv.tcl",
@@ -1722,11 +1795,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/run_thermo5_v14_cubic_product_fpv.tcl",
@@ -1736,11 +1810,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/run_thermo5_v14_frontend_control_fpv.tcl",
@@ -1753,11 +1828,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/uvm/formal/thermo5_axil_cfg_coverage_harness.sv",
@@ -1793,11 +1869,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/thermo5_axil_cfg_line93_harness.sv",
@@ -1814,11 +1891,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/thermo5_axil_cfg_r17_harness.sv",
@@ -1831,11 +1909,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/thermo5_axil_outstanding_harness.sv",
@@ -1852,11 +1931,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/thermo5_cdc_data_empty_harness.sv",
@@ -1871,11 +1951,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/thermo5_cdc_default_branch_harness.sv",
@@ -1906,11 +1987,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/thermo5_cdc_end_branch_harness.sv",
@@ -1930,11 +2012,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/thermo5_cdc_end_remaining_harness.sv",
@@ -1962,11 +2045,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/thermo5_cdc_frame_end_threshold_harness.sv",
@@ -1992,11 +2076,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/thermo5_cdc_frame_start_alignment_harness.sv",
@@ -2011,11 +2096,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/thermo5_dpd_counter_harness.sv",
@@ -2034,11 +2120,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/thermo5_dpd_identity_harness.sv",
@@ -2059,11 +2146,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/thermo5_dpd_identity_lemmas_harness.sv",
@@ -2079,11 +2167,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/thermo5_dpd_identity_nostall_harness.sv",
@@ -2096,11 +2185,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/thermo5_dpd_identity_saturation_harness.sv",
@@ -2112,11 +2202,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/thermo5_dpd_identity_stall_harness.sv",
@@ -2131,11 +2222,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/thermo5_dpd_payload_hold_harness.sv",
@@ -2150,11 +2242,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/thermo5_dpd_vector_ready_harness.sv",
@@ -2170,11 +2263,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/thermo5_ef2_pair_equiv_harness.sv",
@@ -2192,11 +2286,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/thermo5_ef2_product_params_harness.sv",
@@ -2213,11 +2308,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/thermo5_ef2_stability_harness.sv",
@@ -2236,11 +2332,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/thermo5_frame_tail_harness.sv",
@@ -2274,11 +2371,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/thermo5_frontend_tail_metadata_fpv_harness.sv",
@@ -2290,11 +2388,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/thermo5_generic_cdc_harness.sv",
@@ -2313,11 +2412,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/thermo5_interp_bounds_harness.sv",
@@ -2333,11 +2433,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/thermo5_product_lifecycle_fpv_harness.sv",
@@ -2351,11 +2452,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/thermo5_r17_last3_fpv_harness.sv",
@@ -2365,11 +2467,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/thermo5_reset_harness.sv",
@@ -2389,11 +2492,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/thermo5_round22_chain_harness.sv",
@@ -2405,11 +2509,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/thermo5_round22_cubic_harness.sv",
@@ -2421,11 +2526,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/thermo5_round22_cubic_miter.sv",
@@ -2437,11 +2543,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/thermo5_round22_product_harness.sv",
@@ -2453,11 +2560,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/thermo5_round6_cubic_harness.sv",
@@ -2470,11 +2578,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/thermo5_single_tap_coverage_harness.sv",
@@ -2488,11 +2597,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/thermo5_source_frame_contract_harness.sv",
@@ -2507,11 +2617,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/thermo5_v14_cubic_chain_harness.sv",
@@ -2523,11 +2634,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/thermo5_v14_cubic_product_harness.sv",
@@ -2537,11 +2649,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/thermo5_v14_frontend_control_harness.sv",
@@ -2554,11 +2667,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/formal/thermo5_xpm_fifo_harness.sv",
@@ -2574,11 +2688,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/refmodel/python/README.md",
@@ -2592,11 +2707,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/refmodel/python/analyze_dsm_v13_rtl_capture.py",
@@ -2608,11 +2724,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/refmodel/python/benchmark_thermo5_arch_ablation.py",
@@ -2627,11 +2744,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/refmodel/python/benchmark_thermo5_architecture.py",
@@ -2643,11 +2761,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/refmodel/python/benchmark_thermo5_ef2_heldout_extension.py",
@@ -2660,11 +2779,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/refmodel/python/benchmark_thermo5_ef2_robust.py",
@@ -2677,11 +2797,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/refmodel/python/benchmark_thermo5_gt.py",
@@ -2693,11 +2814,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/refmodel/python/benchmark_thermo5_interp.py",
@@ -2712,11 +2834,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/refmodel/python/benchmark_thermo5_link.py",
@@ -2728,11 +2851,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/refmodel/python/benchmark_thermo5_step_ntf.py",
@@ -2746,11 +2870,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/refmodel/python/benchmark_thermo5_tid_receiver.py",
@@ -2767,11 +2892,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/refmodel/python/benchmark_thermo5_tx_branch_sensitivity.py",
@@ -2784,11 +2910,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/refmodel/python/benchmark_thermo5_tx_dpd_ab.py",
@@ -2804,11 +2931,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/refmodel/python/check_thermo5_monitor_trace.py",
@@ -2827,11 +2955,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/refmodel/python/dsm_refmodel/__init__.py",
@@ -2843,11 +2972,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/refmodel/python/dsm_refmodel/dpd.py",
@@ -2861,11 +2991,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/refmodel/python/dsm_refmodel/fixed.py",
@@ -2877,11 +3008,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/refmodel/python/dsm_refmodel/interp.py",
@@ -2894,11 +3026,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/refmodel/python/dsm_refmodel/link_models.py",
@@ -2913,11 +3046,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/refmodel/python/dsm_refmodel/mash11.py",
@@ -2929,11 +3063,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/refmodel/python/dsm_refmodel/monitor_trace.py",
@@ -2948,11 +3083,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/refmodel/python/dsm_refmodel/thermo5.py",
@@ -2972,11 +3108,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/refmodel/python/dsm_refmodel/thermo5_experiments.py",
@@ -2990,11 +3127,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/refmodel/python/dsm_refmodel/thermo5_receiver.py",
@@ -3008,11 +3146,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/refmodel/python/fit_thermo5_dpd_ila.py",
@@ -3027,11 +3166,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/refmodel/python/generate_dsm_v13_comparison_vectors.py",
@@ -3043,11 +3183,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/refmodel/python/generate_dsm_v14_counter_soak_vectors.py",
@@ -3059,11 +3200,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/refmodel/python/generate_mash11_vectors.py",
@@ -3076,11 +3218,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/refmodel/python/generate_performance_sku_vectors.py",
@@ -3093,11 +3236,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/refmodel/python/generate_thermo5_dpd_bittrue_vectors.py",
@@ -3112,11 +3256,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/refmodel/python/generate_thermo5_dpd_saturation_vectors.py",
@@ -3129,11 +3274,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/refmodel/python/generate_thermo5_fifo_empty_vectors.py",
@@ -3146,11 +3292,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/refmodel/python/generate_thermo5_frontend_vectors.py",
@@ -3177,11 +3324,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/refmodel/python/generate_thermo5_tx_corner_vectors.py",
@@ -3194,11 +3342,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/refmodel/python/package_thermo5_tx_final_ablation.py",
@@ -3213,11 +3362,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/refmodel/python/tests/test_link_models.py",
@@ -3230,11 +3380,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/refmodel/python/tests/test_mash11.py",
@@ -3247,11 +3398,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/refmodel/python/tests/test_monitor_trace.py",
@@ -3266,11 +3418,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/refmodel/python/tests/test_thermo5.py",
@@ -3285,11 +3438,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/refmodel/python/tests/test_thermo5_arch_ablation.py",
@@ -3303,11 +3457,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/refmodel/python/tests/test_thermo5_dpd_ila.py",
@@ -3321,11 +3476,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/refmodel/python/tests/test_thermo5_dsm_experiments.py",
@@ -3337,11 +3493,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/refmodel/python/tests/test_thermo5_receiver.py",
@@ -3353,11 +3510,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sequences/README.md",
@@ -3369,11 +3527,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sequences/thermo5/thermo5_axil_access_sequence.svh",
@@ -3394,11 +3553,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sequences/thermo5/thermo5_sku_virtual_sequence.svh",
@@ -3416,11 +3576,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sequences/thermo5/thermo5_source_sequence.svh",
@@ -3442,11 +3603,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/Makefile",
@@ -3479,11 +3641,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/uvm/sim/README.md",
@@ -3503,11 +3666,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/audit_dsm_v13_round2.py",
@@ -3521,11 +3685,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/audit_dsm_v13_round3_baseline.py",
@@ -3539,11 +3704,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/audit_dsm_v13_round5_baseline.py",
@@ -3553,11 +3719,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/audit_dsm_v13_round5_instances.py",
@@ -3567,11 +3734,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/audit_dsm_v13_round6_condition.py",
@@ -3581,11 +3749,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/audit_dsm_v13_round6_missing_sets.py",
@@ -3595,11 +3764,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/audit_dsm_v13_round6_statements.py",
@@ -3609,11 +3779,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/coverage/README.md",
@@ -3625,11 +3796,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/coverage/generate_frozen_sku_elfile.sh",
@@ -3643,11 +3815,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/coverage/run_frozen_sku_coverage_triage_linux.sh",
@@ -3660,11 +3833,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/uvm/sim/dsm_v13_mash11_core_coverage.hier",
@@ -3677,11 +3851,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/dsm_v13_product_dut_coverage.hier",
@@ -3698,11 +3873,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/dut_coverage.hier",
@@ -3714,11 +3890,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/generate_dsm_v13_mash11_rail_history.py",
@@ -3731,11 +3908,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/generate_dsm_v13_round2_evidence.py",
@@ -3751,11 +3929,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/generate_dsm_v13_round3_evidence.py",
@@ -3770,11 +3949,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/generate_dsm_v13_round4_evidence.py",
@@ -3786,11 +3966,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/generate_thermo5_sku_vectors.ps1",
@@ -3806,11 +3987,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/uvm/sim/merge_dsm_v13_round5_history.py",
@@ -3820,11 +4002,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/package_dsm_v14_waiver_review.py",
@@ -3836,11 +4019,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/package_thermo5_ef2_qualification.py",
@@ -3855,11 +4039,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/package_thermo5_linux_signoff.py",
@@ -3873,11 +4058,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/prepare_mash11_source.py",
@@ -3890,11 +4076,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/replay_dsm_v13_round3_directed.py",
@@ -3904,11 +4091,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/replay_dsm_v13_round3_random.py",
@@ -3918,11 +4106,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/report_dsm_v13_round5_progress.py",
@@ -3932,11 +4121,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/run_commit_bug_repro.py",
@@ -3951,11 +4141,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/run_dsm_v13_multi_sku_random.py",
@@ -3968,11 +4159,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/run_dsm_v13_round2_urg.py",
@@ -3985,11 +4177,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/run_dsm_v13_round3_product_random.py",
@@ -4003,11 +4196,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/run_dsm_v13_round3_urg.py",
@@ -4021,11 +4215,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/run_dsm_v13_round4_current_source.py",
@@ -4039,11 +4234,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/run_dsm_v13_round4_urg.py",
@@ -4058,11 +4254,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/run_dsm_v13_round5_arithmetic.py",
@@ -4072,11 +4269,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/run_dsm_v13_round5_axil_focus.py",
@@ -4086,11 +4284,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/run_dsm_v13_round6_product.py",
@@ -4102,11 +4301,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/run_dsm_v14_commit_counter.py",
@@ -4118,11 +4318,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/run_dsm_v14_counter_soak.py",
@@ -4134,11 +4335,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/run_dsm_v14_frame_replacement.py",
@@ -4150,11 +4352,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/run_thermo5_axil_starvation.py",
@@ -4167,11 +4370,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/run_thermo5_axil_xsim.ps1",
@@ -4184,11 +4388,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/uvm/sim/run_thermo5_code_coverage_closure.py",
@@ -4206,11 +4411,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/run_thermo5_commit_boundary_stall.py",
@@ -4224,11 +4430,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/run_thermo5_dv_package.py",
@@ -4245,11 +4452,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/run_thermo5_dv_package_wsl.ps1",
@@ -4264,11 +4472,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/uvm/sim/run_thermo5_fault_detection_vcs.py",
@@ -4287,11 +4496,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/run_thermo5_fault_detection_xsim.ps1",
@@ -4303,11 +4513,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/uvm/sim/run_thermo5_frozen_regression.py",
@@ -4324,11 +4535,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/run_thermo5_gap_closure.py",
@@ -4346,11 +4558,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/run_thermo5_interp1_empty_blocked.sh",
@@ -4363,11 +4576,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/uvm/sim/run_thermo5_payload_matrix.sh",
@@ -4382,11 +4596,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/uvm/sim/run_thermo5_phase_probe.sh",
@@ -4398,11 +4613,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/run_thermo5_product_dpd_matrix.py",
@@ -4418,11 +4634,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/run_thermo5_randomized_control.py",
@@ -4439,11 +4656,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/run_thermo5_reset_pending_commit.py",
@@ -4455,11 +4673,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/run_thermo5_round22_directed.py",
@@ -4472,11 +4691,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/run_thermo5_spyglass.tcl",
@@ -4490,11 +4710,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/run_thermo5_system_random.py",
@@ -4515,11 +4736,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/run_thermo5_xpm_fwft_edge_sweep.sh",
@@ -4532,11 +4754,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/thermo5_fault_stale_fifo_tb.sv",
@@ -4551,11 +4774,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/thermo5_product_dut_coverage.hier",
@@ -4582,11 +4806,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/thermo5_sku_filelist.f",
@@ -4636,11 +4861,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/uvm/sim/thermo5_tx_main.el",
@@ -4661,11 +4887,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/thermo5_tx_product_coverage.hier",
@@ -4692,11 +4919,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/thermo5_urg_utils.py",
@@ -4708,11 +4936,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/sim/vcs_login_wrapper.sh",
@@ -4724,11 +4953,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tb/dsm_v13_mash11_uvm_tb.sv",
@@ -4742,11 +4972,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tb/dsm_v13_multi_sku_uvm_tb.sv",
@@ -4763,11 +4994,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tb/thermo5_sku_uvm_tb.sv",
@@ -4833,11 +5065,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/README.md",
@@ -4849,11 +5082,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/axil/README.md",
@@ -4870,11 +5104,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/axil/thermo5_sku_axil_boundary_phase_test.svh",
@@ -4895,11 +5130,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/axil/thermo5_sku_axil_coeff_transport_test.svh",
@@ -4920,11 +5156,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/axil/thermo5_sku_axil_config_test.svh",
@@ -4950,11 +5187,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/axil/thermo5_sku_axil_counter_soak_test.svh",
@@ -4964,11 +5202,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/axil/thermo5_sku_axil_dpd_saturation_bittrue_test.svh",
@@ -4987,11 +5226,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/axil/thermo5_sku_axil_early_restart_reproducer_test.svh",
@@ -5004,11 +5244,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/axil/thermo5_sku_axil_early_tlast_test.svh",
@@ -5018,11 +5259,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/axil/thermo5_sku_axil_ef2_corner_test.svh",
@@ -5045,11 +5287,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/axil/thermo5_sku_axil_frame_replacement_test.svh",
@@ -5071,11 +5314,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/axil/thermo5_sku_axil_graceful_stop_test.svh",
@@ -5098,11 +5342,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/axil/thermo5_sku_axil_illegal_frame_test.svh",
@@ -5124,11 +5369,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/axil/thermo5_sku_axil_mailbox_fault_test.svh",
@@ -5149,11 +5395,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/axil/thermo5_sku_axil_mash11_rail_history_test.svh",
@@ -5166,11 +5413,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/axil/thermo5_sku_axil_nonlinear_bittrue_test.svh",
@@ -5191,11 +5439,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/axil/thermo5_sku_axil_nonlinear_dpd_test.svh",
@@ -5216,11 +5465,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/axil/thermo5_sku_axil_nonlinear_tap4_bittrue_test.svh",
@@ -5241,11 +5491,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/axil/thermo5_sku_axil_outstanding_bounds_test.svh",
@@ -5262,11 +5513,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/axil/thermo5_sku_axil_random_dpd_bittrue_test.svh",
@@ -5284,11 +5536,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/axil/thermo5_sku_axil_random_packet_test.svh",
@@ -5307,11 +5560,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/axil/thermo5_sku_axil_register_access_test.svh",
@@ -5333,11 +5587,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/axil/thermo5_sku_axil_reset_pending_commit_test.svh",
@@ -5353,11 +5608,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/axil/thermo5_sku_axil_reset_sweep_test.svh",
@@ -5379,11 +5635,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/axil/thermo5_sku_axil_round22_restarts_test.svh",
@@ -5395,11 +5652,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/axil/thermo5_sku_axil_starvation_test.svh",
@@ -5415,11 +5673,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/axil/thermo5_sku_axil_stop_restart_test.svh",
@@ -5445,11 +5704,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/axil/thermo5_sku_axil_tap4_identity_test.svh",
@@ -5470,11 +5730,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/axil/thermo5_sku_axil_virtual_sequence_smoke_test.svh",
@@ -5490,11 +5751,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/axil/thermo5_sku_outstanding_guard_sva.sv",
@@ -5514,11 +5776,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/block/thermo5_dpd_fifo_bubble_tb.sv",
@@ -5530,11 +5793,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/block/thermo5_v14_cubic_chain_trace_tb.sv",
@@ -5546,11 +5810,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/full_ip/README.md",
@@ -5562,11 +5827,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/full_ip/thermo5_sku_bubble_backpressure_test.svh",
@@ -5587,11 +5853,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/full_ip/thermo5_sku_ef2_corner_test.svh",
@@ -5614,11 +5881,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/full_ip/thermo5_sku_fifo_boundary_test.svh",
@@ -5639,11 +5907,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/full_ip/thermo5_sku_fifo_empty_test.svh",
@@ -5664,11 +5933,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/full_ip/thermo5_sku_fifo_full_reset_test.svh",
@@ -5681,11 +5951,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/full_ip/thermo5_sku_fifo_reset_phase_test.svh",
@@ -5706,11 +5977,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/full_ip/thermo5_sku_illegal_frame_test.svh",
@@ -5733,11 +6005,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/full_ip/thermo5_sku_interp1_empty_blocked_test.svh",
@@ -5759,11 +6032,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/full_ip/thermo5_sku_long_counter_test.svh",
@@ -5784,11 +6058,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/full_ip/thermo5_sku_prestart_empty_test.svh",
@@ -5809,11 +6084,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/full_ip/thermo5_sku_reset_sweep_test.svh",
@@ -5836,11 +6112,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/full_ip/thermo5_sku_reset_test.svh",
@@ -5861,11 +6138,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/full_ip/thermo5_sku_sustained_test.svh",
@@ -5886,11 +6164,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/thermo5_sku_base_test.svh",
@@ -5913,11 +6192,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/thermo5_sku_bittrue_test.svh",
@@ -5938,11 +6218,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/thermo5_sku_corner_tests.svh",
@@ -5967,11 +6248,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/thermo5_sku_low_power_drain_test.svh",
@@ -5992,11 +6274,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/uvm/tests/thermo5/thermo5_sku_product_random_test.svh",
@@ -6010,11 +6293,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/README.md",
@@ -6027,11 +6311,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/RUN_REGRESSION.md",
@@ -6045,11 +6330,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/block/BLOCK_SIGNOFF.md",
@@ -6061,11 +6347,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/block/README.md",
@@ -6075,11 +6362,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/block/axil/README.md",
@@ -6091,11 +6379,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/block/axil/tb/thermo5_axil_cfg_coverage_tb.sv",
@@ -6110,11 +6399,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/block/axil/tb/thermo5_axil_parameter_guard_tb.sv",
@@ -6127,11 +6417,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/block/axis/README.md",
@@ -6143,11 +6434,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/block/axis/run_thermo5_reset_sync_release_audit.sh",
@@ -6160,11 +6452,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/verif/block/axis/run_xsim_axis14_to_core8_cdc.ps1",
@@ -6176,11 +6469,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/verif/block/axis/run_xsim_axis14_to_core8_cdc_xpm.ps1",
@@ -6192,11 +6486,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/verif/block/axis/run_xsim_frame_power_ctrl.ps1",
@@ -6208,11 +6503,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/verif/block/axis/run_xsim_thermo5_reset_sync_release_audit.ps1",
@@ -6224,11 +6520,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/verif/block/axis/run_xsim_xpm_async_fifo_reset.ps1",
@@ -6240,11 +6537,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/verif/block/axis/tb/tb_dsm_axis14_to_core8_cdc.sv",
@@ -6256,11 +6554,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/block/axis/tb/tb_dsm_axis14_to_core8_cdc_xpm.sv",
@@ -6272,11 +6571,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/block/axis/tb/tb_dsm_frame_power_ctrl.sv",
@@ -6288,11 +6588,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/block/axis/tb/tb_dsm_xpm_async_fifo_reset.sv",
@@ -6305,11 +6606,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/block/axis/tb/tb_thermo5_reset_sync_release_audit.sv",
@@ -6323,11 +6625,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/block/dpd/README.md",
@@ -6339,11 +6642,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/block/dpd/refmodel/README.md",
@@ -6353,11 +6657,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/block/dpd/refmodel/generate_dpd_poly_closure_vectors.py",
@@ -6370,11 +6675,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/block/dpd/run_identity_exhaustive_vcs.sh",
@@ -6388,11 +6694,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/verif/block/dpd/run_memory_poly_random_vcs.sh",
@@ -6407,11 +6714,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/verif/block/dpd/run_poly_coverage_closure_vcs.sh",
@@ -6423,11 +6731,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/verif/block/dpd/tb/tb_dpd_identity_exhaustive.sv",
@@ -6441,11 +6750,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/block/dpd/tb/tb_dpd_memory_poly_bittrue.sv",
@@ -6455,11 +6765,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/block/dpd/tb/tb_dpd_memory_poly_random_protocol.sv",
@@ -6471,11 +6782,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/block/dpd/tb/tb_dpd_poly_closure.sv",
@@ -6488,11 +6800,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/block/dpd/tb/tb_thermo5_fitted_dpd.sv",
@@ -6506,11 +6819,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/block/dpd/vectors/README.md",
@@ -6520,11 +6834,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/block/dpd/vectors/VECTOR_MANIFEST.md",
@@ -6534,11 +6849,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/block/gt/README.md",
@@ -6550,11 +6866,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/block/gt/run_xsim_thermo5_raw64_continuous_tx.ps1",
@@ -6567,11 +6884,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/verif/block/gt/tb/tb_thermo5_raw64_continuous_tx.sv",
@@ -6583,11 +6901,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/block/interp/README.md",
@@ -6599,11 +6918,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/block/interp/refmodel/README.md",
@@ -6613,11 +6933,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/block/interp/run_xsim_centered_cubic_sustained.ps1",
@@ -6627,11 +6948,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/verif/block/interp/run_xsim_interp2_reachable.ps1",
@@ -6643,11 +6965,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/verif/block/interp/tb/tb_centered_cubic_sustained.sv",
@@ -6657,11 +6980,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/block/interp/tb/tb_interp_x2_vector_reachable.sv",
@@ -6671,11 +6995,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/block/interp/vectors/README.md",
@@ -6685,11 +7010,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/block/interp/vectors/VECTOR_MANIFEST.md",
@@ -6699,11 +7025,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/block/tid32/README.md",
@@ -6715,11 +7042,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/block/tid32/run_xsim_tid32_cartesian_fs4_gt_tx.ps1",
@@ -6732,11 +7060,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/verif/block/tid32/tb/tb_tid32_cartesian_fs4_gt_tx_bittrue.sv",
@@ -6748,11 +7077,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/integration/README.md",
@@ -6765,11 +7095,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/integration/gt_parent/tb_thermo5_qsfp_gt14_parent.sv",
@@ -6782,11 +7113,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/integration/gt_parent_fault/tb_thermo5_gt_parent_link_fault.sv",
@@ -6800,11 +7132,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/integration/refactor_equiv/run_round15_refactor_equiv_vcs.sh",
@@ -6817,11 +7150,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/verif/integration/refactor_equiv/tb_thermo5_round15_refactor_equiv.sv",
@@ -6833,11 +7167,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/integration/serializer_loopback/run_xsim_tid32_thermo5_serdes_loopback.ps1",
@@ -6849,11 +7184,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/verif/integration/serializer_loopback/tb_tid32_thermo5_frontend_serdes_loopback.sv",
@@ -6866,11 +7202,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/integration/thermo5_ef2_pair_lookahead/tb_thermo5_ef2_pair_lookahead.sv",
@@ -6884,11 +7221,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/models/raw64_serializer_loopback_model.sv",
@@ -6900,11 +7238,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/scripts/README.md",
@@ -6914,11 +7253,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/scripts/run_xsim_axis14_to_core8_cdc.ps1",
@@ -6930,11 +7270,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/verif/scripts/run_xsim_axis14_to_core8_cdc_xpm.ps1",
@@ -6946,11 +7287,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/verif/scripts/run_xsim_frame_power_ctrl.ps1",
@@ -6963,11 +7305,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/verif/scripts/run_xsim_interp2_reachable.ps1",
@@ -6979,11 +7322,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/verif/scripts/run_xsim_thermo5_i2_d1_axis.ps1",
@@ -6995,11 +7339,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/verif/scripts/run_xsim_thermo5_raw64_continuous_tx.ps1",
@@ -7011,11 +7356,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/verif/scripts/run_xsim_tid32_cartesian_fs4_gt_tx.ps1",
@@ -7028,11 +7374,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/verif/scripts/run_xsim_tid32_thermo5_frontend_tx.ps1",
@@ -7044,11 +7391,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/verif/scripts/run_xsim_tid32_thermo5_fs4_multipa_tx.ps1",
@@ -7060,11 +7408,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/verif/scripts/run_xsim_tid32_thermo5_serdes_loopback.ps1",
@@ -7077,11 +7426,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/verif/scripts/run_xsim_xpm_async_fifo_reset.ps1",
@@ -7095,11 +7445,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/verif/subsystem/README.md",
@@ -7109,11 +7460,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/subsystem/tx_backend/README.md",
@@ -7125,11 +7477,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/subsystem/tx_backend/run_xsim_tid32_thermo5_fs4_multipa_backpressure.ps1",
@@ -7139,11 +7492,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/verif/subsystem/tx_backend/run_xsim_tid32_thermo5_fs4_multipa_tx.ps1",
@@ -7155,11 +7509,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/verif/subsystem/tx_backend/tb/tb_tid32_thermo5_fs4_multipa_tx_backpressure.sv",
@@ -7169,11 +7524,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/subsystem/tx_backend/tb/tb_tid32_thermo5_fs4_multipa_tx_bittrue.sv",
@@ -7185,11 +7541,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/subsystem/tx_frontend/README.md",
@@ -7201,11 +7558,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/subsystem/tx_frontend/run_xsim_thermo5_frontend_flow_control.ps1",
@@ -7215,11 +7573,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/verif/subsystem/tx_frontend/run_xsim_thermo5_i2_d1_axis.ps1",
@@ -7232,11 +7591,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/verif/subsystem/tx_frontend/run_xsim_tid32_thermo5_frontend_tx.ps1",
@@ -7248,11 +7608,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "path_consumers_updated"
     },
     {
       "from": "dv/verif/subsystem/tx_frontend/tb/tb_thermo5_i2_d1_axis_bittrue.sv",
@@ -7264,11 +7625,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/subsystem/tx_frontend/tb/tb_tid32_thermo5_frontend_tx_bittrue.sv",
@@ -7280,11 +7642,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "dv/verif/subsystem/tx_frontend/tb/tb_tid32_thermo5_frontend_tx_flow_control.sv",
@@ -7294,11 +7657,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "fpga/zu15eg/rtl/thermo5_qsfp_gt14_parent.sv",
@@ -7318,11 +7682,13 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical",
+      "compatibility_symlink": true
     },
     {
       "from": "matlab/README.md",
@@ -7334,11 +7700,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "matlab/bittrue/README.md",
@@ -7350,11 +7717,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "matlab/cartesian_dsm/DSM_2nd/README.md",
@@ -7366,11 +7734,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "matlab/cartesian_dsm/DSM_2nd/lp/README.md",
@@ -7382,11 +7751,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "matlab/cartesian_dsm/DSM_2nd/lp/core/README.md",
@@ -7398,11 +7768,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "matlab/cartesian_dsm/DSM_2nd/lp/core/coe/I_M16_Nfft64_Ncp16_Nsym500_OSR32_W16_DEPTH65536.coe",
@@ -7412,11 +7783,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "matlab/cartesian_dsm/DSM_2nd/lp/core/coe/Q_M16_Nfft64_Ncp16_Nsym500_OSR32_W16_DEPTH65536.coe",
@@ -7426,11 +7798,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "matlab/cartesian_dsm/DSM_2nd/lp/core/meta/stage1_meta_M16_Nfft64_Ncp16_Nsym500_OSR32_W16_DEPTH65536.mat",
@@ -7440,11 +7813,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "matlab/cartesian_dsm/dsm_multibit/README.md",
@@ -7456,11 +7830,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "matlab/cartesian_dsm/dsm_singlebit/README.md",
@@ -7472,11 +7847,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "matlab/dpd/README.md",
@@ -7488,11 +7864,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "matlab/models/README.md",
@@ -7504,11 +7881,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "matlab/tx_analog_iq/README.md",
@@ -7520,11 +7898,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "matlab/tx_bandpass_if/README.md",
@@ -7536,11 +7915,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "matlab/tx_bandpass_if/entry_tid32_thermo5_250mhz_three_seed_rawddc.m",
@@ -7550,11 +7930,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "matlab/tx_bandpass_if/entry_tid32_thermo5_fullchain_250_mild_three_seed.m",
@@ -7564,11 +7945,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "matlab/tx_bandpass_if/entry_tid32_thermo5_fullchain_250_peaknorm_memory_dpd_three_seed.m",
@@ -7578,11 +7960,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "matlab/tx_bandpass_if/entry_tid32_thermo5_fullchain_250_peaknorm_three_seed.m",
@@ -7592,11 +7975,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "matlab/tx_bandpass_if/entry_tid32_thermo5_receiver_contract_sweep.m",
@@ -7606,11 +7990,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "matlab/tx_bandpass_if/gen_tid32_cartesian_bittrue_vectors.m",
@@ -7620,11 +8005,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "matlab/tx_bandpass_if/gen_tid32_thermo5_bittrue_vectors.m",
@@ -7634,11 +8020,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "matlab/tx_bandpass_if/gen_tid32_thermo5_frontend_bittrue_vectors.m",
@@ -7652,11 +8039,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "matlab/tx_bandpass_if/run_tid32_thermo5_frontend_pa_dpd.m",
@@ -7666,11 +8054,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "matlab/tx_bandpass_if/run_tid32_thermo5_profile_bandwidth_sweep.m",
@@ -7680,11 +8069,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "matlab/tx_bandpass_if/run_tid32_thermo5_step_sweep.m",
@@ -7694,11 +8084,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "matlab/tx_bandpass_if/tid_pipelined_first_order_step.m",
@@ -7710,11 +8101,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "matlab/tx_bandpass_if/tid_thermo5_pipelined_step.m",
@@ -7724,11 +8116,12 @@
       "consumers": [],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "rtl/axis/dsm_async_fifo.sv",
@@ -7813,11 +8206,13 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical",
+      "compatibility_symlink": true
     },
     {
       "from": "rtl/axis/dsm_axis14_to_core8_cdc.sv",
@@ -7968,11 +8363,13 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical",
+      "compatibility_symlink": true
     },
     {
       "from": "rtl/axis/dsm_frame_power_ctrl.sv",
@@ -8004,11 +8401,13 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical",
+      "compatibility_symlink": true
     },
     {
       "from": "rtl/axis/dsm_reset_sync.sv",
@@ -8087,11 +8486,13 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical",
+      "compatibility_symlink": true
     },
     {
       "from": "rtl/axis/dsm_xpm_async_fifo.sv",
@@ -8128,11 +8529,13 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical",
+      "compatibility_symlink": true
     },
     {
       "from": "rtl/dpd/README.md",
@@ -8145,11 +8548,12 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "rtl/dpd/dpd_memory_poly.v",
@@ -8266,11 +8670,13 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical",
+      "compatibility_symlink": true
     },
     {
       "from": "rtl/dpd/dpd_memory_poly_core.v",
@@ -8323,11 +8729,13 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical",
+      "compatibility_symlink": true
     },
     {
       "from": "rtl/dpd/dpd_poly.v",
@@ -8420,11 +8828,13 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical",
+      "compatibility_symlink": true
     },
     {
       "from": "rtl/dpd/dpd_vector16_memory_poly.sv",
@@ -8531,11 +8941,13 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical",
+      "compatibility_symlink": true
     },
     {
       "from": "rtl/dpd/dpd_vector_elastic_buffer.sv",
@@ -8568,11 +8980,13 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical",
+      "compatibility_symlink": true
     },
     {
       "from": "rtl/dsm/singlebit/dsm_core_mash11.sv",
@@ -8588,11 +9002,13 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical",
+      "compatibility_symlink": true
     },
     {
       "from": "rtl/frontend/dsm_frame_gain_vector.sv",
@@ -8705,11 +9121,13 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical",
+      "compatibility_symlink": true
     },
     {
       "from": "rtl/gt/gt_tx_raw64_boundary.sv",
@@ -8778,11 +9196,13 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical",
+      "compatibility_symlink": true
     },
     {
       "from": "rtl/gt/gt_tx_user_bridge.sv",
@@ -8880,11 +9300,13 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical",
+      "compatibility_symlink": true
     },
     {
       "from": "rtl/gt/thermo5_raw64_continuous_tx.sv",
@@ -8901,11 +9323,13 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical",
+      "compatibility_symlink": true
     },
     {
       "from": "rtl/interp/dsm_interp_x2_centered_cubic_vector.sv",
@@ -9065,11 +9489,13 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical",
+      "compatibility_symlink": true
     },
     {
       "from": "rtl/interp/dsm_interp_x2_polyphase_vector.sv",
@@ -9117,11 +9543,13 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical",
+      "compatibility_symlink": true
     },
     {
       "from": "rtl/tx_bandpass_if/thermo5_dpd_axi_lite_cfg.sv",
@@ -9252,11 +9680,13 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical",
+      "compatibility_symlink": true
     },
     {
       "from": "rtl/tx_bandpass_if/tid32_cartesian_ef2_fs4_gt_tx.sv",
@@ -9370,11 +9800,13 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical",
+      "compatibility_symlink": true
     },
     {
       "from": "rtl/tx_bandpass_if/tid32_cartesian_fs4_gt_tx.sv",
@@ -9432,11 +9864,13 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical",
+      "compatibility_symlink": true
     },
     {
       "from": "rtl/tx_bandpass_if/tid32_mash11_weighted_pa_tx.sv",
@@ -9486,11 +9920,13 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical",
+      "compatibility_symlink": true
     },
     {
       "from": "rtl/tx_bandpass_if/tid32_thermo5_axi_lite_axis_frontend_tx.sv",
@@ -9613,11 +10049,13 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical",
+      "compatibility_symlink": true
     },
     {
       "from": "rtl/tx_bandpass_if/tid32_thermo5_axis_frontend_tx.sv",
@@ -9669,11 +10107,13 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical",
+      "compatibility_symlink": true
     },
     {
       "from": "rtl/tx_bandpass_if/tid32_thermo5_frontend_tx.sv",
@@ -9778,11 +10218,13 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical",
+      "compatibility_symlink": true
     },
     {
       "from": "rtl/tx_bandpass_if/tid32_thermo5_fs4_multipa_tx.sv",
@@ -9850,18 +10292,20 @@
       ],
       "reason": "V1.5 canonical source and platform boundaries",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical",
+      "compatibility_symlink": true
     },
     {
       "from": "docs/verification/data",
       "role": "existing boundary",
       "action": "retain_protected",
       "reason": "Revision-bound coverage, waiver and proof records preserve historical paths.",
-      "status": "active",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
@@ -9872,7 +10316,7 @@
       "role": "existing boundary",
       "action": "retain_protected",
       "reason": "Original timing and tool evidence is source-bound to historical revisions.",
-      "status": "active",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
@@ -9883,7 +10327,7 @@
       "role": "existing boundary",
       "action": "retain_protected",
       "reason": "Existing IP/tool inputs retain their established locations.",
-      "status": "active",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
@@ -9894,7 +10338,7 @@
       "role": "existing boundary",
       "action": "retain_protected",
       "reason": "Existing physical board evidence and tooling boundary.",
-      "status": "active",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
@@ -9905,7 +10349,7 @@
       "role": "existing boundary",
       "action": "retain_protected",
       "reason": "Existing frozen DC/Formality flow retained as an inherited tool boundary. New V1.5 ASIC flow starts in Round 2.",
-      "status": "active",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
@@ -9916,358 +10360,204 @@
       "role": "existing boundary",
       "action": "compatibility_shim",
       "reason": "Compatibility path for existing external commands",
-      "status": "active",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "to": "verification"
     },
     {
       "from": "verification/verif",
       "role": "existing boundary",
       "action": "compatibility_shim",
       "reason": "Compatibility path for Windows/PowerShell and existing external commands",
-      "status": "active",
+      "status": "completed",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
+      ],
+      "to": "verification/directed"
     },
     {
       "from": "docs/exec-plans/active/physical-migration-map.json",
       "to": "docs/exec-plans/completed/physical-migration-map-pre-v15.json",
       "role": "previous migration record",
       "action": "move",
-      "status": "moved",
+      "status": "completed",
       "reason": "Preserve the pre-V1.5 ledger verbatim",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
-      ]
-    },
-    {
-      "from": "rtl/axis/dsm_async_fifo.sv",
-      "to": "rtl/common/fifo/dsm_async_fifo.sv",
-      "role": "legacy source resolution",
-      "action": "compatibility_shim",
-      "status": "active",
-      "reason": "Legacy external scripts and immutable evidence retain the old pathname.",
-      "validation": [
-        "git/blob preservation audit",
-        "VCS dual SKU regression"
-      ]
-    },
-    {
-      "from": "rtl/axis/dsm_xpm_async_fifo.sv",
-      "to": "rtl/top/fpga/dsm_xpm_async_fifo.sv",
-      "role": "legacy source resolution",
-      "action": "compatibility_shim",
-      "status": "active",
-      "reason": "Legacy external scripts and immutable evidence retain the old pathname.",
-      "validation": [
-        "git/blob preservation audit",
-        "VCS dual SKU regression"
-      ]
-    },
-    {
-      "from": "rtl/axis/dsm_reset_sync.sv",
-      "to": "rtl/common/reset/dsm_reset_sync.sv",
-      "role": "legacy source resolution",
-      "action": "compatibility_shim",
-      "status": "active",
-      "reason": "Legacy external scripts and immutable evidence retain the old pathname.",
-      "validation": [
-        "git/blob preservation audit",
-        "VCS dual SKU regression"
-      ]
-    },
-    {
-      "from": "rtl/axis/dsm_axis14_to_core8_cdc.sv",
-      "to": "rtl/datapath/gearbox/dsm_axis14_to_core8_cdc.sv",
-      "role": "legacy source resolution",
-      "action": "compatibility_shim",
-      "status": "active",
-      "reason": "Legacy external scripts and immutable evidence retain the old pathname.",
-      "validation": [
-        "git/blob preservation audit",
-        "VCS dual SKU regression"
-      ]
-    },
-    {
-      "from": "rtl/axis/dsm_frame_power_ctrl.sv",
-      "to": "rtl/control/dsm_frame_power_ctrl.sv",
-      "role": "legacy source resolution",
-      "action": "compatibility_shim",
-      "status": "active",
-      "reason": "Legacy external scripts and immutable evidence retain the old pathname.",
-      "validation": [
-        "git/blob preservation audit",
-        "VCS dual SKU regression"
-      ]
-    },
-    {
-      "from": "rtl/frontend/dsm_frame_gain_vector.sv",
-      "to": "rtl/datapath/dsm_frame_gain_vector.sv",
-      "role": "legacy source resolution",
-      "action": "compatibility_shim",
-      "status": "active",
-      "reason": "Legacy external scripts and immutable evidence retain the old pathname.",
-      "validation": [
-        "git/blob preservation audit",
-        "VCS dual SKU regression"
-      ]
-    },
-    {
-      "from": "rtl/gt/gt_tx_user_bridge.sv",
-      "to": "rtl/rf_interface/gt_tx_user_bridge.sv",
-      "role": "legacy source resolution",
-      "action": "compatibility_shim",
-      "status": "active",
-      "reason": "Legacy external scripts and immutable evidence retain the old pathname.",
-      "validation": [
-        "git/blob preservation audit",
-        "VCS dual SKU regression"
-      ]
-    },
-    {
-      "from": "rtl/gt/gt_tx_raw64_boundary.sv",
-      "to": "rtl/rf_interface/gt_tx_raw64_boundary.sv",
-      "role": "legacy source resolution",
-      "action": "compatibility_shim",
-      "status": "active",
-      "reason": "Legacy external scripts and immutable evidence retain the old pathname.",
-      "validation": [
-        "git/blob preservation audit",
-        "VCS dual SKU regression"
-      ]
-    },
-    {
-      "from": "rtl/gt/thermo5_raw64_continuous_tx.sv",
-      "to": "rtl/rf_interface/thermo5_raw64_continuous_tx.sv",
-      "role": "legacy source resolution",
-      "action": "compatibility_shim",
-      "status": "active",
-      "reason": "Legacy external scripts and immutable evidence retain the old pathname.",
-      "validation": [
-        "git/blob preservation audit",
-        "VCS dual SKU regression"
-      ]
-    },
-    {
-      "from": "rtl/dsm/singlebit/dsm_core_mash11.sv",
-      "to": "rtl/datapath/dsm/mash11/dsm_core_mash11.sv",
-      "role": "legacy source resolution",
-      "action": "compatibility_shim",
-      "status": "active",
-      "reason": "Legacy external scripts and immutable evidence retain the old pathname.",
-      "validation": [
-        "git/blob preservation audit",
-        "VCS dual SKU regression"
-      ]
-    },
-    {
-      "from": "rtl/tx_bandpass_if/tid32_cartesian_fs4_gt_tx.sv",
-      "to": "rtl/datapath/dsm/ef1/tid32_cartesian_fs4_gt_tx.sv",
-      "role": "legacy source resolution",
-      "action": "compatibility_shim",
-      "status": "active",
-      "reason": "Legacy external scripts and immutable evidence retain the old pathname.",
-      "validation": [
-        "git/blob preservation audit",
-        "VCS dual SKU regression"
-      ]
-    },
-    {
-      "from": "rtl/tx_bandpass_if/tid32_cartesian_ef2_fs4_gt_tx.sv",
-      "to": "rtl/datapath/dsm/experimental/ef2/tid32_cartesian_ef2_fs4_gt_tx.sv",
-      "role": "legacy source resolution",
-      "action": "compatibility_shim",
-      "status": "active",
-      "reason": "Legacy external scripts and immutable evidence retain the old pathname.",
-      "validation": [
-        "git/blob preservation audit",
-        "VCS dual SKU regression"
-      ]
-    },
-    {
-      "from": "rtl/tx_bandpass_if/tid32_thermo5_fs4_multipa_tx.sv",
-      "to": "rtl/datapath/ti_duc/tid32_thermo5_fs4_multipa_tx.sv",
-      "role": "legacy source resolution",
-      "action": "compatibility_shim",
-      "status": "active",
-      "reason": "Legacy external scripts and immutable evidence retain the old pathname.",
-      "validation": [
-        "git/blob preservation audit",
-        "VCS dual SKU regression"
-      ]
-    },
-    {
-      "from": "rtl/tx_bandpass_if/tid32_mash11_weighted_pa_tx.sv",
-      "to": "rtl/datapath/dsm/mash11/tid32_mash11_weighted_pa_tx.sv",
-      "role": "legacy source resolution",
-      "action": "compatibility_shim",
-      "status": "active",
-      "reason": "Legacy external scripts and immutable evidence retain the old pathname.",
-      "validation": [
-        "git/blob preservation audit",
-        "VCS dual SKU regression"
-      ]
-    },
-    {
-      "from": "rtl/tx_bandpass_if/tid32_thermo5_frontend_tx.sv",
-      "to": "rtl/core/tid32_thermo5_frontend_tx.sv",
-      "role": "legacy source resolution",
-      "action": "compatibility_shim",
-      "status": "active",
-      "reason": "Legacy external scripts and immutable evidence retain the old pathname.",
-      "validation": [
-        "git/blob preservation audit",
-        "VCS dual SKU regression"
-      ]
-    },
-    {
-      "from": "rtl/tx_bandpass_if/tid32_thermo5_axis_frontend_tx.sv",
-      "to": "rtl/interface/axis/tid32_thermo5_axis_frontend_tx.sv",
-      "role": "legacy source resolution",
-      "action": "compatibility_shim",
-      "status": "active",
-      "reason": "Legacy external scripts and immutable evidence retain the old pathname.",
-      "validation": [
-        "git/blob preservation audit",
-        "VCS dual SKU regression"
-      ]
-    },
-    {
-      "from": "rtl/tx_bandpass_if/tid32_thermo5_axi_lite_axis_frontend_tx.sv",
-      "to": "rtl/core/tid32_thermo5_axi_lite_axis_frontend_tx.sv",
-      "role": "legacy source resolution",
-      "action": "compatibility_shim",
-      "status": "active",
-      "reason": "Legacy external scripts and immutable evidence retain the old pathname.",
-      "validation": [
-        "git/blob preservation audit",
-        "VCS dual SKU regression"
-      ]
-    },
-    {
-      "from": "rtl/tx_bandpass_if/thermo5_dpd_axi_lite_cfg.sv",
-      "to": "rtl/interface/axi_lite/thermo5_dpd_axi_lite_cfg.sv",
-      "role": "legacy source resolution",
-      "action": "compatibility_shim",
-      "status": "active",
-      "reason": "Legacy external scripts and immutable evidence retain the old pathname.",
-      "validation": [
-        "git/blob preservation audit",
-        "VCS dual SKU regression"
-      ]
-    },
-    {
-      "from": "rtl/dpd/dpd_memory_poly.v",
-      "to": "rtl/datapath/dpd/dpd_memory_poly.v",
-      "role": "legacy source resolution",
-      "action": "compatibility_shim",
-      "status": "active",
-      "reason": "Legacy external scripts and immutable evidence retain the old pathname.",
-      "validation": [
-        "git/blob preservation audit",
-        "VCS dual SKU regression"
-      ]
-    },
-    {
-      "from": "rtl/dpd/dpd_memory_poly_core.v",
-      "to": "rtl/datapath/dpd/dpd_memory_poly_core.v",
-      "role": "legacy source resolution",
-      "action": "compatibility_shim",
-      "status": "active",
-      "reason": "Legacy external scripts and immutable evidence retain the old pathname.",
-      "validation": [
-        "git/blob preservation audit",
-        "VCS dual SKU regression"
-      ]
-    },
-    {
-      "from": "rtl/dpd/dpd_poly.v",
-      "to": "rtl/datapath/dpd/dpd_poly.v",
-      "role": "legacy source resolution",
-      "action": "compatibility_shim",
-      "status": "active",
-      "reason": "Legacy external scripts and immutable evidence retain the old pathname.",
-      "validation": [
-        "git/blob preservation audit",
-        "VCS dual SKU regression"
-      ]
-    },
-    {
-      "from": "rtl/dpd/dpd_vector16_memory_poly.sv",
-      "to": "rtl/datapath/dpd/dpd_vector16_memory_poly.sv",
-      "role": "legacy source resolution",
-      "action": "compatibility_shim",
-      "status": "active",
-      "reason": "Legacy external scripts and immutable evidence retain the old pathname.",
-      "validation": [
-        "git/blob preservation audit",
-        "VCS dual SKU regression"
-      ]
-    },
-    {
-      "from": "rtl/dpd/dpd_vector_elastic_buffer.sv",
-      "to": "rtl/datapath/dpd/dpd_vector_elastic_buffer.sv",
-      "role": "legacy source resolution",
-      "action": "compatibility_shim",
-      "status": "active",
-      "reason": "Legacy external scripts and immutable evidence retain the old pathname.",
-      "validation": [
-        "git/blob preservation audit",
-        "VCS dual SKU regression"
-      ]
-    },
-    {
-      "from": "rtl/interp/dsm_interp_x2_centered_cubic_vector.sv",
-      "to": "rtl/datapath/interpolation/dsm_interp_x2_centered_cubic_vector.sv",
-      "role": "legacy source resolution",
-      "action": "compatibility_shim",
-      "status": "active",
-      "reason": "Legacy external scripts and immutable evidence retain the old pathname.",
-      "validation": [
-        "git/blob preservation audit",
-        "VCS dual SKU regression"
-      ]
-    },
-    {
-      "from": "rtl/interp/dsm_interp_x2_polyphase_vector.sv",
-      "to": "rtl/datapath/interpolation/dsm_interp_x2_polyphase_vector.sv",
-      "role": "legacy source resolution",
-      "action": "compatibility_shim",
-      "status": "active",
-      "reason": "Legacy external scripts and immutable evidence retain the old pathname.",
-      "validation": [
-        "git/blob preservation audit",
-        "VCS dual SKU regression"
-      ]
-    },
-    {
-      "from": "fpga/zu15eg/rtl/thermo5_qsfp_gt14_parent.sv",
-      "to": "rtl/top/fpga/thermo5_qsfp_gt14_parent.sv",
-      "role": "legacy source resolution",
-      "action": "compatibility_shim",
-      "status": "active",
-      "reason": "Legacy external scripts and immutable evidence retain the old pathname.",
-      "validation": [
-        "git/blob preservation audit",
-        "VCS dual SKU regression"
-      ]
+      ],
+      "content": "byte_identical"
     },
     {
       "from": "matlab",
       "to": "models",
       "role": "legacy MATLAB entry points",
       "action": "compatibility_shim",
-      "status": "active",
+      "status": "completed",
       "reason": "External MATLAB path compatibility.",
       "validation": [
         "git/blob preservation audit",
         "VCS dual SKU regression"
       ]
+    },
+    {
+      "from": "syn/asic/PPA_MATRIX.md",
+      "to": "asic/legacy_frozen/PPA_MATRIX.md",
+      "role": "legacy ASIC flow",
+      "sku_scope": "historical frozen PHY-free flow",
+      "reason": "Put inherited ASIC collateral below the ASIC root and keep the legacy tool entry",
+      "action": "move",
+      "status": "completed",
+      "validation": [
+        "preserved source resolution",
+        "SpyGlass legacy source load"
+      ],
+      "content": "byte_identical"
+    },
+    {
+      "from": "syn/asic/README.md",
+      "to": "asic/legacy_frozen/README.md",
+      "role": "legacy ASIC flow",
+      "sku_scope": "historical frozen PHY-free flow",
+      "reason": "Put inherited ASIC collateral below the ASIC root and keep the legacy tool entry",
+      "action": "move",
+      "status": "completed",
+      "validation": [
+        "preserved source resolution",
+        "SpyGlass legacy source load"
+      ],
+      "content": "byte_identical"
+    },
+    {
+      "from": "syn/asic/check_thermo5_frozen_config.py",
+      "to": "asic/legacy_frozen/check_thermo5_frozen_config.py",
+      "role": "legacy ASIC flow",
+      "sku_scope": "historical frozen PHY-free flow",
+      "reason": "Put inherited ASIC collateral below the ASIC root and keep the legacy tool entry",
+      "action": "move",
+      "status": "completed",
+      "validation": [
+        "preserved source resolution",
+        "SpyGlass legacy source load"
+      ],
+      "content": "byte_identical"
+    },
+    {
+      "from": "syn/asic/dc_thermo5_frozen.tcl",
+      "to": "asic/legacy_frozen/dc_thermo5_frozen.tcl",
+      "role": "legacy ASIC flow",
+      "sku_scope": "historical frozen PHY-free flow",
+      "reason": "Put inherited ASIC collateral below the ASIC root and keep the legacy tool entry",
+      "action": "move",
+      "status": "completed",
+      "validation": [
+        "preserved source resolution",
+        "SpyGlass legacy source load"
+      ],
+      "content": "byte_identical"
+    },
+    {
+      "from": "syn/asic/fm_thermo5_frozen.tcl",
+      "to": "asic/legacy_frozen/fm_thermo5_frozen.tcl",
+      "role": "legacy ASIC flow",
+      "sku_scope": "historical frozen PHY-free flow",
+      "reason": "Put inherited ASIC collateral below the ASIC root and keep the legacy tool entry",
+      "action": "move",
+      "status": "completed",
+      "validation": [
+        "preserved source resolution",
+        "SpyGlass legacy source load"
+      ],
+      "content": "byte_identical"
+    },
+    {
+      "from": "syn/asic/run_thermo5_frozen.py",
+      "to": "asic/legacy_frozen/run_thermo5_frozen.py",
+      "role": "legacy ASIC flow",
+      "sku_scope": "historical frozen PHY-free flow",
+      "reason": "Put inherited ASIC collateral below the ASIC root and keep the legacy tool entry",
+      "action": "move",
+      "status": "completed",
+      "validation": [
+        "preserved source resolution",
+        "SpyGlass legacy source load"
+      ],
+      "content": "byte_identical"
+    },
+    {
+      "from": "syn/asic/summarize_thermo5_frozen.py",
+      "to": "asic/legacy_frozen/summarize_thermo5_frozen.py",
+      "role": "legacy ASIC flow",
+      "sku_scope": "historical frozen PHY-free flow",
+      "reason": "Put inherited ASIC collateral below the ASIC root and keep the legacy tool entry",
+      "action": "move",
+      "status": "completed",
+      "validation": [
+        "preserved source resolution",
+        "SpyGlass legacy source load"
+      ],
+      "content": "byte_identical"
+    },
+    {
+      "from": "syn/asic/thermo5_frozen.sdc",
+      "to": "asic/legacy_frozen/thermo5_frozen.sdc",
+      "role": "legacy ASIC flow",
+      "sku_scope": "historical frozen PHY-free flow",
+      "reason": "Put inherited ASIC collateral below the ASIC root and keep the legacy tool entry",
+      "action": "move",
+      "status": "completed",
+      "validation": [
+        "preserved source resolution",
+        "SpyGlass legacy source load"
+      ],
+      "content": "byte_identical"
+    },
+    {
+      "from": "syn/asic/thermo_frontend_dc.sdc",
+      "to": "asic/legacy_frozen/thermo_frontend_dc.sdc",
+      "role": "legacy ASIC flow",
+      "sku_scope": "historical frozen PHY-free flow",
+      "reason": "Put inherited ASIC collateral below the ASIC root and keep the legacy tool entry",
+      "action": "move",
+      "status": "completed",
+      "validation": [
+        "preserved source resolution",
+        "SpyGlass legacy source load"
+      ],
+      "content": "byte_identical"
+    },
+    {
+      "from": "syn/asic/thermo_frontend_dc_sources.f",
+      "to": "asic/legacy_frozen/thermo_frontend_dc_sources.f",
+      "role": "legacy ASIC flow",
+      "sku_scope": "historical frozen PHY-free flow",
+      "reason": "Put inherited ASIC collateral below the ASIC root and keep the legacy tool entry",
+      "action": "move",
+      "status": "completed",
+      "validation": [
+        "preserved source resolution",
+        "SpyGlass legacy source load"
+      ],
+      "content": "path_consumers_updated"
+    },
+    {
+      "from": "syn/asic",
+      "to": "asic/legacy_frozen",
+      "role": "inherited ASIC command path",
+      "action": "compatibility_shim",
+      "status": "completed",
+      "reason": "Preserve existing Tcl/Python invocations and historical tool references."
     }
-  ]
+  ],
+  "audit": {
+    "tracked_baseline_paths": 1234,
+    "missing_baseline_paths": [],
+    "moved_paths": 429,
+    "byte_identical_moves": 365,
+    "path_only_consumer_moves": 64
+  }
 }

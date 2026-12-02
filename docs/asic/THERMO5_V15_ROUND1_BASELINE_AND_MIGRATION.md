@@ -46,8 +46,8 @@ checks. The predecessor ledger is preserved under `docs/exec-plans/completed/`.
   compiling an alias and its canonical file together.
 - Revision-bound coverage exclusions, proofs, manifests and historical
   reports retain historical names, paths and bytes. A historical path is
-  not permission to apply a waiver. Historical OOC and ASIC scripts remain
-  under `syn/`. No inherited licensed, generated or vendor content was
+  not permission to apply a waiver. Historical OOC scripts remain under `syn/`. The inherited ASIC flow
+  moved to `asic/legacy_frozen/`, with its established `syn/asic` alias. No inherited licensed, generated or vendor content was
   imported from another worktree.
 
 ## Baseline and migration checks

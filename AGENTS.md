@@ -2,8 +2,9 @@
 
 ## Project purpose
 
-This branch is the thermo5-focused digital transmitter IP handoff package. The
-full multi-SKU repository remains on `main`.
+V1.5 packages the Thermo5 digital RF transmitter ASIC IP. EF1 and MASH11 are
+the product SKUs. EF2 remains experimental. Round 1 establishes the back-end
+interface and the source layout. SDC, DC and PrimeTime are later-round tasks.
 
 Main flows:
 
@@ -17,8 +18,8 @@ Main flows:
 ## Key Paths
 
 - `rtl/`: synthesizable RTL and IP wrappers
-- `matlab/`: fixed-point models, vector generation, and analysis scripts
-- `dv/verif/`: simulation testbenches, vectors, and regression scripts
+- `models/`: fixed-point models, vector generation, and analysis scripts
+- `verification/directed/`: simulation testbenches, vectors, and regression scripts
 - `syn/`: OOC synthesis scripts and reports
 - `fpga/`: board integration notes and local validation support
 - `tools/hw/`: thermo5 coverage, report, and closure utilities
@@ -34,7 +35,7 @@ Read the relevant source files before making changes. Do not infer behavior from
 - Do not change fixed-point width, signedness, scaling, rounding, truncation, saturation, reset state, update order, vector format, or latency silently.
 - Keep RTL synthesizable and interfaces stable.
 - Keep changes small, localized, and reviewable.
-- Place UVM work under `dv/uvm/`.
+- Place UVM work under `verification/uvm/`.
 - Do not add generated logs, waveform dumps, tool caches, or large temporary artifacts.
 
 ## Source Priority
@@ -54,8 +55,8 @@ When information conflicts, follow this order:
 After RTL changes:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\dv\verif\scripts\run_xsim_thermo5_i2_d1_axis.ps1 -VectorDir .\runs\uvm_thermo5_i2_d1\vectors
-wsl -d Rocky-8.10 -- bash -ilc 'export VCS_HOME=/opt/Synopsys/vcs/V-2023.12-SP1; make -C dv/uvm/sim thermo5-vcs-regression THERMO5_OUT=/mnt/e/workspace/chip/dsm_ip/runs/thermo5_verify_<unique>'
+powershell -NoProfile -ExecutionPolicy Bypass -File .\verification\directed\scripts\run_xsim_thermo5_i2_d1_axis.ps1 -VectorDir .\runs\uvm_thermo5_i2_d1\vectors
+wsl -d Rocky-8.10 -- bash -ilc 'export VCS_HOME=/opt/Synopsys/vcs/V-2023.12-SP1; make -C verification/uvm/sim thermo5-vcs-regression THERMO5_OUT=/mnt/e/workspace/chip/dsm_ip/runs/thermo5_verify_<unique>'
 ```
 
 After MATLAB or algorithm changes, regenerate the thermo5 oracle vectors and
@@ -105,22 +106,22 @@ use the frontier as a chat transcript.
 ## Navigation and current status
 
 This branch is the thermo5-focused code view. The full multi-SKU source tree is
-preserved on `main`; this branch retains shared dependencies required by the
-thermo5 DUT and verification flows.
+preserved on `main`. This branch carries the Thermo5 ASIC and FPGA interface work.
 
 Read `docs/ai-native/repository-map.md`, `docs/ai-native/design-verification-index.md`, `docs/ai-native/commands.md`, and `docs/exec-plans/active/execution-frontier.md` before work.
 
+- ASIC top: `thermo5_asic_tx_top`; SKU manifests: `configs/sku/`; filelists: `filelists/`.
 - Thermo5 DUT top: `tid32_thermo5_axis_frontend_tx`; optional AXI-Lite wrapper: `tid32_thermo5_axi_lite_axis_frontend_tx`.
-- Thermo5 verification source of truth: `dv/uvm/sim/thermo5_sku_filelist.f`; directed XSim tests are under `dv/verif/`.
+- Thermo5 verification source of truth: `verification/uvm/sim/thermo5_sku_filelist.f`; directed XSim tests are under `verification/directed/`.
 - ZU15EG thermo5 AXI-Lite OOC routed evidence is positive at 218.75 MHz under the modeled OOC constraints. Parent I/O budgets, system CDC/RDC, and physical board output remain outside that signoff.
 - The `eda.yaml` and DC top for thermo3 are intentionally absent here; use the full `main` branch or the dedicated `thermo3` branch for that design.
-- `rtl/` is canonical RTL; `dv/verif/` is directed DV; `dv/uvm/` is thermo5 Linux UVM/formal; `syn/` and `fpga/` retain thermo5 integration flows; `matlab/` retains thermo5 reference models.
+- `rtl/` is canonical RTL; `verification/directed/` is directed DV; `verification/uvm/` is thermo5 Linux UVM/formal; `syn/` and `fpga/` retain thermo5 integration flows; `models/` retains thermo5 reference models.
 
 Before changes: run `git status`, preserve generated/vendor/PDK content, and update the frontier after each non-trivial flow. Required smoke commands are listed in `docs/ai-native/commands.md`. Never treat unavailable tools or intermediate reports as PASS.
 
 ## Migration status
 
 - Physical migration map: `docs/exec-plans/active/physical-migration-map.json`.
-- `verif/` and `uvm_verif/` were physically migrated to `dv/verif/` and `dv/uvm/`; no ordinary legacy verification tree remains at the old paths.
-- Canonical target skeleton now includes `docs/spec/`, `docs/architecture/`, `docs/verification/`, `docs/exec-plans/{active,completed}/`, `tools/hw/`, `config/`, and `runs/`.
+- Canonical DV is under `verification/`. POSIX symlinks preserve legacy external paths. Existing signed evidence keeps its original paths.
+- Root commands: `make v15-infrastructure`, `make v15-core-regression`, and `make v15-asic-smoke`. See `docs/interface/THERMO5_DIGITAL_RF_INTERFACE_SPEC.md` for the RF boundary.
 <!-- organize-chip-project:generated-end -->

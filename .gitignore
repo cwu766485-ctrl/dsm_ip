@@ -224,3 +224,10 @@ secrets/
 .agents/
 docs/Interview.md
 docs/RESUME.md
+
+# V1.5 local tool and delivery outputs. Compact evidence lives in docs.
+/release/
+/csrc/
+/verdiLog/
+/simv
+/ucli.key

@@ -1,6 +1,17 @@
 <!-- organize-chip-project:generated-file -->
 # Command index
 
+## V1.5 operational entry
+
+- Official SKU configuration lives in `configs/sku/{ef1,mash11}.yaml`.
+- ASIC Top is `rtl/top/asic/thermo5_asic_tx_top.sv`. Canonical sources enter
+  through `filelists/{ef1,mash11}_{asic,fpga}.f`.
+- The RF contract is `docs/interface/THERMO5_DIGITAL_RF_INTERFACE_SPEC.md`.
+- Run `make v15-infrastructure`, `make v15-core-regression`, or
+  `make v15-asic-smoke` from the project root.
+- Formal and directed verification live under `verification/`. V1.4
+  evidence retains its revision-bound identifiers.
+
 Only commands evidenced by repository text are listed. Validate environment and source revision before execution.
 
 ## Thermo5 EF2 current-source Linux signoff
@@ -14,38 +25,38 @@ uses the same flows and uploads their manifests, logs, selected URG reports,
 and vectors as a commit-named artifact.
 
 ```bash
-python3.12 dv/uvm/refmodel/python/generate_thermo5_frontend_vectors.py \
+python3.12 verification/uvm/refmodel/python/generate_thermo5_frontend_vectors.py \
   --output-dir runs/thermo5_ef2_signoff_REVISION/vectors/generic \
   --words 56 --seed 610216 --interp-mode centered_cubic \
   --tidsm-order 2 --step 5120 \
   --frame-start-words 1,15,36 --frame-gains 16384,14336,12288
-make -C dv/uvm/sim thermo5-vcs-regression PYTHON=python3.12 \
+make -C verification/uvm/sim thermo5-vcs-regression PYTHON=python3.12 \
   THERMO5_CENTERED_CUBIC=1 THERMO5_TIDSM_ORDER=2 THERMO5_STEP=5120 \
   THERMO5_FIFO_IMPL=generic \
   THERMO5_VECTORS="$PWD/runs/thermo5_ef2_signoff_REVISION/vectors/generic" \
   THERMO5_OUT="$PWD/runs/thermo5_ef2_signoff_REVISION/generic_vcs"
-make -C dv/uvm/sim thermo5-coverage-merge \
+make -C verification/uvm/sim thermo5-coverage-merge \
   THERMO5_OUT="$PWD/runs/thermo5_ef2_signoff_REVISION/generic_vcs"
-make -C dv/uvm/sim thermo5-axil-stop-restart-vcs-run PYTHON=python3.12 \
+make -C verification/uvm/sim thermo5-axil-stop-restart-vcs-run PYTHON=python3.12 \
   THERMO5_STOP_RESTART_TIDSM_ORDER=2 THERMO5_STOP_RESTART_STEP=5120 \
   THERMO5_STOP_RESTART_VECTORS="$PWD/runs/thermo5_ef2_signoff_REVISION/vectors/stop_restart" \
   THERMO5_OUT="$PWD/runs/thermo5_ef2_signoff_REVISION/stop_restart_vcs"
-make -C dv/uvm/sim thermo5-ef2-qualification PYTHON=python3.12 \
+make -C verification/uvm/sim thermo5-ef2-qualification PYTHON=python3.12 \
   THERMO5_OUT="$PWD/runs/thermo5_ef2_signoff_REVISION/qualification_vcs" \
   THERMO5_EF2_SUSTAINED_VECTORS="$PWD/runs/thermo5_ef2_signoff_REVISION/vectors/qualification/sustained" \
   THERMO5_EF2_RANDOM_VECTORS="$PWD/runs/thermo5_ef2_signoff_REVISION/vectors/qualification/random" \
   THERMO5_EF2_EXTREME_VECTORS="$PWD/runs/thermo5_ef2_signoff_REVISION/vectors/qualification/extreme"
-make -C dv/uvm/sim thermo5-ef2-pair-vcs \
+make -C verification/uvm/sim thermo5-ef2-pair-vcs \
   THERMO5_EF2_PAIR_OUT="$PWD/runs/thermo5_ef2_signoff_REVISION/pair_lookahead_vcs"
-make -C dv/uvm/sim thermo5-ef2-serdes-vcs PYTHON=python3.12 \
+make -C verification/uvm/sim thermo5-ef2-serdes-vcs PYTHON=python3.12 \
   THERMO5_EF2_SERDES_DIR="$PWD/runs/thermo5_ef2_signoff_REVISION/serdes_vcs"
-make -C dv/uvm/sim thermo5-gt-parent-link-fault-vcs \
+make -C verification/uvm/sim thermo5-gt-parent-link-fault-vcs \
   GT_PARENT_FAULT_OUT="$PWD/runs/thermo5_ef2_signoff_REVISION/gt_parent_fault_vcs"
 PATH=/opt/Synopsys/vc_formal/V-2023.12-SP2/bin:$PATH \
-  python3.12 dv/uvm/formal/run_thermo5_scoped_formal.py \
+  python3.12 verification/uvm/formal/run_thermo5_scoped_formal.py \
   --jobs ef2 ef2_pair --out-dir runs/thermo5_ef2_signoff_REVISION/formal
 PATH=/opt/Synopsys/vc_formal/V-2023.12-SP2/bin:$PATH \
-  python3.12 dv/uvm/formal/run_thermo5_cdc_default_branch_fpv.py \
+  python3.12 verification/uvm/formal/run_thermo5_cdc_default_branch_fpv.py \
   runs/thermo5_cdc_default_branch_review
 ```
 
@@ -60,7 +71,7 @@ coverage, behavioral-model calibration, or physical QAM256 BER.
 
 ## Thermo5 Linux reference and interpolation benchmark
 
-From `dv/uvm/refmodel/python/`, Python 3 can generate the frozen thermo5
+From `verification/uvm/refmodel/python/`, Python 3 can generate the frozen thermo5
 four-plane vectors without MATLAB and run the interpolation and link screens:
 
 ```bash
@@ -70,7 +81,7 @@ python3 benchmark_thermo5_interp.py --symbols 64 --seed 20261022
 python3 benchmark_thermo5_gt.py --words 56 --seed 20261023 --ber 1e-3
 python3 benchmark_thermo5_link.py --symbols 64 --seed 20261023 --json ../../../../runs/thermo5_link_benchmark/summary.json
 python3 benchmark_thermo5_architecture.py --symbols-per-seed 8 --development-seed-count 2 --seeds 20261024,20261025,20261026,20261027,20261028 --json ../../../../runs/thermo5_architecture_ab_20261024/summary.json --psd-csv ../../../../runs/thermo5_architecture_ab_20261024/psd.csv
-python3 ../../../../syn/asic/check_thermo5_frozen_config.py
+python3 ../../../../asic/legacy_frozen/check_thermo5_frozen_config.py
 ```
 
 From the repository root, run the raw four-plane TID to OFDM receiver
@@ -78,7 +89,7 @@ benchmark (this is Python waveform analysis, not FPGA PPA or timing):
 
 ```bash
 for seed in 101 307 503; do
-  PYTHONPATH=dv/uvm/refmodel/python python3 dv/uvm/refmodel/python/benchmark_thermo5_tid_receiver.py \
+  PYTHONPATH=verification/uvm/refmodel/python python3 verification/uvm/refmodel/python/benchmark_thermo5_tid_receiver.py \
     --seed "$seed" --symbols 8 --rms-drive 0.10 \
     --candidates rtl2,centered_cubic \
     --json "runs/thermo5_tid_receiver_20261024/seed${seed}.json"
@@ -97,8 +108,8 @@ the same four held-out seeds; they are not product defaults.
 
 ```bash
 mkdir -p runs/thermo5_tx_final_ablation
-(cd dv/uvm/refmodel/python && python3.12 -m unittest discover -s tests -v)
-python3.12 dv/uvm/refmodel/python/benchmark_thermo5_arch_ablation.py \
+(cd verification/uvm/refmodel/python && python3.12 -m unittest discover -s tests -v)
+python3.12 verification/uvm/refmodel/python/benchmark_thermo5_arch_ablation.py \
   --development-seeds 271001,271003,271005,271007 \
   --heldout-seeds 281001,281003,281005,281007 \
   --symbols 12 --rms-drive 0.10 --rx-fir-taps 4097 \
@@ -107,30 +118,30 @@ python3.12 dv/uvm/refmodel/python/benchmark_thermo5_arch_ablation.py \
   --summary-csv runs/thermo5_tx_final_ablation/summary.csv \
   --psd-csv runs/thermo5_tx_final_ablation/psd.csv \
   --constellation-svg runs/thermo5_tx_final_ablation/constellation.svg
-python3.12 dv/uvm/refmodel/python/fit_thermo5_dpd_ila.py \
+python3.12 verification/uvm/refmodel/python/fit_thermo5_dpd_ila.py \
   --seeds 271001,271003,271005,271007 --symbols 12 --rms-drive 0.10 \
   --json runs/thermo5_tx_final_ablation/dpd_ila_fit.json
-python3.12 dv/uvm/refmodel/python/benchmark_thermo5_tx_dpd_ab.py \
+python3.12 verification/uvm/refmodel/python/benchmark_thermo5_tx_dpd_ab.py \
   --seeds 281001,281003,281005,281007 --symbols 9 --rms-drive 0.10 \
   --step 5120 --fir-taps 4097 --jobs 4 \
   --candidate-json runs/thermo5_tx_final_ablation/dpd_ila_fit.json \
   --json runs/thermo5_tx_final_ablation/dpd_heldout.json \
   > runs/thermo5_tx_final_ablation/dpd_heldout.log 2>&1
-python3.12 dv/uvm/refmodel/python/generate_thermo5_dpd_bittrue_vectors.py \
+python3.12 verification/uvm/refmodel/python/generate_thermo5_dpd_bittrue_vectors.py \
   --candidate-json runs/thermo5_tx_final_ablation/dpd_ila_fit.json \
   --candidate ila_nominal_2tap --output-dir runs/thermo5_tx_final_ablation/dpd_vectors_2tap
-make -C dv/uvm/sim thermo5-dpd-bittrue-vcs \
+make -C verification/uvm/sim thermo5-dpd-bittrue-vcs \
   THERMO5_DPD_VECTORS=$PWD/runs/thermo5_tx_final_ablation/dpd_vectors_2tap \
   THERMO5_DPD_BITTRUE_OUT=$PWD/runs/thermo5_tx_final_ablation/vcs_dpd_2tap
-python3.12 dv/uvm/refmodel/python/generate_thermo5_dpd_bittrue_vectors.py \
+python3.12 verification/uvm/refmodel/python/generate_thermo5_dpd_bittrue_vectors.py \
   --candidate-json runs/thermo5_tx_final_ablation/dpd_ila_fit.json \
   --candidate ila_nominal_4tap --output-dir runs/thermo5_tx_final_ablation/dpd_vectors_4tap
-make -C dv/uvm/sim thermo5-dpd-bittrue-vcs \
+make -C verification/uvm/sim thermo5-dpd-bittrue-vcs \
   THERMO5_DPD_VECTORS=$PWD/runs/thermo5_tx_final_ablation/dpd_vectors_4tap \
   THERMO5_DPD_BITTRUE_OUT=$PWD/runs/thermo5_tx_final_ablation/vcs_dpd_4tap
-make -C dv/uvm/sim thermo5-ef2-pair-vcs \
+make -C verification/uvm/sim thermo5-ef2-pair-vcs \
   THERMO5_EF2_PAIR_OUT=$PWD/runs/thermo5_tx_final_ablation/pair_lookahead_vcs
-python3.12 dv/uvm/refmodel/python/package_thermo5_tx_final_ablation.py \
+python3.12 verification/uvm/refmodel/python/package_thermo5_tx_final_ablation.py \
   --run-dir runs/thermo5_tx_final_ablation \
   --output-dir docs/verification/data \
   --pair-log runs/thermo5_tx_final_ablation/pair_lookahead_vcs/sim.log
@@ -151,7 +162,7 @@ digital-only, nominal DPA/output/noise, and stress DPA/output/noise cases.
 From the repository root, run the generic-FIFO regression with those vectors:
 
 ```bash
-make -C dv/uvm/sim thermo5-vcs-regression PYTHON=python3 \
+make -C verification/uvm/sim thermo5-vcs-regression PYTHON=python3 \
   THERMO5_VECTORS="$PWD/runs/thermo5_python_vectors" \
   THERMO5_OUT="$PWD/runs/thermo5_python_vcs"
 ```
@@ -159,20 +170,20 @@ make -C dv/uvm/sim thermo5-vcs-regression PYTHON=python3 \
 The default Linux/UVM configuration is centered-cubic interpolation with EF2
 at STEP=5120. The causal interpolation fallback is selected with
 `THERMO5_CENTERED_CUBIC=0`; use
-`make -C dv/uvm/sim thermo5-centered-cubic-vcs` for the focused centered-FIR
+`make -C verification/uvm/sim thermo5-centered-cubic-vcs` for the focused centered-FIR
 test and set `THERMO5_VECTORS` plus `THERMO5_OUT` as above.
 
 The focused centered-cubic checks generate their own nonlinear Python vectors
 and run the short packet, two consecutive packets, and low-power STOP case:
 
 ```bash
-make -C dv/uvm/sim thermo5-axil-centered-nonlinear-bittrue-vcs PYTHON=python3 \
+make -C verification/uvm/sim thermo5-axil-centered-nonlinear-bittrue-vcs PYTHON=python3 \
   THERMO5_OUT="$PWD/runs/thermo5_centered_nonlinear_vcs"
-make -C dv/uvm/sim thermo5-centered-cubic-low-power-vcs PYTHON=python3 \
+make -C verification/uvm/sim thermo5-centered-cubic-low-power-vcs PYTHON=python3 \
   THERMO5_OUT="$PWD/runs/thermo5_centered_low_power_vcs"
 ```
 
-From `dv/uvm/refmodel/python/`, run the STEP and NTF/order communications
+From `verification/uvm/refmodel/python/`, run the STEP and NTF/order communications
 screens. The first two commands are short architecture sweeps; the third is
 the 8-symbol, three-seed finalist confirmation. Add
 `--analog-profiles nominal,stress` to include the illustrative output chain.
@@ -234,21 +245,21 @@ STEP=5120. To reproduce the main generic-FIFO and AXI-Lite regressions, first
 generate matching Python vectors, then run on a licensed VCS host:
 
 ```bash
-python3 dv/uvm/refmodel/python/generate_thermo5_frontend_vectors.py \
+python3 verification/uvm/refmodel/python/generate_thermo5_frontend_vectors.py \
   --output-dir runs/thermo5_ef2_centered_vectors --words 56 --seed 271031 \
   --interp-mode centered_cubic --interp-taps 2 --tidsm-order 2 --step 5120 \
   --frame-start-words 1,15,36 --frame-gains 16384,14336,12288
-make -C dv/uvm/sim thermo5-vcs-regression PYTHON=python3 \
+make -C verification/uvm/sim thermo5-vcs-regression PYTHON=python3 \
   THERMO5_VECTORS="$PWD/runs/thermo5_ef2_centered_vectors" \
   THERMO5_OUT="$PWD/runs/thermo5_main_vcs"
-make -C dv/uvm/sim thermo5-axil-vcs-regression PYTHON=python3 \
+make -C verification/uvm/sim thermo5-axil-vcs-regression PYTHON=python3 \
   THERMO5_VECTORS="$PWD/runs/thermo5_ef2_centered_vectors" \
   THERMO5_OUT="$PWD/runs/thermo5_axil_main_vcs"
-make -C dv/uvm/sim thermo5-ef2-qualification PYTHON=python3 \
+make -C verification/uvm/sim thermo5-ef2-qualification PYTHON=python3 \
   THERMO5_OUT="$PWD/runs/thermo5_ef2_qualification/vcs"
-make -C dv/uvm/sim thermo5-ef2-serdes-vcs PYTHON=python3.12 \
+make -C verification/uvm/sim thermo5-ef2-serdes-vcs PYTHON=python3.12 \
   THERMO5_EF2_SERDES_DIR="$PWD/runs/thermo5_ef2_serdes"
-make -C dv/uvm/sim thermo5-gt-parent-link-fault-vcs \
+make -C verification/uvm/sim thermo5-gt-parent-link-fault-vcs \
   GT_PARENT_FAULT_OUT="$PWD/runs/thermo5_gt_parent_fault_vcs"
 ```
 
@@ -1159,7 +1170,7 @@ resource/timing, formal equivalence, XPM, and GT/board integration remain open.
 - `fpga/hardware/xczu15eg/15eg_demo/6.qspi_test/prj/qspi_test/qspi_test.vitis/top/zynqmp_pmufw/zynqmp_pmufw_bsp/psu_pmu_0/libsrc/xilskey_v7_3/src/Makefile`: `libs`, `libxilskey.a`, `print_msg_xilskey`, `include`, `libxilskey_includes`, `clean`
 - `fpga/hardware/xczu15eg/15eg_demo/6.qspi_test/prj/qspi_test/qspi_test.vitis/top/zynqmp_pmufw/zynqmp_pmufw_bsp/psu_pmu_0/libsrc/zdma_v1_14/src/Makefile`: `libs`, `include`, `clean`
 - `fpga/hardware/xczu15eg/15eg_demo/6.qspi_test/prj/qspi_test/qspi_test.vitis/xqspipsu_generic_flash_non_blocking_read_example_1/Debug/src/subdir.mk`: `src/%.o`
-- `dv/uvm/sim/Makefile`: `help`, `check-tools`, `formal-check-tools`, `vcs`, `vcs-run`, `vcs-run-only`, `regression`, `coverage-merge`, `verdi`, `questa`, `questa-run`, `questa-run-only`, `run`, `clean`
+- `verification/uvm/sim/Makefile`: `help`, `check-tools`, `formal-check-tools`, `vcs`, `vcs-run`, `vcs-run-only`, `regression`, `coverage-merge`, `verdi`, `questa`, `questa-run`, `questa-run-only`, `run`, `clean`
 
 ## Commands found in guidance/CI
 
@@ -1175,17 +1186,17 @@ resource/timing, formal equivalence, XPM, and GT/board integration remain open.
 - `python .\fpga\zu15eg\scripts\build_dsm_aware_dpd_dataset.py`
 - `Run:`
 - `Python reference models, not formatting choices.`
-- `make -C dv/uvm/sim check-tools`
-- `make -C dv/uvm/sim vcs PYTHON=python3.12 COVERAGE=1`
-- `make -C dv/uvm/sim vcs-run UVM_TESTNAME=dsm_memory_dpd_bittrue_test \`
+- `make -C verification/uvm/sim check-tools`
+- `make -C verification/uvm/sim vcs PYTHON=python3.12 COVERAGE=1`
+- `make -C verification/uvm/sim vcs-run UVM_TESTNAME=dsm_memory_dpd_bittrue_test \`
 - `make two's-complement width, wrap, saturation, state order, and latency`
 - `python -m unittest discover -s tests -v`
 - `python generate_bp_ef2_vectors.py`
 - `python compare_matlab_fixed_vectors.py`
 - `python compare_xsim_fixed_vectors.py`
 - `python generate_performance_sku_vectors.py`
-- `make -C dv/uvm/sim vcs-run-only \`
-- `make -C dv/uvm/sim coverage-merge RUN_TAGS="$tags" \`
+- `make -C verification/uvm/sim vcs-run-only \`
+- `make -C verification/uvm/sim coverage-merge RUN_TAGS="$tags" \`
 - `Python source:`
 - `Python Memory-Poly5 reference.`
 - `Python/MATLAB-generated vectors, XSim/VCS output, VDBs, and waveforms are`
@@ -1309,17 +1320,17 @@ OPEN. See
 source hashes and run/report hashes.
 
 ```bash
-python3.12 dv/uvm/refmodel/python/generate_thermo5_frontend_vectors.py \
+python3.12 verification/uvm/refmodel/python/generate_thermo5_frontend_vectors.py \
   --output-dir runs/thermo5_tx_frame_replace/vectors --words 112 --seed 610901 \
   --interp-mode centered_cubic --tidsm-order 2 --step 5120 \
   --frame-start-words 1,57 --frame-gains 16384,16384
-make -C dv/uvm/sim thermo5-vcs PYTHON=python3.12 \
+make -C verification/uvm/sim thermo5-vcs PYTHON=python3.12 \
   VCS_HOME=/opt/Synopsys/vcs/V-2023.12-SP1 \
   THERMO5_USE_AXIL=1 THERMO5_DPD_MAX_TAPS=1 THERMO5_CENTERED_CUBIC=1 \
   THERMO5_TIDSM_ORDER=2 THERMO5_STEP=5120 THERMO5_FIFO_IMPL=generic \
   THERMO5_VECTORS="$PWD/runs/thermo5_tx_frame_replace/vectors" \
   THERMO5_OUT="$PWD/runs/thermo5_tx_frame_replace" \
-  THERMO5_COV_HIER="$PWD/dv/uvm/sim/thermo5_tx_product_coverage.hier"
+  THERMO5_COV_HIER="$PWD/verification/uvm/sim/thermo5_tx_product_coverage.hier"
 for phase in $(seq 0 8); do
   runs/thermo5_tx_frame_replace/simv \
     +UVM_TESTNAME=thermo5_sku_axil_frame_replacement_test \
@@ -1353,14 +1364,14 @@ reports Raw and Adjusted identically; it does not create an adjusted URG DB.
     python3.12 tools/hw/thermo5_tx_product_compile_manifest.py \
       --compile-log runs/thermo5_tx_product_axil_reset_cov_20261030/compile.log \
       --source-manifest runs/thermo5_tx_product_axil_reset_cov_20261030/source_manifest_after_current_sha.json \
-      --product-filelist dv/uvm/sim/thermo5_sku_filelist.f \
-      --coverage-hierarchy dv/uvm/sim/thermo5_tx_product_coverage.hier \
+      --product-filelist verification/uvm/sim/thermo5_sku_filelist.f \
+      --coverage-hierarchy verification/uvm/sim/thermo5_tx_product_coverage.hier \
       --output docs/verification/data/thermo5-tx-product-compile-manifest.json
     python3.12 tools/hw/thermo5_tx_coverage_gate.py \
       --raw-summary runs/thermo5_tx_product_axil_reset_cov_20261030/raw_code_coverage_after_source_gap_current_20261030/summary.json \
       --groups-html runs/thermo5_tx_product_axil_reset_cov_20261030/product_raw_after_source_gap_current_20261030/groups.html \
       --waivers-csv docs/verification/thermo5_tx_waivers.csv \
-      --el-file dv/uvm/sim/thermo5_tx_main.el \
+      --el-file verification/uvm/sim/thermo5_tx_main.el \
       --source-manifest docs/verification/data/thermo5-tx-product-compile-manifest.json \
       --output runs/thermo5_tx_product_axil_reset_cov_20261030/coverage_gate_final_audit.json
 

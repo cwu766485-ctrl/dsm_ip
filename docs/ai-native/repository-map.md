@@ -1,6 +1,17 @@
 <!-- organize-chip-project:generated-file -->
 # Repository map
 
+## V1.5 operational entry
+
+- Official SKU configuration lives in `configs/sku/{ef1,mash11}.yaml`.
+- ASIC Top is `rtl/top/asic/thermo5_asic_tx_top.sv`. Canonical sources enter
+  through `filelists/{ef1,mash11}_{asic,fpga}.f`.
+- The RF contract is `docs/interface/THERMO5_DIGITAL_RF_INTERFACE_SPEC.md`.
+- Run `make v15-infrastructure`, `make v15-core-regression`, or
+  `make v15-asic-smoke` from the project root.
+- Formal and directed verification live under `verification/`. V1.4
+  evidence retains its revision-bound identifiers.
+
 Generated from a bounded scan; verify any heuristic before relying on it.
 
 ## Top-level layout
@@ -12,14 +23,14 @@ Generated from a bounded scan; verify any heuristic before relying on it.
 - `docs/`
 - `fpga/`
 - `ip/`
-- `matlab/`
+- `models/`
 - `rtl/`
 - `scripts/`
 - `syn/`
 - `tmp/`
 - `tools/`
-- `dv/uvm/`
-- `dv/verif/`
+- `verification/uvm/`
+- `verification/directed/`
 - `.gitattributes`
 - `.gitignore`
 - `AGENTS.md`
@@ -200,16 +211,16 @@ Generated from a bounded scan; verify any heuristic before relying on it.
 - `rtl/axi/dsm_ip_axi_read_mux.v`
 - `rtl/axi/dsm_ip_axi_top.v`
 - `rtl/axis/axis_skid_buffer.sv`
-- `rtl/axis/dsm_async_fifo.sv`
-- `rtl/axis/dsm_axis14_to_core8_cdc.sv`
-- `rtl/axis/dsm_reset_sync.sv`
-- `rtl/axis/dsm_xpm_async_fifo.sv`
+- `rtl/common/fifo/dsm_async_fifo.sv`
+- `rtl/datapath/gearbox/dsm_axis14_to_core8_cdc.sv`
+- `rtl/common/reset/dsm_reset_sync.sv`
+- `rtl/top/fpga/dsm_xpm_async_fifo.sv`
 - `rtl/dpd/dpd_frontend.v`
 - `rtl/dpd/dpd_lut.v`
-- `rtl/dpd/dpd_memory_poly.v`
+- `rtl/datapath/dpd/dpd_memory_poly.v`
 - `rtl/dpd/dpd_observer.v`
 - `rtl/dpd/dpd_observer_async_bridge.v`
-- `rtl/dpd/dpd_poly.v`
+- `rtl/datapath/dpd/dpd_poly.v`
 - `rtl/dpd/dpd_seed_predictor.v`
 - `rtl/dpd/dpd_tinyml_tree.v`
 - `rtl/dpd/dpd_vector16_frontend.sv`
@@ -258,7 +269,7 @@ Generated from a bounded scan; verify any heuristic before relying on it.
 - `fpga/zu15eg/constraints/ti64_raw_gt14_dual_sfp_loopback.xdc`
 - `fpga/zu15eg/constraints/ti64_raw_gt14_sfp0_loopback.xdc`
 - `fpga/zu15eg/constraints/tid32_thermo3_gt14_dual_sfp.xdc`
-- `syn/asic/thermo_frontend_dc.sdc`
+- `asic/legacy_frozen/thermo_frontend_dc.sdc`
 - `syn/constraints/.gitkeep`
 - `syn/constraints/p0_ooc_100mhz.xdc`
 - `syn/reports/asic_bp_ef2_stdcell_28nm_100mhz_20260923_205358/reports/constraints.rpt`
@@ -279,7 +290,7 @@ Generated from a bounded scan; verify any heuristic before relying on it.
 
 ### generated-source / output boundary
 
-- `dv/uvm/sim/dsm_uvm_merged.vdb/snps/coverage/db/shape/fsm.verilog.generated_config.txt`
+- `verification/uvm/sim/dsm_uvm_merged.vdb/snps/coverage/db/shape/fsm.verilog.generated_config.txt`
 
 ### project artifact
 

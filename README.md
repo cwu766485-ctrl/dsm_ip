@@ -1,5 +1,33 @@
 # thermo5 Digital Transmitter IP
 
+## V1.5 ASIC integration
+
+EF1 and four-plane MASH11 use a shared AXI-Lite digital core and separate
+compile-time ASIC filelists. EF2 remains available for experiments.
+
+| Location | Role |
+| --- | --- |
+| `rtl/core/`, `rtl/datapath/` | Shared and SKU-specific synthesizable RTL |
+| `rtl/top/asic/`, `rtl/top/fpga/` | ASIC raw RF boundary and FPGA parent |
+| `configs/sku/`, `filelists/` | EF1/MASH11 parameters and source sets |
+| `models/`, `verification/` | MATLAB models and existing UVM, Formal and directed tests |
+| `integration/rf_stub/`, `integration/tests/` | Ideal serializer and ASIC bit-true smoke |
+| `asic/legacy_frozen/`, `syn/` | Historical ASIC flow and FPGA implementation |
+
+Run from the repository root with VCS available and Python 3.12.
+
+```sh
+make v15-infrastructure
+make v15-core-regression V15_OUT="$PWD/runs/v15_core"
+make -j2 v15-asic-smoke V15_OUT="$PWD/runs/v15_asic"
+```
+
+The [Digital/RF contract](docs/interface/THERMO5_DIGITAL_RF_INTERFACE_SPEC.md)
+defines output packing, weight profiles, word clocks, safe output, and
+Round 2 timing inputs. The [Round 1 report](docs/asic/THERMO5_V15_ROUND1_REPORT.md)
+lists current validation and historical evidence limits. Existing `dv`,
+`matlab`, `syn/asic` and selected RTL aliases preserve POSIX entry paths.
+
 This branch contains the thermo5 digital transmitter RTL, its verification
 environment, and the scripts/evidence needed to reproduce its digital checks.
 The full multi-SKU repository remains on `main`; this branch intentionally

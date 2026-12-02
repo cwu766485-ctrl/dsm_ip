@@ -14,10 +14,6 @@ rtl/rf_interface/gt_tx_user_bridge.sv
 rtl/rf_interface/gt_tx_raw64_boundary.sv
 rtl/datapath/dsm/ef1/tid32_cartesian_fs4_gt_tx.sv
 rtl/datapath/dsm/experimental/ef2/tid32_cartesian_ef2_fs4_gt_tx.sv
-rtl/tx_bandpass_if/tid32_thermo3_fs4_multipa_tx.sv
-rtl/tx_bandpass_if/tid32_thermo3_frontend_tx.sv
-rtl/tx_bandpass_if/tid32_thermo3_axis_frontend_tx.sv
 rtl/datapath/ti_duc/tid32_thermo5_fs4_multipa_tx.sv
 rtl/core/tid32_thermo5_frontend_tx.sv
 rtl/interface/axis/tid32_thermo5_axis_frontend_tx.sv
-syn/rtl/tid32_thermo_asic_frontend_dc.sv
