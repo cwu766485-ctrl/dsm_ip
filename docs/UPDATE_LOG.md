@@ -6605,3 +6605,15 @@ Do not rerun the completed multi-hour synthesis just for the FM option fix.
   - Task 4 (`task4_audit`): 501-VDB vs 503-VDB URG diff confirms all 3 extra Condition bins come solely from expected-pass `thermo5_sku_axil_illegal_frame_test` (`UVM_ERROR=0, UVM_FATAL=0`).
   - Strict URG `-excl_strict` on `thermo5_r23_candidates258.ANALYSIS_ONLY.el`: **PASS** (`0` warnings, `0` covered-bin harm; Line/Branch/Cond/Toggle/FSM/Func all **100.00%**).
 - **Remaining limitations:** Official approved waivers remain `255` pending explicit user approval of the 3 Round 23 candidates; `70:56:32` (`LCM=1120`) C1/C2 cross-checks are bounded holds (depths 69–93 / 75, 0 falsifications) while `20:20:10` proofs are unbounded; Windows XSim and Vivado OOC remain `NOT_RUN` on this Linux host.
+
+## 2026-12-02 12:53 CST — Thermo5 Round 23 Official Final Waiver Signoff (`approved258.el`, 100.00% All Metrics)
+
+- **Changed files:**
+  - `docs/verification/data/thermo5-r23/thermo5_r23_approved258.el`
+  - `docs/verification/data/thermo5-r23/thermo5_r23_bound_signoff_manifest.json`
+  - `docs/exec-plans/active/execution-frontier.md`
+  - `docs/UPDATE_LOG.md`
+- **Reason for change:** Explicit project-owner approval promoting the final 3 Round 23 Waiver Candidates (`C1`, `C2`, `C3`) together with the 255 Round 21 approved exclusions into the official `thermo5_r23_approved258.el` (bound to frozen SKU, post-ECO RTL `4bb4c40`, and Round 23 checkpoint `1411629`).
+- **Checks run:**
+  - `urg -full64 -elfile docs/verification/data/thermo5-r23/thermo5_r23_approved258.el -excl_strict` against post-ECO 503 VDBs: **PASS** (`0` warnings, `0` errors, `0` covered-bin harm; Line `3046/3046 = 100.00%`, Branch `531/531 = 100.00%`, Condition `626/626 = 100.00%`, Toggle `93676/93676 = 100.00%`, FSM `100.00%`, Functional `100.00%`).
+- **Remaining limitations:** Windows XSim, Vivado ZU15EG OOC synthesis/timing, and parent SoC/FPGA reset SGDC RDC/integration signoff remain outside this Linux IP environment.

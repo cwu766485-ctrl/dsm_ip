@@ -1,37 +1,28 @@
 # Execution frontier
 
-## Current execution state: Thermo5 Round 23 — Final 3 Condition Bins (C3, C2, C1) & Audit Closed (2026-12-02)
+## Current execution state: Thermo5 Round 23 — 100.00% Approved Linux IP Verification Signoff Complete (2026-12-02)
 
-Completed all four Round 23 closure tasks on `codex/thermo5-round13-closure`
-(on top of `500dad4`, production RTL unchanged):
+Round 23 Formal/Audit checkpoint committed at **`1411629`** on
+`codex/thermo5-round13-closure` (production RTL unchanged since `4bb4c40`),
+followed by explicit project-owner approval of the final 3 Waiver Candidates
+(`C1`, `C2`, `C3`), promoting `thermo5_r23_approved258.el` (**258 approved
+exclusions, 0 open bins**):
 
-- **Task 1 (C3 `u_interp_2:66:0/1`):** Control-Only Sequential Equivalence Miter
-  (`dv/uvm/formal/thermo5_round23_c3_ctrl_miter.sv`, exact `W=16, LANES=16, APPEND_TAIL_VECTOR=0`,
-  0 assumptions) **PROVED 22/22 assertions unboundedly** (4/4 covers HIT, `c_c3_bin_hit_on_orig`
-  depth 6 explicitly confirms local reachability). Submitted as
-  `INVALID_SLOT_OBSERVATIONAL_IRRELEVANCE` Waiver Candidate.
-- **Task 2 (C2 `u_cdc:231:0/1/1`):** 6-stage inductive FIFO visibility proof
-  (`dv/uvm/formal/thermo5_round23_c2_fifo_vis_harness.sv`, real Generic FIFO + Prefill Gray sync
-  + 14:8 Gearbox, `W=1`, zero FIFO visibility assumptions) **PROVED 8/8 assertions unboundedly,
-  `c_c2` UNCOVERABLE** (`20:20:10`), plus bounded hold depth 75 (0 falsifications) on `70:56:32`.
-  Submitted as `FORMAL_PROVEN_C2_FIFO_VISIBILITY` Waiver Candidate.
-- **Task 3 (C1 `dut:100:1/0/1/1/1`):** 6-way predicate decomposition
-  (`dv/uvm/formal/thermo5_round23_c1_decomp_harness.sv`, `{fifo_rd_valid, rem_count_q!=0, out_valid_q} x {en=0,1}`)
-  **PROVED 7/7 assertions unboundedly, 5/5 covers UNCOVERABLE** (`20:20:10`), plus bounded hold
-  depth 69–93 (0 falsifications) on `70:56:32`. Submitted as `FORMAL_PROVEN_C1_PREDICATE_DECOMP` Waiver Candidate.
-- **Task 4 (623/629 vs 626/629 Audit):** Verified that all 3 extra Condition bins
-  (`dut:180:1/0`, `u_cdc:218:1/0`, `u_cdc:224:1/1`) are protocol-error detection branches hit
-  exclusively by standalone expected-pass `thermo5_sku_axil_illegal_frame_test` (`UVM_ERROR=0,
-  UVM_FATAL=0`, explicit detection + reset recovery checks). Zero coverage from failed tests.
-- **Strict URG `-excl_strict` (`docs/verification/data/thermo5-r23/thermo5_r23_candidates258.ANALYSIS_ONLY.el`):**
-  **0 Warnings, 0 Errors, 0 covered-bin harm** → **100.00% across ALL metrics**
-  (Line `3046/3046`, Branch `531/531`, Cond `626/626`, Toggle `93676/93676`, FSM `100%`, Func `100%`).
-  Official approved waivers remain `255` pending explicit user approval of the 3 new candidates.
-- **Report:** `docs/verification/thermo5-round23-final3-closure-20261202.md`.
+- **Official Approved Coverage (`docs/verification/data/thermo5-r23/thermo5_r23_approved258.el`, `urg -excl_strict`, 0 Warnings, 0 covered-bin harm):**
+  - **Line:** `3046/3046` (**100.00%**)
+  - **Branch:** `531/531` (**100.00%**)
+  - **Condition:** `626/626` (**100.00%**)
+  - **Toggle:** `93676/93676` (**100.00%**)
+  - **FSM / Functional:** **100.00% / 100.00%**
+- **Final 3 Round 23 Approved Exclusions:**
+  - **C3 (`u_interp_2:66:0/1`):** `INVALID_SLOT_OBSERVATIONAL_IRRELEVANCE` — 22/22 assertions PROVEN unboundedly (0 assumptions, exact `W=16, LANES=16, APPEND_TAIL_VECTOR=0`; locally reachable at depth 6, explicitly NOT an unreachability claim).
+  - **C2 (`u_cdc:231:0/1/1`):** `FORMAL_PROVEN_C2_FIFO_VISIBILITY` — 8/8 assertions PROVEN unboundedly, `c_c2` UNCOVERABLE (`20:20:10`, zero FIFO visibility assumptions); bounded hold depth 75 (0 falsifications) on `70:56:32`.
+  - **C1 (`dut:100:1/0/1/1/1`):** `FORMAL_PROVEN_C1_PREDICATE_DECOMP` — 7/7 assertions PROVEN unboundedly, 5/5 covers UNCOVERABLE (`20:20:10`); bounded hold depths 69–93 (`70:56:32`) and 72–224 (`16:14:8`) with 0 falsifications.
+- **Task 4 Audit (623/629 vs 626/629):** PASS — all 3 extra Condition bins (`dut:180:1/0`, `u_cdc:218:1/0`, `u_cdc:224:1/1`) come solely from standalone expected-pass `thermo5_sku_axil_illegal_frame_test` (`UVM_ERROR=0, UVM_FATAL=0`, explicit detection + reset recovery); zero coverage from failed tests.
+- **Bound Signoff Manifest & Report:** `docs/verification/data/thermo5-r23/thermo5_r23_bound_signoff_manifest.json`, `docs/verification/thermo5-round23-final3-closure-20261202.md`.
+- **Remaining External / Top-Level Items (outside Linux IP scope):** Windows XSim (`NOT_RUN`), Vivado ZU15EG OOC (`NOT_RUN`), and parent SoC/FPGA reset SGDC RDC (`Ar_resetcross01`) + board integration.
 
-**Next:** User review & explicit approval of the 3 Round 23 Waiver Candidates (`C1`, `C2`, `C3`) to
-promote `thermo5_r23_candidates258.ANALYSIS_ONLY.el` to `thermo5_r23_approved258.el` (100.00% all metrics),
-then run Windows XSim & Vivado ZU15EG OOC on the Windows/Vivado workstation.
+**Next:** Run Windows XSim and Vivado ZU15EG OOC on the Windows/Vivado workstation against the post-ECO RTL (`4bb4c40`), and hand off the 100% Linux IP signoff package to parent SoC/FPGA integration.
 
 ## Previous execution state: Thermo5 Round 21 — Linux IP Verification Signoff Complete (2026-12-02)
 
