@@ -1,3 +1,20 @@
+## 2026-12-02 10:34 SGT — Thermo5 EF2 Round 22 condition closure investigation
+
+- Added scoped Stage 2, front-end and product Formal harnesses, a sequential
+  comparison with an invalid-slot marker cleared, a public repeated
+  RUN/STOP UVM case, and its phase sweep. Aligned EF2 corner vectors to the
+  existing merged packet contract.
+- Added the Round 22 verification report, disposition CSV and evidence
+  manifest. Round 22 changes are confined to DV and documentation.
+- Current VCS regression passed 6/6 suites (503 VDBs). The public phase
+  campaign passed 96/96. Strict URG exact rebinding matched all 255 existing
+  exclusions with no loss of covered bins. The two compared populations
+  report 626/629 and 623/629 adjusted Condition. 47 Python tests passed.
+- Remaining: three OPEN targets. C1/C2 exact proofs remain inconclusive.
+  C3 reached in local and composed Formal scopes, with zero native product
+  hits and an irrelevance review pending. Windows XSim and Vivado OOC are
+  NOT_RUN. No new waiver was applied.
+
 ## 2026-12-02 10:04 SGT — Integrate Thermo5 Round 21 into DSM V1.4
 
 - Merged the Round 21 RTL, DV, and evidence from `500dad4` into the

@@ -1,6 +1,24 @@
 # Execution frontier
 
-## Current execution state: V1.4 integration of Thermo5 Round 21 (2026-12-02)
+## Current execution state: Thermo5 Round 22 final conditions (2026-12-02)
+
+Round 22 uses V1.4 merge `7f65486` and the frozen EF2 AXI-Lite configuration.
+Six current-source VCS suites produced 503 VDBs. Native strict URG replay
+rebound all 255 existing approvals with exact identity and zero covered-bin
+loss. Condition is 626/629 (99.52%) under the Round 21 population policy.
+The 597-VDB legal-only population reports 623/629 (99.05%) adjusted.
+
+C1, C2 and C3 remain OPEN. C1 and C2 have inconclusive exact product
+properties. Stage 2 and the full front-end chain cover C3, and the
+compositional equivalence argument isolates an invalid marker. The full
+output-bit tool goal remains inconclusive and C3 awaits separate review and
+approval. No new exclusion was applied.
+
+**Next:** Review the single C3 irrelevance request and continue the
+product-level startup visibility and restart ordering proof obligations.
+See [Round 22 report](../../verification/thermo5-round22-final-three-bin-closure.md).
+
+## Previous execution state: V1.4 integration of Thermo5 Round 21 (2026-12-02)
 
 This branch incorporates the Round 21 CDC ECO, verification updates, and
 approved exclusion package from `500dad4`, alongside the existing V1.4

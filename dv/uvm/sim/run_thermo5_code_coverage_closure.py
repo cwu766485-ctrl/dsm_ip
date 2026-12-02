@@ -170,10 +170,10 @@ def suite_axil_product(out: Path) -> list[Path]:
     ef2 = gen_vectors(build / "ef2_corner_vectors", logs / "ef2_corner_vectors.log",
                       2072, 271028, "--profile", "ef2_saturation", "--interp-mode",
                       "centered_cubic", "--tidsm-order", "2", "--step", "5120",
-                      "--frame-start-words", "1,687,1380",
-                      "--frame-gains", "16384,14336,12288")
+                      "--frame-start-words", ",".join(str(word) for word in range(1, 2073, 56)),
+                      "--frame-gains", "16384")
     vdbs.append(run_only(build, logs, "thermo5_sku_axil_ef2_corner_test", 271031, ef2,
-                         "+CORE_WORDS=2072"))
+                         "+CORE_WORDS=2072 +PACKET_BEATS=32"))
     # Error-injection tests (illegal frame, mailbox fault). Their checker-
     # confirmed expected assertion failures stay out of the legal assertion
     # status, but their code coverage of the error-detection RTL counts.
