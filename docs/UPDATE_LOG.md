@@ -1,3 +1,33 @@
+## 2026-12-03 23:59 SGT — Thermo5 V1.6: Dual-SKU Formality LEC & Activity-Based Power Analysis (`dsm_v1.6_asic_lec_power`)
+
+- **Changed files:** Added `asic/fm/run_fm_thermo5_asic.tcl`,
+  `asic/fm/run_fm_dual_sku.py`, `asic/power/tb_thermo5_asic_power.sv`,
+  `asic/power/run_vcs_activity.sh`, `asic/power/run_pwr_thermo5_asic.tcl`,
+  `asic/power/run_power_dual_sku.py`,
+  `docs/asic/THERMO5_V16_LEC_AND_POWER_REPORT.md`, and
+  `docs/asic/data/thermo5-v16-lec-power-manifest.json`; updated `asic/README.md`,
+  `docs/exec-plans/active/execution-frontier.md`, and `docs/UPDATE_LOG.md`.
+- **Reason:** Execute V1.6 Formality RTL-to-Netlist LEC and VCS-SAIF
+  activity-based PrimePower analysis on the frozen V1.5 Round 8 dual-SKU
+  baseline (`ef1` and pipelined `mash11`) without modifying RTL, filelists, or
+  SDC, and preserve the invalidated historical MASH11 DV/FPV/CDC/RDC backlog.
+- **Checks run:**
+  - Frozen V1.5 SHA-256 verification: `82/82` match.
+  - Formality LEC (`fm_shell` V-2023.12-SP3, ordered SVF `r7 -> r8_incr`):
+    `ef1` PASS (`186,695` compare pts, `0` fail/abort/bbox); `mash11` PASS
+    (`119,784` compare pts, `0` fail/abort/bbox).
+  - VCS FSDB (`+mda`) -> `fsdb2saif` (`active_256qam` + `idle_muted`): both SKUs
+    passed bit-true parallel/serial oracle (`THERMO5_ASIC_PAYLOAD_PASS`).
+  - PrimePower (`pt_shell` V-2023.12-SP2 + Formality `set_rtl_to_gate_name`
+    map): `14/14` runs PASS (`100.0%` PI, `99.98%`/`99.97%` sequential SAIF
+    annotation; `active_256qam @ tt0p9v25c`: `200.8 mW` EF1 vs `132.5 mW`
+    MASH11).
+  - `make v15-infrastructure`: `2/2` (`tests/infrastructure`) + `47/47` (`tools/hw/tests`) PASS.
+- **Remaining limitations:** Pre-CTS zero-wireload power (no SPEF/CTS buffers);
+  DFT/ATPG/BIST/GLS out of scope; pipelined MASH11 URG coverage, new FPV
+  reachability harness, SpyGlass CDC/RDC, and Windows XSim/Vivado OOC remain
+  mandatory pre-tapeout TODOs.
+
 ## 2026-12-03 21:08 SGT — Thermo5 V1.5 Round 8.1: Final Handoff Audit & Baseline Freeze (`CONDITIONAL_RELEASE`)
 
 - **Changed files:** Added `asic/dc/run_dc_r8p1_ef1_reset_eco.tcl`,

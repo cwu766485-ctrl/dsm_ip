@@ -1,6 +1,31 @@
 # Execution frontier
 
-## Current execution state: Thermo5 V1.5 Frozen — Round 8.1 Final Handoff Audit Complete (`CONDITIONAL_RELEASE`, Approved for V1.6) (2026-12-03)
+## Current execution state: Thermo5 V1.6 Complete — Dual-SKU Formality LEC & Activity-Based Power Analysis (`dsm_v1.6_asic_lec_power`) (2026-12-03)
+
+Completed V1.6 on `dsm_v1.6_asic_lec_power` (branched from frozen V1.5 Round 8.1
+`a457be10` / `integration/thermo5-v1.5_asic_syn_pt_sta`; `82/82` V1.5 SHA-256
+inputs verified; zero RTL/SDC/filelist changes):
+
+- **Formality RTL-to-Netlist LEC (`asic/fm/`, ordered SVF `r7 -> r8_incr`, `fm_shell` V-2023.12-SP3):**
+  - **EF1:** **PASS** (`Verification SUCCEEDED`, `186,695` passing compare points = `307` ports + `186,388` DFFs, `0` failing, `0` aborted, `0` black boxes, `0` unmatched).
+  - **MASH11:** **PASS** (`Verification SUCCEEDED`, `119,784` passing compare points = `307` ports + `119,477` DFFs, `0` failing, `0` aborted, `0` black boxes, `0` unmatched).
+- **Activity-Based Power Analysis (`asic/power/`, VCS FSDB `+mda` -> `fsdb2saif` + Formality `set_rtl_to_gate_name` + `pt_shell` PrimePower V-2023.12-SP2):**
+  - **SAIF Annotation:** `100.0%` Primary Inputs (`531/531`) and `99.98%` (EF1) / `99.97%` (MASH11) Sequential Registers across all SAIF-annotated runs.
+  - **EF1 (`769,294 µm²`):** `active_256qam` **`200.8 mW`** (`tt0p9v25c`), **`357.3 mW`** (`ffg0p99v125c`), **`180.8 mW`** (`ssg0p81v125c`); `idle_muted` `131.6 mW` (`tt0p9v25c`); `vectorless` `134.4 mW` (`tt0p9v25c`).
+  - **MASH11 (`539,219 µm²`):** `active_256qam` **`132.5 mW`** (`tt0p9v25c`, **-34.0% vs EF1**), **`237.5 mW`** (`ffg0p99v125c`, **-33.5%**), **`119.5 mW`** (`ssg0p81v125c`, **-33.9%**); `idle_muted` `82.5 mW` (`tt0p9v25c`); `vectorless` `84.4 mW` (`tt0p9v25c`).
+  - **Pre-CTS Caveat:** Zero-wireload (`WireAreaForZero`); no SPEF or CTS clock-tree buffers yet.
+- **Explicit V1.6 Scope Boundary:** DFT, ATPG, BIST, and GLS were **not** run (deferred to V1.7/V1.8).
+- **Standalone Pre-Tapeout Backlog (Invalidated Historical MASH11 DV):**
+  Legacy V1.3/V1.4 unrolled-MASH11 DV/coverage/waiver/FPV evidence remains invalidated by Round 7's pipelined MASH11 recovery and **must be re-executed before final product signoff**:
+  1. Fresh MASH11 URG code/functional coverage closure & waiver re-audit on `thermo5_mash11_core`.
+  2. New MASH11 FPV reachability formal harness (`thermo5_mash11_core` + `thermo5_mash_fourplane_encoder`).
+  3. SpyGlass `cdc_verify_struct` and `rdc_verify_struct` on pipelined MASH11 hierarchy.
+  4. Windows XSim and Vivado ZU15EG OOC refresh on pipelined MASH11 RTL.
+- **Report & Manifest:** [`THERMO5_V16_LEC_AND_POWER_REPORT.md`](../../asic/THERMO5_V16_LEC_AND_POWER_REPORT.md), [`thermo5-v16-lec-power-manifest.json`](../../asic/data/thermo5-v16-lec-power-manifest.json).
+
+**Next:** Proceed to V1.7 (DFT/ATPG/BIST) / ICC2 P&R, and schedule the standalone pipelined-MASH11 DV/Coverage/FPV/CDC/RDC closure campaign before final tapeout signoff.
+
+## Previous execution state: Thermo5 V1.5 Frozen — Round 8.1 Final Handoff Audit Complete (`CONDITIONAL_RELEASE`, Approved for V1.6) (2026-12-03)
 
 Completed Round 8.1 final handoff audit and froze the V1.5 dual-SKU (`ef1`,
 pipelined `mash11`) baseline on `integration/thermo5-v1.5_asic_syn_pt_sta` /

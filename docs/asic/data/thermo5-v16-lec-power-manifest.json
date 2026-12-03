@@ -1,0 +1,579 @@
+{
+  "format": 1,
+  "release_stage": "V1.6_LEC_and_Activity_Power_Complete",
+  "branch": "dsm_v1.6_asic_lec_power",
+  "base_commit": "a457be10e415147944eb99ad0bf80949c9614834",
+  "date": "2026-12-03",
+  "top_module": "thermo5_asic_tx_top",
+  "skus": [
+    "ef1",
+    "mash11"
+  ],
+  "v15_frozen_inputs_verified": "82/82 SHA-256 match",
+  "tools": {
+    "fm_shell": "V-2023.12-SP3",
+    "vcs": "V-2023.12-SP1_Full64",
+    "fsdb2saif": "Verdi_V-2023.12-SP2",
+    "pt_shell_primepower": "V-2023.12-SP2"
+  },
+  "out_of_scope": [
+    "DFT",
+    "ATPG",
+    "BIST",
+    "GLS"
+  ],
+  "formality_lec": {
+    "ef1": {
+      "status": "PASS",
+      "verification_succeeded": true,
+      "passing_compare_points": 186695,
+      "ports_passed": 307,
+      "dffs_passed": 186388,
+      "latches_passed": 0,
+      "failing_compare_points": 0,
+      "aborted_compare_points": 0,
+      "black_boxes": 0,
+      "unmatched_compare_points": 0,
+      "svf_chain": []
+    },
+    "mash11": {
+      "status": "PASS",
+      "verification_succeeded": true,
+      "passing_compare_points": 119784,
+      "ports_passed": 307,
+      "dffs_passed": 119477,
+      "latches_passed": 0,
+      "failing_compare_points": 0,
+      "aborted_compare_points": 0,
+      "black_boxes": 0,
+      "unmatched_compare_points": 0,
+      "svf_chain": []
+    }
+  },
+  "activity_power": {
+    "overall": "PASS",
+    "methodology": {
+      "activity_capture": "VCS RTL simulation with FSDB (+mda) -> fsdb2saif",
+      "rtl_to_gate_mapping": "Formality write_register_mapping -prime_power -rtlname (set_rtl_to_gate_name)",
+      "active_window": "1,232-word 256-QAM steady-state payload (words 16..1216, ~5.49 us @ 218.75 MHz)",
+      "idle_window": "512 core_clk cycles muted idle (rf_link_ready=1, rf_payload=0, ~2.35 us)",
+      "parasitics": "Pre-CTS zero-wireload (WireAreaForZero), no SPEF, no CTS clock tree buffers"
+    },
+    "runs": [
+      {
+        "sku": "ef1",
+        "scenario": "active_256qam",
+        "corner": "tt0p9v25c",
+        "status": "PASS",
+        "rc": 0,
+        "switching_mw": 17.5,
+        "internal_mw": 182.7,
+        "leakage_mw": 0.5545,
+        "total_mw": 200.8,
+        "switching_activity": {
+          "coverage_pct": 83.02,
+          "nets_covered": 994538,
+          "total_nets_counted": 1197984,
+          "primary_input": {
+            "total": 531,
+            "from_saif": 531,
+            "from_saif_pct": 100.0
+          },
+          "sequential": {
+            "total": 186416,
+            "from_saif": 186384,
+            "from_saif_pct": 99.98
+          },
+          "combinational": {
+            "total": 1011037,
+            "from_saif": 15,
+            "from_saif_pct": 0.0
+          },
+          "total_nets": 1197984,
+          "annotated_nets": 186930,
+          "annotated_nets_pct": "15.60%",
+          "total_leaf_cells": 1145328,
+          "annotated_leaf_cells": 8,
+          "annotated_leaf_cells_pct": "0.00%"
+        },
+        "hierarchy": []
+      },
+      {
+        "sku": "ef1",
+        "scenario": "active_256qam",
+        "corner": "ffg0p99v125c",
+        "status": "PASS",
+        "rc": 0,
+        "switching_mw": 22.1,
+        "internal_mw": 265.4,
+        "leakage_mw": 69.7,
+        "total_mw": 357.3,
+        "switching_activity": {
+          "coverage_pct": 83.02,
+          "nets_covered": 994538,
+          "total_nets_counted": 1197984,
+          "primary_input": {
+            "total": 531,
+            "from_saif": 531,
+            "from_saif_pct": 100.0
+          },
+          "sequential": {
+            "total": 186416,
+            "from_saif": 186384,
+            "from_saif_pct": 99.98
+          },
+          "combinational": {
+            "total": 1011037,
+            "from_saif": 15,
+            "from_saif_pct": 0.0
+          },
+          "total_nets": 1197984,
+          "annotated_nets": 186930,
+          "annotated_nets_pct": "15.60%",
+          "total_leaf_cells": 1145328,
+          "annotated_leaf_cells": 8,
+          "annotated_leaf_cells_pct": "0.00%"
+        },
+        "hierarchy": []
+      },
+      {
+        "sku": "ef1",
+        "scenario": "active_256qam",
+        "corner": "ssg0p81v125c",
+        "status": "PASS",
+        "rc": 0,
+        "switching_mw": 14.1,
+        "internal_mw": 155.1,
+        "leakage_mw": 11.6,
+        "total_mw": 180.8,
+        "switching_activity": {
+          "coverage_pct": 83.02,
+          "nets_covered": 994538,
+          "total_nets_counted": 1197984,
+          "primary_input": {
+            "total": 531,
+            "from_saif": 531,
+            "from_saif_pct": 100.0
+          },
+          "sequential": {
+            "total": 186416,
+            "from_saif": 186384,
+            "from_saif_pct": 99.98
+          },
+          "combinational": {
+            "total": 1011037,
+            "from_saif": 15,
+            "from_saif_pct": 0.0
+          },
+          "total_nets": 1197984,
+          "annotated_nets": 186930,
+          "annotated_nets_pct": "15.60%",
+          "total_leaf_cells": 1145328,
+          "annotated_leaf_cells": 8,
+          "annotated_leaf_cells_pct": "0.00%"
+        },
+        "hierarchy": []
+      },
+      {
+        "sku": "ef1",
+        "scenario": "idle_muted",
+        "corner": "tt0p9v25c",
+        "status": "PASS",
+        "rc": 0,
+        "switching_mw": 0.001,
+        "internal_mw": 131.1,
+        "leakage_mw": 0.523,
+        "total_mw": 131.6,
+        "switching_activity": {
+          "coverage_pct": 0.1,
+          "nets_covered": 1176,
+          "total_nets_counted": 1197984,
+          "primary_input": {
+            "total": 531,
+            "from_saif": 531,
+            "from_saif_pct": 100.0
+          },
+          "sequential": {
+            "total": 186416,
+            "from_saif": 186384,
+            "from_saif_pct": 99.98
+          },
+          "combinational": {
+            "total": 1011037,
+            "from_saif": 15,
+            "from_saif_pct": 0.0
+          },
+          "total_nets": 1197984,
+          "annotated_nets": 186930,
+          "annotated_nets_pct": "15.60%",
+          "total_leaf_cells": 1145328,
+          "annotated_leaf_cells": 8,
+          "annotated_leaf_cells_pct": "0.00%"
+        },
+        "hierarchy": []
+      },
+      {
+        "sku": "ef1",
+        "scenario": "idle_muted",
+        "corner": "ffg0p99v125c",
+        "status": "PASS",
+        "rc": 0,
+        "switching_mw": 0.0013,
+        "internal_mw": 199.1,
+        "leakage_mw": 65.0,
+        "total_mw": 264.1,
+        "switching_activity": {
+          "coverage_pct": 0.1,
+          "nets_covered": 1176,
+          "total_nets_counted": 1197984,
+          "primary_input": {
+            "total": 531,
+            "from_saif": 531,
+            "from_saif_pct": 100.0
+          },
+          "sequential": {
+            "total": 186416,
+            "from_saif": 186384,
+            "from_saif_pct": 99.98
+          },
+          "combinational": {
+            "total": 1011037,
+            "from_saif": 15,
+            "from_saif_pct": 0.0
+          },
+          "total_nets": 1197984,
+          "annotated_nets": 186930,
+          "annotated_nets_pct": "15.60%",
+          "total_leaf_cells": 1145328,
+          "annotated_leaf_cells": 8,
+          "annotated_leaf_cells_pct": "0.00%"
+        },
+        "hierarchy": []
+      },
+      {
+        "sku": "ef1",
+        "scenario": "vectorless",
+        "corner": "tt0p9v25c",
+        "status": "PASS",
+        "rc": 0,
+        "switching_mw": 1.473,
+        "internal_mw": 132.4,
+        "leakage_mw": 0.5026,
+        "total_mw": 134.4,
+        "switching_activity": {
+          "coverage_pct": 4.39,
+          "nets_covered": 52611,
+          "total_nets_counted": 1197984,
+          "primary_input": {
+            "total": 531,
+            "from_saif": 0,
+            "from_saif_pct": 0.0
+          },
+          "sequential": {
+            "total": 186416,
+            "from_saif": 0,
+            "from_saif_pct": 0.0
+          },
+          "combinational": {
+            "total": 1011037,
+            "from_saif": 0,
+            "from_saif_pct": 0.0
+          }
+        },
+        "hierarchy": []
+      },
+      {
+        "sku": "ef1",
+        "scenario": "vectorless",
+        "corner": "ffg0p99v125c",
+        "status": "PASS",
+        "rc": 0,
+        "switching_mw": 1.838,
+        "internal_mw": 200.5,
+        "leakage_mw": 61.6,
+        "total_mw": 264.0,
+        "switching_activity": {
+          "coverage_pct": 4.39,
+          "nets_covered": 52611,
+          "total_nets_counted": 1197984,
+          "primary_input": {
+            "total": 531,
+            "from_saif": 0,
+            "from_saif_pct": 0.0
+          },
+          "sequential": {
+            "total": 186416,
+            "from_saif": 0,
+            "from_saif_pct": 0.0
+          },
+          "combinational": {
+            "total": 1011037,
+            "from_saif": 0,
+            "from_saif_pct": 0.0
+          }
+        },
+        "hierarchy": []
+      },
+      {
+        "sku": "mash11",
+        "scenario": "active_256qam",
+        "corner": "tt0p9v25c",
+        "status": "PASS",
+        "rc": 0,
+        "switching_mw": 14.0,
+        "internal_mw": 118.1,
+        "leakage_mw": 0.3838,
+        "total_mw": 132.5,
+        "switching_activity": {
+          "coverage_pct": 80.76,
+          "nets_covered": 680404,
+          "total_nets_counted": 842553,
+          "primary_input": {
+            "total": 531,
+            "from_saif": 531,
+            "from_saif_pct": 100.0
+          },
+          "sequential": {
+            "total": 119481,
+            "from_saif": 119449,
+            "from_saif_pct": 99.97
+          },
+          "combinational": {
+            "total": 722541,
+            "from_saif": 17,
+            "from_saif_pct": 0.0
+          },
+          "total_nets": 842553,
+          "annotated_nets": 119997,
+          "annotated_nets_pct": "14.24%",
+          "total_leaf_cells": 788848,
+          "annotated_leaf_cells": 14,
+          "annotated_leaf_cells_pct": "0.00%"
+        },
+        "hierarchy": []
+      },
+      {
+        "sku": "mash11",
+        "scenario": "active_256qam",
+        "corner": "ffg0p99v125c",
+        "status": "PASS",
+        "rc": 0,
+        "switching_mw": 17.7,
+        "internal_mw": 172.0,
+        "leakage_mw": 47.8,
+        "total_mw": 237.5,
+        "switching_activity": {
+          "coverage_pct": 80.76,
+          "nets_covered": 680404,
+          "total_nets_counted": 842553,
+          "primary_input": {
+            "total": 531,
+            "from_saif": 531,
+            "from_saif_pct": 100.0
+          },
+          "sequential": {
+            "total": 119481,
+            "from_saif": 119449,
+            "from_saif_pct": 99.97
+          },
+          "combinational": {
+            "total": 722541,
+            "from_saif": 17,
+            "from_saif_pct": 0.0
+          },
+          "total_nets": 842553,
+          "annotated_nets": 119997,
+          "annotated_nets_pct": "14.24%",
+          "total_leaf_cells": 788848,
+          "annotated_leaf_cells": 14,
+          "annotated_leaf_cells_pct": "0.00%"
+        },
+        "hierarchy": []
+      },
+      {
+        "sku": "mash11",
+        "scenario": "active_256qam",
+        "corner": "ssg0p81v125c",
+        "status": "PASS",
+        "rc": 0,
+        "switching_mw": 11.3,
+        "internal_mw": 100.3,
+        "leakage_mw": 7.892,
+        "total_mw": 119.5,
+        "switching_activity": {
+          "coverage_pct": 80.76,
+          "nets_covered": 680404,
+          "total_nets_counted": 842553,
+          "primary_input": {
+            "total": 531,
+            "from_saif": 531,
+            "from_saif_pct": 100.0
+          },
+          "sequential": {
+            "total": 119481,
+            "from_saif": 119449,
+            "from_saif_pct": 99.97
+          },
+          "combinational": {
+            "total": 722541,
+            "from_saif": 17,
+            "from_saif_pct": 0.0
+          },
+          "total_nets": 842553,
+          "annotated_nets": 119997,
+          "annotated_nets_pct": "14.24%",
+          "total_leaf_cells": 788848,
+          "annotated_leaf_cells": 14,
+          "annotated_leaf_cells_pct": "0.00%"
+        },
+        "hierarchy": []
+      },
+      {
+        "sku": "mash11",
+        "scenario": "idle_muted",
+        "corner": "tt0p9v25c",
+        "status": "PASS",
+        "rc": 0,
+        "switching_mw": 0.001,
+        "internal_mw": 82.2,
+        "leakage_mw": 0.3656,
+        "total_mw": 82.5,
+        "switching_activity": {
+          "coverage_pct": 0.27,
+          "nets_covered": 2238,
+          "total_nets_counted": 842553,
+          "primary_input": {
+            "total": 531,
+            "from_saif": 531,
+            "from_saif_pct": 100.0
+          },
+          "sequential": {
+            "total": 119481,
+            "from_saif": 119449,
+            "from_saif_pct": 99.97
+          },
+          "combinational": {
+            "total": 722541,
+            "from_saif": 17,
+            "from_saif_pct": 0.0
+          },
+          "total_nets": 842553,
+          "annotated_nets": 119997,
+          "annotated_nets_pct": "14.24%",
+          "total_leaf_cells": 788848,
+          "annotated_leaf_cells": 14,
+          "annotated_leaf_cells_pct": "0.00%"
+        },
+        "hierarchy": []
+      },
+      {
+        "sku": "mash11",
+        "scenario": "idle_muted",
+        "corner": "ffg0p99v125c",
+        "status": "PASS",
+        "rc": 0,
+        "switching_mw": 0.0012,
+        "internal_mw": 124.6,
+        "leakage_mw": 45.1,
+        "total_mw": 169.7,
+        "switching_activity": {
+          "coverage_pct": 0.27,
+          "nets_covered": 2238,
+          "total_nets_counted": 842553,
+          "primary_input": {
+            "total": 531,
+            "from_saif": 531,
+            "from_saif_pct": 100.0
+          },
+          "sequential": {
+            "total": 119481,
+            "from_saif": 119449,
+            "from_saif_pct": 99.97
+          },
+          "combinational": {
+            "total": 722541,
+            "from_saif": 17,
+            "from_saif_pct": 0.0
+          },
+          "total_nets": 842553,
+          "annotated_nets": 119997,
+          "annotated_nets_pct": "14.24%",
+          "total_leaf_cells": 788848,
+          "annotated_leaf_cells": 14,
+          "annotated_leaf_cells_pct": "0.00%"
+        },
+        "hierarchy": []
+      },
+      {
+        "sku": "mash11",
+        "scenario": "vectorless",
+        "corner": "tt0p9v25c",
+        "status": "PASS",
+        "rc": 0,
+        "switching_mw": 0.8934,
+        "internal_mw": 83.2,
+        "leakage_mw": 0.3544,
+        "total_mw": 84.4,
+        "switching_activity": {
+          "coverage_pct": 5.59,
+          "nets_covered": 47110,
+          "total_nets_counted": 842553,
+          "primary_input": {
+            "total": 531,
+            "from_saif": 0,
+            "from_saif_pct": 0.0
+          },
+          "sequential": {
+            "total": 119481,
+            "from_saif": 0,
+            "from_saif_pct": 0.0
+          },
+          "combinational": {
+            "total": 722541,
+            "from_saif": 0,
+            "from_saif_pct": 0.0
+          }
+        },
+        "hierarchy": []
+      },
+      {
+        "sku": "mash11",
+        "scenario": "vectorless",
+        "corner": "ffg0p99v125c",
+        "status": "PASS",
+        "rc": 0,
+        "switching_mw": 1.115,
+        "internal_mw": 126.1,
+        "leakage_mw": 43.2,
+        "total_mw": 170.4,
+        "switching_activity": {
+          "coverage_pct": 5.59,
+          "nets_covered": 47110,
+          "total_nets_counted": 842553,
+          "primary_input": {
+            "total": 531,
+            "from_saif": 0,
+            "from_saif_pct": 0.0
+          },
+          "sequential": {
+            "total": 119481,
+            "from_saif": 0,
+            "from_saif_pct": 0.0
+          },
+          "combinational": {
+            "total": 722541,
+            "from_saif": 0,
+            "from_saif_pct": 0.0
+          }
+        },
+        "hierarchy": []
+      }
+    ]
+  },
+  "mash11_invalidated_dv_backlog": [
+    "Fresh MASH11 URG code/functional coverage closure & exclusion waiver re-audit on pipelined thermo5_mash11_core hierarchy (legacy V1.3/V1.4 unrolled-MASH11 coverage invalidated by Round 7)",
+    "New MASH11 FPV reachability formal harness targeting thermo5_mash11_core + thermo5_mash_fourplane_encoder",
+    "SpyGlass cdc/cdc_verify_struct and rdc/rdc_verify_struct on pipelined MASH11 hierarchy",
+    "Windows XSim and Vivado ZU15EG OOC refresh on pipelined MASH11 RTL"
+  ]
+}

@@ -9,10 +9,18 @@
   scripts parameterized by `DSM_ASIC_SKU=ef1|mash11`.
 - `pt/run_pt_thermo5_asic.tcl` and `pt/run_pt_multicorner.py`: PrimeTime
   single- and multi-corner STA flow with configurable OCV derating.
+- `fm/run_fm_thermo5_asic.tcl` and `fm/run_fm_dual_sku.py`: V1.6 Formality
+  RTL-to-Netlist LEC flow using the ordered V1.5 SVF chain (`r7 -> r8_incr`)
+  and exporting `set_rtl_to_gate_name` maps for PrimePower.
+- `power/tb_thermo5_asic_power.sv`, `power/run_vcs_activity.sh`,
+  `power/run_pwr_thermo5_asic.tcl`, and `power/run_power_dual_sku.py`: V1.6
+  VCS FSDB (`+mda`) -> `fsdb2saif` activity capture (`active_256qam`,
+  `idle_muted`) and PrimeTime PX (`pt_shell`) multi-corner power analysis.
 - `legacy_frozen/`: Inherited frozen ASIC flow retained with a compatibility
   link at `syn/asic` (historical evidence only; does not sign off V1.5 SKUs).
 
-V1.5 Status: **`CONDITIONAL_RELEASE`** (frozen for V1.6 Formality LEC + Power
-Analysis). See `docs/asic/THERMO5_V15_ROUND8_FINAL_CLOSURE_REPORT.md`,
-`docs/asic/THERMO5_V15_ROUND8_1_FINAL_HANDOFF_AUDIT.md`, and
-`docs/asic/data/thermo5-v15-final-handoff-manifest.json`.
+V1.5 Status: **`CONDITIONAL_RELEASE`** (frozen baseline).
+V1.6 Status: **COMPLETE** (EF1 & MASH11 Formality LEC PASS + Activity-Based Power
+Analysis complete; DFT/ATPG/BIST/GLS out of scope). See
+`docs/asic/THERMO5_V16_LEC_AND_POWER_REPORT.md` and
+`docs/asic/data/thermo5-v16-lec-power-manifest.json`.
