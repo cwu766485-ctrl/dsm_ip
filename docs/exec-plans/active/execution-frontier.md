@@ -1,6 +1,33 @@
 # Execution frontier
 
-## Current execution state: Thermo5 V1.5 Round 8 Complete — Conditional Front-End Release (2026-12-03)
+## Current execution state: Thermo5 V1.5 Frozen — Round 8.1 Final Handoff Audit Complete (`CONDITIONAL_RELEASE`, Approved for V1.6) (2026-12-03)
+
+Completed Round 8.1 final handoff audit and froze the V1.5 dual-SKU (`ef1`,
+pipelined `mash11`) baseline on `integration/thermo5-v1.5_asic_syn_pt_sta` /
+`origin/dsm_v1.5_asic_syn_pt_sta`:
+
+- **EF1 `-8.8 ps` Internal Reset Removal ECO Evaluated:** Tested 1-buffer ECO
+  (`asic/dc/run_dc_r8p1_ef1_reset_eco.tcl`, `BUFFD4BWP7T40P140` on
+  `u_cdc/u_c_reset/sync_q_reg_1_/Q`). Unloading `sync_q_reg_1_` sped `CP->Q`
+  (`0.09 -> 0.05 ns`), cancelling the `+0.03 ns` buffer (`0.09 ns` vs `0.10 ns`
+  required). Per freeze policy, ECO was not adopted; Round 8 EF1 netlist remains
+  frozen and the `-8.8 ps` FFG removal is handed off to ICC2 P&R.
+- **10-Deliverable Consistency & Ordered SVF Chain Verified:** Audited Golden
+  RTL (20 EF1 / 22 MASH11 files), filelists/YAML/defines, final netlists, DDCs,
+  formal SDC, logical library manifest, DC/PT reports, and ordered SVF chains
+  (`r7.svf -> r8_incr.svf`) in
+  `docs/asic/data/thermo5-v15-final-handoff-manifest.json`.
+- **Area Growth & Invalidated MASH11 DV Ledger Recorded:** Documented that
+  `>99%` of Round 8 area growth (`+18.72%` EF1 / `+14.40%` MASH11) is legal
+  Buf/Inv insertion from `+30 ps` hold + reset buffering (`<1%` setup sizing),
+  and recorded all legacy V1.3/V1.4 unrolled-MASH11 coverage/formal artifacts
+  invalidated by Round 7's architectural recovery as pre-tapeout TODOs.
+
+**Next:** Enter **V1.6 (Formality LEC + Activity-Based Power Analysis)** using
+`docs/asic/data/thermo5-v15-final-handoff-manifest.json` and
+[`Round 8.1 Final Handoff Audit`](../../asic/THERMO5_V15_ROUND8_1_FINAL_HANDOFF_AUDIT.md).
+
+## Previous execution state: Thermo5 V1.5 Round 8 Complete — Conditional Front-End Release (2026-12-03)
 
 Completed Round 8 margin-aware incremental DC closure (`asic/dc/run_dc_r8_closure.tcl`)
 and 5-corner 0.9 V PrimeTime STA (`±5% OCV`, pure 28nm RVT, frozen RTL &

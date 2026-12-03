@@ -1,3 +1,25 @@
+## 2026-12-03 21:08 SGT — Thermo5 V1.5 Round 8.1: Final Handoff Audit & Baseline Freeze (`CONDITIONAL_RELEASE`)
+
+- **Changed files:** Added `asic/dc/run_dc_r8p1_ef1_reset_eco.tcl`,
+  `docs/asic/THERMO5_V15_ROUND8_1_FINAL_HANDOFF_AUDIT.md`, and
+  `docs/asic/data/thermo5-v15-final-handoff-manifest.json`; updated
+  `docs/asic/THERMO5_V15_ROUND8_FINAL_CLOSURE_REPORT.md`, `asic/README.md`,
+  `docs/exec-plans/active/execution-frontier.md`, and `docs/UPDATE_LOG.md`.
+- **Reason:** Freeze Round 8 dual-SKU netlists/DDCs/SDC/SVF chains, evaluate a
+  single-buffer ECO for EF1's `-8.8 ps` FFG internal reset removal, document
+  the Physical Design Handoff List, verify all 10 deliverables and ordered
+  V1.6 SVF chains, document Round 8 area growth root causes (`>99%` Buf/Inv),
+  and record historical MASH11 DV/formal artifacts invalidated by Round 7.
+- **Checks run:** `dc_shell` 1-buffer ECO evaluation on EF1 (`BUFFD4BWP7T40P140`
+  not adopted because `CP->Q` unloading cancelled buffer delay), full SHA-256
+  and deliverable consistency audit across both SKUs, and `make v15-infrastructure`
+  (`49/49 PASS`).
+- **Remaining limitations:** Pre-CTS reset-tree `0.26–0.32 ns` slew (`ssg0p81v*`),
+  EF1 `49` `max_fanout` (`33` vs `32`), and EF1 `-8.8 ps` FFG internal reset
+  removal remain in the ICC2 P&R Handoff List (`CONDITIONAL_RELEASE`, approved
+  for V1.6); pipelined MASH11 URG coverage, new FPV formal harness, SpyGlass
+  CDC/RDC, and Windows XSim/Vivado OOC remain standalone pre-tapeout TODOs.
+
 ## 2026-12-03 17:52 SGT — Thermo5 V1.5 Round 8: Final Dual-SKU DC & 5-Corner PrimeTime STA Closure
 
 - Completed Round 7 EF1 baseline 5-corner 0.9 V PT audit and Round 8

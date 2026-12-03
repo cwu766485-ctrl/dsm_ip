@@ -1,5 +1,8 @@
 # Thermo5 V1.5 Round 8 — Final Dual-SKU DC Synthesis & PrimeTime STA Closure Report
 
+> [!IMPORTANT]
+> **Round 8.1 Freeze Addendum (2026-12-03):** The Round 8 dual-SKU netlists, DDCs, formal SDC, and ordered SVF chains (`r7.svf -> r8_incr.svf`) are **FROZEN** as **`CONDITIONAL_RELEASE`** and approved to enter **V1.6 (Formality LEC + Activity-Based Power Analysis)**. A single-buffer ECO (`asic/dc/run_dc_r8p1_ef1_reset_eco.tcl`) was evaluated for EF1's `-8.8 ps` FFG internal reset removal and not adopted (driver unloading cancelled buffer delay); the item remains in the ICC2 P&R Handoff List. See [`THERMO5_V15_ROUND8_1_FINAL_HANDOFF_AUDIT.md`](THERMO5_V15_ROUND8_1_FINAL_HANDOFF_AUDIT.md) and [`data/thermo5-v15-final-handoff-manifest.json`](data/thermo5-v15-final-handoff-manifest.json).
+
 ## 1. Executive Summary & Release Disposition
 
 | Item | Value |
