@@ -1,0 +1,84 @@
+{
+  "format": 1,
+  "release_stage": "V1.5_Round8_Final_Conditional_Release",
+  "branches": [
+    "integration/thermo5-v1.5_asic_syn_pt_sta",
+    "origin/dsm_v1.5_asic_syn_pt_sta"
+  ],
+  "top_module": "thermo5_asic_tx_top",
+  "technology_logical": "28nm_HPCplus_7T_RVT_NLDM_0p9V",
+  "tools": {
+    "dc_shell": "V-2023.12-SP1",
+    "pt_shell": "V-2023.12-SP2"
+  },
+  "golden_rtl_and_flow_sha256": {
+    "rtl/top/asic/thermo5_asic_tx_top.sv": "72dccdafb090112b75ec3c82e4775894c763bb3622d747b902d5cef7cd793a6f",
+    "rtl/datapath/dsm/mash11/thermo5_mash_cartesian_stage.sv": "28019eca9478e76a4a1a183c3a14c6af9e147fd1c1c03cd1aee8c60b70039639",
+    "rtl/datapath/dsm/mash11/thermo5_mash11_core.sv": "1628869010f44925670ed835ab082940536a510283421e10ef5d17f6c8251b7d",
+    "rtl/datapath/dsm/mash11/thermo5_mash_fourplane_encoder.sv": "154970306df41b974495e57f9c2fcb54fc5601474a2f21bf334bcf7c141c8060",
+    "rtl/datapath/dsm/mash11/tid32_mash11_weighted_pa_tx.sv": "85f327da5e2d95dcbde2b2bdfdcb10adbc9b4b0b464d44089c0413e38fb303f7",
+    "asic/constraints/thermo5_asic_tx_top.sdc": "0bef2d9c6277c47a11e5156c8097e5fef50902096cfaac3134618c20d562aea5",
+    "asic/dc/run_dc_thermo5_asic.tcl": "16a4cef558a26356632766aab6f5a57fa9b7b20839d3710fd17148ab4100d82e6",
+    "asic/dc/run_dc_r8_closure.tcl": "61ff8df3e9009940885677838defd369a27d8bbaf81eb9e8384b490274353b05",
+    "asic/pt/run_pt_thermo5_asic.tcl": "f74aad4f06703e3e35421735c35bb4369150b979b041ea41986cd5e3e66ebdaf",
+    "asic/pt/run_pt_multicorner.py": "e1661f14730a28da75582869bea858286aaa650f85b765ca978015f2fde0672a"
+  },
+  "local_v16_lec_handoff_artifacts_sha256": {
+    "runs/v15_r8_dc/ef1/netlist/thermo5_asic_ef1_syn.v": "d17ea77d9fcf1db1ec09f8f64847a7f7f4318a739cf42ecad13188cc8b6ac703",
+    "runs/v15_r8_dc/ef1/netlist/thermo5_asic_ef1.ddc": "03d28cbd943252f215ef515f4a87b60dc10ae7419fb4cb7b9f385716e312f851",
+    "runs/v15_r7_dc_0p9v/ef1/netlist/thermo5_asic_ef1.svf": "7e287c3607df6360a70798da43ac30f0a14581bfc16f4af91621ab0ff73e4d34",
+    "runs/v15_r8_dc/ef1/netlist/thermo5_asic_ef1_r8_incr.svf": "49c2c2e019a924b3fc487f3789a23a2e67a5a0fdb0cc73206075afdad70c9b33",
+    "runs/v15_r8_dc/mash11/netlist/thermo5_asic_mash11_syn.v": "a04c7eb335a51ac9c78ed9f6c3f00bff8acd155f94c25b26fc821ad7bb7da644",
+    "runs/v15_r8_dc/mash11/netlist/thermo5_asic_mash11.ddc": "3a97a749cebefdb7030880ce6a809ae2afd359186f93c914cd79a6adc30677e6",
+    "runs/v15_r7_dc_0p9v/mash11/netlist/thermo5_asic_mash11.svf": "7cd2b8220e95ee58a951788e1fe2b50b7771bbdb29ed8a6cb99e8ad581f622f4",
+    "runs/v15_r8_dc/mash11/netlist/thermo5_asic_mash11_r8_incr.svf": "c64bc96c480ea6c1068daa059b7ab6df58d01becaf980f1faa931795bf48374e"
+  },
+  "dc_r8_unified_0p9v_qor": {
+    "ef1": {
+      "unmapped": 0,
+      "latches": 0,
+      "core_clk_setup_slack_ns": 0.30,
+      "core_clk_logic_levels": 57,
+      "cell_area_um2": 769293.63,
+      "comb_area_um2": 429484.71,
+      "seq_area_um2": 339808.92,
+      "leaf_cells": 1145359,
+      "sequential_cells": 186388,
+      "max_trans_viols": 0,
+      "max_cap_viols": 0,
+      "max_fanout_viols": 49,
+      "preliminary_vectorless_power_mw": 110.403
+    },
+    "mash11": {
+      "unmapped": 0,
+      "latches": 0,
+      "core_clk_setup_slack_ns": 0.30,
+      "core_clk_logic_levels": 62,
+      "cell_area_um2": 539219.13,
+      "comb_area_um2": 324001.72,
+      "seq_area_um2": 215217.41,
+      "leaf_cells": 788876,
+      "sequential_cells": 119477,
+      "max_trans_viols": 1131,
+      "max_cap_viols": 0,
+      "max_fanout_viols": 0,
+      "preliminary_vectorless_power_mw": 69.355
+    }
+  },
+  "pt_r8_0p9v_multicorner_ocv_0p95_1p05": {
+    "ef1": {
+      "ssg0p81vm40c": {"setup_wns_ns": 0.094081, "hold_removal_wns_ns": 0.008093, "viols": 49},
+      "ssg0p81v125c": {"setup_wns_ns": 0.505927, "hold_removal_wns_ns": 0.014246, "viols": 23705},
+      "tt0p9v25c": {"setup_wns_ns": 1.614259, "hold_removal_wns_ns": 0.000489, "viols": 49},
+      "ffg0p99vm40c": {"setup_wns_ns": 2.360220, "hold_removal_wns_ns": -0.008791, "viols": 75},
+      "ffg0p99v125c": {"setup_wns_ns": 2.247065, "hold_removal_wns_ns": -0.005393, "viols": 75}
+    },
+    "mash11": {
+      "ssg0p81vm40c": {"setup_wns_ns": 0.094216, "hold_removal_wns_ns": 0.035394, "viols": 36684},
+      "ssg0p81v125c": {"setup_wns_ns": 0.518507, "hold_removal_wns_ns": 0.052879, "viols": 59738},
+      "tt0p9v25c": {"setup_wns_ns": 1.548364, "hold_removal_wns_ns": 0.032048, "viols": 0},
+      "ffg0p99vm40c": {"setup_wns_ns": 2.004315, "hold_removal_wns_ns": 0.017946, "viols": 0},
+      "ffg0p99v125c": {"setup_wns_ns": 1.943272, "hold_removal_wns_ns": 0.020970, "viols": 0}
+    }
+  }
+}

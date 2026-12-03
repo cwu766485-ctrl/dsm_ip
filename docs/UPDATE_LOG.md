@@ -1,3 +1,20 @@
+## 2026-12-03 17:52 SGT — Thermo5 V1.5 Round 8: Final Dual-SKU DC & 5-Corner PrimeTime STA Closure
+
+- Completed Round 7 EF1 baseline 5-corner 0.9 V PT audit and Round 8
+  margin-aware incremental DC closure (`asic/dc/run_dc_r8_closure.tcl`,
+  `+0.30 ns` setup, `+0.03 ns` hold, `0.20 ns` max_trans,
+  `enable_recovery_removal_arcs true`) on pure 28nm RVT for both EF1 and
+  pipelined MASH11.
+- Both SKUs achieved `+0.30 ns` DC setup slack and passed all 5 0.9 V
+  PrimeTime corners (`±5% OCV`) for Setup (`+0.094` to `+2.360 ns`),
+  synchronous Hold (`0` viols), and async reset Recovery (`0` viols), with `0`
+  max_cap viols and `0` unconstrained endpoints (`tt0p9v25c` and both FFG
+  corners on MASH11 achieved `0` total viols).
+- Issued V1.5 **Conditional Release** with explicit P&R HFNS/CTS handoff for
+  pre-CTS reset-tree slew/fanout and EF1's `-8.8 ps` FFG internal reset
+  removal. Added `docs/asic/THERMO5_V15_ROUND8_FINAL_CLOSURE_REPORT.md` and
+  `docs/asic/data/thermo5-v15-round8-final-manifest.json`.
+
 ## 2026-12-03 00:22 SGT — Thermo5 V1.5 Round 7: Historical MASH11 recovery & unified 0.9V dual-SKU ASIC closure
 
 - Recovered historical FPGA timing-closed Firmansyah L=32 pipelined MASH 1-1

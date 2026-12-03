@@ -1,6 +1,32 @@
 # Execution frontier
 
-## Current execution state: Thermo5 V1.5 Round 7 Complete — Historical MASH11 Recovered & Unified 0.9V Dual-SKU Synthesis Closed (2026-12-03)
+## Current execution state: Thermo5 V1.5 Round 8 Complete — Conditional Front-End Release (2026-12-03)
+
+Completed Round 8 margin-aware incremental DC closure (`asic/dc/run_dc_r8_closure.tcl`)
+and 5-corner 0.9 V PrimeTime STA (`±5% OCV`, pure 28nm RVT, frozen RTL &
+formal SDC) for both official SKUs (`ef1` and pipelined `mash11`):
+
+- **Setup & Sync Hold (ALL 5 CORNERS PASS FOR BOTH SKUs):**
+  - **EF1 (`769,294 µm²`, `110.40 mW` prelim):** `ssg0p81vm40c` **`+0.094 ns`**
+    (hold `+0.008 ns`), `ssg0p81v125c` **`+0.506 ns`** (`+0.014 ns`),
+    `tt0p9v25c` **`+1.614 ns`** (`+0.0005 ns`), `ffg0p99vm40c` **`+2.360 ns`**
+    (0 sync hold; `-8.8 ps` on 26 internal `u_c_reset` removal paths),
+    `ffg0p99v125c` **`+2.247 ns`** (`-5.4 ps` removal). `0` max_cap viols.
+  - **MASH11 (`539,219 µm²`, -29.9% area, `69.36 mW` prelim):** `ssg0p81vm40c`
+    **`+0.094 ns`** (`+0.035 ns`), `ssg0p81v125c` **`+0.519 ns`** (`+0.053 ns`),
+    `tt0p9v25c` **`+1.548 ns`** (`+0.032 ns`, **0 viols**), `ffg0p99vm40c`
+    **`+2.004 ns`** (`+0.018 ns`, **0 viols**), `ffg0p99v125c` **`+1.943 ns`**
+    (`+0.021 ns`, **0 viols**). `0` max_cap viols; `0` async recovery/removal viols.
+- **Physical Design Handoff (Conditional Release):** Pre-CTS `/CDN` reset-tree
+  `0.26–0.30 ns` slew (`ssg0p81v*`), EF1 `49` max_fanout nets, and EF1's
+  `-8.8 ps` FFG internal reset removal are handed off to ICC2 P&R HFNS/CTS.
+
+**Next:** Proceed to **V1.6 (Formality LEC + Activity-Based Power Analysis)**
+using the archived Netlist/DDC/SVF pairs in
+`docs/asic/data/thermo5-v15-round8-final-manifest.json`.
+See [Round 8 Final Closure Report](../../asic/THERMO5_V15_ROUND8_FINAL_CLOSURE_REPORT.md).
+
+## Previous execution state: Thermo5 V1.5 Round 7 Complete — Historical MASH11 Recovered & Unified 0.9V Dual-SKU Synthesis Closed (2026-12-03)
 
 Recovered the historical FPGA timing-closed **Firmansyah L=32 two-stage
 pipelined MASH 1-1 core** (`005a4bb`) into `rtl/datapath/dsm/mash11/` with a
