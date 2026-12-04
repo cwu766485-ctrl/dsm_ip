@@ -1,3 +1,62 @@
+## 2026-12-04 19:27 SGT — Thermo5 V1.6.1 Baseline Audit and Conditional Clock-Gating Handoff
+
+- **Changed files** include `asic/README.md`, the CG DC and PT flows, the
+  Formality and PrimePower runners, the VCS activity capture, the new
+  block SGDC and `verification/uvm/sim/run_thermo5_asic_structural.tcl`,
+  both V1.6/V1.6.1 ASIC reports and manifests, and the execution frontier.
+- **Reason** was to close the archived V1.6 LEC and power evidence and
+  qualify the independent CG experiment with explicit ICG timing and
+  mapped CDC/RDC results. The V1.5 freeze and V1.6 Baseline branch retain
+  their source and run inputs.
+- **Checks run**
+  - Verified all 82 frozen handoff hash entries and the four final
+    Formality reports. Corrected the MASH11 four-bit optimized-out
+    reference count in Baseline and CG evidence.
+  - Re-ran five-corner PrimeTime for each CG SKU. All ten combinations
+    passed functional ICG setup and hold and aggregate STA. Replayed the
+    new runner against those tool reports and checked failed coverage input.
+  - Audited 30 completed PrimePower reports. Fresh EF1 typical-corner
+    samples reproduced Baseline 50% and CG full, 50%, and 10% results.
+    Confirmed the corrected PrimePower clock-network group report.
+  - Ran SpyGlass CDC and RDC on both mappings for both SKUs using the
+    same block SGDC. CDC reported 13 warnings per mapping. RDC remained
+    open, including four mailbox bits reported only on the CG mappings.
+  - `make v15-infrastructure` passed all 49 tests. Python compile, Bash
+    syntax, and `git diff --check` passed.
+- **Remaining limitations** include mapped CDC/RDC disposition with the
+  parent reset contract, physical-power and timing checks after CTS,
+  scan-enable integration, and the independent pipelined-MASH11 DV backlog.
+
+## 2026-12-04 18:27 SGT — Thermo5 V1.6.1: Automatic Fine-Grained Clock Gating Experiment (`dsm_v1.6.1_asic_clock_gating`)
+
+- **Changed files:** Added `asic/dc/run_dc_v16p1_clock_gating.tcl`,
+  `docs/asic/THERMO5_V16_1_CLOCK_GATING_REPORT.md`, and
+  `docs/asic/data/thermo5-v16p1-cg-manifest.json`; updated
+  `asic/fm/run_fm_thermo5_asic.tcl`, `asic/fm/run_fm_dual_sku.py`,
+  `asic/pt/run_pt_thermo5_asic.tcl`, `asic/power/tb_thermo5_asic_power.sv`,
+  `asic/power/run_vcs_activity.sh`, `asic/power/run_power_dual_sku.py`,
+  `asic/README.md`, `docs/exec-plans/active/execution-frontier.md`, and
+  `docs/UPDATE_LOG.md`.
+- **Reason:** Evaluate Round 1 automatic fine-grained clock gating (`-gate_clock`,
+  DFT-ready `scan_enable` ICG, reset/CDC sync exclusions, Round 8 margins)
+  without modifying product RTL, filelists, or SDC, and quantify PPA across
+  `100% / 50% / 10% / 0%` duty cycles against the frozen V1.6 baseline.
+- **Checks run:**
+  - DC CG Synthesis: `ef1` (`5,596` ICG, `97.53%` gated, `669,256.21 µm²`),
+    `mash11` (`3,635` ICG, `99.64%` gated, `467,352.79 µm²`), `0` unmapped /
+    `0` non-ICG latches.
+  - Formality LEC (`--mode cg`): `ef1` PASS (`183,039` pts), `mash11` PASS
+    (`116,128` pts), `0` fail/abort/bbox.
+  - 5-Corner PrimeTime STA (`0.9V ±5% OCV`): BOTH `ef1` CG and `mash11` CG
+    PASS all 5 corners with `0` violations.
+  - VCS FSDB (`+mda`) -> `fsdb2saif` (`duty_50`, `duty_10`) + PrimePower:
+    `4/4` baseline duty runs + `12/12` CG runs PASS (`100.0%` PI, `99.98%` /
+    `99.97%` Seq SAIF annotation).
+  - See the follow-up audit above for the infrastructure and mapped structural checks.
+- **Remaining limitations:** Pre-CTS zero-wireload PPA; DFT/ATPG/BIST/GLS out
+  of scope; invalidated historical MASH11 DV/FPV/CDC/RDC/XSim/Vivado OOC items
+  remain mandatory pre-tapeout TODOs.
+
 ## 2026-12-03 23:59 SGT — Thermo5 V1.6: Dual-SKU Formality LEC & Activity-Based Power Analysis (`dsm_v1.6_asic_lec_power`)
 
 - **Changed files:** Added `asic/fm/run_fm_thermo5_asic.tcl`,

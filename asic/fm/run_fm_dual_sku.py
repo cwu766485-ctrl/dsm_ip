@@ -38,8 +38,12 @@ def parse_fm_reports(run_dir: Path) -> dict:
     unverified_m = re.search(r"(\d+)\s+Unverified\s+compare\s+points", status_text, re.IGNORECASE)
 
     # Also capture matched/unmatched counts from status/unmatched reports if present
-    unmatched_ref_m = re.search(r"(\d+)\s+Unmatched\s+reference\s+points", unmatched_text, re.IGNORECASE)
-    unmatched_imp_m = re.search(r"(\d+)\s+Unmatched\s+implementation\s+points", unmatched_text, re.IGNORECASE)
+    unmatched = re.search(r"\d+ Unmatched points \((\d+) reference, (\d+) implementation\)", unmatched_text)
+    unmatched_counts = (None, None)
+    if unmatched:
+        unmatched_counts = tuple(map(int, unmatched.groups()))
+    elif "No unmatched points." in unmatched_text:
+        unmatched_counts = (0, 0)
     bbox_count = 0
     for line in bbox_text.splitlines():
         if re.search(r"\b(Ref|Impl)\b", line) and "Black Box" not in line and "---" not in line:
@@ -56,8 +60,10 @@ def parse_fm_reports(run_dir: Path) -> dict:
     ok = (
         summary_kv.get("status") == "PASS"
         and succeeded
+        and passing is not None and passing > 0
         and (failing is None or failing == 0)
         and (aborted is None or aborted == 0)
+        and (unverified is None or unverified == 0)
     )
 
     return {
@@ -68,8 +74,8 @@ def parse_fm_reports(run_dir: Path) -> dict:
         "failing_compare_points": failing,
         "aborted_compare_points": aborted,
         "unverified_compare_points": unverified,
-        "unmatched_reference_points": int(unmatched_ref_m.group(1)) if unmatched_ref_m else None,
-        "unmatched_implementation_points": int(unmatched_imp_m.group(1)) if unmatched_imp_m else None,
+        "unmatched_reference_points": unmatched_counts[0],
+        "unmatched_implementation_points": unmatched_counts[1],
         "black_box_lines": bbox_count,
         "svf_guidance_accepted": int(svf_accepted_m.group(1)) if svf_accepted_m else None,
         "svf_guidance_rejected": int(svf_rejected_m.group(1)) if svf_rejected_m else None,
@@ -79,12 +85,17 @@ def parse_fm_reports(run_dir: Path) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run Formality RTL-to-Netlist LEC for Thermo5 V1.6")
     parser.add_argument("--skus", nargs="+", default=["ef1", "mash11"], choices=["ef1", "mash11"])
+    parser.add_argument("--mode", default="baseline", choices=["baseline", "cg"])
+    parser.add_argument("--cg-dir", default=ROOT / "runs" / "v16p1_cg", type=Path)
     parser.add_argument("--nldm-dir", default=os.environ.get("TSMC28_STD_NLDM", ""), type=Path)
     parser.add_argument("--db-name", default=DEFAULT_DB_NAME)
-    parser.add_argument("--out-dir", default=ROOT / "runs" / "v16_fm", type=Path)
+    parser.add_argument("--out-dir", default=None, type=Path)
     parser.add_argument("--max-cores", default="4")
     parser.add_argument("--fm-bin", default=os.environ.get("FM_SHELL", "fm_shell"))
     args = parser.parse_args()
+
+    if args.out_dir is None:
+        args.out_dir = args.cg_dir / "fm" if args.mode == "cg" else ROOT / "runs" / "v16_fm"
 
     if not args.nldm_dir or not args.nldm_dir.is_dir():
         print(f"ERROR: NLDM library directory not found: {args.nldm_dir}", file=sys.stderr)
@@ -103,21 +114,30 @@ def main() -> int:
     for sku in args.skus:
         sku_dir = args.out_dir / sku
         sku_dir.mkdir(parents=True, exist_ok=True)
-        svf_r7 = ROOT / "runs" / "v15_r7_dc_0p9v" / sku / "netlist" / f"thermo5_asic_{sku}.svf"
-        svf_r8 = ROOT / "runs" / "v15_r8_dc" / sku / "netlist" / f"thermo5_asic_{sku}_r8_incr.svf"
-        netlist = ROOT / "runs" / "v15_r8_dc" / sku / "netlist" / f"thermo5_asic_{sku}_syn.v"
+        if args.mode == "cg":
+            netlist_dir = args.cg_dir / "dc" / sku / "netlist"
+            svf_r7 = netlist_dir / f"thermo5_asic_{sku}_cg.svf"
+            svf_r8 = None
+            netlist = netlist_dir / f"thermo5_asic_{sku}_cg_syn.v"
+            req_list = (svf_r7, netlist)
+        else:
+            svf_r7 = ROOT / "runs" / "v15_r7_dc_0p9v" / sku / "netlist" / f"thermo5_asic_{sku}.svf"
+            svf_r8 = ROOT / "runs" / "v15_r8_dc" / sku / "netlist" / f"thermo5_asic_{sku}_r8_incr.svf"
+            netlist = ROOT / "runs" / "v15_r8_dc" / sku / "netlist" / f"thermo5_asic_{sku}_syn.v"
+            req_list = (svf_r7, svf_r8, netlist)
 
-        for req in (svf_r7, svf_r8, netlist):
+        for req in req_list:
             if not req.exists():
-                print(f"ERROR: Missing frozen V1.5 input for {sku}: {req}", file=sys.stderr)
+                print(f"ERROR: Missing input for {sku}: {req}", file=sys.stderr)
                 return 2
 
         env = os.environ.copy()
         env.update({
             "DSM_FM_SKU": sku,
+            "DSM_FM_MODE": args.mode,
             "DSM_FM_STDCELL_DB": str(db_path.resolve()),
             "DSM_FM_SVF_R7": str(svf_r7.resolve()),
-            "DSM_FM_SVF_R8": str(svf_r8.resolve()),
+            "DSM_FM_SVF_R8": str(svf_r8.resolve()) if svf_r8 else "",
             "DSM_FM_NETLIST": str(netlist.resolve()),
             "DSM_FM_RUN_DIR": str(sku_dir.resolve()),
             "DSM_FM_MAX_CORES": str(args.max_cores),
@@ -137,7 +157,8 @@ def main() -> int:
 
         parsed = parse_fm_reports(sku_dir)
         parsed["rc"] = proc.returncode
-        if proc.returncode != 0 or parsed["status"] != "PASS":
+        completed = f"THERMO5_V16_FM_LEC_PASS SKU={sku}"
+        if proc.returncode != 0 or parsed["status"] != "PASS" or completed not in log_path.read_text(errors="replace"):
             parsed["status"] = "FAIL"
             overall_pass = False
         results[sku] = parsed

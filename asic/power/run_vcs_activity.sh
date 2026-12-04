@@ -59,4 +59,23 @@ test -s "$out/${sku}_idle_muted.fsdb"
   -logdir "$out/fsdb2saifLog"
 test -s "$out/${sku}_idle_muted.saif"
 
+if [[ "${INCLUDE_DUTY_CYCLES:-0}" == "1" ]]; then
+  for mode in duty_50 duty_10; do
+    "$out/simv" -no_save \
+      "+ACTIVITY_MODE=$mode" \
+      "+VECTORS=$out/qam_vectors" \
+      "+WORDS=$qam_words" \
+      +PACKETS=1 \
+      "+FSDB_OUT=$out/${sku}_${mode}.fsdb" \
+      -l "$out/${mode}.log"
+    grep -q 'THERMO5_ASIC_PAYLOAD_PASS' "$out/${mode}.log"
+    grep -q 'THERMO5_ASIC_ACTIVITY_STOP' "$out/${mode}.log"
+    test -s "$out/${sku}_${mode}.fsdb"
+    "$fsdb2saif_bin" "$out/${sku}_${mode}.fsdb" \
+      -o "$out/${sku}_${mode}.saif" \
+      -logdir "$out/fsdb2saifLog"
+    test -s "$out/${sku}_${mode}.saif"
+  done
+fi
+
 echo "THERMO5_V16_ACTIVITY_GEN_PASS SKU=$sku OUT=$out"

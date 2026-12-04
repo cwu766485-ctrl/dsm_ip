@@ -1,6 +1,39 @@
 # Execution frontier
 
-## Current execution state: Thermo5 V1.6 Complete — Dual-SKU Formality LEC & Activity-Based Power Analysis (`dsm_v1.6_asic_lec_power`) (2026-12-03)
+## Current execution state: Thermo5 V1.6.1 — Conditional Clock-Gating Experiment (`dsm_v1.6.1_asic_clock_gating`) (2026-12-04)
+
+The V1.6.1 experiment uses the closed V1.6 Baseline (`be56b5a4`) and an
+independent synthesis run. The audit verified all 82 frozen V1.5 manifest
+entries. Product RTL, SDC and filelists retain their frozen hashes.
+
+- **Clock-Gated DC Synthesis (`asic/dc/run_dc_v16p1_clock_gating.tcl`, functional ICG with `TE` tied low):**
+  - **EF1 CG:** `5,596` ICG cells (`97.53%` gated registers, `178,218 / 182,732`), `669,256.21 µm²` (**-13.00%** vs Baseline `769,293.63 µm²`), `0` unmapped, `0` non-ICG latches.
+  - **MASH11 CG:** `3,635` ICG cells (`99.64%` gated registers, `115,408 / 115,821`), `467,352.79 µm²` (**-13.33%** vs Baseline `539,219.13 µm²`), `0` unmapped, `0` non-ICG latches.
+- **Post-Gating Formality LEC (`fm_shell` V-2023.12-SP3):**
+  - **EF1 CG:** **PASS** (`183,039` compare pts). **MASH11 CG:** **PASS** (`116,128` compare pts); the four unmatched reference DFFs are the same `core_pending_q_reg[3:0]` DC optimized out in the Baseline.
+- **Post-Gating 5-Corner PrimeTime STA (`0.9 V ±5% OCV`):**
+  - **Both EF1 CG and MASH11 CG PASS ALL 5 CORNERS WITH 0 VIOLATIONS** (`ef1` worst setup `+0.0948 ns`, hold `+0.0233 ns`; `mash11` worst setup `+0.0947 ns`, hold `+0.0233 ns`).
+  - Functional ICG enable checks pass at all 10 SKU/corner combinations. The
+    worst enable hold slack is `+0.031999 ns` on both SKUs. PrimeTime marks
+    the tied-low `TE` checks as `constant_disabled`.
+- **Mapped CDC/RDC remains open.** The block-level screen confirmed the same
+  49 named synchronizer registers per SKU on ungated clocks, and 13 CDC
+  warnings per mapping. RDC reports 21,146 → 19,672 findings on EF1 and
+  21,171 → 19,658 on MASH11. Both CG mappings report four additional AXI-Lite
+  mailbox bits under the block SGDC.
+- **Activity-Based Power Comparison (`tt0p9v25c` / `ffg0p99v125c`, `100.0%` PI / `99.98%` EF1 & `99.97%` MASH11 Seq SAIF):**
+  - **EF1 (Baseline → CG @ `tt0p9v25c`):** `100%` `200.8 → 210.1 mW` (`+4.6%`; `ffg0p99v125c` `357.3 → 356.6 mW`), `50%` `162.6 → 119.7 mW` (**-26.4%**), `10%` `139.1 → 37.8 mW` (**-72.8%**), `Idle` `131.6 → 26.3 mW` (**-80.0%**).
+  - **MASH11 (Baseline → CG @ `tt0p9v25c`):** `100%` `132.5 → 135.1 mW` (`+2.0%`; `ffg0p99v125c` `237.5 → 231.6 mW`), `50%` `105.0 → 79.4 mW` (**-24.4%**), `10%` `88.0 → 30.2 mW` (**-65.7%**), `Idle` `82.5 → 22.4 mW` (**-72.8%**).
+- **Preserved Scope & Backlog:** Pre-CTS zero-wireload caveat applies; DFT/ATPG/BIST/GLS out of scope; invalidated historical MASH11 DV/Coverage/FPV/CDC/RDC/XSim/Vivado OOC items remain mandatory pre-tapeout TODOs.
+- **Report & Manifest:** [`THERMO5_V16_1_CLOCK_GATING_REPORT.md`](../../asic/THERMO5_V16_1_CLOCK_GATING_REPORT.md), [`thermo5-v16p1-cg-manifest.json`](../../asic/data/thermo5-v16p1-cg-manifest.json).
+
+**Next:** Resolve and review the mapped CDC/RDC reports against the parent
+common-epoch reset contract before promoting the CG netlists. V1.7 must
+connect and verify `TE` for scan shift and capture. ICC2 post-CTS STA and
+power, and the independent pipelined-MASH11 DV/coverage/FPV backlog, remain
+product signoff gates.
+
+## Previous execution state: Thermo5 V1.6 Complete — Dual-SKU Formality LEC & Activity-Based Power Analysis (`dsm_v1.6_asic_lec_power`) (2026-12-03)
 
 Completed V1.6 on `dsm_v1.6_asic_lec_power` (branched from frozen V1.5 Round 8.1
 `a457be10` / `integration/thermo5-v1.5_asic_syn_pt_sta`; `82/82` V1.5 SHA-256
@@ -8,7 +41,7 @@ inputs verified; zero RTL/SDC/filelist changes):
 
 - **Formality RTL-to-Netlist LEC (`asic/fm/`, ordered SVF `r7 -> r8_incr`, `fm_shell` V-2023.12-SP3):**
   - **EF1:** **PASS** (`Verification SUCCEEDED`, `186,695` passing compare points = `307` ports + `186,388` DFFs, `0` failing, `0` aborted, `0` black boxes, `0` unmatched).
-  - **MASH11:** **PASS** (`Verification SUCCEEDED`, `119,784` passing compare points = `307` ports + `119,477` DFFs, `0` failing, `0` aborted, `0` black boxes, `0` unmatched).
+  - **MASH11:** **PASS** (`Verification SUCCEEDED`, `119,784` passing compare points = `307` ports + `119,477` DFFs, `0` failing, `0` aborted, `0` compared black boxes). Four unmatched reference DFFs correspond to `core_pending_q_reg[3:0]`, removed in Round 7 DC (`OPT-1207`).
 - **Activity-Based Power Analysis (`asic/power/`, VCS FSDB `+mda` -> `fsdb2saif` + Formality `set_rtl_to_gate_name` + `pt_shell` PrimePower V-2023.12-SP2):**
   - **SAIF Annotation:** `100.0%` Primary Inputs (`531/531`) and `99.98%` (EF1) / `99.97%` (MASH11) Sequential Registers across all SAIF-annotated runs.
   - **EF1 (`769,294 µm²`):** `active_256qam` **`200.8 mW`** (`tt0p9v25c`), **`357.3 mW`** (`ffg0p99v125c`), **`180.8 mW`** (`ssg0p81v125c`); `idle_muted` `131.6 mW` (`tt0p9v25c`); `vectorless` `134.4 mW` (`tt0p9v25c`).

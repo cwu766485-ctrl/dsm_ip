@@ -34,7 +34,13 @@
 | SKU | Status | Total Passing Compare Points | Ports | DFFs | Latches | Failing | Aborted | Black Boxes | Unmatched Compare Points |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | **EF1** | **PASS** (`Verification SUCCEEDED`) | **186,695** | 307 | 186,388 | 0 | 0 | 0 | 0 | 0 |
-| **MASH11** | **PASS** (`Verification SUCCEEDED`) | **119,784** | 307 | 119,477 | 0 | 0 | 0 | 0 | 0 |
+| **MASH11** | **PASS** (`Verification SUCCEEDED`) | **119,784** | 307 | 119,477 | 0 | 0 | 0 | 0 | 4 reference / 0 implementation |
+
+The four unmatched MASH11 reference DFFs are `core_pending_q_reg[3:0]`.
+Round 7 DC recorded their removal (`OPT-1207`). The archived Formality
+result proves the remaining compare points, including all 307 output ports.
+The black-box count refers to the compared design hierarchy. Formality's
+`-all` report also lists library-internal models.
 
 ---
 

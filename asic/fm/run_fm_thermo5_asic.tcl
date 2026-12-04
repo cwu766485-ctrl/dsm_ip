@@ -3,17 +3,18 @@
 # Required env:
 #   DSM_FM_SKU        : ef1 | mash11
 #   DSM_FM_STDCELL_DB : path to standard-cell .db library
-#   DSM_FM_SVF_R7     : path to Round 7 baseline SVF
-#   DSM_FM_SVF_R8     : path to Round 8 incremental SVF
-#   DSM_FM_NETLIST    : path to frozen Round 8 gate-level Verilog netlist
+#   DSM_FM_SVF_R7     : Round 7 baseline SVF or the single-pass CG SVF
+#   DSM_FM_NETLIST    : path to gate-level Verilog netlist
 #   DSM_FM_RUN_DIR    : output directory for reports and session
 # Optional env:
+#   DSM_FM_MODE       : baseline (default) or cg
+#   DSM_FM_SVF_R8     : Round 8 incremental SVF, required for the baseline chain
 #   DSM_FM_MAX_CORES  : parallel cores (default 4)
 # =============================================================================
 
 set ROOT [file normalize [file join [file dirname [info script]] .. ..]]
 
-foreach v {DSM_FM_SKU DSM_FM_STDCELL_DB DSM_FM_SVF_R7 DSM_FM_SVF_R8 DSM_FM_NETLIST DSM_FM_RUN_DIR} {
+foreach v {DSM_FM_SKU DSM_FM_STDCELL_DB DSM_FM_SVF_R7 DSM_FM_NETLIST DSM_FM_RUN_DIR} {
   if {![info exists ::env($v)] || $::env($v) eq ""} {
     error "Missing required environment variable: $v"
   }
@@ -26,11 +27,23 @@ if {$sku ni {ef1 mash11}} {
 
 set db      [file normalize $::env(DSM_FM_STDCELL_DB)]
 set svf_r7  [file normalize $::env(DSM_FM_SVF_R7)]
-set svf_r8  [file normalize $::env(DSM_FM_SVF_R8)]
+set mode baseline
+if {[info exists ::env(DSM_FM_MODE)]} { set mode $::env(DSM_FM_MODE) }
+if {$mode ni {baseline cg}} { error "Unsupported Formality mode: $mode" }
+
+set svf_r8  ""
+if {$mode eq "baseline"} {
+  if {![info exists ::env(DSM_FM_SVF_R8)] || $::env(DSM_FM_SVF_R8) eq ""} {
+    error "Baseline Formality requires the Round 8 incremental SVF"
+  }
+  set svf_r8 [file normalize $::env(DSM_FM_SVF_R8)]
+}
 set netlist [file normalize $::env(DSM_FM_NETLIST)]
 set run     [file normalize $::env(DSM_FM_RUN_DIR)]
 
-foreach f [list $db $svf_r7 $svf_r8 $netlist] {
+set req_files [list $db $svf_r7 $netlist]
+if {$svf_r8 ne ""} {lappend req_files $svf_r8}
+foreach f $req_files {
   if {![file exists $f]} {
     error "Required Formality input not found: $f"
   }
@@ -44,10 +57,13 @@ if {[info exists ::env(DSM_FM_MAX_CORES)] && $::env(DSM_FM_MAX_CORES) ne ""} {
 file mkdir $run/reports
 set_host_options -max_cores $max_cores
 
-# Enable Synopsys auto-setup and load ordered SVF chain (R7 -> R8 incremental)
-# before reading reference and implementation designs.
+# Enable Synopsys auto-setup and load ordered SVF chain before reading designs.
 set_app_var synopsys_auto_setup true
-set_svf [list $svf_r7 $svf_r8]
+if {$svf_r8 ne ""} {
+  set_svf [list $svf_r7 $svf_r8]
+} else {
+  set_svf $svf_r7
+}
 
 read_db $db
 
@@ -97,7 +113,9 @@ if {[catch {redirect -file $run/reports/fm_passing_points.rpt {report_passing_po
 
 save_session -replace $run/formality_session.fss
 if {$passed} {
-  write_register_mapping -prime_power -rtlname -replace $run/reports/fm_primepower_saif_map.tcl
+  set map_options {-prime_power -rtlname}
+  if {$mode eq "cg"} {lappend map_options -cg_latch}
+  write_register_mapping {*}$map_options -replace $run/reports/fm_primepower_saif_map.tcl
 }
 
 set status_str [expr {$passed ? "PASS" : "FAIL"}]

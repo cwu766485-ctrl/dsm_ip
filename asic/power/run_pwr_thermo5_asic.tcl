@@ -2,9 +2,9 @@
 # Thermo5 V1.6 PrimePower Activity-Based Power Analysis Script
 # Required env:
 #   DSM_PWR_SKU        : ef1 | mash11
-#   DSM_PWR_SCENARIO   : active_256qam | idle_muted | vectorless
+#   DSM_PWR_SCENARIO   : active_256qam | duty_50 | duty_10 | idle_muted | vectorless
 #   DSM_PWR_CORNER     : corner name (e.g. tt0p9v25c)
-#   DSM_PWR_NETLIST    : path to frozen Round 8 gate-level Verilog netlist
+#   DSM_PWR_NETLIST    : path to mapped Verilog netlist
 #   DSM_PWR_SDC        : path to SDC constraints
 #   DSM_PWR_LIB_DB     : path to corner .db library
 #   DSM_PWR_RUN_DIR    : output report directory for this run
@@ -84,7 +84,7 @@ redirect -file $run/switching_activity_hier.rpt   {report_switching_activity -co
 catch {redirect -file $run/switching_activity_summary.rpt {report_switching_activity -include_mapping_types}}
 redirect -file $run/power_summary.rpt           {report_power -nosplit}
 redirect -file $run/power_hierarchy.rpt         {report_power -hierarchy -levels 4 -nosplit}
-catch {redirect -file $run/power_clock_network.rpt {report_power -clock_network -nosplit}}
+redirect -file $run/power_clock_network.rpt {report_power -groups clock_network -nosplit}
 
 set f [open $run/summary.txt w]
 puts $f "sku=$sku"

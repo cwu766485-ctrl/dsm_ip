@@ -113,6 +113,8 @@ module tb_thermo5_asic_power;
       if (activity_mode == "active_256qam") begin
         if (checked == 16) start_capture();
         if (checked == words - 16) stop_capture();
+      end else if (activity_mode == "duty_50" || activity_mode == "duty_10") begin
+        if (checked == 16) start_capture();
       end
       checked++;
     end
@@ -225,7 +227,7 @@ module tb_thermo5_asic_power;
       $finish;
     end
 
-    if (activity_mode != "active_256qam")
+    if (activity_mode != "active_256qam" && activity_mode != "duty_50" && activity_mode != "duty_10")
       $fatal(1, "Unsupported ACTIVITY_MODE=%s", activity_mode);
 
     if (!$value$plusargs("VECTORS=%s", vectors)) $fatal(1, "VECTORS is required for active_256qam");
@@ -268,8 +270,17 @@ module tb_thermo5_asic_power;
     if (checked != words || serial_words != words || serial_bits != words*64 ||
         accepted != packets*packet_beats || !cfg_done || cfg_error)
       $fatal(1, "stream or configuration totals mismatch");
+    if (activity_mode == "duty_50") begin
+      repeat (words - 16) @(posedge core_clk);
+      require_idle();
+      stop_capture();
+    end else if (activity_mode == "duty_10") begin
+      repeat (9 * (words - 16)) @(posedge core_clk);
+      require_idle();
+      stop_capture();
+    end
     if (!capture_done)
-      $fatal(1, "active_256qam capture window did not complete");
+      $fatal(1, "%s capture window did not complete", activity_mode);
     $display("THERMO5_ASIC_PAYLOAD_PASS mash=%0d words=%0d serial_bits_per_lane=%0d packets=%0d",
              MASH, checked, serial_bits, packets);
     $finish;
