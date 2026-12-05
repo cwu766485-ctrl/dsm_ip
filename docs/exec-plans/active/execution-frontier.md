@@ -22,8 +22,15 @@ entries. Product RTL, SDC and filelists retain their frozen hashes.
   21,171 → 19,658 on MASH11. Both CG mappings report four additional AXI-Lite
   mailbox bits under the block SGDC.
 - **Activity-Based Power Comparison (`tt0p9v25c` / `ffg0p99v125c`, `100.0%` PI / `99.98%` EF1 & `99.97%` MASH11 Seq SAIF):**
-  - **EF1 (Baseline → CG @ `tt0p9v25c`):** `100%` `200.8 → 210.1 mW` (`+4.6%`; `ffg0p99v125c` `357.3 → 356.6 mW`), `50%` `162.6 → 119.7 mW` (**-26.4%**), `10%` `139.1 → 37.8 mW` (**-72.8%**), `Idle` `131.6 → 26.3 mW` (**-80.0%**).
-  - **MASH11 (Baseline → CG @ `tt0p9v25c`):** `100%` `132.5 → 135.1 mW` (`+2.0%`; `ffg0p99v125c` `237.5 → 231.6 mW`), `50%` `105.0 → 79.4 mW` (**-24.4%**), `10%` `88.0 → 30.2 mW` (**-65.7%**), `Idle` `82.5 → 22.4 mW` (**-72.8%**).
+  - **EF1 (Baseline → CG @ `tt0p9v25c`):** Full `204.9 → 214.3 mW` (`+4.59%`), `50%` `162.6 → 119.7 mW` (**-26.4%**), `10%` `139.1 → 37.8 mW` (**-72.8%**), idle `131.6 → 26.3 mW` (**-80.0%**).
+  - **MASH11 (Baseline → CG @ `tt0p9v25c`):** Full `135.2 → 138.0 mW` (`+2.07%`), `50%` `105.0 → 79.4 mW` (**-24.4%**), `10%` `88.0 → 30.2 mW` (**-65.7%**), idle `82.5 → 22.4 mW` (**-72.8%**).
+  - Final power uses the exact VCS full-load capture window. Six duty and
+    idle SAIF bodies matched after reconversion. The audit records power
+    by component and module, effective RF energy per bit, and clock activity.
+- **Final ASIC audit:** Both SKUs have zero reported constraint violations
+  in all five corners. Typical-corner detail accounts for the untested
+  checks, including 99 mailbox capture endpoints per SKU under inherited
+  asynchronous grouping. See the [Clock Gating Final Audit](../../asic/THERMO5_V16_1_FINAL_AUDIT.md).
 - **Preserved Scope & Backlog:** Pre-CTS zero-wireload caveat applies; DFT/ATPG/BIST/GLS out of scope; invalidated historical MASH11 DV/Coverage/FPV/CDC/RDC/XSim/Vivado OOC items remain mandatory pre-tapeout TODOs.
 - **EF1 FPGA OOC regression (Vivado 2026.1):** Full implementation completed
   on the default causal EF1 wrapper. The routed report showed two

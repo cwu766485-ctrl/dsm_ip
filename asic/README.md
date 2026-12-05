@@ -69,6 +69,15 @@ The Baseline comparisons use the frozen Round 8 netlists and the
 V1.6 Formality maps under `runs/v16_fm`. Check each command's final marker
 and summary before using its outputs.
 
+The [V1.6.1 final audit](../docs/asic/THERMO5_V16_1_FINAL_AUDIT.md) records
+the corrected capture windows and effective RF payload energy. Calculate
+the typical-corner power of a workload with its full, 50%, 10%, and idle
+time weights.
+
+```bash
+python3 asic/power/report_workload_power.py --sku ef1 --weights 25 25 25 25
+```
+
 For the mapped CDC/RDC block-level screen, point `DSM_SG_LIBERTY` to the
 standard-cell Liberty file and `DSM_SG_NETLIST` to the mapped netlist. In a
 fresh output directory, run `sg_shell -tcl` with the absolute path to

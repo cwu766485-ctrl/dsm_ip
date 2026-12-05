@@ -1,3 +1,25 @@
+## 2026-12-05 13:13 SGT — Thermo5 V1.6.1 Clock Gating Final Audit
+
+- **Changed files** are the activity and PrimePower scripts in
+  `asic/power/`, the mixed-workload calculator, the ASIC README, the
+  V1.6.1 audit and original report, the ASIC manifest, and the execution frontier.
+- **Reason** was to bind the final DC, STA, Formality and power evidence, and
+  to calculate energy against the effective RF output inside the power window.
+- **Checks run** include 82 frozen input hashes, mapped-cell area and ICG
+  coverage for both SKUs, four archived Formality finals, all ten archived
+  CG STA corners, and targeted typical-corner PrimeTime coverage details.
+  The repeat FSDB conversion matched all six duty/idle SAIF bodies. Eight
+  full-load PrimePower replays used the corrected SAIF, and two idle CG
+  replays reproduced the power totals and captured ICG output toggle rates.
+  The audit records all 24 comparison measurements. Infrastructure tests
+  (49), shell and Python checks, calculator output and invalid-input checks
+  passed.
+- **Remaining limitations** include the 99 mailbox capture endpoints per
+  SKU excluded by the inherited clock grouping and the parent reset
+  pulse-width checks. Parent CDC/RDC, scan mode and post-CTS timing/power
+  remain product signoff gates. The final audit applies to the existing
+  functional netlists and pre-CTS power model.
+
 ## 2026-12-05 12:21 SGT — EF1 Vivado OOC Status CDC Timing Closure
 
 - **Changed files** are `syn/run_ooc_thermo5_axil_control.tcl`,

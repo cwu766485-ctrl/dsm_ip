@@ -1,5 +1,9 @@
 # Thermo5 V1.6.1 — Automatic Fine-Grained Clock Gating PPA & LEC Report
 
+The [final audit](THERMO5_V16_1_FINAL_AUDIT.md) gives the qualified timing
+coverage, corrected full-load power and energy per valid RF bit. The PPA
+matrix below records the original experiment and its activity windows.
+
 ## 1. Executive Summary
 
 | Field | Value |

@@ -85,6 +85,18 @@ catch {redirect -file $run/switching_activity_summary.rpt {report_switching_acti
 redirect -file $run/power_summary.rpt           {report_power -nosplit}
 redirect -file $run/power_hierarchy.rpt         {report_power -hierarchy -levels 4 -nosplit}
 redirect -file $run/power_clock_network.rpt {report_power -groups clock_network -nosplit}
+redirect -file $run/clock_activity.rpt {
+  puts "Primary clock ports"
+  puts [get_switching_activity -toggle_rate [get_ports {core_clk s_axis_aclk s_axil_aclk}]]
+  set icg_cells [get_cells -hierarchical -quiet -filter {ref_name =~ CKLNQ* || ref_name =~ CKLHQ*}]
+  if {[sizeof_collection $icg_cells] > 0} {
+    puts "ICG clock outputs"
+    set icg_outputs [get_pins -of_objects $icg_cells -filter {direction == out}]
+    foreach activity [get_switching_activity -toggle_rate $icg_outputs] {
+      puts $activity
+    }
+  }
+}
 
 set f [open $run/summary.txt w]
 puts $f "sku=$sku"
