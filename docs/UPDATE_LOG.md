@@ -1,3 +1,22 @@
+## 2026-12-05 12:21 SGT — EF1 Vivado OOC Status CDC Timing Closure
+
+- **Changed files** are `syn/run_ooc_thermo5_axil_control.tcl`,
+  `syn/thermo5_axil_status_cdc.tcl`, the V1.6.1 report and manifest, and
+  the execution frontier.
+- **Reason** was to constrain the two registered core-to-AXI-Lite status
+  crossings that the prior OOC flow timed as synchronous. Both terminate
+  at a first-stage `ASYNC_REG` and are recognized as `CDC-3` by Vivado.
+- **Checks run** include the default full Windows Vivado 2026.1 OOC run
+  (`FAIL_SETUP`, WNS `-0.247 ns`, WHS `+0.007 ns`) and a routed-checkpoint
+  timing and CDC replay with the corrected constraints (exit 0, WNS
+  `+0.171 ns`, WHS `+0.025 ns`, zero setup or hold failures).
+  The replay kept both inter-stage paths timed and the mailbox datapath
+  bound at `10 ns`. Tcl endpoint checks, `make v15-infrastructure`
+  (49 tests), the 82 frozen input hashes, and `git diff --check` passed.
+- **Remaining limitations** are the block-level OOC timing model, the
+  independent pipelined-MASH11 FPGA refresh, and the ASIC parent CDC/RDC,
+  scan and physical signoff gates.
+
 ## 2026-12-04 19:27 SGT — Thermo5 V1.6.1 Baseline Audit and Conditional Clock-Gating Handoff
 
 - **Changed files** include `asic/README.md`, the CG DC and PT flows, the

@@ -1248,7 +1248,53 @@
         "duty_10": 37.8
       }
     },
-    "mailbox_capture_condition": "cfg_req_sync2 && !cfg_ack_core && !cfg_pending_valid"
+    "mailbox_capture_condition": "cfg_req_sync2 && !cfg_ack_core && !cfg_pending_valid",
+    "ef1_fpga_ooc": {
+      "tool": "Vivado 2026.1 (Windows)",
+      "part": "xczu15eg-ffvb1156-2-i",
+      "top": "tid32_thermo5_axi_lite_axis_frontend_tx",
+      "configuration": "Default EF1 causal, STEP 7168, XPM FIFO",
+      "core_mhz": 218.75,
+      "original_full_implementation": {
+        "status": "FAIL_SETUP",
+        "wns_ns": -0.247,
+        "whs_ns": 0.007,
+        "setup_failing_endpoints": 2,
+        "routed_checkpoint_sha256": "03589f3d9bdb1ff400d96ede02e4f8e3568447024261e3a9c01db703fdeeb805"
+      },
+      "same_routed_checkpoint_recheck": {
+        "status": "PASS",
+        "rc": 0,
+        "wns_ns": 0.171,
+        "whs_ns": 0.025,
+        "setup_failing_endpoints": 0,
+        "hold_failing_endpoints": 0,
+        "mailbox_requirement_ns": 10.0,
+        "mailbox_slack_ns": 9.212,
+        "synchronizer_interstage_timing": "PASS"
+      },
+      "first_stage_path_exceptions": [
+        {
+          "from": "core_tx_active_cdc_q_reg",
+          "to": "u_cfg/tx_active_sync1_reg"
+        },
+        {
+          "from": "core_draining_cdc_q_reg",
+          "to": "u_cfg/draining_sync1_reg"
+        }
+      ],
+      "evidence_sha256": {
+        "runs/v16p1_closure.GiDAOw/fpga_ooc/original/summary.csv": "3999463ca511c7d969acfe6db606ebe248e455508d58d2cdb008658c31d61b23",
+        "runs/v16p1_closure.GiDAOw/fpga_ooc/original/timing_max_paths.rpt": "2a9f9509e9705a5eb0377b890ed0f2bb9073535eab9b70b9f327164df7be6f88",
+        "runs/v16p1_closure.GiDAOw/fpga_ooc/original/timing_summary.rpt": "77a7b8d23b49089056f04fb40f952c94a0ff34cdd45dfaf3597e83c38fa65465",
+        "runs/v16p1_closure.GiDAOw/fpga_ooc/recheck/cdc.rpt": "a4d1a6e838736accb8110fefa5d1343fdd39cc29fc5691333a1e4fd1d57d345c",
+        "runs/v16p1_closure.GiDAOw/fpga_ooc/recheck/mailbox_timing.rpt": "5dd91efb5f70a7f68b5adcdde4a78f2b52b5729527cdb062cb0fc3fb5b11d969",
+        "runs/v16p1_closure.GiDAOw/fpga_ooc/recheck/recheck.tcl": "9e7747add8276ad0f86d66f38813a7e2c130b8d49c473116166a936693a7e12d",
+        "runs/v16p1_closure.GiDAOw/fpga_ooc/recheck/summary.txt": "f41196d61433b3c22625c72cc23c63d16456deb4084560de510e7940f18d7745",
+        "runs/v16p1_closure.GiDAOw/fpga_ooc/recheck/timing_summary.rpt": "7479650ffd0ed4d76b063c32979876ed6b1756ca321c6d266534659eb7247658",
+        "runs/v16p1_closure.GiDAOw/fpga_ooc/recheck/vivado.log": "b5ea45de4a9d2322f51c1aaec5344b43de390c19dede14b8d64867210718ee0b"
+      }
+    }
   },
   "promotion_blockers": [
     "Mapped CDC/RDC finding disposition with the parent common-reset-epoch and held-data mailbox contract",

@@ -1,6 +1,6 @@
 # Execution frontier
 
-## Current execution state: Thermo5 V1.6.1 — Conditional Clock-Gating Experiment (`dsm_v1.6.1_asic_clock_gating`) (2026-12-04)
+## Current execution state: Thermo5 V1.6.1 — Conditional Clock-Gating Experiment (`dsm_v1.6.1_asic_clock_gating`) (2026-12-05)
 
 The V1.6.1 experiment uses the closed V1.6 Baseline (`be56b5a4`) and an
 independent synthesis run. The audit verified all 82 frozen V1.5 manifest
@@ -25,6 +25,13 @@ entries. Product RTL, SDC and filelists retain their frozen hashes.
   - **EF1 (Baseline → CG @ `tt0p9v25c`):** `100%` `200.8 → 210.1 mW` (`+4.6%`; `ffg0p99v125c` `357.3 → 356.6 mW`), `50%` `162.6 → 119.7 mW` (**-26.4%**), `10%` `139.1 → 37.8 mW` (**-72.8%**), `Idle` `131.6 → 26.3 mW` (**-80.0%**).
   - **MASH11 (Baseline → CG @ `tt0p9v25c`):** `100%` `132.5 → 135.1 mW` (`+2.0%`; `ffg0p99v125c` `237.5 → 231.6 mW`), `50%` `105.0 → 79.4 mW` (**-24.4%**), `10%` `88.0 → 30.2 mW` (**-65.7%**), `Idle` `82.5 → 22.4 mW` (**-72.8%**).
 - **Preserved Scope & Backlog:** Pre-CTS zero-wireload caveat applies; DFT/ATPG/BIST/GLS out of scope; invalidated historical MASH11 DV/Coverage/FPV/CDC/RDC/XSim/Vivado OOC items remain mandatory pre-tapeout TODOs.
+- **EF1 FPGA OOC regression (Vivado 2026.1):** Full implementation completed
+  on the default causal EF1 wrapper. The routed report showed two
+  core-to-AXI-Lite status synchronizer paths timed between independent
+  clocks (`-0.247 ns` WNS, `+0.007 ns` WHS). Applying two targeted
+  first-stage exceptions to the same routed checkpoint gave `+0.171 ns`
+  WNS and `+0.025 ns` WHS with zero setup and hold violations. The
+  inter-stage paths and the 10 ns configuration mailbox bound remain timed.
 - **Report & Manifest:** [`THERMO5_V16_1_CLOCK_GATING_REPORT.md`](../../asic/THERMO5_V16_1_CLOCK_GATING_REPORT.md), [`thermo5-v16p1-cg-manifest.json`](../../asic/data/thermo5-v16p1-cg-manifest.json).
 
 **Next:** Resolve and review the mapped CDC/RDC reports against the parent

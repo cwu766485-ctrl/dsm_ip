@@ -124,3 +124,21 @@ counts reflect mapped endpoints and cannot establish path equivalence.
   these estimates as physical signoff.
 - **Out of Scope in V1.6.1:** DFT scan insertion, ATPG, BIST, GLS, and Round 2 architectural RTL clock gating.
 - **Standalone Pre-Tapeout Backlog (Invalidated Historical MASH11 DV):** All legacy V1.3/V1.4 unrolled-MASH11 coverage, waivers, and FPV reachability artifacts remain invalidated by V1.5 Round 7's pipelined MASH11 recovery and **must be re-completed before final product signoff** (URG coverage closure on `thermo5_mash11_core`, new FPV reachability harness, SpyGlass `cdc_verify_struct`/`rdc_verify_struct`, and Windows XSim/Vivado OOC refresh).
+
+## 6. EF1 FPGA OOC Timing Regression
+
+The default causal EF1 wrapper completed full routing at 218.75 MHz on
+`xczu15eg-ffvb1156-2-i` in Vivado 2026.1. Its original timing constraints
+reported two setup violations (`-0.247 ns` WNS, `-0.489 ns` TNS,
+`+0.007 ns` WHS). Both paths launch registered status from `core_clk`
+and end at the first AXI-Lite synchronizer stage,
+`u_cfg/tx_active_sync1_reg` or `u_cfg/draining_sync1_reg`. Vivado CDC
+classified both as two-stage `CDC-3` synchronizers.
+
+The OOC Tcl now applies path-specific exceptions to those two first-stage
+crossings. Timing replay on the original routed checkpoint reported
+`+0.171 ns` WNS, `+0.025 ns` WHS, and zero setup and hold violations. Both
+second-stage paths remained timed, and the held-data mailbox retained its
+`10 ns` datapath bound with `+9.212 ns` slack. This evidence qualifies the
+existing EF1 route under the corrected block constraints. It uses the
+original placement and routing.
