@@ -8,6 +8,14 @@ The original V1.6 implementation remains the PPA reference under
 `thermo5-v1.6-original-baseline`. See the [ASIC flow](asic/README.md)
 and the [release manifest](docs/asic/data/thermo5-v16p1-release-manifest.json).
 
+## V1.7 lightweight DFT
+
+Both products have pre-layout scan candidates. The
+[DFT and ATPG report](docs/asic/THERMO5_V17_DFT_ATPG_REPORT.md) records
+the qualification results and open checks. See the
+[release manifest](docs/asic/data/thermo5-v17-dft-release-manifest.json)
+for the netlist, constraints and tester file inventory.
+
 ## V1.5 ASIC integration
 
 EF1 and four-plane MASH11 use a shared AXI-Lite digital core and separate

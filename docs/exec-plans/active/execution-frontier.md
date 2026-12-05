@@ -1,6 +1,28 @@
 # Execution frontier
 
-## Current execution state — Thermo5 V1.6.1 ASIC promotion (2026-12-05)
+## Current execution state — Thermo5 V1.7 lightweight DFT (2026-12-05)
+
+V1.7 branches from V1.6.1 handoff freeze `31022eb`. DC inserted
+48 EF1 chains and 32 MASH11 chains covering 100% of the mapped DFFs,
+with every ICG controlled by the dedicated test bypass. Functional
+Formality passed for both SKUs. PrimeTime reported all 12
+SKU/mode/corner combinations. TestMAX traced all chains and measured
+96.47% EF1 and 97.25% MASH11 stuck-at test coverage.
+
+**DFT qualification is open.** Native Post-DFT DRC retains 811
+clock-as-data findings per SKU. MASH11 slow functional setup is
+−10.276 ps, and functional/shift electrical checks remain open.
+Independent VCS serial replay failed on both SKUs. The 99% ATPG target
+remains unmet. The [DFT and ATPG report](../../asic/THERMO5_V17_DFT_ATPG_REPORT.md)
+and the [manifest](../../asic/data/thermo5-v17-dft-release-manifest.json)
+bind these outcomes to the delivered netlists, mode SDCs and tester files.
+
+**Next:** Use the frozen candidate evidence for V1.8 GLS fault
+isolation and carry open DFT checks into the final release criteria.
+Inherited Mailbox timing, reset/CDC/RDC, pipelined MASH11 verification
+refresh, and extracted physical checks remain open.
+
+## Previous execution state — Thermo5 V1.6.1 ASIC promotion (2026-12-05)
 
 The V1.6.1 audit commit `eaaf129` is integrated into the V1.6 ASIC mainline
 by merge `7b4cddb`. The original mapping is frozen at

@@ -1,3 +1,18 @@
+## 2026-12-05 17:20 SGT — Thermo5 V1.7 lightweight DFT qualification
+
+- Added the dual-SKU insertion and verification drivers under `asic/dft/`.
+  Promoted V1.6.1 products were hash-verified before scan insertion.
+- Added the dual-SKU DFT/ATPG report and release manifest, a README
+  entry, and updated the execution frontier. The manifest binds the
+  delivered netlists, SDCs, protocols, and patterns to the measured runs.
+- Checked pre/post DFT DRC, ICG bypass routing and all 80 chains.
+  Functional Formality passed for both SKUs and 12 PrimeTime reports
+  were generated. TestMAX measured 96.47% and 97.25% stuck-at coverage.
+- Open findings include raw DRC clock-as-data rules, sub-target coverage,
+  independent serial VCS mismatches, MASH11 functional setup, and
+  functional/shift electrical constraints. Inherited reset and CDC/RDC
+  findings and the MASH11 verification refresh remain open.
+
 ## 2026-12-05 14:00 SGT — Thermo5 V1.6.1 ASIC promotion
 
 - Merged the audited clock-gated implementation into the V1.6 ASIC
