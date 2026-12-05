@@ -44,6 +44,15 @@ without `--netlist`. Use `--mode baseline` for the original Formality
 and PrimePower mappings. With an explicit experimental run root, the
 reproduction commands below retain their isolated output layout.
 
+## V1.8 gate-level simulation inputs
+
+`make v18-gls-inputs GLS_SKU=ef1` and
+`make v18-gls-inputs GLS_SKU=mash11` resolve the measured post-DFT
+implementation from the Round 2 release manifest. The resolver checks
+the netlist, tester data and mode constraints by SHA-256. For an open
+handoff, investigation uses the explicit `--allow-candidate` option.
+See the [V1.8 GLS handoff](../docs/asic/THERMO5_V18_GLS_HANDOFF.md).
+
 ## Reproduce the V1.6.1 experiment
 
 Use a fresh run root and a configured Synopsys tool environment.

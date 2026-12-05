@@ -1,3 +1,22 @@
+## 2026-12-05 19:03 SGT — Thermo5 V1.7 DFT Lite final review
+
+- Updated the DFT scripts, ASIC input resolver, root Make target and README
+  entries to reproduce the sizing and frozen-pattern checks and select the
+  hash-verified Post-DFT input set for V1.8.
+- Added the DFT Lite final report, V1.8 candidate handoff, and Round 2
+  release manifest. Refreshed the execution frontier and packaged both
+  netlists, mode SDCs and serial patterns with SHA-256 checks.
+- Verified the baseline manifests and checked eight VCS zero-delay patterns
+  per selected SKU with zero mismatches. Refreshed MASH11 Formality, six
+  PrimeTime runs, DFT DRC and area. Compared frozen-pattern TestMAX results
+  on the original and sized MASH11 implementations. Passed both
+  infrastructure test suites. Windows Vivado OOC could not start on this
+  host because PowerShell was unavailable.
+- Selected the sized MASH11 netlist for candidate investigation. Native
+  clock-as-data warnings, functional electrical constraints, the original 99%
+  coverage target, and inherited CDC/RDC and
+  physical checks keep the formal DFT Lite release open.
+
 ## 2026-12-05 17:20 SGT — Thermo5 V1.7 lightweight DFT qualification
 
 - Added the dual-SKU insertion and verification drivers under `asic/dft/`.

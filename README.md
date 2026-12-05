@@ -11,10 +11,11 @@ and the [release manifest](docs/asic/data/thermo5-v16p1-release-manifest.json).
 ## V1.7 lightweight DFT
 
 Both products have pre-layout scan candidates. The
-[DFT and ATPG report](docs/asic/THERMO5_V17_DFT_ATPG_REPORT.md) records
-the qualification results and open checks. See the
-[release manifest](docs/asic/data/thermo5-v17-dft-release-manifest.json)
-for the netlist, constraints and tester file inventory.
+[DFT Lite final report](docs/asic/THERMO5_V17_DFT_LITE_FINAL_REPORT.md) and
+[Round 2 release manifest](docs/asic/data/thermo5-v17-dft-lite-release-manifest.json)
+record the qualification results, open checks, and candidate hashes.
+The [V1.8 GLS handoff](docs/asic/THERMO5_V18_GLS_HANDOFF.md) describes
+the netlists, mode constraints and representative tester files.
 
 ## V1.5 ASIC integration
 

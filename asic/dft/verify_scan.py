@@ -18,6 +18,7 @@ HERE = Path(__file__).resolve().parent
 CLOCKS = {"s_axil_aclk", "s_axis_aclk", "core_clk"}
 CORNERS = ("ffg0p99vm40c", "ssg0p81vm40c")
 STA_MODES = ("functional", "shift", "capture")
+VALIDATION_PATTERNS = 8
 
 
 def scan_chains(protocol: Path) -> list[dict]:
@@ -169,7 +170,19 @@ def main() -> int:
     parser.add_argument("--nldm-dir", default=os.environ.get("TSMC28_STD_NLDM"), type=Path)
     parser.add_argument("--cell-verilog", default=os.environ.get("TSMC28_STD_CELL_VERILOG"), type=Path)
     parser.add_argument("--patterns", type=Path)
+    parser.add_argument("--atpg-abort-limit", type=int)
+    parser.add_argument("--sta-mode", choices=STA_MODES)
+    parser.add_argument("--sim-specify", action="store_true",
+                        help="Keep cell specify timing enabled for comparison with Round 1")
+    parser.add_argument("--sim-waveform", action="store_true", help="Save top-level VCD in the replay directory")
     args = parser.parse_args()
+    if args.atpg_abort_limit is not None and (args.stage != "atpg" or args.atpg_abort_limit < 1):
+        parser.error("--atpg-abort-limit requires the ATPG stage and a positive value")
+    if args.sta_mode and args.stage != "sta":
+        parser.error("--sta-mode requires the STA stage")
+    sta_modes = (args.sta_mode,) if args.sta_mode else STA_MODES
+    if (args.sim_specify or args.sim_waveform) and args.stage != "sim":
+        parser.error("replay diagnostic options require the sim stage")
     scan_dir = args.scan_dir.resolve()
     out_dir = args.out_dir.resolve()
     if not out_dir.is_relative_to(ROOT / "runs") or out_dir.exists():
@@ -227,6 +240,9 @@ def main() -> int:
             parser.error("provide a standard-cell simulation model with --cell-verilog")
         env["DSM_DFT_CELL_VERILOG"] = str(args.cell_verilog.resolve())
         if args.stage == "atpg":
+            env.pop("DSM_DFT_ATPG_ABORT_LIMIT", None)
+            if args.atpg_abort_limit is not None:
+                env["DSM_DFT_ATPG_ABORT_LIMIT"] = str(args.atpg_abort_limit)
             tool = os.environ.get("TMAX", "tmax")
             folder = out_dir / "atpg"
             result = run(folder, [tool, "-shell", str(HERE / "stuck_at.tcl")],
@@ -235,6 +251,7 @@ def main() -> int:
             coverage = re.findall(r"^\s*test coverage\s+([0-9.]+)%", log_text, re.MULTILINE)
             simulation = re.search(r"Simulation completed: #patterns=(\d+)/\d+, #fail_pats=(\d+)", log_text)
             result.update(drc_pass="No violations occurred during DRC process." in log_text,
+                          abort_limit_override=args.atpg_abort_limit,
                           test_coverage_percent=float(coverage[-1]) if coverage else None,
                           serial_model_patterns=int(simulation[1]) if simulation else None,
                           serial_model_failures=int(simulation[2]) if simulation else None,
@@ -242,7 +259,8 @@ def main() -> int:
                           pattern_sha256={file.name: file_hash(file) for file in folder.glob("*.stil")})
             result["acceptance_met"] = (
                 result["drc_pass"] and bool(coverage) and float(coverage[-1]) >= 99.0
-                and simulation is not None and int(simulation[1]) > 0 and int(simulation[2]) == 0
+                and simulation is not None and int(simulation[1]) == VALIDATION_PATTERNS
+                and int(simulation[2]) == 0
                 and len(result["pattern_sha256"]) == 2
             )
             results["atpg"] = result
@@ -270,16 +288,27 @@ def main() -> int:
             if results["convert"]["tool_completed"] and testbench.is_file():
                 vcs = os.environ.get("VCS", "vcs")
                 executable = testbench.parent / "simv"
+                # Serial ATPG replay uses the cell logic at zero delay.
+                # The V1.8 timing GLS flow applies the implementation SDF.
+                vcs_options = [] if args.sim_specify else ["+nospecify"]
+                if args.sim_waveform:
+                    vcs_options.append("-debug_access+pp")
+                    source = testbench.read_text()
+                    last_module = source.rfind("endmodule")
+                    if last_module < 0:
+                        parser.error("generated replay testbench is missing endmodule")
+                    dump = 'initial begin\n  $dumpfile("replay.vcd");\n  $dumpvars(1, dut);\nend\n'
+                    testbench.write_text(source[:last_module] + dump + source[last_module:])
                 results["compile"] = run(
                     out_dir / "compile",
-                    [vcs, "-full64", "-sverilog", str(testbench), str(scan_dir / "scan.v"),
+                    [vcs, "-full64", "-sverilog", *vcs_options, str(testbench), str(scan_dir / "scan.v"),
                      "-v", env["DSM_DFT_CELL_VERILOG"], "-top", "thermo5_scan_tb",
                      "-o", str(executable)], env,
                 )
                 if results["compile"]["tool_completed"] and executable.is_file():
                     # The generated testbench reads its vector data from its working directory.
                     with (testbench.parent / "simulation.log").open("w") as log:
-                        proc = subprocess.run([str(executable), "+tmax_n_error_stop=20"],
+                        proc = subprocess.run([str(executable)],
                                               cwd=testbench.parent, env=env,
                                               stdout=log, stderr=subprocess.STDOUT,
                                               stdin=subprocess.DEVNULL)
@@ -288,15 +317,24 @@ def main() -> int:
                         r"XTB: Simulation of (\d+) patterns? completed with (\d+) mismatch", log_text
                     )
                     reported_mismatches = len(re.findall(r"(?m)^>>>\s+At T=", log_text))
+                    complete = (proc.returncode == 0 and summary is not None
+                                and int(summary[1]) == VALIDATION_PATTERNS)
                     results["sim"] = {"exit_code": proc.returncode,
-                                      "tool_completed": proc.returncode == 0 and summary is not None,
+                                      "tool_completed": complete,
                                       "tool_errors": [],
-                                      "acceptance_met": summary is not None and int(summary[2]) == 0,
+                                      "acceptance_met": complete and int(summary[2]) == 0
+                                      and reported_mismatches == 0,
                                       "patterns_simulated": int(summary[1]) if summary else None,
                                       "mismatches": int(summary[2]) if summary else None,
                                       "observed_mismatch_messages": reported_mismatches,
                                       "patterns_sha256": file_hash(args.patterns),
                                       "log": "convert/simulation.log"}
+                    if args.sim_waveform:
+                        waveform = testbench.parent / "replay.vcd"
+                        if waveform.is_file() and waveform.stat().st_size:
+                            results["sim"]["waveform_sha256"] = file_hash(waveform)
+                        else:
+                            results["sim"]["tool_errors"].append("Requested replay waveform is missing")
             if "sim" not in results:
                 results["sim"] = {"tool_completed": False, "tool_errors": ["No serial simulation result"]}
     else:
@@ -316,7 +354,7 @@ def main() -> int:
                                      env, "THERMO5_DFT_FUNCTIONAL_LEC_PASS")
             else:
                 tool = os.environ.get("PT_SHELL", "pt_shell")
-                for mode in STA_MODES:
+                for mode in sta_modes:
                     env["DSM_DFT_STA_MODE"] = mode
                     folder = out_dir / mode / corner
                     timing = run(folder, [tool, "-f", str(HERE / "scan_sta.tcl")],

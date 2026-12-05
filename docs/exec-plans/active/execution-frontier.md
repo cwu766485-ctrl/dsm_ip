@@ -1,6 +1,31 @@
 # Execution frontier
 
-## Current execution state — Thermo5 V1.7 lightweight DFT (2026-12-05)
+## Current execution state — Thermo5 V1.7 DFT Lite Round 2 (2026-12-05)
+
+**Release status is `DFT_QUALIFICATION_COMPLETE_OPEN`.** Both selected
+Post-DFT candidates passed eight independent zero-delay VCS serial
+patterns with zero mismatches. The VCS profile uses the original
+standard-cell model and `+nospecify` without SDF. Scan-only VCS checked
+189,940 EF1 and 123,987 MASH11 tail samples with zero mismatches after
+applying protocol scan inversion.
+
+EF1 retains the Round 1 scan implementation. MASH11 selects the DPD
+lane 11 inverter resize. The exported candidate passed 119,763
+functional Formality points, all six setup/hold timing checks, exact
+scan ordering, and frozen-pattern TestMAX requalification. Slow
+functional setup is +9.308 ps. Both MASH11 external fault-simulation
+runs detected 3,665,511 faults. The original ATPG metrics remain
+96.48% EF1 and 97.26% MASH11.
+
+The [Round 2 manifest](../../asic/data/thermo5-v17-dft-lite-release-manifest.json)
+and [final report](../../asic/THERMO5_V17_DFT_LITE_FINAL_REPORT.md) bind
+the selected netlists and [V1.8 handoff](../../asic/THERMO5_V18_GLS_HANDOFF.md).
+Raw DRC warnings, functional FIFO electrical violations, the original
+99% target and inherited CDC/RDC, reset and physical checks remain
+open. The V1.8 resolver exposes the post-DFT inputs only in explicit
+candidate mode while the formal handoff gate is open.
+
+## Previous execution state — Thermo5 V1.7 lightweight DFT Round 1 (2026-12-05)
 
 V1.7 branches from V1.6.1 handoff freeze `31022eb`. DC inserted
 48 EF1 chains and 32 MASH11 chains covering 100% of the mapped DFFs,

@@ -17,3 +17,9 @@ v15-core-regression:
 v15-infrastructure:
 	$(PYTHON) -m unittest discover -s tests/infrastructure
 	$(PYTHON) -m unittest discover -s tools/hw/tests
+
+GLS_SKU ?= ef1
+
+.PHONY: v18-gls-inputs
+v18-gls-inputs:
+	$(PYTHON) asic/release_inputs.py --stage gls --sku "$(GLS_SKU)"

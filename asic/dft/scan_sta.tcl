@@ -40,7 +40,9 @@ if {$mode eq "functional"} {
     }
     set_input_delay -clock tester_drive 0 $test_inputs
     set_output_delay -clock tester_strobe 0 $test_outputs
-    set_load 0.015 $test_outputs
+    # Functional outputs retain their nominal external load during shift,
+    # even though the tester only strobes the dedicated scan outputs.
+    set_load 0.015 [all_outputs]
 }
 
 # Use the v1.6.1 nominal output load for the added scan output pins.
