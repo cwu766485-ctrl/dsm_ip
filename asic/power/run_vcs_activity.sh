@@ -19,6 +19,24 @@ case "$sku" in
   *) printf 'Unknown SKU %s\n' "$sku" >&2; exit 2 ;;
 esac
 
+convert_activity() {
+  local mode=$1 start_fs stop_fs
+  local log="$out/$1.log"
+  local saif="$out/${sku}_$1.saif"
+  start_fs=$(sed -nE "s/^THERMO5_ASIC_ACTIVITY_START mode=$mode time=([0-9]+) checked=[0-9]+$/\1/p" "$log")
+  stop_fs=$(sed -nE "s/^THERMO5_ASIC_ACTIVITY_STOP mode=$mode time=([0-9]+) checked=[0-9]+$/\1/p" "$log")
+  if [[ ! $start_fs =~ ^[0-9]+$ || ! $stop_fs =~ ^[0-9]+$ ]] || (( stop_fs <= start_fs )); then
+    printf 'Invalid activity window in %s\n' "$log" >&2
+    return 1
+  fi
+  test -s "$out/${sku}_$mode.fsdb"
+  "$fsdb2saif_bin" "$out/${sku}_$mode.fsdb" \
+    -bt "${start_fs}fs" -et "${stop_fs}fs" -o "$saif" \
+    -logdir "$out/fsdb2saifLog"
+  grep -Fqx '(TIMESCALE 1 fs)' "$saif"
+  grep -Fqx "(DURATION $((stop_fs - start_fs)))" "$saif"
+}
+
 qam_words=$("$python" integration/tests/make_qam_smoke_vectors.py "$sku" "$out/qam_vectors")
 
 "$vcs" -full64 -sverilog -kdb -debug_access+all \
@@ -37,13 +55,7 @@ qam_words=$("$python" integration/tests/make_qam_smoke_vectors.py "$sku" "$out/q
   -l "$out/active_256qam.log"
 
 grep -q 'THERMO5_ASIC_PAYLOAD_PASS' "$out/active_256qam.log"
-grep -q 'THERMO5_ASIC_ACTIVITY_STOP' "$out/active_256qam.log"
-test -s "$out/${sku}_active_256qam.fsdb"
-
-"$fsdb2saif_bin" "$out/${sku}_active_256qam.fsdb" \
-  -o "$out/${sku}_active_256qam.saif" \
-  -logdir "$out/fsdb2saifLog"
-test -s "$out/${sku}_active_256qam.saif"
+convert_activity active_256qam
 
 "$out/simv" -no_save \
   +ACTIVITY_MODE=idle_muted \
@@ -51,12 +63,20 @@ test -s "$out/${sku}_active_256qam.saif"
   -l "$out/idle_muted.log"
 
 grep -q 'THERMO5_ASIC_IDLE_ACTIVITY_PASS' "$out/idle_muted.log"
-grep -q 'THERMO5_ASIC_ACTIVITY_STOP' "$out/idle_muted.log"
-test -s "$out/${sku}_idle_muted.fsdb"
+convert_activity idle_muted
 
-"$fsdb2saif_bin" "$out/${sku}_idle_muted.fsdb" \
-  -o "$out/${sku}_idle_muted.saif" \
-  -logdir "$out/fsdb2saifLog"
-test -s "$out/${sku}_idle_muted.saif"
+if [[ "${INCLUDE_DUTY_CYCLES:-0}" == "1" ]]; then
+  for mode in duty_50 duty_10; do
+    "$out/simv" -no_save \
+      "+ACTIVITY_MODE=$mode" \
+      "+VECTORS=$out/qam_vectors" \
+      "+WORDS=$qam_words" \
+      +PACKETS=1 \
+      "+FSDB_OUT=$out/${sku}_${mode}.fsdb" \
+      -l "$out/${mode}.log"
+    grep -q 'THERMO5_ASIC_PAYLOAD_PASS' "$out/${mode}.log"
+    convert_activity "$mode"
+  done
+fi
 
 echo "THERMO5_V16_ACTIVITY_GEN_PASS SKU=$sku OUT=$out"

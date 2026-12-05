@@ -99,6 +99,7 @@ foreach {label collection} [list \
 set_false_path -from $req_src -to $req_dst
 set_false_path -from $ack_src -to $ack_dst
 set_false_path -from $run_src -to $run_dst
+source [file join $script_dir thermo5_axil_status_cdc.tcl]
 set_max_delay -datapath_only 10.000 -from $cfg_src -to $cfg_dst
 
 report_utilization -file [file join $out_dir synth_utilization.rpt]

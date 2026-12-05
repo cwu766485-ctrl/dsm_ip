@@ -32,6 +32,20 @@ DEFAULT_MATRIX = [
     ("vectorless", "ffg0p99v125c"),
 ]
 
+BASELINE_DUTY_MATRIX = [
+    ("duty_50", "tt0p9v25c"),
+    ("duty_10", "tt0p9v25c"),
+]
+
+CG_MATRIX = [
+    ("active_256qam", "tt0p9v25c"),
+    ("duty_50", "tt0p9v25c"),
+    ("duty_10", "tt0p9v25c"),
+    ("idle_muted", "tt0p9v25c"),
+    ("active_256qam", "ffg0p99v125c"),
+    ("idle_muted", "ffg0p99v125c"),
+]
+
 
 def _to_mw(val_str: str, unit: str) -> float:
     val = float(val_str)
@@ -109,7 +123,7 @@ def parse_switching_activity(path: Path, summary_path: Path | None = None) -> di
             res["total_nets_counted"] = int(m_cov.group(3))
     if summary_path and summary_path.exists():
         stext = summary_path.read_text()
-        for label in ("Primary Input", "Sequential", "Combinational"):
+        for label in ("Primary Input", "Sequential", "Combinational", "Clock Gate"):
             m = re.search(
                 rf"^{label}\s+(\d+)\(([^)]+)\)\s+(\d+)\(([^)]+)\)\s+(\d+)\(([^)]+)\).*?(\d+)\s*$",
                 stext,
@@ -131,34 +145,52 @@ def parse_hierarchy(path: Path) -> list[dict]:
         return []
     rows = []
     for line in path.read_text().splitlines():
-        # Match top-level and level-1/2 instances under thermo5_asic_tx_top
+        # PrimePower indents each level by two spaces and prints the module in parentheses.
+        if "(SNPS_CLOCK_GATE_" in line:
+            continue
         m = re.match(
-            r"^\s*(\S+)\s+([0-9.eE+-]+)\s+([0-9.eE+-]+)\s+([0-9.eE+-]+)\s+([0-9.eE+-]+)\s+([0-9.]+)\s+\S+\s*$",
+            r"^ {0,6}(\S+)(?:\s+\([^)]*\))?\s+([0-9.eE+-]+)\s+([0-9.eE+-]+)\s+"
+            r"([0-9.eE+-]+)\s+([0-9.eE+-]+)\s+([0-9.]+)\s*$",
             line,
         )
         if m:
-            inst = m.group(1)
-            if inst.startswith("thermo5_asic_tx_top") or inst.count("/") <= 2:
-                rows.append({
-                    "instance": inst,
-                    "internal_w": float(m.group(2)),
-                    "switching_w": float(m.group(3)),
-                    "leakage_w": float(m.group(4)),
-                    "total_w": float(m.group(5)),
-                    "pct": float(m.group(6)),
-                })
+            rows.append({
+                "instance": m.group(1),
+                "internal_w": float(m.group(2)),
+                "switching_w": float(m.group(3)),
+                "leakage_w": float(m.group(4)),
+                "total_w": float(m.group(5)),
+                "pct": float(m.group(6)),
+            })
     return rows[:25]
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Run PrimePower dual-SKU analysis for Thermo5 V1.6")
+    parser = argparse.ArgumentParser(description="Run PrimePower dual-SKU analysis for Thermo5 V1.6 / V1.6.1")
     parser.add_argument("--skus", nargs="+", default=["ef1", "mash11"], choices=["ef1", "mash11"])
+    parser.add_argument("--mode", default="baseline", choices=["baseline", "baseline_duty", "cg"])
+    parser.add_argument("--cg-dir", default=ROOT / "runs" / "v16p1_cg", type=Path)
     parser.add_argument("--nldm-dir", default=os.environ.get("TSMC28_STD_NLDM", ""), type=Path)
     parser.add_argument("--activity-dir", default=ROOT / "runs" / "v16_power" / "activity", type=Path)
-    parser.add_argument("--out-dir", default=ROOT / "runs" / "v16_power" / "primepower", type=Path)
+    parser.add_argument("--out-dir", default=None, type=Path)
     parser.add_argument("--sdc", default=DEFAULT_SDC, type=Path)
     parser.add_argument("--pwr-bin", default=os.environ.get("PT_SHELL", "pt_shell"))
     args = parser.parse_args()
+
+    if args.out_dir is None:
+        if args.mode == "cg":
+            args.out_dir = args.cg_dir / "power"
+        elif args.mode == "baseline_duty":
+            args.out_dir = args.cg_dir / "power_baseline_duty"
+        else:
+            args.out_dir = ROOT / "runs" / "v16_power" / "primepower"
+
+    if args.mode == "cg":
+        matrix = CG_MATRIX
+    elif args.mode == "baseline_duty":
+        matrix = BASELINE_DUTY_MATRIX
+    else:
+        matrix = DEFAULT_MATRIX
 
     if not args.nldm_dir or not args.nldm_dir.is_dir():
         print(f"ERROR: NLDM library directory not found: {args.nldm_dir}", file=sys.stderr)
@@ -170,12 +202,20 @@ def main() -> int:
     overall_pass = True
 
     for sku in args.skus:
-        netlist = ROOT / "runs" / "v15_r8_dc" / sku / "netlist" / f"thermo5_asic_{sku}_syn.v"
+        if args.mode == "cg":
+            netlist = args.cg_dir / "dc" / sku / "netlist" / f"thermo5_asic_{sku}_cg_syn.v"
+            fm_map = args.cg_dir / "fm" / sku / "reports" / "fm_primepower_saif_map.tcl"
+        else:
+            netlist = ROOT / "runs" / "v15_r8_dc" / sku / "netlist" / f"thermo5_asic_{sku}_syn.v"
+            fm_map = ROOT / "runs" / "v16_fm" / sku / "reports" / "fm_primepower_saif_map.tcl"
         if not netlist.exists():
-            print(f"ERROR: Missing frozen netlist: {netlist}", file=sys.stderr)
+            print(f"ERROR: Missing netlist: {netlist}", file=sys.stderr)
+            return 2
+        if not fm_map.is_file():
+            print(f"ERROR: Missing Formality SAIF name map: {fm_map}", file=sys.stderr)
             return 2
 
-        for scenario, corner in DEFAULT_MATRIX:
+        for scenario, corner in matrix:
             db_path = args.nldm_dir / CORNER_DBS[corner]
             if not db_path.exists():
                 print(f"ERROR: Missing corner .db: {db_path}", file=sys.stderr)
@@ -184,6 +224,8 @@ def main() -> int:
             run_dir = args.out_dir / sku / f"{scenario}_{corner}"
             run_dir.mkdir(parents=True, exist_ok=True)
             env = os.environ.copy()
+            env.pop("DSM_PWR_SAIF", None)
+            env.pop("DSM_PWR_NAME_MAP", None)
             env.update({
                 "DSM_PWR_SKU": sku,
                 "DSM_PWR_SCENARIO": scenario,
@@ -199,9 +241,7 @@ def main() -> int:
                     print(f"ERROR: Missing SAIF file: {saif_path}", file=sys.stderr)
                     return 2
                 env["DSM_PWR_SAIF"] = str(saif_path.resolve())
-                name_map = ROOT / "runs" / "v16_fm" / sku / "reports" / "fm_primepower_saif_map.tcl"
-                if name_map.exists():
-                    env["DSM_PWR_NAME_MAP"] = str(name_map.resolve())
+                env["DSM_PWR_NAME_MAP"] = str(fm_map.resolve())
 
             log_path = run_dir / "pwr.log"
             print(f"[{sku}] Running PrimePower: {scenario} @ {corner} ...", flush=True)
@@ -222,7 +262,15 @@ def main() -> int:
             )
             saif_stats.update(parse_saif_log(log_path))
             hier = parse_hierarchy(run_dir / "power_hierarchy.rpt")
-            ok = proc.returncode == 0 and "total_mw" in power
+            activity_ok = scenario == "vectorless" or all(
+                saif_stats.get(group, {}).get("from_saif", 0) > 0
+                for group in ("primary_input", "sequential")
+            )
+            completed = f"THERMO5_V16_POWER_COMPLETE SKU={sku} SCENARIO={scenario} CORNER={corner}"
+            ok = (
+                proc.returncode == 0 and "total_mw" in power and activity_ok
+                and completed in log_path.read_text(errors="replace")
+            )
             if not ok:
                 overall_pass = False
 
@@ -244,7 +292,12 @@ def main() -> int:
                 flush=True,
             )
 
-    out_json = args.out_dir.parent / "power_dual_sku_summary.json"
+    if args.mode == "cg":
+        out_json = args.out_dir / "power_cg_summary.json"
+    elif args.mode == "baseline_duty":
+        out_json = args.out_dir / "power_baseline_duty_summary.json"
+    else:
+        out_json = args.out_dir.parent / "power_dual_sku_summary.json"
     out_json.write_text(json.dumps({
         "overall": "PASS" if overall_pass else "FAIL",
         "runs": results,

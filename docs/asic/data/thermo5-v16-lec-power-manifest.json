@@ -34,7 +34,10 @@
       "aborted_compare_points": 0,
       "black_boxes": 0,
       "unmatched_compare_points": 0,
-      "svf_chain": []
+      "svf_chain": [
+        "runs/v15_r7_dc_0p9v/ef1/netlist/thermo5_asic_ef1.svf",
+        "runs/v15_r8_dc/ef1/netlist/thermo5_asic_ef1_r8_incr.svf"
+      ]
     },
     "mash11": {
       "status": "PASS",
@@ -46,8 +49,13 @@
       "failing_compare_points": 0,
       "aborted_compare_points": 0,
       "black_boxes": 0,
-      "unmatched_compare_points": 0,
-      "svf_chain": []
+      "unmatched_compare_points": 4,
+      "svf_chain": [
+        "runs/v15_r7_dc_0p9v/mash11/netlist/thermo5_asic_mash11.svf",
+        "runs/v15_r8_dc/mash11/netlist/thermo5_asic_mash11_r8_incr.svf"
+      ],
+      "unmatched_reference_register": "core_pending_q_reg[3:0]",
+      "unmatched_reference_disposition": "Round 7 DC recorded removal (OPT-1207); all 307 compared output ports passed."
     }
   },
   "activity_power": {

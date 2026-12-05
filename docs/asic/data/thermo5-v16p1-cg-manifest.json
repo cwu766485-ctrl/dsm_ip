@@ -1,0 +1,3480 @@
+{
+  "format": 1,
+  "release_stage": "V1.6.1_Automatic_Fine_Grained_Clock_Gating_Conditional_Experiment",
+  "branch": "dsm_v1.6.1_asic_clock_gating",
+  "base_commit": "be56b5a4597208600a2f12d5ef17bdd52aa8a07e",
+  "date": "2026-12-04",
+  "top_module": "thermo5_asic_tx_top",
+  "skus": [
+    "ef1",
+    "mash11"
+  ],
+  "cg_methodology": {
+    "round": "Round 1 Automatic Fine-Grained Clock Gating (zero product RTL changes)",
+    "dc_script": "asic/dc/run_dc_v16p1_clock_gating.tcl",
+    "style": {
+      "sequential_cell": "latch",
+      "positive_edge_logic": "integrated (TSMC28 RVT CKLNQ*)",
+      "control_point": "before",
+      "control_signal": "scan_enable",
+      "minimum_bitwidth": 8,
+      "max_fanout": 32,
+      "excluded": "reset synchronizers and CDC gray-pointer synchronizers"
+    },
+    "synthesis_guardbands": "Mirrors V1.5 Round 8 (core_clk setup uncertainty 0.450 ns, hold uncertainty 0.080 ns, max_transition 0.200 ns, max_fanout 24)"
+  },
+  "out_of_scope": [
+    "DFT_scan_insertion",
+    "ATPG",
+    "BIST",
+    "GLS",
+    "Round_2_architectural_RTL_clock_gating"
+  ],
+  "comparison_summary": {
+    "ef1_baseline": {
+      "cell_area_um2": 769293.63,
+      "pt_setup_wns_ns": 0.094,
+      "pt_hold_wns_ns": 0.0005,
+      "pt_async_removal_wns_ns": -0.0088,
+      "icg_cells": 0,
+      "gated_registers_pct": 0.0,
+      "power_tt0p9v25c_mw": {
+        "load_100": 200.8,
+        "load_50": 162.6,
+        "load_10": 139.1,
+        "idle_0": 131.6
+      },
+      "power_ffg0p99v125c_mw": {
+        "load_100": 357.3,
+        "idle_0": 264.1
+      },
+      "leakage_mw": {
+        "tt0p9v25c_active": 0.5545,
+        "ffg0p99v125c_active": 69.7
+      },
+      "energy_per_rf_bit_pj": {
+        "load_100": 3.586,
+        "load_50": 5.807,
+        "load_10": 24.839
+      },
+      "formality_lec": "PASS (186695 compare pts)"
+    },
+    "ef1_cg": {
+      "cell_area_um2": 669256.21,
+      "pt_setup_wns_ns": 0.0948,
+      "pt_hold_wns_ns": 0.0233,
+      "pt_total_violations_5corners": 0,
+      "icg_cells": 5596,
+      "gated_registers": 178218,
+      "total_registers": 182732,
+      "gated_registers_pct": 97.53,
+      "power_tt0p9v25c_mw": {
+        "load_100": 210.1,
+        "load_50": 119.7,
+        "load_10": 37.8,
+        "idle_0": 26.3
+      },
+      "power_ffg0p99v125c_mw": {
+        "load_100": 356.6,
+        "idle_0": 93.9
+      },
+      "leakage_mw": {
+        "tt0p9v25c_active": 0.4641,
+        "ffg0p99v125c_active": 58.2
+      },
+      "energy_per_rf_bit_pj": {
+        "load_100": 3.752,
+        "load_50": 4.275,
+        "load_10": 6.75
+      },
+      "formality_lec": "PASS (183039 compare pts, 0 fail/abort)"
+    },
+    "mash11_baseline": {
+      "cell_area_um2": 539219.13,
+      "pt_setup_wns_ns": 0.094,
+      "pt_hold_wns_ns": 0.018,
+      "pt_total_violations_5corners_sync": 0,
+      "icg_cells": 0,
+      "gated_registers_pct": 0.0,
+      "power_tt0p9v25c_mw": {
+        "load_100": 132.5,
+        "load_50": 105.0,
+        "load_10": 88.0,
+        "idle_0": 82.5
+      },
+      "power_ffg0p99v125c_mw": {
+        "load_100": 237.5,
+        "idle_0": 169.7
+      },
+      "leakage_mw": {
+        "tt0p9v25c_active": 0.3838,
+        "ffg0p99v125c_active": 47.8
+      },
+      "energy_per_rf_bit_pj": {
+        "load_100": 2.366,
+        "load_50": 3.75,
+        "load_10": 15.714
+      },
+      "formality_lec": "PASS (119784 compare pts)"
+    },
+    "mash11_cg": {
+      "cell_area_um2": 467352.79,
+      "pt_setup_wns_ns": 0.0947,
+      "pt_hold_wns_ns": 0.0233,
+      "pt_total_violations_5corners": 0,
+      "icg_cells": 3635,
+      "gated_registers": 115408,
+      "total_registers": 115821,
+      "gated_registers_pct": 99.64,
+      "power_tt0p9v25c_mw": {
+        "load_100": 135.1,
+        "load_50": 79.4,
+        "load_10": 30.2,
+        "idle_0": 22.4
+      },
+      "power_ffg0p99v125c_mw": {
+        "load_100": 231.6,
+        "idle_0": 71.5
+      },
+      "leakage_mw": {
+        "tt0p9v25c_active": 0.3231,
+        "ffg0p99v125c_active": 40.4
+      },
+      "energy_per_rf_bit_pj": {
+        "load_100": 2.413,
+        "load_50": 2.836,
+        "load_10": 5.393
+      },
+      "formality_lec": "PASS (116128 compare pts, 0 fail/abort)"
+    }
+  },
+  "pt_5corner_cg": {
+    "ef1": {
+      "sku": "ef1",
+      "overall": "PASS",
+      "corners": [
+        {
+          "sku": "ef1",
+          "corner": "ssg0p81vm40c",
+          "ocv_early": "0.95",
+          "ocv_late": "1.05",
+          "setup_wns": "0.094775",
+          "hold_wns": "0.059905",
+          "violated_entries": 0,
+          "check_timing_unconstrained_warnings": 0,
+          "status": "PASS"
+        },
+        {
+          "sku": "ef1",
+          "corner": "ssg0p81v125c",
+          "ocv_early": "0.95",
+          "ocv_late": "1.05",
+          "setup_wns": "0.566798",
+          "hold_wns": "0.069035",
+          "violated_entries": 0,
+          "check_timing_unconstrained_warnings": 0,
+          "status": "PASS"
+        },
+        {
+          "sku": "ef1",
+          "corner": "tt0p9v25c",
+          "ocv_early": "0.95",
+          "ocv_late": "1.05",
+          "setup_wns": "1.641778",
+          "hold_wns": "0.041326",
+          "violated_entries": 0,
+          "check_timing_unconstrained_warnings": 0,
+          "status": "PASS"
+        },
+        {
+          "sku": "ef1",
+          "corner": "ffg0p99vm40c",
+          "ocv_early": "0.95",
+          "ocv_late": "1.05",
+          "setup_wns": "2.371145",
+          "hold_wns": "0.023261",
+          "violated_entries": 0,
+          "check_timing_unconstrained_warnings": 0,
+          "status": "PASS"
+        },
+        {
+          "sku": "ef1",
+          "corner": "ffg0p99v125c",
+          "ocv_early": "0.95",
+          "ocv_late": "1.05",
+          "setup_wns": "2.261085",
+          "hold_wns": "0.027161",
+          "violated_entries": 0,
+          "check_timing_unconstrained_warnings": 0,
+          "status": "PASS"
+        }
+      ]
+    },
+    "mash11": {
+      "sku": "mash11",
+      "overall": "PASS",
+      "corners": [
+        {
+          "sku": "mash11",
+          "corner": "ssg0p81vm40c",
+          "ocv_early": "0.95",
+          "ocv_late": "1.05",
+          "setup_wns": "0.094738",
+          "hold_wns": "0.059905",
+          "violated_entries": 0,
+          "check_timing_unconstrained_warnings": 0,
+          "status": "PASS"
+        },
+        {
+          "sku": "mash11",
+          "corner": "ssg0p81v125c",
+          "ocv_early": "0.95",
+          "ocv_late": "1.05",
+          "setup_wns": "0.565998",
+          "hold_wns": "0.069035",
+          "violated_entries": 0,
+          "check_timing_unconstrained_warnings": 0,
+          "status": "PASS"
+        },
+        {
+          "sku": "mash11",
+          "corner": "tt0p9v25c",
+          "ocv_early": "0.95",
+          "ocv_late": "1.05",
+          "setup_wns": "1.647768",
+          "hold_wns": "0.041326",
+          "violated_entries": 0,
+          "check_timing_unconstrained_warnings": 0,
+          "status": "PASS"
+        },
+        {
+          "sku": "mash11",
+          "corner": "ffg0p99vm40c",
+          "ocv_early": "0.95",
+          "ocv_late": "1.05",
+          "setup_wns": "2.377639",
+          "hold_wns": "0.023261",
+          "violated_entries": 0,
+          "check_timing_unconstrained_warnings": 0,
+          "status": "PASS"
+        },
+        {
+          "sku": "mash11",
+          "corner": "ffg0p99v125c",
+          "ocv_early": "0.95",
+          "ocv_late": "1.05",
+          "setup_wns": "2.267549",
+          "hold_wns": "0.025495",
+          "violated_entries": 0,
+          "check_timing_unconstrained_warnings": 0,
+          "status": "PASS"
+        }
+      ]
+    }
+  },
+  "power_baseline_duty": [
+    {
+      "sku": "ef1",
+      "scenario": "duty_50",
+      "corner": "tt0p9v25c",
+      "status": "PASS",
+      "rc": 0,
+      "switching_mw": 7.583,
+      "internal_mw": 154.4,
+      "leakage_mw": 0.5454,
+      "total_mw": 162.6,
+      "switching_activity": {
+        "coverage_pct": 83.94,
+        "nets_covered": 1005616,
+        "total_nets_counted": 1197984,
+        "primary_input": {
+          "total": 531,
+          "from_saif": 531,
+          "from_saif_pct": 100.0
+        },
+        "sequential": {
+          "total": 186416,
+          "from_saif": 186384,
+          "from_saif_pct": 99.98
+        },
+        "combinational": {
+          "total": 1011037,
+          "from_saif": 15,
+          "from_saif_pct": 0.0
+        },
+        "total_nets": 1197984,
+        "annotated_nets": 186930,
+        "annotated_nets_pct": "15.60%",
+        "total_leaf_cells": 1145328,
+        "annotated_leaf_cells": 8,
+        "annotated_leaf_cells_pct": "0.00%"
+      },
+      "hierarchy": []
+    },
+    {
+      "sku": "ef1",
+      "scenario": "duty_10",
+      "corner": "tt0p9v25c",
+      "status": "PASS",
+      "rc": 0,
+      "switching_mw": 1.573,
+      "internal_mw": 137.0,
+      "leakage_mw": 0.5287,
+      "total_mw": 139.1,
+      "switching_activity": {
+        "coverage_pct": 81.06,
+        "nets_covered": 971073,
+        "total_nets_counted": 1197984,
+        "primary_input": {
+          "total": 531,
+          "from_saif": 531,
+          "from_saif_pct": 100.0
+        },
+        "sequential": {
+          "total": 186416,
+          "from_saif": 186384,
+          "from_saif_pct": 99.98
+        },
+        "combinational": {
+          "total": 1011037,
+          "from_saif": 15,
+          "from_saif_pct": 0.0
+        },
+        "total_nets": 1197984,
+        "annotated_nets": 186930,
+        "annotated_nets_pct": "15.60%",
+        "total_leaf_cells": 1145328,
+        "annotated_leaf_cells": 8,
+        "annotated_leaf_cells_pct": "0.00%"
+      },
+      "hierarchy": []
+    },
+    {
+      "sku": "mash11",
+      "scenario": "duty_50",
+      "corner": "tt0p9v25c",
+      "status": "PASS",
+      "rc": 0,
+      "switching_mw": 6.092,
+      "internal_mw": 98.5,
+      "leakage_mw": 0.3776,
+      "total_mw": 105.0,
+      "switching_activity": {
+        "coverage_pct": 81.35,
+        "nets_covered": 685380,
+        "total_nets_counted": 842553,
+        "primary_input": {
+          "total": 531,
+          "from_saif": 531,
+          "from_saif_pct": 100.0
+        },
+        "sequential": {
+          "total": 119481,
+          "from_saif": 119449,
+          "from_saif_pct": 99.97
+        },
+        "combinational": {
+          "total": 722541,
+          "from_saif": 17,
+          "from_saif_pct": 0.0
+        },
+        "total_nets": 842553,
+        "annotated_nets": 119997,
+        "annotated_nets_pct": "14.24%",
+        "total_leaf_cells": 788848,
+        "annotated_leaf_cells": 14,
+        "annotated_leaf_cells_pct": "0.00%"
+      },
+      "hierarchy": []
+    },
+    {
+      "sku": "mash11",
+      "scenario": "duty_10",
+      "corner": "tt0p9v25c",
+      "status": "PASS",
+      "rc": 0,
+      "switching_mw": 1.263,
+      "internal_mw": 86.3,
+      "leakage_mw": 0.3682,
+      "total_mw": 88.0,
+      "switching_activity": {
+        "coverage_pct": 78.85,
+        "nets_covered": 664318,
+        "total_nets_counted": 842553,
+        "primary_input": {
+          "total": 531,
+          "from_saif": 531,
+          "from_saif_pct": 100.0
+        },
+        "sequential": {
+          "total": 119481,
+          "from_saif": 119449,
+          "from_saif_pct": 99.97
+        },
+        "combinational": {
+          "total": 722541,
+          "from_saif": 17,
+          "from_saif_pct": 0.0
+        },
+        "total_nets": 842553,
+        "annotated_nets": 119997,
+        "annotated_nets_pct": "14.24%",
+        "total_leaf_cells": 788848,
+        "annotated_leaf_cells": 14,
+        "annotated_leaf_cells_pct": "0.00%"
+      },
+      "hierarchy": []
+    }
+  ],
+  "power_cg": [
+    {
+      "sku": "ef1",
+      "scenario": "active_256qam",
+      "corner": "tt0p9v25c",
+      "status": "PASS",
+      "rc": 0,
+      "switching_mw": 26.8,
+      "internal_mw": 182.9,
+      "leakage_mw": 0.4641,
+      "total_mw": 210.1,
+      "switching_activity": {
+        "coverage_pct": 82.53,
+        "nets_covered": 644902,
+        "total_nets_counted": 781403,
+        "primary_input": {
+          "total": 531,
+          "from_saif": 531,
+          "from_saif_pct": 100.0
+        },
+        "sequential": {
+          "total": 183321,
+          "from_saif": 183289,
+          "from_saif_pct": 99.98
+        },
+        "combinational": {
+          "total": 591955,
+          "from_saif": 15,
+          "from_saif_pct": 0.0
+        },
+        "total_nets": 781403,
+        "annotated_nets": 183835,
+        "annotated_nets_pct": "23.53%",
+        "total_leaf_cells": 723281,
+        "annotated_leaf_cells": 13,
+        "annotated_leaf_cells_pct": "0.00%"
+      },
+      "hierarchy": []
+    },
+    {
+      "sku": "ef1",
+      "scenario": "duty_50",
+      "corner": "tt0p9v25c",
+      "status": "PASS",
+      "rc": 0,
+      "switching_mw": 14.1,
+      "internal_mw": 105.1,
+      "leakage_mw": 0.456,
+      "total_mw": 119.7,
+      "switching_activity": {
+        "coverage_pct": 82.68,
+        "nets_covered": 646102,
+        "total_nets_counted": 781403,
+        "primary_input": {
+          "total": 531,
+          "from_saif": 531,
+          "from_saif_pct": 100.0
+        },
+        "sequential": {
+          "total": 183321,
+          "from_saif": 183289,
+          "from_saif_pct": 99.98
+        },
+        "combinational": {
+          "total": 591955,
+          "from_saif": 15,
+          "from_saif_pct": 0.0
+        },
+        "total_nets": 781403,
+        "annotated_nets": 183835,
+        "annotated_nets_pct": "23.53%",
+        "total_leaf_cells": 723281,
+        "annotated_leaf_cells": 13,
+        "annotated_leaf_cells_pct": "0.00%"
+      },
+      "hierarchy": []
+    },
+    {
+      "sku": "ef1",
+      "scenario": "duty_10",
+      "corner": "tt0p9v25c",
+      "status": "PASS",
+      "rc": 0,
+      "switching_mw": 3.714,
+      "internal_mw": 33.7,
+      "leakage_mw": 0.4461,
+      "total_mw": 37.8,
+      "switching_activity": {
+        "coverage_pct": 79.95,
+        "nets_covered": 624697,
+        "total_nets_counted": 781403,
+        "primary_input": {
+          "total": 531,
+          "from_saif": 531,
+          "from_saif_pct": 100.0
+        },
+        "sequential": {
+          "total": 183321,
+          "from_saif": 183289,
+          "from_saif_pct": 99.98
+        },
+        "combinational": {
+          "total": 591955,
+          "from_saif": 15,
+          "from_saif_pct": 0.0
+        },
+        "total_nets": 781403,
+        "annotated_nets": 183835,
+        "annotated_nets_pct": "23.53%",
+        "total_leaf_cells": 723281,
+        "annotated_leaf_cells": 13,
+        "annotated_leaf_cells_pct": "0.00%"
+      },
+      "hierarchy": []
+    },
+    {
+      "sku": "ef1",
+      "scenario": "idle_muted",
+      "corner": "tt0p9v25c",
+      "status": "PASS",
+      "rc": 0,
+      "switching_mw": 2.135,
+      "internal_mw": 23.7,
+      "leakage_mw": 0.4372,
+      "total_mw": 26.3,
+      "switching_activity": {
+        "coverage_pct": 0.27,
+        "nets_covered": 2144,
+        "total_nets_counted": 781403,
+        "primary_input": {
+          "total": 531,
+          "from_saif": 531,
+          "from_saif_pct": 100.0
+        },
+        "sequential": {
+          "total": 183321,
+          "from_saif": 183289,
+          "from_saif_pct": 99.98
+        },
+        "combinational": {
+          "total": 591955,
+          "from_saif": 15,
+          "from_saif_pct": 0.0
+        },
+        "total_nets": 781403,
+        "annotated_nets": 183835,
+        "annotated_nets_pct": "23.53%",
+        "total_leaf_cells": 723281,
+        "annotated_leaf_cells": 13,
+        "annotated_leaf_cells_pct": "0.00%"
+      },
+      "hierarchy": []
+    },
+    {
+      "sku": "ef1",
+      "scenario": "active_256qam",
+      "corner": "ffg0p99v125c",
+      "status": "PASS",
+      "rc": 0,
+      "switching_mw": 34.7,
+      "internal_mw": 263.7,
+      "leakage_mw": 58.2,
+      "total_mw": 356.6,
+      "switching_activity": {
+        "coverage_pct": 82.53,
+        "nets_covered": 644902,
+        "total_nets_counted": 781403,
+        "primary_input": {
+          "total": 531,
+          "from_saif": 531,
+          "from_saif_pct": 100.0
+        },
+        "sequential": {
+          "total": 183321,
+          "from_saif": 183289,
+          "from_saif_pct": 99.98
+        },
+        "combinational": {
+          "total": 591955,
+          "from_saif": 15,
+          "from_saif_pct": 0.0
+        },
+        "total_nets": 781403,
+        "annotated_nets": 183835,
+        "annotated_nets_pct": "23.53%",
+        "total_leaf_cells": 723281,
+        "annotated_leaf_cells": 13,
+        "annotated_leaf_cells_pct": "0.00%"
+      },
+      "hierarchy": []
+    },
+    {
+      "sku": "ef1",
+      "scenario": "idle_muted",
+      "corner": "ffg0p99v125c",
+      "status": "PASS",
+      "rc": 0,
+      "switching_mw": 2.833,
+      "internal_mw": 36.0,
+      "leakage_mw": 55.1,
+      "total_mw": 93.9,
+      "switching_activity": {
+        "coverage_pct": 0.27,
+        "nets_covered": 2144,
+        "total_nets_counted": 781403,
+        "primary_input": {
+          "total": 531,
+          "from_saif": 531,
+          "from_saif_pct": 100.0
+        },
+        "sequential": {
+          "total": 183321,
+          "from_saif": 183289,
+          "from_saif_pct": 99.98
+        },
+        "combinational": {
+          "total": 591955,
+          "from_saif": 15,
+          "from_saif_pct": 0.0
+        },
+        "total_nets": 781403,
+        "annotated_nets": 183835,
+        "annotated_nets_pct": "23.53%",
+        "total_leaf_cells": 723281,
+        "annotated_leaf_cells": 13,
+        "annotated_leaf_cells_pct": "0.00%"
+      },
+      "hierarchy": []
+    },
+    {
+      "sku": "mash11",
+      "scenario": "active_256qam",
+      "corner": "tt0p9v25c",
+      "status": "PASS",
+      "rc": 0,
+      "switching_mw": 19.3,
+      "internal_mw": 115.5,
+      "leakage_mw": 0.3231,
+      "total_mw": 135.1,
+      "switching_activity": {
+        "coverage_pct": 80.21,
+        "nets_covered": 460743,
+        "total_nets_counted": 574450,
+        "primary_input": {
+          "total": 531,
+          "from_saif": 531,
+          "from_saif_pct": 100.0
+        },
+        "sequential": {
+          "total": 116408,
+          "from_saif": 116376,
+          "from_saif_pct": 99.97
+        },
+        "combinational": {
+          "total": 453876,
+          "from_saif": 16,
+          "from_saif_pct": 0.0
+        },
+        "total_nets": 574450,
+        "annotated_nets": 116923,
+        "annotated_nets_pct": "20.35%",
+        "total_leaf_cells": 517084,
+        "annotated_leaf_cells": 13,
+        "annotated_leaf_cells_pct": "0.00%"
+      },
+      "hierarchy": []
+    },
+    {
+      "sku": "mash11",
+      "scenario": "duty_50",
+      "corner": "tt0p9v25c",
+      "status": "PASS",
+      "rc": 0,
+      "switching_mw": 10.4,
+      "internal_mw": 68.7,
+      "leakage_mw": 0.3186,
+      "total_mw": 79.4,
+      "switching_activity": {
+        "coverage_pct": 80.46,
+        "nets_covered": 462212,
+        "total_nets_counted": 574450,
+        "primary_input": {
+          "total": 531,
+          "from_saif": 531,
+          "from_saif_pct": 100.0
+        },
+        "sequential": {
+          "total": 116408,
+          "from_saif": 116376,
+          "from_saif_pct": 99.97
+        },
+        "combinational": {
+          "total": 453876,
+          "from_saif": 16,
+          "from_saif_pct": 0.0
+        },
+        "total_nets": 574450,
+        "annotated_nets": 116923,
+        "annotated_nets_pct": "20.35%",
+        "total_leaf_cells": 517084,
+        "annotated_leaf_cells": 13,
+        "annotated_leaf_cells_pct": "0.00%"
+      },
+      "hierarchy": []
+    },
+    {
+      "sku": "mash11",
+      "scenario": "duty_10",
+      "corner": "tt0p9v25c",
+      "status": "PASS",
+      "rc": 0,
+      "switching_mw": 3.379,
+      "internal_mw": 26.5,
+      "leakage_mw": 0.3128,
+      "total_mw": 30.2,
+      "switching_activity": {
+        "coverage_pct": 77.11,
+        "nets_covered": 442966,
+        "total_nets_counted": 574450,
+        "primary_input": {
+          "total": 531,
+          "from_saif": 531,
+          "from_saif_pct": 100.0
+        },
+        "sequential": {
+          "total": 116408,
+          "from_saif": 116376,
+          "from_saif_pct": 99.97
+        },
+        "combinational": {
+          "total": 453876,
+          "from_saif": 16,
+          "from_saif_pct": 0.0
+        },
+        "total_nets": 574450,
+        "annotated_nets": 116923,
+        "annotated_nets_pct": "20.35%",
+        "total_leaf_cells": 517084,
+        "annotated_leaf_cells": 13,
+        "annotated_leaf_cells_pct": "0.00%"
+      },
+      "hierarchy": []
+    },
+    {
+      "sku": "mash11",
+      "scenario": "idle_muted",
+      "corner": "tt0p9v25c",
+      "status": "PASS",
+      "rc": 0,
+      "switching_mw": 2.135,
+      "internal_mw": 19.9,
+      "leakage_mw": 0.307,
+      "total_mw": 22.4,
+      "switching_activity": {
+        "coverage_pct": 0.56,
+        "nets_covered": 3207,
+        "total_nets_counted": 574450,
+        "primary_input": {
+          "total": 531,
+          "from_saif": 531,
+          "from_saif_pct": 100.0
+        },
+        "sequential": {
+          "total": 116408,
+          "from_saif": 116376,
+          "from_saif_pct": 99.97
+        },
+        "combinational": {
+          "total": 453876,
+          "from_saif": 16,
+          "from_saif_pct": 0.0
+        },
+        "total_nets": 574450,
+        "annotated_nets": 116923,
+        "annotated_nets_pct": "20.35%",
+        "total_leaf_cells": 517084,
+        "annotated_leaf_cells": 13,
+        "annotated_leaf_cells_pct": "0.00%"
+      },
+      "hierarchy": []
+    },
+    {
+      "sku": "mash11",
+      "scenario": "active_256qam",
+      "corner": "ffg0p99v125c",
+      "status": "PASS",
+      "rc": 0,
+      "switching_mw": 25.0,
+      "internal_mw": 166.3,
+      "leakage_mw": 40.4,
+      "total_mw": 231.6,
+      "switching_activity": {
+        "coverage_pct": 80.21,
+        "nets_covered": 460743,
+        "total_nets_counted": 574450,
+        "primary_input": {
+          "total": 531,
+          "from_saif": 531,
+          "from_saif_pct": 100.0
+        },
+        "sequential": {
+          "total": 116408,
+          "from_saif": 116376,
+          "from_saif_pct": 99.97
+        },
+        "combinational": {
+          "total": 453876,
+          "from_saif": 16,
+          "from_saif_pct": 0.0
+        },
+        "total_nets": 574450,
+        "annotated_nets": 116923,
+        "annotated_nets_pct": "20.35%",
+        "total_leaf_cells": 517084,
+        "annotated_leaf_cells": 13,
+        "annotated_leaf_cells_pct": "0.00%"
+      },
+      "hierarchy": []
+    },
+    {
+      "sku": "mash11",
+      "scenario": "idle_muted",
+      "corner": "ffg0p99v125c",
+      "status": "PASS",
+      "rc": 0,
+      "switching_mw": 2.833,
+      "internal_mw": 30.2,
+      "leakage_mw": 38.4,
+      "total_mw": 71.5,
+      "switching_activity": {
+        "coverage_pct": 0.56,
+        "nets_covered": 3207,
+        "total_nets_counted": 574450,
+        "primary_input": {
+          "total": 531,
+          "from_saif": 531,
+          "from_saif_pct": 100.0
+        },
+        "sequential": {
+          "total": 116408,
+          "from_saif": 116376,
+          "from_saif_pct": 99.97
+        },
+        "combinational": {
+          "total": 453876,
+          "from_saif": 16,
+          "from_saif_pct": 0.0
+        },
+        "total_nets": 574450,
+        "annotated_nets": 116923,
+        "annotated_nets_pct": "20.35%",
+        "total_leaf_cells": 517084,
+        "annotated_leaf_cells": 13,
+        "annotated_leaf_cells_pct": "0.00%"
+      },
+      "hierarchy": []
+    }
+  ],
+  "mash11_invalidated_dv_backlog": [
+    "Fresh MASH11 URG code/functional coverage closure & exclusion waiver re-audit on pipelined thermo5_mash11_core hierarchy (legacy V1.3/V1.4 unrolled-MASH11 coverage invalidated by Round 7)",
+    "New MASH11 FPV reachability formal harness targeting thermo5_mash11_core + thermo5_mash_fourplane_encoder",
+    "SpyGlass cdc/cdc_verify_struct and rdc/rdc_verify_struct on pipelined MASH11 hierarchy",
+    "Windows XSim and Vivado ZU15EG OOC refresh on pipelined MASH11 RTL"
+  ],
+  "closure_review": {
+    "frozen_v15_hashes_verified": 82,
+    "lec": {
+      "baseline": {
+        "ef1": {
+          "passing_compare_points": 186695,
+          "unmatched_reference_points": 0,
+          "unmatched_implementation_points": 0
+        },
+        "mash11": {
+          "passing_compare_points": 119784,
+          "unmatched_reference_points": 4,
+          "unmatched_implementation_points": 0
+        }
+      },
+      "cg": {
+        "ef1": {
+          "passing_compare_points": 183039,
+          "unmatched_reference_points": 0,
+          "unmatched_implementation_points": 5596
+        },
+        "mash11": {
+          "passing_compare_points": 116128,
+          "unmatched_reference_points": 4,
+          "unmatched_implementation_points": 3635
+        }
+      }
+    },
+    "power_runs_verified": 30,
+    "activity_duration_fs": {
+      "ef1": {
+        "active_256qam": 5602285014,
+        "duty_50": 11170284318,
+        "duty_10": 55641135902,
+        "idle_muted": 2351999706
+      },
+      "mash11": {
+        "active_256qam": 5606856442,
+        "duty_50": 11174855746,
+        "duty_10": 55645707330,
+        "idle_muted": 2351999706
+      }
+    },
+    "scoped_netlist_review": {
+      "ef1": {
+        "baseline": {
+          "icg_cells": 0,
+          "synchronizer_registers_on_ungated_clocks": 49
+        },
+        "cg": {
+          "icg_cells": 5596,
+          "synchronizer_registers_on_ungated_clocks": 49
+        }
+      },
+      "mash11": {
+        "baseline": {
+          "icg_cells": 0,
+          "synchronizer_registers_on_ungated_clocks": 49
+        },
+        "cg": {
+          "icg_cells": 3635,
+          "synchronizer_registers_on_ungated_clocks": 49
+        }
+      }
+    },
+    "modeled_power_limitations": {
+      "icg_output_activity": "PrimePower propagated activity",
+      "out_of_table_ramps": {
+        "ef1": 5599,
+        "mash11": 3638
+      }
+    },
+    "structural_screen": {
+      "ef1": {
+        "baseline": {
+          "cdc": {
+            "status": "REVIEW_REQUIRED",
+            "findings_by_rule": {
+              "Ac_conv01 Warning": 4,
+              "Ac_conv02 Warning": 2,
+              "Ac_conv03 Warning": 2,
+              "Reset_sync04 Warning": 5
+            },
+            "report": "runs/v16p1_closure.GiDAOw/cdc_rdc/baseline_ef1/cdc_verify_struct.rpt"
+          },
+          "rdc": {
+            "status": "REVIEW_REQUIRED",
+            "findings_by_rule": {
+              "Ar_resetcross01 Error": 21146
+            },
+            "report": "runs/v16p1_closure.GiDAOw/cdc_rdc/baseline_ef1/rdc_verify_struct.rpt",
+            "mailbox_error_bit_count": 95
+          }
+        },
+        "cg": {
+          "cdc": {
+            "status": "REVIEW_REQUIRED",
+            "findings_by_rule": {
+              "Ac_conv01 Warning": 4,
+              "Ac_conv02 Warning": 2,
+              "Ac_conv03 Warning": 2,
+              "Reset_sync04 Warning": 5
+            },
+            "report": "runs/v16p1_closure.GiDAOw/cdc_rdc/ef1/cdc_verify_struct.rpt"
+          },
+          "rdc": {
+            "status": "REVIEW_REQUIRED",
+            "findings_by_rule": {
+              "Ar_resetcross01 Error": 19672
+            },
+            "report": "runs/v16p1_closure.GiDAOw/cdc_rdc/ef1/rdc_verify_struct.rpt",
+            "mailbox_bits_reported_only_with_cg": [
+              334,
+              384,
+              385,
+              386
+            ],
+            "mailbox_error_bit_count": 99
+          }
+        }
+      },
+      "mash11": {
+        "baseline": {
+          "cdc": {
+            "status": "REVIEW_REQUIRED",
+            "findings_by_rule": {
+              "Ac_conv01 Warning": 4,
+              "Ac_conv02 Warning": 2,
+              "Ac_conv03 Warning": 2,
+              "Reset_sync04 Warning": 5
+            },
+            "report": "runs/v16p1_closure.GiDAOw/cdc_rdc/baseline_mash11/cdc_verify_struct.rpt"
+          },
+          "rdc": {
+            "status": "REVIEW_REQUIRED",
+            "findings_by_rule": {
+              "Ar_resetcross01 Error": 21171
+            },
+            "report": "runs/v16p1_closure.GiDAOw/cdc_rdc/baseline_mash11/rdc_verify_struct.rpt",
+            "mailbox_error_bit_count": 95
+          }
+        },
+        "cg": {
+          "cdc": {
+            "status": "REVIEW_REQUIRED",
+            "findings_by_rule": {
+              "Ac_conv01 Warning": 4,
+              "Ac_conv02 Warning": 2,
+              "Ac_conv03 Warning": 2,
+              "Reset_sync04 Warning": 5
+            },
+            "report": "runs/v16p1_closure.GiDAOw/cdc_rdc/mash11/cdc_verify_struct.rpt"
+          },
+          "rdc": {
+            "status": "REVIEW_REQUIRED",
+            "findings_by_rule": {
+              "Ar_resetcross01 Error": 19658
+            },
+            "report": "runs/v16p1_closure.GiDAOw/cdc_rdc/mash11/rdc_verify_struct.rpt",
+            "mailbox_bits_reported_only_with_cg": [
+              334,
+              384,
+              385,
+              386
+            ],
+            "mailbox_error_bit_count": 99
+          }
+        }
+      }
+    },
+    "pt_clock_gating_checks": {
+      "ef1": {
+        "ssg0p81vm40c": {
+          "setup": {
+            "status": "PASS",
+            "functional_checks": 5596,
+            "constant_disabled_test_checks": 5596,
+            "functional_wns_ns": 1.976383
+          },
+          "hold": {
+            "status": "PASS",
+            "functional_checks": 5596,
+            "constant_disabled_test_checks": 5596,
+            "functional_wns_ns": 0.116975
+          }
+        },
+        "ssg0p81v125c": {
+          "setup": {
+            "status": "PASS",
+            "functional_checks": 5596,
+            "constant_disabled_test_checks": 5596,
+            "functional_wns_ns": 2.161056
+          },
+          "hold": {
+            "status": "PASS",
+            "functional_checks": 5596,
+            "constant_disabled_test_checks": 5596,
+            "functional_wns_ns": 0.099965
+          }
+        },
+        "tt0p9v25c": {
+          "setup": {
+            "status": "PASS",
+            "functional_checks": 5596,
+            "constant_disabled_test_checks": 5596,
+            "functional_wns_ns": 2.500611
+          },
+          "hold": {
+            "status": "PASS",
+            "functional_checks": 5596,
+            "constant_disabled_test_checks": 5596,
+            "functional_wns_ns": 0.060002
+          }
+        },
+        "ffg0p99vm40c": {
+          "setup": {
+            "status": "PASS",
+            "functional_checks": 5596,
+            "constant_disabled_test_checks": 5596,
+            "functional_wns_ns": 2.734695
+          },
+          "hold": {
+            "status": "PASS",
+            "functional_checks": 5596,
+            "constant_disabled_test_checks": 5596,
+            "functional_wns_ns": 0.031999
+          }
+        },
+        "ffg0p99v125c": {
+          "setup": {
+            "status": "PASS",
+            "functional_checks": 5596,
+            "constant_disabled_test_checks": 5596,
+            "functional_wns_ns": 2.667413
+          },
+          "hold": {
+            "status": "PASS",
+            "functional_checks": 5596,
+            "constant_disabled_test_checks": 5596,
+            "functional_wns_ns": 0.036365
+          }
+        }
+      },
+      "mash11": {
+        "ssg0p81vm40c": {
+          "setup": {
+            "status": "PASS",
+            "functional_checks": 3635,
+            "constant_disabled_test_checks": 3635,
+            "functional_wns_ns": 2.019424
+          },
+          "hold": {
+            "status": "PASS",
+            "functional_checks": 3635,
+            "constant_disabled_test_checks": 3635,
+            "functional_wns_ns": 0.117797
+          }
+        },
+        "ssg0p81v125c": {
+          "setup": {
+            "status": "PASS",
+            "functional_checks": 3635,
+            "constant_disabled_test_checks": 3635,
+            "functional_wns_ns": 2.198406
+          },
+          "hold": {
+            "status": "PASS",
+            "functional_checks": 3635,
+            "constant_disabled_test_checks": 3635,
+            "functional_wns_ns": 0.100896
+          }
+        },
+        "tt0p9v25c": {
+          "setup": {
+            "status": "PASS",
+            "functional_checks": 3635,
+            "constant_disabled_test_checks": 3635,
+            "functional_wns_ns": 2.528085
+          },
+          "hold": {
+            "status": "PASS",
+            "functional_checks": 3635,
+            "constant_disabled_test_checks": 3635,
+            "functional_wns_ns": 0.060002
+          }
+        },
+        "ffg0p99vm40c": {
+          "setup": {
+            "status": "PASS",
+            "functional_checks": 3635,
+            "constant_disabled_test_checks": 3635,
+            "functional_wns_ns": 2.756248
+          },
+          "hold": {
+            "status": "PASS",
+            "functional_checks": 3635,
+            "constant_disabled_test_checks": 3635,
+            "functional_wns_ns": 0.031999
+          }
+        },
+        "ffg0p99v125c": {
+          "setup": {
+            "status": "PASS",
+            "functional_checks": 3635,
+            "constant_disabled_test_checks": 3635,
+            "functional_wns_ns": 2.691174
+          },
+          "hold": {
+            "status": "PASS",
+            "functional_checks": 3635,
+            "constant_disabled_test_checks": 3635,
+            "functional_wns_ns": 0.036365
+          }
+        }
+      }
+    },
+    "evidence_index": "runs/v16p1_closure.GiDAOw/evidence.json",
+    "audit_artifact_sha256": {
+      "runs/v16p1_closure.GiDAOw/evidence.json": "f78633c1e4383b1c07f63b43dd9d31a4ad767e35e7eb8d95ee9d9a0dffb3c109",
+      "runs/v16p1_closure.GiDAOw/cdc_rdc/baseline_ef1/cdc_verify_struct.rpt": "5d20f52869f901f3f938657fcc5ea18abc7c2ed720e448784021206302dd02f2",
+      "runs/v16p1_closure.GiDAOw/cdc_rdc/baseline_ef1/rdc_verify_struct.rpt": "b4e9d528966b10c110a43609488ba29af13163714b8547863b80baa47edfbfb9",
+      "runs/v16p1_closure.GiDAOw/cdc_rdc/ef1/cdc_verify_struct.rpt": "b769481bc484f89d87a39dd900adb4459492f58881068baf0809adf792379299",
+      "runs/v16p1_closure.GiDAOw/cdc_rdc/ef1/rdc_verify_struct.rpt": "7de9c0eda0b518162ff370de0bbff6cfa778f5e04b312e6746549ec3bbe65f24",
+      "runs/v16p1_closure.GiDAOw/cdc_rdc/baseline_mash11/cdc_verify_struct.rpt": "b8445dfd91c7265380ef43d408cab216c4a5e2ad0380ac5c0bded4391537ac38",
+      "runs/v16p1_closure.GiDAOw/cdc_rdc/baseline_mash11/rdc_verify_struct.rpt": "1c64fa5f97143393b486a111eb1030a935e3fc649fe18348c523f55d732f739b",
+      "runs/v16p1_closure.GiDAOw/cdc_rdc/mash11/cdc_verify_struct.rpt": "86d70be56ad45db08d19ec55a97f2db28944588091f485aa0cc4c3155e02ac05",
+      "runs/v16p1_closure.GiDAOw/cdc_rdc/mash11/rdc_verify_struct.rpt": "26cae0bcffea7ac210b6a6bbed768ecde59b8a73f9eaced7c274415be9ff7ea0",
+      "runs/v16p1_closure.GiDAOw/sta/ef1/ssg0p81vm40c/clock_gating_check.rpt": "2e83d8fef424699b9b8ccfd309b866c4d49beb121d1c521fa8a915c67cd62764",
+      "runs/v16p1_closure.GiDAOw/sta/ef1/ssg0p81vm40c/summary.txt": "b0359ad2b7cda06a2615aa345ae7fca43a845e769cd391917a3b078f12b75e72",
+      "runs/v16p1_closure.GiDAOw/sta/ef1/ssg0p81v125c/clock_gating_check.rpt": "538fb184de4f3c9fe9a40894c013ab32603b33e3dc3bdb587cb3ae846e01a28c",
+      "runs/v16p1_closure.GiDAOw/sta/ef1/ssg0p81v125c/summary.txt": "3a0c6a62fa8f288f0417a849f5e5f3f3bf463682d1ebd235bbc9deea5fb0ba79",
+      "runs/v16p1_closure.GiDAOw/sta/ef1/tt0p9v25c/clock_gating_check.rpt": "3c5d792d7a7beba810d744ca97865e932c62a177261f5e4307f2abe2c5b6ee15",
+      "runs/v16p1_closure.GiDAOw/sta/ef1/tt0p9v25c/summary.txt": "eeb041c0532dfde56773346d7054c608f976a8a0c704794e3187d8b6640c5f10",
+      "runs/v16p1_closure.GiDAOw/sta/ef1/ffg0p99vm40c/clock_gating_check.rpt": "aefff52e6367672935afd048abe676a559028c0b014b8ffb66850b9b222ebba1",
+      "runs/v16p1_closure.GiDAOw/sta/ef1/ffg0p99vm40c/summary.txt": "cf47d246b05fd04ec3a1a846fa38fc64c68266cca2cdf3c2253abf9dc51d2f62",
+      "runs/v16p1_closure.GiDAOw/sta/ef1/ffg0p99v125c/clock_gating_check.rpt": "b2f872cfe57efbec9e742077dddba429fd3335d7015812abc96a53c3860f71b3",
+      "runs/v16p1_closure.GiDAOw/sta/ef1/ffg0p99v125c/summary.txt": "35ed5f2bd67b73568af7a7a7e2af37d7c17447bd1cafb1890c98aefd2d2401a5",
+      "runs/v16p1_closure.GiDAOw/sta/mash11/ssg0p81vm40c/clock_gating_check.rpt": "9c700618f75ba298a980d247e4c62f29478a1f00d0183562e02b5cb1c65e807d",
+      "runs/v16p1_closure.GiDAOw/sta/mash11/ssg0p81vm40c/summary.txt": "df51d0dd57c050112e046eccab5df1a57db8abe3d51e0bf12f5b16b5ea646b2e",
+      "runs/v16p1_closure.GiDAOw/sta/mash11/ssg0p81v125c/clock_gating_check.rpt": "22d8e5759bb0d7f9a7be1d8e3cfe54b5efe06b3761a96f01522d9acc56ba5278",
+      "runs/v16p1_closure.GiDAOw/sta/mash11/ssg0p81v125c/summary.txt": "61f3175c16af914e4273877dfbfda63f39634d0a437032972fd6dae2cefb3ee9",
+      "runs/v16p1_closure.GiDAOw/sta/mash11/tt0p9v25c/clock_gating_check.rpt": "7338ada531241bcee11ab59918a32c49ac02856bbe2a881f4de338cce65f6bd4",
+      "runs/v16p1_closure.GiDAOw/sta/mash11/tt0p9v25c/summary.txt": "978cd98bc1e5f056bc08261e20f932bcb6e03e97602ddb17a842709a9eda2146",
+      "runs/v16p1_closure.GiDAOw/sta/mash11/ffg0p99vm40c/clock_gating_check.rpt": "7c7db197a48bd4b233c3d8cbe328f35434b5d287d809a811fd37e9531a1a8276",
+      "runs/v16p1_closure.GiDAOw/sta/mash11/ffg0p99vm40c/summary.txt": "25faf8d0ecbf954f19c7c26457ff4b0240383068aad67ebf08ced4458ac4293c",
+      "runs/v16p1_closure.GiDAOw/sta/mash11/ffg0p99v125c/clock_gating_check.rpt": "a3030cbcbdc16faa68ba88ff014ffdfbd65a7fed86f61d66f9902093465b168b",
+      "runs/v16p1_closure.GiDAOw/sta/mash11/ffg0p99v125c/summary.txt": "0031eb79604c1427afa73e82f0a9fd4f50a0c290a865615f827d239ca6eb9503"
+    },
+    "power_reproduced_typical_corner_mw": {
+      "ef1_baseline": {
+        "duty_50": 162.6
+      },
+      "ef1_cg": {
+        "active_256qam": 210.1,
+        "duty_50": 119.7,
+        "duty_10": 37.8
+      }
+    },
+    "mailbox_capture_condition": "cfg_req_sync2 && !cfg_ack_core && !cfg_pending_valid",
+    "ef1_fpga_ooc": {
+      "tool": "Vivado 2026.1 (Windows)",
+      "part": "xczu15eg-ffvb1156-2-i",
+      "top": "tid32_thermo5_axi_lite_axis_frontend_tx",
+      "configuration": "Default EF1 causal, STEP 7168, XPM FIFO",
+      "core_mhz": 218.75,
+      "original_full_implementation": {
+        "status": "FAIL_SETUP",
+        "wns_ns": -0.247,
+        "whs_ns": 0.007,
+        "setup_failing_endpoints": 2,
+        "routed_checkpoint_sha256": "03589f3d9bdb1ff400d96ede02e4f8e3568447024261e3a9c01db703fdeeb805"
+      },
+      "same_routed_checkpoint_recheck": {
+        "status": "PASS",
+        "rc": 0,
+        "wns_ns": 0.171,
+        "whs_ns": 0.025,
+        "setup_failing_endpoints": 0,
+        "hold_failing_endpoints": 0,
+        "mailbox_requirement_ns": 10.0,
+        "mailbox_slack_ns": 9.212,
+        "synchronizer_interstage_timing": "PASS"
+      },
+      "first_stage_path_exceptions": [
+        {
+          "from": "core_tx_active_cdc_q_reg",
+          "to": "u_cfg/tx_active_sync1_reg"
+        },
+        {
+          "from": "core_draining_cdc_q_reg",
+          "to": "u_cfg/draining_sync1_reg"
+        }
+      ],
+      "evidence_sha256": {
+        "runs/v16p1_closure.GiDAOw/fpga_ooc/original/summary.csv": "3999463ca511c7d969acfe6db606ebe248e455508d58d2cdb008658c31d61b23",
+        "runs/v16p1_closure.GiDAOw/fpga_ooc/original/timing_max_paths.rpt": "2a9f9509e9705a5eb0377b890ed0f2bb9073535eab9b70b9f327164df7be6f88",
+        "runs/v16p1_closure.GiDAOw/fpga_ooc/original/timing_summary.rpt": "77a7b8d23b49089056f04fb40f952c94a0ff34cdd45dfaf3597e83c38fa65465",
+        "runs/v16p1_closure.GiDAOw/fpga_ooc/recheck/cdc.rpt": "a4d1a6e838736accb8110fefa5d1343fdd39cc29fc5691333a1e4fd1d57d345c",
+        "runs/v16p1_closure.GiDAOw/fpga_ooc/recheck/mailbox_timing.rpt": "5dd91efb5f70a7f68b5adcdde4a78f2b52b5729527cdb062cb0fc3fb5b11d969",
+        "runs/v16p1_closure.GiDAOw/fpga_ooc/recheck/recheck.tcl": "9e7747add8276ad0f86d66f38813a7e2c130b8d49c473116166a936693a7e12d",
+        "runs/v16p1_closure.GiDAOw/fpga_ooc/recheck/summary.txt": "f41196d61433b3c22625c72cc23c63d16456deb4084560de510e7940f18d7745",
+        "runs/v16p1_closure.GiDAOw/fpga_ooc/recheck/timing_summary.rpt": "7479650ffd0ed4d76b063c32979876ed6b1756ca321c6d266534659eb7247658",
+        "runs/v16p1_closure.GiDAOw/fpga_ooc/recheck/vivado.log": "b5ea45de4a9d2322f51c1aaec5344b43de390c19dede14b8d64867210718ee0b"
+      }
+    }
+  },
+  "promotion_blockers": [
+    "Mapped CDC/RDC finding disposition with the parent common-reset-epoch and held-data mailbox contract",
+    "Scan TE integration and checks plus post-CTS timing/power for product signoff"
+  ],
+  "final_audit": {
+    "frozen_inputs_verified": 82,
+    "dc": {
+      "ef1": {
+        "baseline": {
+          "combi_um2": 429484.706212,
+          "buf_inv_um2": 146197.477013,
+          "noncombi_um2": 339808.922619,
+          "total_um2": 769293.62883,
+          "mapped_leaves": 1145359,
+          "mux_count": 91505,
+          "mux_um2": 64028.986000000004,
+          "explicit_feedback_mux_count": 1574,
+          "explicit_feedback_mux_um2": 1080.842,
+          "icg_cells": 0,
+          "icg_um2": 0
+        },
+        "cg": {
+          "combi_um2": 327263.844081,
+          "buf_inv_um2": 167694.853024,
+          "noncombi_um2": 341992.362774,
+          "total_um2": 669256.206855,
+          "mapped_leaves": 723327,
+          "mux_count": 5286,
+          "mux_um2": 6038.858,
+          "explicit_feedback_mux_count": 0,
+          "explicit_feedback_mux_um2": 0,
+          "icg_cells": 5596,
+          "icg_um2": 8226.119999999999,
+          "coverage_by_module": {
+            "Other": {
+              "icg_banks": 35,
+              "registers": 1064
+            },
+            "AXI-Lite": {
+              "icg_banks": 29,
+              "registers": 758
+            },
+            "CDC gearbox": {
+              "icg_banks": 22,
+              "registers": 666
+            },
+            "FIFO and elastic": {
+              "icg_banks": 390,
+              "registers": 12108
+            },
+            "Interpolators": {
+              "icg_banks": 51,
+              "registers": 1632
+            },
+            "DPD": {
+              "icg_banks": 801,
+              "registers": 25414
+            },
+            "DSM and Fs/4 DUC": {
+              "icg_banks": 4268,
+              "registers": 136576
+            }
+          },
+          "mapped_unresolved_references": 0,
+          "dc_complete": true
+        }
+      },
+      "mash11": {
+        "baseline": {
+          "combi_um2": 324001.720292,
+          "buf_inv_um2": 83461.797169,
+          "noncombi_um2": 215217.407383,
+          "total_um2": 539219.127675,
+          "mapped_leaves": 788876,
+          "mux_count": 65355,
+          "mux_um2": 46335.184,
+          "explicit_feedback_mux_count": 1603,
+          "explicit_feedback_mux_um2": 1099.854,
+          "icg_cells": 0,
+          "icg_um2": 0
+        },
+        "cg": {
+          "combi_um2": 252831.375423,
+          "buf_inv_um2": 100004.882344,
+          "noncombi_um2": 214521.411484,
+          "total_um2": 467352.786907,
+          "mapped_leaves": 517126,
+          "mux_count": 5891,
+          "mux_um2": 6452.32,
+          "explicit_feedback_mux_count": 0,
+          "explicit_feedback_mux_um2": 0,
+          "icg_cells": 3635,
+          "icg_um2": 5343.45,
+          "coverage_by_module": {
+            "Other": {
+              "icg_banks": 35,
+              "registers": 1064
+            },
+            "AXI-Lite": {
+              "icg_banks": 29,
+              "registers": 758
+            },
+            "CDC gearbox": {
+              "icg_banks": 22,
+              "registers": 666
+            },
+            "FIFO and elastic": {
+              "icg_banks": 390,
+              "registers": 12108
+            },
+            "Interpolators": {
+              "icg_banks": 51,
+              "registers": 1632
+            },
+            "DPD": {
+              "icg_banks": 801,
+              "registers": 25414
+            },
+            "DSM and Fs/4 DUC": {
+              "icg_banks": 2307,
+              "registers": 73766
+            }
+          },
+          "mapped_unresolved_references": 0,
+          "dc_complete": true
+        }
+      }
+    },
+    "sta": {
+      "ef1": {
+        "corners": {
+          "ffg0p99v125c": {
+            "setup_wns_ns": 2.261085,
+            "hold_wns_ns": 0.027161,
+            "setup_tns_ns": 0.0,
+            "hold_tns_ns": 0.0,
+            "icg_checks": {
+              "setup": {
+                "status": "PASS",
+                "functional_checks": 5596,
+                "constant_disabled_test_checks": 5596,
+                "functional_wns_ns": 2.667413
+              },
+              "hold": {
+                "status": "PASS",
+                "functional_checks": 5596,
+                "constant_disabled_test_checks": 5596,
+                "functional_wns_ns": 0.036365
+              }
+            },
+            "icg_clock_domains": {
+              "core_clk": 5335,
+              "s_axis_aclk": 240,
+              "s_axil_aclk": 21
+            },
+            "unconstrained_endpoint_warnings": 0,
+            "constraint_violations": 0,
+            "min_pulse_width": {
+              "total": 1367200,
+              "met": 747724,
+              "violated": 0,
+              "untested": 619476
+            }
+          },
+          "ffg0p99vm40c": {
+            "setup_wns_ns": 2.371145,
+            "hold_wns_ns": 0.023261,
+            "setup_tns_ns": 0.0,
+            "hold_tns_ns": 0.0,
+            "icg_checks": {
+              "setup": {
+                "status": "PASS",
+                "functional_checks": 5596,
+                "constant_disabled_test_checks": 5596,
+                "functional_wns_ns": 2.734695
+              },
+              "hold": {
+                "status": "PASS",
+                "functional_checks": 5596,
+                "constant_disabled_test_checks": 5596,
+                "functional_wns_ns": 0.031999
+              }
+            },
+            "icg_clock_domains": {
+              "core_clk": 5335,
+              "s_axis_aclk": 240,
+              "s_axil_aclk": 21
+            },
+            "unconstrained_endpoint_warnings": 0,
+            "constraint_violations": 0,
+            "min_pulse_width": {
+              "total": 1367200,
+              "met": 747724,
+              "violated": 0,
+              "untested": 619476
+            }
+          },
+          "ssg0p81v125c": {
+            "setup_wns_ns": 0.566798,
+            "hold_wns_ns": 0.069035,
+            "setup_tns_ns": 0.0,
+            "hold_tns_ns": 0.0,
+            "icg_checks": {
+              "setup": {
+                "status": "PASS",
+                "functional_checks": 5596,
+                "constant_disabled_test_checks": 5596,
+                "functional_wns_ns": 2.161056
+              },
+              "hold": {
+                "status": "PASS",
+                "functional_checks": 5596,
+                "constant_disabled_test_checks": 5596,
+                "functional_wns_ns": 0.099965
+              }
+            },
+            "icg_clock_domains": {
+              "core_clk": 5335,
+              "s_axis_aclk": 240,
+              "s_axil_aclk": 21
+            },
+            "unconstrained_endpoint_warnings": 0,
+            "constraint_violations": 0,
+            "min_pulse_width": {
+              "total": 1367200,
+              "met": 747724,
+              "violated": 0,
+              "untested": 619476
+            }
+          },
+          "ssg0p81vm40c": {
+            "setup_wns_ns": 0.094775,
+            "hold_wns_ns": 0.059905,
+            "setup_tns_ns": 0.0,
+            "hold_tns_ns": 0.0,
+            "icg_checks": {
+              "setup": {
+                "status": "PASS",
+                "functional_checks": 5596,
+                "constant_disabled_test_checks": 5596,
+                "functional_wns_ns": 1.976383
+              },
+              "hold": {
+                "status": "PASS",
+                "functional_checks": 5596,
+                "constant_disabled_test_checks": 5596,
+                "functional_wns_ns": 0.116975
+              }
+            },
+            "icg_clock_domains": {
+              "core_clk": 5335,
+              "s_axis_aclk": 240,
+              "s_axil_aclk": 21
+            },
+            "unconstrained_endpoint_warnings": 0,
+            "constraint_violations": 0,
+            "min_pulse_width": {
+              "total": 1367200,
+              "met": 747724,
+              "violated": 0,
+              "untested": 619476
+            }
+          },
+          "tt0p9v25c": {
+            "setup_wns_ns": 1.641778,
+            "hold_wns_ns": 0.041326,
+            "setup_tns_ns": 0.0,
+            "hold_tns_ns": 0.0,
+            "icg_checks": {
+              "setup": {
+                "status": "PASS",
+                "functional_checks": 5596,
+                "constant_disabled_test_checks": 5596,
+                "functional_wns_ns": 2.500611
+              },
+              "hold": {
+                "status": "PASS",
+                "functional_checks": 5596,
+                "constant_disabled_test_checks": 5596,
+                "functional_wns_ns": 0.060002
+              }
+            },
+            "icg_clock_domains": {
+              "core_clk": 5335,
+              "s_axis_aclk": 240,
+              "s_axil_aclk": 21
+            },
+            "unconstrained_endpoint_warnings": 0,
+            "constraint_violations": 0,
+            "min_pulse_width": {
+              "total": 1367200,
+              "met": 747724,
+              "violated": 0,
+              "untested": 619476
+            }
+          }
+        },
+        "typical_untested_by_check_reason_pin": {
+          "hold constant_disabled D": 3,
+          "hold false_paths D": 121,
+          "min_pulse_width constant_disabled CDN": 4,
+          "min_pulse_width constant_disabled CP": 22392,
+          "min_pulse_width no_clock CDN": 596532,
+          "min_pulse_width no_clock SDN": 548,
+          "setup constant_disabled D": 3,
+          "setup false_paths D": 121
+        },
+        "false_pathed_mailbox_setup_endpoints": 99
+      },
+      "mash11": {
+        "corners": {
+          "ffg0p99v125c": {
+            "setup_wns_ns": 2.267549,
+            "hold_wns_ns": 0.025495,
+            "setup_tns_ns": 0.0,
+            "hold_tns_ns": 0.0,
+            "icg_checks": {
+              "setup": {
+                "status": "PASS",
+                "functional_checks": 3635,
+                "constant_disabled_test_checks": 3635,
+                "functional_wns_ns": 2.691174
+              },
+              "hold": {
+                "status": "PASS",
+                "functional_checks": 3635,
+                "constant_disabled_test_checks": 3635,
+                "functional_wns_ns": 0.036365
+              }
+            },
+            "icg_clock_domains": {
+              "core_clk": 3374,
+              "s_axis_aclk": 240,
+              "s_axil_aclk": 21
+            },
+            "unconstrained_endpoint_warnings": 0,
+            "constraint_violations": 0,
+            "min_pulse_width": {
+              "total": 818185,
+              "met": 474197,
+              "violated": 0,
+              "untested": 343988
+            }
+          },
+          "ffg0p99vm40c": {
+            "setup_wns_ns": 2.377639,
+            "hold_wns_ns": 0.023261,
+            "setup_tns_ns": 0.0,
+            "hold_tns_ns": 0.0,
+            "icg_checks": {
+              "setup": {
+                "status": "PASS",
+                "functional_checks": 3635,
+                "constant_disabled_test_checks": 3635,
+                "functional_wns_ns": 2.756248
+              },
+              "hold": {
+                "status": "PASS",
+                "functional_checks": 3635,
+                "constant_disabled_test_checks": 3635,
+                "functional_wns_ns": 0.031999
+              }
+            },
+            "icg_clock_domains": {
+              "core_clk": 3374,
+              "s_axis_aclk": 240,
+              "s_axil_aclk": 21
+            },
+            "unconstrained_endpoint_warnings": 0,
+            "constraint_violations": 0,
+            "min_pulse_width": {
+              "total": 818185,
+              "met": 474197,
+              "violated": 0,
+              "untested": 343988
+            }
+          },
+          "ssg0p81v125c": {
+            "setup_wns_ns": 0.565998,
+            "hold_wns_ns": 0.069035,
+            "setup_tns_ns": 0.0,
+            "hold_tns_ns": 0.0,
+            "icg_checks": {
+              "setup": {
+                "status": "PASS",
+                "functional_checks": 3635,
+                "constant_disabled_test_checks": 3635,
+                "functional_wns_ns": 2.198406
+              },
+              "hold": {
+                "status": "PASS",
+                "functional_checks": 3635,
+                "constant_disabled_test_checks": 3635,
+                "functional_wns_ns": 0.100896
+              }
+            },
+            "icg_clock_domains": {
+              "core_clk": 3374,
+              "s_axis_aclk": 240,
+              "s_axil_aclk": 21
+            },
+            "unconstrained_endpoint_warnings": 0,
+            "constraint_violations": 0,
+            "min_pulse_width": {
+              "total": 818185,
+              "met": 474197,
+              "violated": 0,
+              "untested": 343988
+            }
+          },
+          "ssg0p81vm40c": {
+            "setup_wns_ns": 0.094738,
+            "hold_wns_ns": 0.059905,
+            "setup_tns_ns": 0.0,
+            "hold_tns_ns": 0.0,
+            "icg_checks": {
+              "setup": {
+                "status": "PASS",
+                "functional_checks": 3635,
+                "constant_disabled_test_checks": 3635,
+                "functional_wns_ns": 2.019424
+              },
+              "hold": {
+                "status": "PASS",
+                "functional_checks": 3635,
+                "constant_disabled_test_checks": 3635,
+                "functional_wns_ns": 0.117797
+              }
+            },
+            "icg_clock_domains": {
+              "core_clk": 3374,
+              "s_axis_aclk": 240,
+              "s_axil_aclk": 21
+            },
+            "unconstrained_endpoint_warnings": 0,
+            "constraint_violations": 0,
+            "min_pulse_width": {
+              "total": 818185,
+              "met": 474197,
+              "violated": 0,
+              "untested": 343988
+            }
+          },
+          "tt0p9v25c": {
+            "setup_wns_ns": 1.647768,
+            "hold_wns_ns": 0.041326,
+            "setup_tns_ns": 0.0,
+            "hold_tns_ns": 0.0,
+            "icg_checks": {
+              "setup": {
+                "status": "PASS",
+                "functional_checks": 3635,
+                "constant_disabled_test_checks": 3635,
+                "functional_wns_ns": 2.528085
+              },
+              "hold": {
+                "status": "PASS",
+                "functional_checks": 3635,
+                "constant_disabled_test_checks": 3635,
+                "functional_wns_ns": 0.060002
+              }
+            },
+            "icg_clock_domains": {
+              "core_clk": 3374,
+              "s_axis_aclk": 240,
+              "s_axil_aclk": 21
+            },
+            "unconstrained_endpoint_warnings": 0,
+            "constraint_violations": 0,
+            "min_pulse_width": {
+              "total": 818185,
+              "met": 474197,
+              "violated": 0,
+              "untested": 343988
+            }
+          }
+        },
+        "typical_untested_by_check_reason_pin": {
+          "hold constant_disabled D": 3,
+          "hold false_paths D": 121,
+          "min_pulse_width constant_disabled CDN": 4,
+          "min_pulse_width constant_disabled CP": 14548,
+          "min_pulse_width no_clock CDN": 328888,
+          "min_pulse_width no_clock SDN": 548,
+          "setup constant_disabled D": 3,
+          "setup false_paths D": 121
+        },
+        "false_pathed_mailbox_setup_endpoints": 99
+      }
+    },
+    "formality": {
+      "ef1": {
+        "baseline": {
+          "passing_compare_points": 186695,
+          "unmatched_reference_points": 0,
+          "unmatched_implementation_points": 0,
+          "failing_points": 0,
+          "aborted_points": 0,
+          "unverified_matched_points": 0,
+          "compared_black_box_pins": 0,
+          "ordered_svf_paths": [
+            "runs/v15_r7_dc_0p9v/ef1/netlist/thermo5_asic_ef1.svf",
+            "runs/v15_r8_dc/ef1/netlist/thermo5_asic_ef1_r8_incr.svf"
+          ],
+          "inputs_sha256": {
+            "runs/v15_r8_dc/ef1/netlist/thermo5_asic_ef1_syn.v": "d17ea77d9fcf1db1ec09f8f64847a7f7f4318a739cf42ecad13188cc8b6ac703",
+            "runs/v15_r7_dc_0p9v/ef1/netlist/thermo5_asic_ef1.svf": "7e287c3607df6360a70798da43ac30f0a14581bfc16f4af91621ab0ff73e4d34",
+            "runs/v15_r8_dc/ef1/netlist/thermo5_asic_ef1_r8_incr.svf": "49c2c2e019a924b3fc487f3789a23a2e67a5a0fdb0cc73206075afdad70c9b33"
+          },
+          "clock_gate_reverse_gating": false
+        },
+        "cg": {
+          "passing_compare_points": 183039,
+          "unmatched_reference_points": 0,
+          "unmatched_implementation_points": 5596,
+          "failing_points": 0,
+          "aborted_points": 0,
+          "unverified_matched_points": 0,
+          "compared_black_box_pins": 0,
+          "ordered_svf_paths": [
+            "runs/v16p1_cg/dc/ef1/netlist/thermo5_asic_ef1_cg.svf"
+          ],
+          "inputs_sha256": {
+            "runs/v16p1_cg/dc/ef1/netlist/thermo5_asic_ef1_cg_syn.v": "a6a4bf0897ef0764603ba32c6d7677e7320b851b3d45a9ec750b20616d47c741",
+            "runs/v16p1_cg/dc/ef1/netlist/thermo5_asic_ef1_cg.svf": "fede6a3543f5dfe3e513a4ad20986f74bb4e04bd9115b90d5712741d58f05ee5"
+          },
+          "clock_gate_reverse_gating": true
+        }
+      },
+      "mash11": {
+        "baseline": {
+          "passing_compare_points": 119784,
+          "unmatched_reference_points": 4,
+          "unmatched_implementation_points": 0,
+          "failing_points": 0,
+          "aborted_points": 0,
+          "unverified_matched_points": 0,
+          "compared_black_box_pins": 0,
+          "ordered_svf_paths": [
+            "runs/v15_r7_dc_0p9v/mash11/netlist/thermo5_asic_mash11.svf",
+            "runs/v15_r8_dc/mash11/netlist/thermo5_asic_mash11_r8_incr.svf"
+          ],
+          "inputs_sha256": {
+            "runs/v15_r8_dc/mash11/netlist/thermo5_asic_mash11_syn.v": "a04c7eb335a51ac9c78ed9f6c3f00bff8acd155f94c25b26fc821ad7bb7da644",
+            "runs/v15_r7_dc_0p9v/mash11/netlist/thermo5_asic_mash11.svf": "7cd2b8220e95ee58a951788e1fe2b50b7771bbdb29ed8a6cb99e8ad581f622f4",
+            "runs/v15_r8_dc/mash11/netlist/thermo5_asic_mash11_r8_incr.svf": "c64bc96c480ea6c1068daa059b7ab6df58d01becaf980f1faa931795bf48374e"
+          },
+          "clock_gate_reverse_gating": false
+        },
+        "cg": {
+          "passing_compare_points": 116128,
+          "unmatched_reference_points": 4,
+          "unmatched_implementation_points": 3635,
+          "failing_points": 0,
+          "aborted_points": 0,
+          "unverified_matched_points": 0,
+          "compared_black_box_pins": 0,
+          "ordered_svf_paths": [
+            "runs/v16p1_cg/dc/mash11/netlist/thermo5_asic_mash11_cg.svf"
+          ],
+          "inputs_sha256": {
+            "runs/v16p1_cg/dc/mash11/netlist/thermo5_asic_mash11_cg_syn.v": "3cc60f44cdbddc17064c6efcb16e23d37acdd7e72103736b77b057b1652f7957",
+            "runs/v16p1_cg/dc/mash11/netlist/thermo5_asic_mash11_cg.svf": "cde770b0d461004e71f8efef5e26109a6e350bb9522e69e39c2200163ede983c"
+          },
+          "clock_gate_reverse_gating": true
+        }
+      }
+    },
+    "power": {
+      "capture_windows": {
+        "ef1": {
+          "active_256qam": {
+            "duration_fs": 5485713600,
+            "window_start_fs": 523428506,
+            "window_stop_fs": 6009142106,
+            "checker_index_delta": 1200,
+            "valid_rf_words": 1200,
+            "valid_rf_bits": 307200,
+            "payload_high_fs": 5485713600,
+            "primary_clock_transitions": {
+              "core_clk": 2399,
+              "s_axis_aclk": 1372,
+              "s_axil_aclk": 1097
+            },
+            "saif": "runs/v16p1_final_audit.6nQQVI/ef1_active_256qam.saif",
+            "saif_sha256": "d777a2a18a8d586b7d56c1be37592c14caa220b6b389080b06a27c6843e3146e",
+            "capture_log_sha256": "9bdd3ecb6d262d214f0ec5f5be76f35446bcf93148fa7729fc7999ee85ed9ec1"
+          },
+          "duty_50": {
+            "duration_fs": 11170284318,
+            "window_start_fs": 523428506,
+            "window_stop_fs": 11693712824,
+            "checker_index_delta": 1216,
+            "valid_rf_words": 1215,
+            "valid_rf_bits": 311040,
+            "payload_high_fs": 5554285020,
+            "primary_clock_transitions": {
+              "core_clk": 4886,
+              "s_axis_aclk": 2793,
+              "s_axil_aclk": 2234
+            },
+            "saif": "runs/v16_power/activity/ef1/ef1_duty_50.saif",
+            "saif_sha256": "0d6922b8d60327c903f31409b6d46c03ae44ed0e8851a401b8c25b091cdba536",
+            "capture_log_sha256": "140d3d926a4633728fc46ae3edf9046981bd46a228aa6e6fe0f4a0fd12f2f495"
+          },
+          "duty_10": {
+            "duration_fs": 55641135902,
+            "window_start_fs": 523428506,
+            "window_stop_fs": 56164564408,
+            "checker_index_delta": 1216,
+            "valid_rf_words": 1215,
+            "valid_rf_bits": 311040,
+            "payload_high_fs": 5554285020,
+            "primary_clock_transitions": {
+              "core_clk": 24342,
+              "s_axis_aclk": 13911,
+              "s_axil_aclk": 11128
+            },
+            "saif": "runs/v16_power/activity/ef1/ef1_duty_10.saif",
+            "saif_sha256": "c0cb3df3e52cf84c9565e087c6b2ea374e6667759eeb4c39bd7fd2d5d8a44156",
+            "capture_log_sha256": "6105cc425310934b73a3b95567deb32b6f27dd2e16d2b4cf055e3e8985f7fbc4"
+          },
+          "idle_muted": {
+            "duration_fs": 2351999706,
+            "window_start_fs": 162285694,
+            "window_stop_fs": 2514285400,
+            "checker_index_delta": 0,
+            "valid_rf_words": 0,
+            "valid_rf_bits": 0,
+            "payload_high_fs": 0,
+            "primary_clock_transitions": {
+              "core_clk": 1028,
+              "s_axis_aclk": 588,
+              "s_axil_aclk": 470
+            },
+            "saif": "runs/v16_power/activity/ef1/ef1_idle_muted.saif",
+            "saif_sha256": "aae2386b37b69fe9b0a544b45c7d60177191a4b38a67cbde51a2fa4f6275b993",
+            "capture_log_sha256": "5cd03233fa49b13a47b943359c2241ee31ee1632b68c286bc2f2acb7f7794769"
+          }
+        },
+        "mash11": {
+          "active_256qam": {
+            "duration_fs": 5485713600,
+            "window_start_fs": 541714218,
+            "window_stop_fs": 6027427818,
+            "checker_index_delta": 1200,
+            "valid_rf_words": 1200,
+            "valid_rf_bits": 307200,
+            "payload_high_fs": 5485713600,
+            "primary_clock_transitions": {
+              "core_clk": 2399,
+              "s_axis_aclk": 1371,
+              "s_axil_aclk": 1097
+            },
+            "saif": "runs/v16p1_final_audit.6nQQVI/mash11_active_256qam.saif",
+            "saif_sha256": "915c26f064892f89c2caced9d4c16acfa88e23d4e93094c022b3e619cef1d321",
+            "capture_log_sha256": "e85763bcb09f959f6dae9116138012df8d2ad064f317995b9a3cbd5508f1b8aa"
+          },
+          "duty_50": {
+            "duration_fs": 11174855746,
+            "window_start_fs": 541714218,
+            "window_stop_fs": 11716569964,
+            "checker_index_delta": 1216,
+            "valid_rf_words": 1215,
+            "valid_rf_bits": 311040,
+            "payload_high_fs": 5554285020,
+            "primary_clock_transitions": {
+              "core_clk": 4888,
+              "s_axis_aclk": 2794,
+              "s_axil_aclk": 2235
+            },
+            "saif": "runs/v16_power/activity/mash11/mash11_duty_50.saif",
+            "saif_sha256": "04ed57b14344ed7e81391a2bc7d386ed8c5e786f490336ba4e75ed1d2d40bdb8",
+            "capture_log_sha256": "05191cbef9edd45039fd3019ba1caafecc7ff38c2357340500d1eafd4155c4bf"
+          },
+          "duty_10": {
+            "duration_fs": 55645707330,
+            "window_start_fs": 541714218,
+            "window_stop_fs": 56187421548,
+            "checker_index_delta": 1216,
+            "valid_rf_words": 1215,
+            "valid_rf_bits": 311040,
+            "payload_high_fs": 5554285020,
+            "primary_clock_transitions": {
+              "core_clk": 24344,
+              "s_axis_aclk": 13911,
+              "s_axil_aclk": 11129
+            },
+            "saif": "runs/v16_power/activity/mash11/mash11_duty_10.saif",
+            "saif_sha256": "904cc1a2e073c888d4c54f79fde64eed254b45b5c707854720e44ed8dd079660",
+            "capture_log_sha256": "f47e7d006cf9b0f6ed71d7b66978726c698f51a07856e95c3d9fb474d79c39e3"
+          },
+          "idle_muted": {
+            "duration_fs": 2351999706,
+            "window_start_fs": 162285694,
+            "window_stop_fs": 2514285400,
+            "checker_index_delta": 0,
+            "valid_rf_words": 0,
+            "valid_rf_bits": 0,
+            "payload_high_fs": 0,
+            "primary_clock_transitions": {
+              "core_clk": 1028,
+              "s_axis_aclk": 588,
+              "s_axil_aclk": 470
+            },
+            "saif": "runs/v16_power/activity/mash11/mash11_idle_muted.saif",
+            "saif_sha256": "7a98c6f992f9f26a2851e08e73b8bee05317e672ec136549d7bde43fb2637917",
+            "capture_log_sha256": "cde69b288bea79cfe02f02f9c54435ebcd95462c88fd54f961d922fdc48fd81e"
+          }
+        }
+      },
+      "measurements": [
+        {
+          "sku": "ef1",
+          "mapping": "baseline",
+          "scenario": "active_256qam",
+          "corner": "tt0p9v25c",
+          "switching_mw": 17.8,
+          "internal_mw": 186.5,
+          "leakage_mw": 0.5545,
+          "total_mw": 204.9,
+          "clock_network_mw": 128.4,
+          "energy_pj_per_valid_rf_bit": 3.658928,
+          "activity": {
+            "coverage_pct": 83.02,
+            "nets_covered": 994584,
+            "total_nets_counted": 1197984,
+            "primary_input": {
+              "total": 531,
+              "from_saif": 531,
+              "from_saif_pct": 100.0
+            },
+            "sequential": {
+              "total": 186416,
+              "from_saif": 186384,
+              "from_saif_pct": 99.98
+            },
+            "combinational": {
+              "total": 1011037,
+              "from_saif": 15,
+              "from_saif_pct": 0.0
+            },
+            "clock_gate": {
+              "total": 0,
+              "from_saif": 0,
+              "from_saif_pct": 0.0
+            }
+          },
+          "block_power_mw": {
+            "DPD": 39.1,
+            "DSM and Fs/4 DUC": 148.0,
+            "AXI-Lite": 0.34099999999999997,
+            "FIFO and elastic": 9.959
+          },
+          "report_dir": "runs/v16p1_final_audit.6nQQVI/power/ef1/baseline_tt0p9v25c"
+        },
+        {
+          "sku": "ef1",
+          "mapping": "baseline",
+          "scenario": "active_256qam",
+          "corner": "ffg0p99v125c",
+          "switching_mw": 22.5,
+          "internal_mw": 270.9,
+          "leakage_mw": 69.7,
+          "total_mw": 363.2,
+          "clock_network_mw": 190.5,
+          "energy_pj_per_valid_rf_bit": 6.485713,
+          "activity": {
+            "coverage_pct": 83.02,
+            "nets_covered": 994584,
+            "total_nets_counted": 1197984,
+            "primary_input": {
+              "total": 531,
+              "from_saif": 531,
+              "from_saif_pct": 100.0
+            },
+            "sequential": {
+              "total": 186416,
+              "from_saif": 186384,
+              "from_saif_pct": 99.98
+            },
+            "combinational": {
+              "total": 1011037,
+              "from_saif": 15,
+              "from_saif_pct": 0.0
+            },
+            "clock_gate": {
+              "total": 0,
+              "from_saif": 0,
+              "from_saif_pct": 0.0
+            }
+          },
+          "block_power_mw": {
+            "DPD": 74.30000000000001,
+            "DSM and Fs/4 DUC": 256.0,
+            "AXI-Lite": 0.7290000000000001,
+            "FIFO and elastic": 19.299999999999997
+          },
+          "report_dir": "runs/v16p1_final_audit.6nQQVI/power/ef1/baseline_ffg0p99v125c",
+          "modeled_primary_transitions_per_ns": {
+            "core_clk": 0.437318,
+            "s_axis_aclk": 0.250104,
+            "s_axil_aclk": 0.199974
+          },
+          "modeled_gated_output_transitions_per_ns": {}
+        },
+        {
+          "sku": "ef1",
+          "mapping": "cg",
+          "scenario": "active_256qam",
+          "corner": "tt0p9v25c",
+          "switching_mw": 27.3,
+          "internal_mw": 186.6,
+          "leakage_mw": 0.4641,
+          "total_mw": 214.3,
+          "clock_network_mw": 141.6,
+          "energy_pj_per_valid_rf_bit": 3.826785,
+          "activity": {
+            "coverage_pct": 82.53,
+            "nets_covered": 644915,
+            "total_nets_counted": 781403,
+            "primary_input": {
+              "total": 531,
+              "from_saif": 531,
+              "from_saif_pct": 100.0
+            },
+            "sequential": {
+              "total": 183321,
+              "from_saif": 183289,
+              "from_saif_pct": 99.98
+            },
+            "combinational": {
+              "total": 591955,
+              "from_saif": 15,
+              "from_saif_pct": 0.0
+            },
+            "clock_gate": {
+              "total": 5596,
+              "from_saif": 0,
+              "from_saif_pct": 0.0
+            }
+          },
+          "block_power_mw": {
+            "DPD": 36.8,
+            "DSM and Fs/4 DUC": 165.0,
+            "AXI-Lite": 0.0218,
+            "FIFO and elastic": 4.38
+          },
+          "report_dir": "runs/v16p1_final_audit.6nQQVI/power/ef1/cg_tt0p9v25c",
+          "modeled_primary_transitions_per_ns": {
+            "core_clk": 0.437318,
+            "s_axis_aclk": 0.250104,
+            "s_axil_aclk": 0.199974
+          },
+          "modeled_gated_output_transitions_per_ns": {
+            "s_axis_aclk": {
+              "count": 240,
+              "zero": 0,
+              "min": 0.013593,
+              "max": 0.0170736,
+              "mean": 0.01522458125
+            },
+            "core_clk": {
+              "count": 5335,
+              "zero": 8,
+              "min": 0.0,
+              "max": 0.437256,
+              "mean": 0.4291683189690722
+            },
+            "s_axil_aclk": {
+              "count": 21,
+              "zero": 16,
+              "min": 0.0,
+              "max": 0.00279516,
+              "mean": 0.00032215985714285716
+            }
+          }
+        },
+        {
+          "sku": "ef1",
+          "mapping": "cg",
+          "scenario": "active_256qam",
+          "corner": "ffg0p99v125c",
+          "switching_mw": 35.4,
+          "internal_mw": 269.1,
+          "leakage_mw": 58.2,
+          "total_mw": 362.7,
+          "clock_network_mw": 208.9,
+          "energy_pj_per_valid_rf_bit": 6.476785,
+          "activity": {
+            "coverage_pct": 82.53,
+            "nets_covered": 644915,
+            "total_nets_counted": 781403,
+            "primary_input": {
+              "total": 531,
+              "from_saif": 531,
+              "from_saif_pct": 100.0
+            },
+            "sequential": {
+              "total": 183321,
+              "from_saif": 183289,
+              "from_saif_pct": 99.98
+            },
+            "combinational": {
+              "total": 591955,
+              "from_saif": 15,
+              "from_saif_pct": 0.0
+            },
+            "clock_gate": {
+              "total": 5596,
+              "from_saif": 0,
+              "from_saif_pct": 0.0
+            }
+          },
+          "block_power_mw": {
+            "DPD": 67.2,
+            "DSM and Fs/4 DUC": 273.0,
+            "AXI-Lite": 0.236,
+            "FIFO and elastic": 9.018
+          },
+          "report_dir": "runs/v16p1_final_audit.6nQQVI/power/ef1/cg_ffg0p99v125c",
+          "modeled_primary_transitions_per_ns": {
+            "core_clk": 0.437318,
+            "s_axis_aclk": 0.250104,
+            "s_axil_aclk": 0.199974
+          },
+          "modeled_gated_output_transitions_per_ns": {
+            "s_axis_aclk": {
+              "count": 240,
+              "zero": 0,
+              "min": 0.013593,
+              "max": 0.0170736,
+              "mean": 0.01522458125
+            },
+            "core_clk": {
+              "count": 5335,
+              "zero": 8,
+              "min": 0.0,
+              "max": 0.437256,
+              "mean": 0.4291683189690722
+            },
+            "s_axil_aclk": {
+              "count": 21,
+              "zero": 16,
+              "min": 0.0,
+              "max": 0.00279516,
+              "mean": 0.00032215985714285716
+            }
+          }
+        },
+        {
+          "sku": "ef1",
+          "mapping": "baseline",
+          "scenario": "duty_50",
+          "corner": "tt0p9v25c",
+          "switching_mw": 7.583,
+          "internal_mw": 154.4,
+          "leakage_mw": 0.5454,
+          "total_mw": 162.6,
+          "clock_network_mw": 128.8,
+          "energy_pj_per_valid_rf_bit": 5.839404,
+          "activity": {
+            "coverage_pct": 83.94,
+            "nets_covered": 1005616,
+            "total_nets_counted": 1197984,
+            "primary_input": {
+              "total": 531,
+              "from_saif": 531,
+              "from_saif_pct": 100.0
+            },
+            "sequential": {
+              "total": 186416,
+              "from_saif": 186384,
+              "from_saif_pct": 99.98
+            },
+            "combinational": {
+              "total": 1011037,
+              "from_saif": 15,
+              "from_saif_pct": 0.0
+            },
+            "clock_gate": {
+              "total": 0,
+              "from_saif": 0,
+              "from_saif_pct": 0.0
+            }
+          },
+          "block_power_mw": {
+            "DPD": 28.1,
+            "DSM and Fs/4 DUC": 121.0,
+            "AXI-Lite": 0.34099999999999997,
+            "FIFO and elastic": 7.162
+          },
+          "report_dir": "runs/v16_power/primepower/ef1/duty_50_tt0p9v25c"
+        },
+        {
+          "sku": "ef1",
+          "mapping": "cg",
+          "scenario": "duty_50",
+          "corner": "tt0p9v25c",
+          "switching_mw": 14.1,
+          "internal_mw": 105.1,
+          "leakage_mw": 0.456,
+          "total_mw": 119.7,
+          "clock_network_mw": 83.5,
+          "energy_pj_per_valid_rf_bit": 4.298749,
+          "activity": {
+            "coverage_pct": 82.68,
+            "nets_covered": 646102,
+            "total_nets_counted": 781403,
+            "primary_input": {
+              "total": 531,
+              "from_saif": 531,
+              "from_saif_pct": 100.0
+            },
+            "sequential": {
+              "total": 183321,
+              "from_saif": 183289,
+              "from_saif_pct": 99.98
+            },
+            "combinational": {
+              "total": 591955,
+              "from_saif": 15,
+              "from_saif_pct": 0.0
+            },
+            "clock_gate": {
+              "total": 5596,
+              "from_saif": 0,
+              "from_saif_pct": 0.0
+            }
+          },
+          "block_power_mw": {
+            "DPD": 27.400000000000002,
+            "DSM and Fs/4 DUC": 86.5,
+            "AXI-Lite": 0.0217,
+            "FIFO and elastic": 1.6976
+          },
+          "report_dir": "runs/v16p1_cg/power/ef1/duty_50_tt0p9v25c"
+        },
+        {
+          "sku": "ef1",
+          "mapping": "baseline",
+          "scenario": "duty_10",
+          "corner": "tt0p9v25c",
+          "switching_mw": 1.573,
+          "internal_mw": 137.0,
+          "leakage_mw": 0.5287,
+          "total_mw": 139.1,
+          "clock_network_mw": 131.5,
+          "energy_pj_per_valid_rf_bit": 24.883237,
+          "activity": {
+            "coverage_pct": 81.06,
+            "nets_covered": 971073,
+            "total_nets_counted": 1197984,
+            "primary_input": {
+              "total": 531,
+              "from_saif": 531,
+              "from_saif_pct": 100.0
+            },
+            "sequential": {
+              "total": 186416,
+              "from_saif": 186384,
+              "from_saif_pct": 99.98
+            },
+            "combinational": {
+              "total": 1011037,
+              "from_saif": 15,
+              "from_saif_pct": 0.0
+            },
+            "clock_gate": {
+              "total": 0,
+              "from_saif": 0,
+              "from_saif_pct": 0.0
+            }
+          },
+          "block_power_mw": {
+            "DPD": 21.3,
+            "DSM and Fs/4 DUC": 108.0,
+            "AXI-Lite": 0.34099999999999997,
+            "FIFO and elastic": 6.221
+          },
+          "report_dir": "runs/v16_power/primepower/ef1/duty_10_tt0p9v25c"
+        },
+        {
+          "sku": "ef1",
+          "mapping": "cg",
+          "scenario": "duty_10",
+          "corner": "tt0p9v25c",
+          "switching_mw": 3.714,
+          "internal_mw": 33.7,
+          "leakage_mw": 0.4461,
+          "total_mw": 37.8,
+          "clock_network_mw": 30.0,
+          "energy_pj_per_valid_rf_bit": 6.761944,
+          "activity": {
+            "coverage_pct": 79.95,
+            "nets_covered": 624697,
+            "total_nets_counted": 781403,
+            "primary_input": {
+              "total": 531,
+              "from_saif": 531,
+              "from_saif_pct": 100.0
+            },
+            "sequential": {
+              "total": 183321,
+              "from_saif": 183289,
+              "from_saif_pct": 99.98
+            },
+            "combinational": {
+              "total": 591955,
+              "from_saif": 15,
+              "from_saif_pct": 0.0
+            },
+            "clock_gate": {
+              "total": 5596,
+              "from_saif": 0,
+              "from_saif_pct": 0.0
+            }
+          },
+          "block_power_mw": {
+            "DPD": 21.7,
+            "DSM and Fs/4 DUC": 13.799999999999999,
+            "AXI-Lite": 0.0216,
+            "FIFO and elastic": 0.4262
+          },
+          "report_dir": "runs/v16p1_cg/power/ef1/duty_10_tt0p9v25c"
+        },
+        {
+          "sku": "ef1",
+          "mapping": "baseline",
+          "scenario": "idle_muted",
+          "corner": "tt0p9v25c",
+          "switching_mw": 0.001,
+          "internal_mw": 131.1,
+          "leakage_mw": 0.523,
+          "total_mw": 131.6,
+          "clock_network_mw": 131.1,
+          "energy_pj_per_valid_rf_bit": null,
+          "activity": {
+            "coverage_pct": 0.1,
+            "nets_covered": 1176,
+            "total_nets_counted": 1197984,
+            "primary_input": {
+              "total": 531,
+              "from_saif": 531,
+              "from_saif_pct": 100.0
+            },
+            "sequential": {
+              "total": 186416,
+              "from_saif": 186384,
+              "from_saif_pct": 99.98
+            },
+            "combinational": {
+              "total": 1011037,
+              "from_saif": 15,
+              "from_saif_pct": 0.0
+            },
+            "clock_gate": {
+              "total": 0,
+              "from_saif": 0,
+              "from_saif_pct": 0.0
+            }
+          },
+          "block_power_mw": {
+            "DPD": 19.5,
+            "DSM and Fs/4 DUC": 103.0,
+            "AXI-Lite": 0.34099999999999997,
+            "FIFO and elastic": 5.788
+          },
+          "report_dir": "runs/v16_power/primepower/ef1/idle_muted_tt0p9v25c"
+        },
+        {
+          "sku": "ef1",
+          "mapping": "baseline",
+          "scenario": "idle_muted",
+          "corner": "ffg0p99v125c",
+          "switching_mw": 0.0013,
+          "internal_mw": 199.1,
+          "leakage_mw": 65.0,
+          "total_mw": 264.1,
+          "clock_network_mw": 199.1,
+          "energy_pj_per_valid_rf_bit": null,
+          "activity": {
+            "coverage_pct": 0.1,
+            "nets_covered": 1176,
+            "total_nets_counted": 1197984,
+            "primary_input": {
+              "total": 531,
+              "from_saif": 531,
+              "from_saif_pct": 100.0
+            },
+            "sequential": {
+              "total": 186416,
+              "from_saif": 186384,
+              "from_saif_pct": 99.98
+            },
+            "combinational": {
+              "total": 1011037,
+              "from_saif": 15,
+              "from_saif_pct": 0.0
+            },
+            "clock_gate": {
+              "total": 0,
+              "from_saif": 0,
+              "from_saif_pct": 0.0
+            }
+          },
+          "block_power_mw": {
+            "DPD": 47.300000000000004,
+            "DSM and Fs/4 DUC": 197.0,
+            "AXI-Lite": 0.7290000000000001,
+            "FIFO and elastic": 12.817
+          },
+          "report_dir": "runs/v16_power/primepower/ef1/idle_muted_ffg0p99v125c"
+        },
+        {
+          "sku": "ef1",
+          "mapping": "cg",
+          "scenario": "idle_muted",
+          "corner": "tt0p9v25c",
+          "switching_mw": 2.135,
+          "internal_mw": 23.7,
+          "leakage_mw": 0.4372,
+          "total_mw": 26.3,
+          "clock_network_mw": 25.8,
+          "energy_pj_per_valid_rf_bit": null,
+          "activity": {
+            "coverage_pct": 0.27,
+            "nets_covered": 2144,
+            "total_nets_counted": 781403,
+            "primary_input": {
+              "total": 531,
+              "from_saif": 531,
+              "from_saif_pct": 100.0
+            },
+            "sequential": {
+              "total": 183321,
+              "from_saif": 183289,
+              "from_saif_pct": 99.98
+            },
+            "combinational": {
+              "total": 591955,
+              "from_saif": 15,
+              "from_saif_pct": 0.0
+            },
+            "clock_gate": {
+              "total": 5596,
+              "from_saif": 0,
+              "from_saif_pct": 0.0
+            }
+          },
+          "block_power_mw": {
+            "DPD": 19.900000000000002,
+            "DSM and Fs/4 DUC": 5.19,
+            "AXI-Lite": 0.021500000000000002,
+            "FIFO and elastic": 0.1926
+          },
+          "report_dir": "runs/v16p1_final_audit.6nQQVI/power/ef1/cg_idle_tt0p9v25c",
+          "modeled_primary_transitions_per_ns": {
+            "core_clk": 0.437075,
+            "s_axis_aclk": 0.25,
+            "s_axil_aclk": 0.19983
+          },
+          "modeled_gated_output_transitions_per_ns": {
+            "s_axis_aclk": {
+              "count": 240,
+              "zero": 240,
+              "min": 0.0,
+              "max": 0.0,
+              "mean": 0.0
+            },
+            "core_clk": {
+              "count": 5335,
+              "zero": 4505,
+              "min": 0.0,
+              "max": 0.436999,
+              "mean": 0.06798672352389878
+            },
+            "s_axil_aclk": {
+              "count": 21,
+              "zero": 21,
+              "min": 0.0,
+              "max": 0.0,
+              "mean": 0.0
+            }
+          }
+        },
+        {
+          "sku": "ef1",
+          "mapping": "cg",
+          "scenario": "idle_muted",
+          "corner": "ffg0p99v125c",
+          "switching_mw": 2.833,
+          "internal_mw": 36.0,
+          "leakage_mw": 55.1,
+          "total_mw": 93.9,
+          "clock_network_mw": 39.5,
+          "energy_pj_per_valid_rf_bit": null,
+          "activity": {
+            "coverage_pct": 0.27,
+            "nets_covered": 2144,
+            "total_nets_counted": 781403,
+            "primary_input": {
+              "total": 531,
+              "from_saif": 531,
+              "from_saif_pct": 100.0
+            },
+            "sequential": {
+              "total": 183321,
+              "from_saif": 183289,
+              "from_saif_pct": 99.98
+            },
+            "combinational": {
+              "total": 591955,
+              "from_saif": 15,
+              "from_saif_pct": 0.0
+            },
+            "clock_gate": {
+              "total": 5596,
+              "from_saif": 0,
+              "from_saif_pct": 0.0
+            }
+          },
+          "block_power_mw": {
+            "DPD": 44.1,
+            "DSM and Fs/4 DUC": 43.0,
+            "AXI-Lite": 0.23399999999999999,
+            "FIFO and elastic": 2.8009999999999997
+          },
+          "report_dir": "runs/v16p1_cg/power/ef1/idle_muted_ffg0p99v125c"
+        },
+        {
+          "sku": "mash11",
+          "mapping": "baseline",
+          "scenario": "active_256qam",
+          "corner": "tt0p9v25c",
+          "switching_mw": 14.3,
+          "internal_mw": 120.6,
+          "leakage_mw": 0.3838,
+          "total_mw": 135.2,
+          "clock_network_mw": 80.5,
+          "energy_pj_per_valid_rf_bit": 2.414285,
+          "activity": {
+            "coverage_pct": 80.84,
+            "nets_covered": 681115,
+            "total_nets_counted": 842553,
+            "primary_input": {
+              "total": 531,
+              "from_saif": 531,
+              "from_saif_pct": 100.0
+            },
+            "sequential": {
+              "total": 119481,
+              "from_saif": 119449,
+              "from_saif_pct": 99.97
+            },
+            "combinational": {
+              "total": 722541,
+              "from_saif": 17,
+              "from_saif_pct": 0.0
+            },
+            "clock_gate": {
+              "total": 0,
+              "from_saif": 0,
+              "from_saif_pct": 0.0
+            }
+          },
+          "block_power_mw": {
+            "DPD": 39.1,
+            "DSM and Fs/4 DUC": 78.5,
+            "AXI-Lite": 0.34099999999999997,
+            "FIFO and elastic": 9.735
+          },
+          "report_dir": "runs/v16p1_final_audit.6nQQVI/power/mash11/baseline_tt0p9v25c"
+        },
+        {
+          "sku": "mash11",
+          "mapping": "baseline",
+          "scenario": "active_256qam",
+          "corner": "ffg0p99v125c",
+          "switching_mw": 18.0,
+          "internal_mw": 175.6,
+          "leakage_mw": 47.8,
+          "total_mw": 241.5,
+          "clock_network_mw": 119.3,
+          "energy_pj_per_valid_rf_bit": 4.312499,
+          "activity": {
+            "coverage_pct": 80.84,
+            "nets_covered": 681115,
+            "total_nets_counted": 842553,
+            "primary_input": {
+              "total": 531,
+              "from_saif": 531,
+              "from_saif_pct": 100.0
+            },
+            "sequential": {
+              "total": 119481,
+              "from_saif": 119449,
+              "from_saif_pct": 99.97
+            },
+            "combinational": {
+              "total": 722541,
+              "from_saif": 17,
+              "from_saif_pct": 0.0
+            },
+            "clock_gate": {
+              "total": 0,
+              "from_saif": 0,
+              "from_saif_pct": 0.0
+            }
+          },
+          "block_power_mw": {
+            "DPD": 74.30000000000001,
+            "DSM and Fs/4 DUC": 135.0,
+            "AXI-Lite": 0.7290000000000001,
+            "FIFO and elastic": 18.88
+          },
+          "report_dir": "runs/v16p1_final_audit.6nQQVI/power/mash11/baseline_ffg0p99v125c",
+          "modeled_primary_transitions_per_ns": {
+            "core_clk": 0.437318,
+            "s_axis_aclk": 0.249922,
+            "s_axil_aclk": 0.199974
+          },
+          "modeled_gated_output_transitions_per_ns": {}
+        },
+        {
+          "sku": "mash11",
+          "mapping": "cg",
+          "scenario": "active_256qam",
+          "corner": "tt0p9v25c",
+          "switching_mw": 19.7,
+          "internal_mw": 117.9,
+          "leakage_mw": 0.3231,
+          "total_mw": 138.0,
+          "clock_network_mw": 86.0,
+          "energy_pj_per_valid_rf_bit": 2.464285,
+          "activity": {
+            "coverage_pct": 80.32,
+            "nets_covered": 461413,
+            "total_nets_counted": 574450,
+            "primary_input": {
+              "total": 531,
+              "from_saif": 531,
+              "from_saif_pct": 100.0
+            },
+            "sequential": {
+              "total": 116408,
+              "from_saif": 116376,
+              "from_saif_pct": 99.97
+            },
+            "combinational": {
+              "total": 453876,
+              "from_saif": 16,
+              "from_saif_pct": 0.0
+            },
+            "clock_gate": {
+              "total": 3635,
+              "from_saif": 0,
+              "from_saif_pct": 0.0
+            }
+          },
+          "block_power_mw": {
+            "DPD": 36.7,
+            "DSM and Fs/4 DUC": 89.1,
+            "AXI-Lite": 0.0218,
+            "FIFO and elastic": 4.575
+          },
+          "report_dir": "runs/v16p1_final_audit.6nQQVI/power/mash11/cg_tt0p9v25c",
+          "modeled_primary_transitions_per_ns": {
+            "core_clk": 0.437318,
+            "s_axis_aclk": 0.249922,
+            "s_axil_aclk": 0.199974
+          },
+          "modeled_gated_output_transitions_per_ns": {
+            "s_axis_aclk": {
+              "count": 240,
+              "zero": 0,
+              "min": 0.0133705,
+              "max": 0.017768,
+              "mean": 0.01538785625
+            },
+            "core_clk": {
+              "count": 3374,
+              "zero": 8,
+              "min": 0.0,
+              "max": 0.437238,
+              "mean": 0.4246625101363367
+            },
+            "s_axil_aclk": {
+              "count": 21,
+              "zero": 16,
+              "min": 0.0,
+              "max": 0.00280407,
+              "mean": 0.0003158022380952381
+            }
+          }
+        },
+        {
+          "sku": "mash11",
+          "mapping": "cg",
+          "scenario": "active_256qam",
+          "corner": "ffg0p99v125c",
+          "switching_mw": 25.5,
+          "internal_mw": 169.9,
+          "leakage_mw": 40.4,
+          "total_mw": 235.7,
+          "clock_network_mw": 126.7,
+          "energy_pj_per_valid_rf_bit": 4.208928,
+          "activity": {
+            "coverage_pct": 80.32,
+            "nets_covered": 461413,
+            "total_nets_counted": 574450,
+            "primary_input": {
+              "total": 531,
+              "from_saif": 531,
+              "from_saif_pct": 100.0
+            },
+            "sequential": {
+              "total": 116408,
+              "from_saif": 116376,
+              "from_saif_pct": 99.97
+            },
+            "combinational": {
+              "total": 453876,
+              "from_saif": 16,
+              "from_saif_pct": 0.0
+            },
+            "clock_gate": {
+              "total": 3635,
+              "from_saif": 0,
+              "from_saif_pct": 0.0
+            }
+          },
+          "block_power_mw": {
+            "DPD": 67.2,
+            "DSM and Fs/4 DUC": 146.0,
+            "AXI-Lite": 0.236,
+            "FIFO and elastic": 9.33
+          },
+          "report_dir": "runs/v16p1_final_audit.6nQQVI/power/mash11/cg_ffg0p99v125c",
+          "modeled_primary_transitions_per_ns": {
+            "core_clk": 0.437318,
+            "s_axis_aclk": 0.249922,
+            "s_axil_aclk": 0.199974
+          },
+          "modeled_gated_output_transitions_per_ns": {
+            "s_axis_aclk": {
+              "count": 240,
+              "zero": 0,
+              "min": 0.0133705,
+              "max": 0.017768,
+              "mean": 0.01538785625
+            },
+            "core_clk": {
+              "count": 3374,
+              "zero": 8,
+              "min": 0.0,
+              "max": 0.437238,
+              "mean": 0.4246625101363367
+            },
+            "s_axil_aclk": {
+              "count": 21,
+              "zero": 16,
+              "min": 0.0,
+              "max": 0.00280407,
+              "mean": 0.0003158022380952381
+            }
+          }
+        },
+        {
+          "sku": "mash11",
+          "mapping": "baseline",
+          "scenario": "duty_50",
+          "corner": "tt0p9v25c",
+          "switching_mw": 6.092,
+          "internal_mw": 98.5,
+          "leakage_mw": 0.3776,
+          "total_mw": 105.0,
+          "clock_network_mw": 80.9,
+          "energy_pj_per_valid_rf_bit": 3.772376,
+          "activity": {
+            "coverage_pct": 81.35,
+            "nets_covered": 685380,
+            "total_nets_counted": 842553,
+            "primary_input": {
+              "total": 531,
+              "from_saif": 531,
+              "from_saif_pct": 100.0
+            },
+            "sequential": {
+              "total": 119481,
+              "from_saif": 119449,
+              "from_saif_pct": 99.97
+            },
+            "combinational": {
+              "total": 722541,
+              "from_saif": 17,
+              "from_saif_pct": 0.0
+            },
+            "clock_gate": {
+              "total": 0,
+              "from_saif": 0,
+              "from_saif_pct": 0.0
+            }
+          },
+          "block_power_mw": {
+            "DPD": 28.1,
+            "DSM and Fs/4 DUC": 64.0,
+            "AXI-Lite": 0.34099999999999997,
+            "FIFO and elastic": 7.09
+          },
+          "report_dir": "runs/v16_power/primepower/mash11/duty_50_tt0p9v25c"
+        },
+        {
+          "sku": "mash11",
+          "mapping": "cg",
+          "scenario": "duty_50",
+          "corner": "tt0p9v25c",
+          "switching_mw": 10.4,
+          "internal_mw": 68.7,
+          "leakage_mw": 0.3186,
+          "total_mw": 79.4,
+          "clock_network_mw": 53.8,
+          "energy_pj_per_valid_rf_bit": 2.852635,
+          "activity": {
+            "coverage_pct": 80.46,
+            "nets_covered": 462212,
+            "total_nets_counted": 574450,
+            "primary_input": {
+              "total": 531,
+              "from_saif": 531,
+              "from_saif_pct": 100.0
+            },
+            "sequential": {
+              "total": 116408,
+              "from_saif": 116376,
+              "from_saif_pct": 99.97
+            },
+            "combinational": {
+              "total": 453876,
+              "from_saif": 16,
+              "from_saif_pct": 0.0
+            },
+            "clock_gate": {
+              "total": 3635,
+              "from_saif": 0,
+              "from_saif_pct": 0.0
+            }
+          },
+          "block_power_mw": {
+            "DPD": 27.400000000000002,
+            "DSM and Fs/4 DUC": 46.1,
+            "AXI-Lite": 0.0217,
+            "FIFO and elastic": 1.848
+          },
+          "report_dir": "runs/v16p1_cg/power/mash11/duty_50_tt0p9v25c"
+        },
+        {
+          "sku": "mash11",
+          "mapping": "baseline",
+          "scenario": "duty_10",
+          "corner": "tt0p9v25c",
+          "switching_mw": 1.263,
+          "internal_mw": 86.3,
+          "leakage_mw": 0.3682,
+          "total_mw": 88.0,
+          "clock_network_mw": 82.6,
+          "energy_pj_per_valid_rf_bit": 15.743384,
+          "activity": {
+            "coverage_pct": 78.85,
+            "nets_covered": 664318,
+            "total_nets_counted": 842553,
+            "primary_input": {
+              "total": 531,
+              "from_saif": 531,
+              "from_saif_pct": 100.0
+            },
+            "sequential": {
+              "total": 119481,
+              "from_saif": 119449,
+              "from_saif_pct": 99.97
+            },
+            "combinational": {
+              "total": 722541,
+              "from_saif": 17,
+              "from_saif_pct": 0.0
+            },
+            "clock_gate": {
+              "total": 0,
+              "from_saif": 0,
+              "from_saif_pct": 0.0
+            }
+          },
+          "block_power_mw": {
+            "DPD": 21.3,
+            "DSM and Fs/4 DUC": 56.4,
+            "AXI-Lite": 0.34099999999999997,
+            "FIFO and elastic": 6.222
+          },
+          "report_dir": "runs/v16_power/primepower/mash11/duty_10_tt0p9v25c"
+        },
+        {
+          "sku": "mash11",
+          "mapping": "cg",
+          "scenario": "duty_10",
+          "corner": "tt0p9v25c",
+          "switching_mw": 3.379,
+          "internal_mw": 26.5,
+          "leakage_mw": 0.3128,
+          "total_mw": 30.2,
+          "clock_network_mw": 24.6,
+          "energy_pj_per_valid_rf_bit": 5.402843,
+          "activity": {
+            "coverage_pct": 77.11,
+            "nets_covered": 442966,
+            "total_nets_counted": 574450,
+            "primary_input": {
+              "total": 531,
+              "from_saif": 531,
+              "from_saif_pct": 100.0
+            },
+            "sequential": {
+              "total": 116408,
+              "from_saif": 116376,
+              "from_saif_pct": 99.97
+            },
+            "combinational": {
+              "total": 453876,
+              "from_saif": 16,
+              "from_saif_pct": 0.0
+            },
+            "clock_gate": {
+              "total": 3635,
+              "from_saif": 0,
+              "from_saif_pct": 0.0
+            }
+          },
+          "block_power_mw": {
+            "DPD": 21.7,
+            "DSM and Fs/4 DUC": 6.17,
+            "AXI-Lite": 0.0216,
+            "FIFO and elastic": 0.4253
+          },
+          "report_dir": "runs/v16p1_cg/power/mash11/duty_10_tt0p9v25c"
+        },
+        {
+          "sku": "mash11",
+          "mapping": "baseline",
+          "scenario": "idle_muted",
+          "corner": "tt0p9v25c",
+          "switching_mw": 0.001,
+          "internal_mw": 82.2,
+          "leakage_mw": 0.3656,
+          "total_mw": 82.5,
+          "clock_network_mw": 82.2,
+          "energy_pj_per_valid_rf_bit": null,
+          "activity": {
+            "coverage_pct": 0.27,
+            "nets_covered": 2238,
+            "total_nets_counted": 842553,
+            "primary_input": {
+              "total": 531,
+              "from_saif": 531,
+              "from_saif_pct": 100.0
+            },
+            "sequential": {
+              "total": 119481,
+              "from_saif": 119449,
+              "from_saif_pct": 99.97
+            },
+            "combinational": {
+              "total": 722541,
+              "from_saif": 17,
+              "from_saif_pct": 0.0
+            },
+            "clock_gate": {
+              "total": 0,
+              "from_saif": 0,
+              "from_saif_pct": 0.0
+            }
+          },
+          "block_power_mw": {
+            "DPD": 19.5,
+            "DSM and Fs/4 DUC": 54.199999999999996,
+            "AXI-Lite": 0.34099999999999997,
+            "FIFO and elastic": 5.788
+          },
+          "report_dir": "runs/v16_power/primepower/mash11/idle_muted_tt0p9v25c"
+        },
+        {
+          "sku": "mash11",
+          "mapping": "baseline",
+          "scenario": "idle_muted",
+          "corner": "ffg0p99v125c",
+          "switching_mw": 0.0012,
+          "internal_mw": 124.6,
+          "leakage_mw": 45.1,
+          "total_mw": 169.7,
+          "clock_network_mw": 124.6,
+          "energy_pj_per_valid_rf_bit": null,
+          "activity": {
+            "coverage_pct": 0.27,
+            "nets_covered": 2238,
+            "total_nets_counted": 842553,
+            "primary_input": {
+              "total": 531,
+              "from_saif": 531,
+              "from_saif_pct": 100.0
+            },
+            "sequential": {
+              "total": 119481,
+              "from_saif": 119449,
+              "from_saif_pct": 99.97
+            },
+            "combinational": {
+              "total": 722541,
+              "from_saif": 17,
+              "from_saif_pct": 0.0
+            },
+            "clock_gate": {
+              "total": 0,
+              "from_saif": 0,
+              "from_saif_pct": 0.0
+            }
+          },
+          "block_power_mw": {
+            "DPD": 47.199999999999996,
+            "DSM and Fs/4 DUC": 103.0,
+            "AXI-Lite": 0.7290000000000001,
+            "FIFO and elastic": 12.527
+          },
+          "report_dir": "runs/v16_power/primepower/mash11/idle_muted_ffg0p99v125c"
+        },
+        {
+          "sku": "mash11",
+          "mapping": "cg",
+          "scenario": "idle_muted",
+          "corner": "tt0p9v25c",
+          "switching_mw": 2.135,
+          "internal_mw": 19.9,
+          "leakage_mw": 0.307,
+          "total_mw": 22.4,
+          "clock_network_mw": 22.1,
+          "energy_pj_per_valid_rf_bit": null,
+          "activity": {
+            "coverage_pct": 0.56,
+            "nets_covered": 3207,
+            "total_nets_counted": 574450,
+            "primary_input": {
+              "total": 531,
+              "from_saif": 531,
+              "from_saif_pct": 100.0
+            },
+            "sequential": {
+              "total": 116408,
+              "from_saif": 116376,
+              "from_saif_pct": 99.97
+            },
+            "combinational": {
+              "total": 453876,
+              "from_saif": 16,
+              "from_saif_pct": 0.0
+            },
+            "clock_gate": {
+              "total": 3635,
+              "from_saif": 0,
+              "from_saif_pct": 0.0
+            }
+          },
+          "block_power_mw": {
+            "DPD": 19.900000000000002,
+            "DSM and Fs/4 DUC": 1.27,
+            "AXI-Lite": 0.021500000000000002,
+            "FIFO and elastic": 0.19340000000000002
+          },
+          "report_dir": "runs/v16p1_final_audit.6nQQVI/power/mash11/cg_idle_tt0p9v25c",
+          "modeled_primary_transitions_per_ns": {
+            "core_clk": 0.437075,
+            "s_axis_aclk": 0.25,
+            "s_axil_aclk": 0.19983
+          },
+          "modeled_gated_output_transitions_per_ns": {
+            "s_axis_aclk": {
+              "count": 240,
+              "zero": 240,
+              "min": 0.0,
+              "max": 0.0,
+              "mean": 0.0
+            },
+            "core_clk": {
+              "count": 3374,
+              "zero": 2544,
+              "min": 0.0,
+              "max": 0.436999,
+              "mean": 0.1075012359217546
+            },
+            "s_axil_aclk": {
+              "count": 21,
+              "zero": 21,
+              "min": 0.0,
+              "max": 0.0,
+              "mean": 0.0
+            }
+          }
+        },
+        {
+          "sku": "mash11",
+          "mapping": "cg",
+          "scenario": "idle_muted",
+          "corner": "ffg0p99v125c",
+          "switching_mw": 2.833,
+          "internal_mw": 30.2,
+          "leakage_mw": 38.4,
+          "total_mw": 71.5,
+          "clock_network_mw": 33.5,
+          "energy_pj_per_valid_rf_bit": null,
+          "activity": {
+            "coverage_pct": 0.56,
+            "nets_covered": 3207,
+            "total_nets_counted": 574450,
+            "primary_input": {
+              "total": 531,
+              "from_saif": 531,
+              "from_saif_pct": 100.0
+            },
+            "sequential": {
+              "total": 116408,
+              "from_saif": 116376,
+              "from_saif_pct": 99.97
+            },
+            "combinational": {
+              "total": 453876,
+              "from_saif": 16,
+              "from_saif_pct": 0.0
+            },
+            "clock_gate": {
+              "total": 3635,
+              "from_saif": 0,
+              "from_saif_pct": 0.0
+            }
+          },
+          "block_power_mw": {
+            "DPD": 44.1,
+            "DSM and Fs/4 DUC": 20.5,
+            "AXI-Lite": 0.23399999999999999,
+            "FIFO and elastic": 2.895
+          },
+          "report_dir": "runs/v16p1_cg/power/mash11/idle_muted_ffg0p99v125c"
+        }
+      ]
+    },
+    "evidence_sha256": {
+      "docs/asic/data/thermo5-v15-final-handoff-manifest.json": "f1be436e2d42c9edc8c4bba1c5777e4d7adbdbf3d5b0780fb23798fbb0617154",
+      "runs/v16p1_cg/dc/ef1/reports/clock_gating_gated.rpt": "890dfc44b969c6ce81cdd01aed4c1427994f02f9985898b508dbd72a46c2fc5f",
+      "runs/v15_r8_dc/ef1/reports/area.rpt": "c34f3dc27bf7738003eecf602d9fa1aecee70eaa84288f1aaf2beedf62ba7f61",
+      "runs/v15_r8_dc/ef1/reports/mapping_status.txt": "8b8e1e94a912c0c15b974166faa603131c2327ba2fc61fd81f90593e186c2dbf",
+      "runs/v16p1_cg/dc/ef1/reports/area.rpt": "ef52d40742a51ee36b1add63a52b4dae97b31fec419ad1b857992573c543e155",
+      "runs/v16p1_cg/dc/ef1/reports/mapping_status.txt": "a674bea707fbf4efb76c75f7d8c4467cc262a5e61711cfcd3ec868690e9531f5",
+      "runs/v16p1_cg/dc/mash11/reports/clock_gating_gated.rpt": "b83f717f2526627ee3ff33b8b7dac8ce778704f049b9361dcb68173868680519",
+      "runs/v15_r8_dc/mash11/reports/area.rpt": "b5bbe3b1e414627c76e2f11587a5f1adcd8a2ef3ee6afcde34a966c803c3ade9",
+      "runs/v15_r8_dc/mash11/reports/mapping_status.txt": "de510fe71b17db1e9d34030f7bf8c8b53e42a8f7994efc3888bfa8d7256fd768",
+      "runs/v16p1_cg/dc/mash11/reports/area.rpt": "ec3d63a54c89d083d5c63808cd90ab0f6fd66dd5efdd45a99be4a1c665729860",
+      "runs/v16p1_cg/dc/mash11/reports/mapping_status.txt": "d2a6005753c94f4bf1b07022eddb3f0214adc23740d20104f1d2a8440575dc75",
+      "runs/v16p1_final_audit.6nQQVI/sta/ef1/untested.rpt": "a2a700b364d2f564ba8e1199686743ef4ee59a9294d0eb9ca71cc2b6174ce356",
+      "runs/v16p1_closure.GiDAOw/sta/ef1/ffg0p99v125c/summary.txt": "35ed5f2bd67b73568af7a7a7e2af37d7c17447bd1cafb1890c98aefd2d2401a5",
+      "runs/v16p1_closure.GiDAOw/sta/ef1/ffg0p99v125c/qor.rpt": "88c7426ad3c3d413a3336b941bd47d7eb3c86a9f80749dfec834d74b1ddce79e",
+      "runs/v16p1_closure.GiDAOw/sta/ef1/ffg0p99v125c/check_timing.rpt": "7267a999d832f1653b71dd213c0bff91ca848d37d2f11d293eba1c47c8adb024",
+      "runs/v16p1_closure.GiDAOw/sta/ef1/ffg0p99v125c/constraints.rpt": "7896b2e5ee70244eeaf2409c62c365eff6a930f22adb7767e28902ff1ae67c1e",
+      "runs/v16p1_closure.GiDAOw/sta/ef1/ffg0p99v125c/analysis_coverage.rpt": "34489288641d30316b16b270fb1c461286e3e7285ccc5ea307735f44296ec64a",
+      "runs/v16p1_closure.GiDAOw/sta/ef1/ffg0p99v125c/clock_gating_check.rpt": "b2f872cfe57efbec9e742077dddba429fd3335d7015812abc96a53c3860f71b3",
+      "runs/v16p1_closure.GiDAOw/sta/ef1/ffg0p99vm40c/summary.txt": "cf47d246b05fd04ec3a1a846fa38fc64c68266cca2cdf3c2253abf9dc51d2f62",
+      "runs/v16p1_closure.GiDAOw/sta/ef1/ffg0p99vm40c/qor.rpt": "bf5f1522d65ab2e810e489da65dd8c12a3cdf7e5568bb68b69f9a25a00b956a8",
+      "runs/v16p1_closure.GiDAOw/sta/ef1/ffg0p99vm40c/check_timing.rpt": "7267a999d832f1653b71dd213c0bff91ca848d37d2f11d293eba1c47c8adb024",
+      "runs/v16p1_closure.GiDAOw/sta/ef1/ffg0p99vm40c/constraints.rpt": "f3d76867ec8e28536abb3ccc909f6a40b5f6771798e7551417c9067ad091dff6",
+      "runs/v16p1_closure.GiDAOw/sta/ef1/ffg0p99vm40c/analysis_coverage.rpt": "1b4781a6ce7ec4fbc3d2f1b0a53251b1bb4559282e7c5b510c33d613a62c76b9",
+      "runs/v16p1_closure.GiDAOw/sta/ef1/ffg0p99vm40c/clock_gating_check.rpt": "aefff52e6367672935afd048abe676a559028c0b014b8ffb66850b9b222ebba1",
+      "runs/v16p1_closure.GiDAOw/sta/ef1/ssg0p81v125c/summary.txt": "3a0c6a62fa8f288f0417a849f5e5f3f3bf463682d1ebd235bbc9deea5fb0ba79",
+      "runs/v16p1_closure.GiDAOw/sta/ef1/ssg0p81v125c/qor.rpt": "6c6b9d0dd280961f522982da2ae7dce5ffdb30021e9309182c17b1bb00ee0055",
+      "runs/v16p1_closure.GiDAOw/sta/ef1/ssg0p81v125c/check_timing.rpt": "7267a999d832f1653b71dd213c0bff91ca848d37d2f11d293eba1c47c8adb024",
+      "runs/v16p1_closure.GiDAOw/sta/ef1/ssg0p81v125c/constraints.rpt": "1f75f0f3f34a21f6ee6bfd64413e6a96cf3d16ec8f6e5b03d854bccc3a0e4865",
+      "runs/v16p1_closure.GiDAOw/sta/ef1/ssg0p81v125c/analysis_coverage.rpt": "dbb70029805386f6e6b7c9d497c161a08e0ee86fc220961ac5b841fb815e7ce7",
+      "runs/v16p1_closure.GiDAOw/sta/ef1/ssg0p81v125c/clock_gating_check.rpt": "538fb184de4f3c9fe9a40894c013ab32603b33e3dc3bdb587cb3ae846e01a28c",
+      "runs/v16p1_closure.GiDAOw/sta/ef1/ssg0p81vm40c/summary.txt": "b0359ad2b7cda06a2615aa345ae7fca43a845e769cd391917a3b078f12b75e72",
+      "runs/v16p1_closure.GiDAOw/sta/ef1/ssg0p81vm40c/qor.rpt": "90e255431efe6f02a23bfa734f609e7c7fb478b7dccccf594cf3e66ebfe3541d",
+      "runs/v16p1_closure.GiDAOw/sta/ef1/ssg0p81vm40c/check_timing.rpt": "7267a999d832f1653b71dd213c0bff91ca848d37d2f11d293eba1c47c8adb024",
+      "runs/v16p1_closure.GiDAOw/sta/ef1/ssg0p81vm40c/constraints.rpt": "76b005223379cd12ee34e7933ba57cd158e3636b51910fe7ef0149ab71b7981f",
+      "runs/v16p1_closure.GiDAOw/sta/ef1/ssg0p81vm40c/analysis_coverage.rpt": "378c775fad7c054acb78acb678e1b8f50949b8a521cf8e67865a46f4fc62c4f1",
+      "runs/v16p1_closure.GiDAOw/sta/ef1/ssg0p81vm40c/clock_gating_check.rpt": "2e83d8fef424699b9b8ccfd309b866c4d49beb121d1c521fa8a915c67cd62764",
+      "runs/v16p1_closure.GiDAOw/sta/ef1/tt0p9v25c/summary.txt": "eeb041c0532dfde56773346d7054c608f976a8a0c704794e3187d8b6640c5f10",
+      "runs/v16p1_closure.GiDAOw/sta/ef1/tt0p9v25c/qor.rpt": "e06ca77b7cb775fe98fe41e3de24c0c1d0b9aadd3c8b1ae4908e856d6d9ec8e1",
+      "runs/v16p1_closure.GiDAOw/sta/ef1/tt0p9v25c/check_timing.rpt": "7267a999d832f1653b71dd213c0bff91ca848d37d2f11d293eba1c47c8adb024",
+      "runs/v16p1_closure.GiDAOw/sta/ef1/tt0p9v25c/constraints.rpt": "643a35f82ec13a6b18b83c2beef699ad161518c2cea97eb0cd840289404be95c",
+      "runs/v16p1_closure.GiDAOw/sta/ef1/tt0p9v25c/analysis_coverage.rpt": "c98aaa0a2405ccfe6974c8bf1423c16954a69f16dbde4c065dbf46bf1e7e9924",
+      "runs/v16p1_closure.GiDAOw/sta/ef1/tt0p9v25c/clock_gating_check.rpt": "3c5d792d7a7beba810d744ca97865e932c62a177261f5e4307f2abe2c5b6ee15",
+      "runs/v16p1_final_audit.6nQQVI/sta/mash11/untested.rpt": "cc9a64858b002e34705fcebf8dae2d3f84c0d8553d0178865598fc3d66aa89e0",
+      "runs/v16p1_closure.GiDAOw/sta/mash11/ffg0p99v125c/summary.txt": "0031eb79604c1427afa73e82f0a9fd4f50a0c290a865615f827d239ca6eb9503",
+      "runs/v16p1_closure.GiDAOw/sta/mash11/ffg0p99v125c/qor.rpt": "76e32b4b56d9de8d80c94fc65e69a3ecdd74135a80e59ec891f07e8ff9cf5297",
+      "runs/v16p1_closure.GiDAOw/sta/mash11/ffg0p99v125c/check_timing.rpt": "7267a999d832f1653b71dd213c0bff91ca848d37d2f11d293eba1c47c8adb024",
+      "runs/v16p1_closure.GiDAOw/sta/mash11/ffg0p99v125c/constraints.rpt": "4b2bca7c527d3bab5190ba76edcbd1068c406e6ef05bb7472100aeb0708b98d6",
+      "runs/v16p1_closure.GiDAOw/sta/mash11/ffg0p99v125c/analysis_coverage.rpt": "c3eb6c7242fdc60bf002f676db88a7536662097e133c6e1283f85e5ec9e5299d",
+      "runs/v16p1_closure.GiDAOw/sta/mash11/ffg0p99v125c/clock_gating_check.rpt": "a3030cbcbdc16faa68ba88ff014ffdfbd65a7fed86f61d66f9902093465b168b",
+      "runs/v16p1_closure.GiDAOw/sta/mash11/ffg0p99vm40c/summary.txt": "25faf8d0ecbf954f19c7c26457ff4b0240383068aad67ebf08ced4458ac4293c",
+      "runs/v16p1_closure.GiDAOw/sta/mash11/ffg0p99vm40c/qor.rpt": "7464593eedb0a6776472294ff0e04a9b1b733eb95ca27eb84c894ba7ce8ec726",
+      "runs/v16p1_closure.GiDAOw/sta/mash11/ffg0p99vm40c/check_timing.rpt": "7267a999d832f1653b71dd213c0bff91ca848d37d2f11d293eba1c47c8adb024",
+      "runs/v16p1_closure.GiDAOw/sta/mash11/ffg0p99vm40c/constraints.rpt": "d5119656421e7bca4cc63d4e8b6c200ae8e5c5a4a89f04332e75e109a919cdd4",
+      "runs/v16p1_closure.GiDAOw/sta/mash11/ffg0p99vm40c/analysis_coverage.rpt": "14c9486c47a478970eeedf37d414eb7bc2727fca08b6330f9f60ae2be4b25491",
+      "runs/v16p1_closure.GiDAOw/sta/mash11/ffg0p99vm40c/clock_gating_check.rpt": "7c7db197a48bd4b233c3d8cbe328f35434b5d287d809a811fd37e9531a1a8276",
+      "runs/v16p1_closure.GiDAOw/sta/mash11/ssg0p81v125c/summary.txt": "61f3175c16af914e4273877dfbfda63f39634d0a437032972fd6dae2cefb3ee9",
+      "runs/v16p1_closure.GiDAOw/sta/mash11/ssg0p81v125c/qor.rpt": "2abb216c8de6e1161772cddc4e6ed42de200264ae0ba806140089dc821eec932",
+      "runs/v16p1_closure.GiDAOw/sta/mash11/ssg0p81v125c/check_timing.rpt": "7267a999d832f1653b71dd213c0bff91ca848d37d2f11d293eba1c47c8adb024",
+      "runs/v16p1_closure.GiDAOw/sta/mash11/ssg0p81v125c/constraints.rpt": "4acb823e9f19b6bf379ca96057ac2227c5c09f4a7c1e8803023b6f6119be711d",
+      "runs/v16p1_closure.GiDAOw/sta/mash11/ssg0p81v125c/analysis_coverage.rpt": "6cdfff7c5af0deefdbce18f4c85c03ccb272ab2b18f5b70b5db26ceff39c219e",
+      "runs/v16p1_closure.GiDAOw/sta/mash11/ssg0p81v125c/clock_gating_check.rpt": "22d8e5759bb0d7f9a7be1d8e3cfe54b5efe06b3761a96f01522d9acc56ba5278",
+      "runs/v16p1_closure.GiDAOw/sta/mash11/ssg0p81vm40c/summary.txt": "df51d0dd57c050112e046eccab5df1a57db8abe3d51e0bf12f5b16b5ea646b2e",
+      "runs/v16p1_closure.GiDAOw/sta/mash11/ssg0p81vm40c/qor.rpt": "49b58e5a01ff2bde188f369b10415b39c35064a35baa804a15211e4ac53c789e",
+      "runs/v16p1_closure.GiDAOw/sta/mash11/ssg0p81vm40c/check_timing.rpt": "7267a999d832f1653b71dd213c0bff91ca848d37d2f11d293eba1c47c8adb024",
+      "runs/v16p1_closure.GiDAOw/sta/mash11/ssg0p81vm40c/constraints.rpt": "86d02b6ed92e9c32d23fa3edaac8828858ea5adf0bbfa89cf3d146a1ead56a3c",
+      "runs/v16p1_closure.GiDAOw/sta/mash11/ssg0p81vm40c/analysis_coverage.rpt": "86877f73475ffeb5c583c589d5de9c5b0234688b19ae81ce64ac5f9f6e55daaf",
+      "runs/v16p1_closure.GiDAOw/sta/mash11/ssg0p81vm40c/clock_gating_check.rpt": "9c700618f75ba298a980d247e4c62f29478a1f00d0183562e02b5cb1c65e807d",
+      "runs/v16p1_closure.GiDAOw/sta/mash11/tt0p9v25c/summary.txt": "978cd98bc1e5f056bc08261e20f932bcb6e03e97602ddb17a842709a9eda2146",
+      "runs/v16p1_closure.GiDAOw/sta/mash11/tt0p9v25c/qor.rpt": "8db5236405e6e72b51c48e1c740b2bd428f0dcab67d7fcffdc7bb08d69a60b5c",
+      "runs/v16p1_closure.GiDAOw/sta/mash11/tt0p9v25c/check_timing.rpt": "7267a999d832f1653b71dd213c0bff91ca848d37d2f11d293eba1c47c8adb024",
+      "runs/v16p1_closure.GiDAOw/sta/mash11/tt0p9v25c/constraints.rpt": "10f049eebf33be736d9d54c377755bdb714b9613642791c06feaeb3babe8d6bb",
+      "runs/v16p1_closure.GiDAOw/sta/mash11/tt0p9v25c/analysis_coverage.rpt": "bfa475f837ee4fe713576b1d1e0321a74c398fab1e06873f4f97bb2b9514b854",
+      "runs/v16p1_closure.GiDAOw/sta/mash11/tt0p9v25c/clock_gating_check.rpt": "7338ada531241bcee11ab59918a32c49ac02856bbe2a881f4de338cce65f6bd4",
+      "runs/v15_r8_dc/ef1/netlist/thermo5_asic_ef1_syn.v": "d17ea77d9fcf1db1ec09f8f64847a7f7f4318a739cf42ecad13188cc8b6ac703",
+      "runs/v15_r7_dc_0p9v/ef1/netlist/thermo5_asic_ef1.svf": "7e287c3607df6360a70798da43ac30f0a14581bfc16f4af91621ab0ff73e4d34",
+      "runs/v15_r8_dc/ef1/netlist/thermo5_asic_ef1_r8_incr.svf": "49c2c2e019a924b3fc487f3789a23a2e67a5a0fdb0cc73206075afdad70c9b33",
+      "runs/v16_fm/ef1/reports/fm_status.rpt": "841f180adf0d84c888b0a072d38a02522fee7a5c028248616d375765af036817",
+      "runs/v16_fm/ef1/reports/fm_unmatched.rpt": "8864089255a0db658a4ca8eb1afe86bf426ee32317e2761daf2617be3e97667f",
+      "runs/v16_fm/ef1/reports/fm_black_boxes.rpt": "7173b6f8c6d186d26c4c98fce1082d7a3c9c3b1fc1c54fca53f31e97f7a9e7b2",
+      "runs/v16_fm/ef1/reports/fm_failing.rpt": "9fd1f9bee8debbf3be7ccdeadc72fd815180ce5935dd18ab86d050ea7d3b469b",
+      "runs/v16_fm/ef1/reports/fm_aborted.rpt": "ee77d12a6c03324bc38571fced7c8d588310340e82bf40a42a57e84ec2d8e48f",
+      "runs/v16_fm/ef1/fm.log": "8f2bdc7927cec02b7156545722bf1f3bf2345d237955d05b25311734c052ffa7",
+      "runs/v16p1_cg/dc/ef1/netlist/thermo5_asic_ef1_cg_syn.v": "a6a4bf0897ef0764603ba32c6d7677e7320b851b3d45a9ec750b20616d47c741",
+      "runs/v16p1_cg/dc/ef1/netlist/thermo5_asic_ef1_cg.svf": "fede6a3543f5dfe3e513a4ad20986f74bb4e04bd9115b90d5712741d58f05ee5",
+      "runs/v16p1_cg/fm/ef1/reports/fm_status.rpt": "acbe06fdc60cb62e48056c0bb45162cb70f1f5a83ca5664afa9a0a0045f13aa1",
+      "runs/v16p1_cg/fm/ef1/reports/fm_unmatched.rpt": "8cd30805bda1e6d43bf7b3eb4f30d57570b983436c8f279905410ef79fbe32a2",
+      "runs/v16p1_cg/fm/ef1/reports/fm_black_boxes.rpt": "add81b6b8443a0d17fb7bcc3856401a5a99372889d9542f25b1fbb992b3ed465",
+      "runs/v16p1_cg/fm/ef1/reports/fm_failing.rpt": "80c657ada13e14fcd22d78fe347ef10542d83cfbdf1a9967830c04a00e05e963",
+      "runs/v16p1_cg/fm/ef1/reports/fm_aborted.rpt": "77ffe3afb7a401ab6f2320bc045c728e03250a84288190e5b52a24f921282020",
+      "runs/v16p1_cg/fm/ef1/fm.log": "d308fe2e4475db483ebfe5203602f5cb9ebbc4b307d1ace03f81539827bc7bdc",
+      "runs/v15_r8_dc/mash11/netlist/thermo5_asic_mash11_syn.v": "a04c7eb335a51ac9c78ed9f6c3f00bff8acd155f94c25b26fc821ad7bb7da644",
+      "runs/v15_r7_dc_0p9v/mash11/netlist/thermo5_asic_mash11.svf": "7cd2b8220e95ee58a951788e1fe2b50b7771bbdb29ed8a6cb99e8ad581f622f4",
+      "runs/v15_r8_dc/mash11/netlist/thermo5_asic_mash11_r8_incr.svf": "c64bc96c480ea6c1068daa059b7ab6df58d01becaf980f1faa931795bf48374e",
+      "runs/v16_fm/mash11/reports/fm_status.rpt": "fe8e8318233e055d2d159f8edc2857dcf8306a69fa69599329fe127263c8c93f",
+      "runs/v16_fm/mash11/reports/fm_unmatched.rpt": "0e56a1969fa2964546082074f720d332852fe24ccc565c182b21a7398570433a",
+      "runs/v16_fm/mash11/reports/fm_black_boxes.rpt": "87af3ae3801ef33996727f7b85aca37210bf350495cb43084ef43886b0b2d80b",
+      "runs/v16_fm/mash11/reports/fm_failing.rpt": "5fd9ab8ea0f9c5b2d0f0fa008ffba9427764dbf82e4fa7f07c10fb854085362c",
+      "runs/v16_fm/mash11/reports/fm_aborted.rpt": "cb4d5697323146a30bb7464f6da25ba1affac1ca9b41129bb27bd739d8d92026",
+      "runs/v16_fm/mash11/fm.log": "1c3485803832dfd4082f68aa7a21fe4e08fdb6623812cf189684f602bff07fbc",
+      "runs/v16p1_cg/dc/mash11/netlist/thermo5_asic_mash11_cg_syn.v": "3cc60f44cdbddc17064c6efcb16e23d37acdd7e72103736b77b057b1652f7957",
+      "runs/v16p1_cg/dc/mash11/netlist/thermo5_asic_mash11_cg.svf": "cde770b0d461004e71f8efef5e26109a6e350bb9522e69e39c2200163ede983c",
+      "runs/v16p1_cg/fm/mash11/reports/fm_status.rpt": "42faed957f40c61c0de19111238d88e625865fcdb1842e4f5ddf0a7134ec7066",
+      "runs/v16p1_cg/fm/mash11/reports/fm_unmatched.rpt": "446beaf3eecf3db5ebeecdd846d929b13fba64855371eaff14fa43042d8f7715",
+      "runs/v16p1_cg/fm/mash11/reports/fm_black_boxes.rpt": "bf911edd910a5d3cdafa29768b9d54467f51bb75956992963d719ddd916fc070",
+      "runs/v16p1_cg/fm/mash11/reports/fm_failing.rpt": "97bbe00a853bf141dfc62076f59f1dcce373cff57cff014a6dcc439bfe3bff09",
+      "runs/v16p1_cg/fm/mash11/reports/fm_aborted.rpt": "4c1dad4f3f4dee56b9dd8176729aab4693d0af31438dd7834fae3b64ac6ccf29",
+      "runs/v16p1_cg/fm/mash11/fm.log": "c078a5e058ae5641410c48306beff91e71de8e8fc3862de9ed9fbd1273a321c7",
+      "runs/v16p1_final_audit.6nQQVI/ef1_active_256qam.saif": "d777a2a18a8d586b7d56c1be37592c14caa220b6b389080b06a27c6843e3146e",
+      "runs/v16_power/activity/ef1/active_256qam.log": "9bdd3ecb6d262d214f0ec5f5be76f35446bcf93148fa7729fc7999ee85ed9ec1",
+      "runs/v16p1_final_audit.6nQQVI/power/ef1/baseline_tt0p9v25c/summary.txt": "f91482249ad3773a9cdd406c736d6ff87b41a5112d32981fa68315b1a77f8904",
+      "runs/v16p1_final_audit.6nQQVI/power/ef1/baseline_tt0p9v25c/power_summary.rpt": "938eeeb855a68f54810316696931e8117de619a18c8da9a8344fda40b6848e29",
+      "runs/v16p1_final_audit.6nQQVI/power/ef1/baseline_tt0p9v25c/power_hierarchy.rpt": "cc2ca1bf56e8c39f66656979c35dbaaaff50b5045c2ccb725e30b1ebfc5719c9",
+      "runs/v16p1_final_audit.6nQQVI/power/ef1/baseline_tt0p9v25c/switching_activity_summary.rpt": "6007ca86b5c8ed909ed66936d944a5e1a8a1c153d47f2fc3f5198d15180311fd",
+      "runs/v16p1_final_audit.6nQQVI/power/ef1/baseline_ffg0p99v125c/summary.txt": "53e1a08fc8b7c3c381fa908e03dbd6cf6f365b64169ac78374cca488a24b9bcc",
+      "runs/v16p1_final_audit.6nQQVI/power/ef1/baseline_ffg0p99v125c/power_summary.rpt": "7af0451592bc66ae577d4807b393f3936efb4d8f6c93ef87a8f489823448af55",
+      "runs/v16p1_final_audit.6nQQVI/power/ef1/baseline_ffg0p99v125c/power_hierarchy.rpt": "de70bc5305d6a812e31df9ec79b22cfa1b7a0b71a9d659cc8c2324fe6859a2b3",
+      "runs/v16p1_final_audit.6nQQVI/power/ef1/baseline_ffg0p99v125c/switching_activity_summary.rpt": "d6b3d27280e77506672e334f886f64914a8af2629622737ae49059b0e0da0d8c",
+      "runs/v16p1_final_audit.6nQQVI/power/ef1/baseline_ffg0p99v125c/clock_activity.rpt": "f626e7090fb53c1f6381fd8643944465e698c592efa7d3dd69c68e11320c22f7",
+      "runs/v16p1_final_audit.6nQQVI/power/ef1/cg_tt0p9v25c/summary.txt": "f91482249ad3773a9cdd406c736d6ff87b41a5112d32981fa68315b1a77f8904",
+      "runs/v16p1_final_audit.6nQQVI/power/ef1/cg_tt0p9v25c/power_summary.rpt": "aa4562c12f25b383fa78e0e2476d0fda996cdb429541b5d21294d5dd7d3516e2",
+      "runs/v16p1_final_audit.6nQQVI/power/ef1/cg_tt0p9v25c/power_hierarchy.rpt": "5c9eb06aeeb0226880e8a6f17a9949d85875611cb681849a341d7b81e070d6cd",
+      "runs/v16p1_final_audit.6nQQVI/power/ef1/cg_tt0p9v25c/switching_activity_summary.rpt": "efbc47bee9573938a22c28c11460332bb1aeb7fa232f3b7253f69b50ad8eef22",
+      "runs/v16p1_final_audit.6nQQVI/power/ef1/cg_tt0p9v25c/clock_activity.rpt": "0c67fafd9cf244efa9b49a2befdc8b84a0a3a4a66ec99ddc4419c8124a659035",
+      "runs/v16p1_final_audit.6nQQVI/power/ef1/cg_ffg0p99v125c/summary.txt": "53e1a08fc8b7c3c381fa908e03dbd6cf6f365b64169ac78374cca488a24b9bcc",
+      "runs/v16p1_final_audit.6nQQVI/power/ef1/cg_ffg0p99v125c/power_summary.rpt": "aaf86d011d47c51cccb029449f36d354fad8bf15fefe0d04f24521cd316b2178",
+      "runs/v16p1_final_audit.6nQQVI/power/ef1/cg_ffg0p99v125c/power_hierarchy.rpt": "910b13b4f5fa807b14edd198cd60cfef571840ad7433928311621e9530d394c8",
+      "runs/v16p1_final_audit.6nQQVI/power/ef1/cg_ffg0p99v125c/switching_activity_summary.rpt": "8094cf04714d9477bfda0a2a378335fc4bc6778463d1f4cf8e433ff8b58aae77",
+      "runs/v16p1_final_audit.6nQQVI/power/ef1/cg_ffg0p99v125c/clock_activity.rpt": "3a506ef5134b72b6c62ca8cad1e25603297c1d07ea7c01616c353d173d5000c4",
+      "runs/v16_power/activity/ef1/ef1_duty_50.saif": "0d6922b8d60327c903f31409b6d46c03ae44ed0e8851a401b8c25b091cdba536",
+      "runs/v16_power/activity/ef1/duty_50.log": "140d3d926a4633728fc46ae3edf9046981bd46a228aa6e6fe0f4a0fd12f2f495",
+      "runs/v16_power/primepower/ef1/duty_50_tt0p9v25c/summary.txt": "4c2ecc0e1446ad5a4ed05a2a1effcdc5c176fc94b2cec3552e19bb606600f042",
+      "runs/v16_power/primepower/ef1/duty_50_tt0p9v25c/power_summary.rpt": "41a024e9b57c3b4c5be2099779f5cdbb482fdf7c89de62bc88f5ac09c1893ab5",
+      "runs/v16_power/primepower/ef1/duty_50_tt0p9v25c/power_hierarchy.rpt": "4f5dbfc40528661c763f8712c615e3c19f31f2b3413bd6dc8ea418e22668eb04",
+      "runs/v16_power/primepower/ef1/duty_50_tt0p9v25c/switching_activity_summary.rpt": "4ecd1c712345078b10d82c58a113b920695d244310096339d0e65b0e7fc8dde6",
+      "runs/v16p1_cg/power/ef1/duty_50_tt0p9v25c/summary.txt": "4c2ecc0e1446ad5a4ed05a2a1effcdc5c176fc94b2cec3552e19bb606600f042",
+      "runs/v16p1_cg/power/ef1/duty_50_tt0p9v25c/power_summary.rpt": "385e3517585fe0a4789449ee68a12f9edb3e4187514f7bbd85a58a406b16cc4a",
+      "runs/v16p1_cg/power/ef1/duty_50_tt0p9v25c/power_hierarchy.rpt": "107dc4f2522674c67fcd784db28bb5187152752a4c46f2801fc6608fd1cd2efb",
+      "runs/v16p1_cg/power/ef1/duty_50_tt0p9v25c/switching_activity_summary.rpt": "7b8211d7efde0d60bf7681ddb4e51d5b8832949f5d0987100763c19b21ce3c21",
+      "runs/v16_power/activity/ef1/ef1_duty_10.saif": "c0cb3df3e52cf84c9565e087c6b2ea374e6667759eeb4c39bd7fd2d5d8a44156",
+      "runs/v16_power/activity/ef1/duty_10.log": "6105cc425310934b73a3b95567deb32b6f27dd2e16d2b4cf055e3e8985f7fbc4",
+      "runs/v16_power/primepower/ef1/duty_10_tt0p9v25c/summary.txt": "3ffc17909bc98ff5b5926591665e3b82a9dc0bd2cac117c8c38e5b843bf1cbf1",
+      "runs/v16_power/primepower/ef1/duty_10_tt0p9v25c/power_summary.rpt": "f1949153337824fa008886a02313d35d0810e85d23905ce8fb226b65cc5c12eb",
+      "runs/v16_power/primepower/ef1/duty_10_tt0p9v25c/power_hierarchy.rpt": "d46a99bcb04f574356fb2aee1c5a523ef4e064b3accce85bcf02e512974c07d0",
+      "runs/v16_power/primepower/ef1/duty_10_tt0p9v25c/switching_activity_summary.rpt": "cf4df34dedf98e67cd55f499ece11ff97950b612c60f0948367fc306897d8ccb",
+      "runs/v16p1_cg/power/ef1/duty_10_tt0p9v25c/summary.txt": "3ffc17909bc98ff5b5926591665e3b82a9dc0bd2cac117c8c38e5b843bf1cbf1",
+      "runs/v16p1_cg/power/ef1/duty_10_tt0p9v25c/power_summary.rpt": "41462a171cf5f611cfa0be2d33ec2951f2354192f0e97ea1a982c2632725c1b3",
+      "runs/v16p1_cg/power/ef1/duty_10_tt0p9v25c/power_hierarchy.rpt": "e29525cfd8aab13000b47bb9ee91ddb962ee7d03c166a31a9fdc50f8bcfc120a",
+      "runs/v16p1_cg/power/ef1/duty_10_tt0p9v25c/switching_activity_summary.rpt": "d0e868460b8c6988417dcd86710715547a312ea9265fb31d0404bce9d7503f2f",
+      "runs/v16_power/activity/ef1/ef1_idle_muted.saif": "aae2386b37b69fe9b0a544b45c7d60177191a4b38a67cbde51a2fa4f6275b993",
+      "runs/v16_power/activity/ef1/idle_muted.log": "5cd03233fa49b13a47b943359c2241ee31ee1632b68c286bc2f2acb7f7794769",
+      "runs/v16_power/primepower/ef1/idle_muted_tt0p9v25c/summary.txt": "079c7e42ca9f1badf270909d3ff76910b7110cfce28ff29f1d215165cf8678e5",
+      "runs/v16_power/primepower/ef1/idle_muted_tt0p9v25c/power_summary.rpt": "5113e26babc39b83a84198bdc91d22c94add5ea69025cc71c7e6d256810101c0",
+      "runs/v16_power/primepower/ef1/idle_muted_tt0p9v25c/power_hierarchy.rpt": "abdd752b221d3effab95c5e1100c9ee9cebcc83ca7bdf0ca9696a4029ff60efa",
+      "runs/v16_power/primepower/ef1/idle_muted_tt0p9v25c/switching_activity_summary.rpt": "4fab893fd26bc8b293c5da9c75b1b3cebb55d603237b798f57e71ed990b7772a",
+      "runs/v16_power/primepower/ef1/idle_muted_ffg0p99v125c/summary.txt": "1e3f04d72283447d7f8e98b93bcba9f1f269e12f86927573867a3ff663dcaf70",
+      "runs/v16_power/primepower/ef1/idle_muted_ffg0p99v125c/power_summary.rpt": "c724d137ba4011af9d259e994354055ec605551fe0d13700bd3960a568e42dda",
+      "runs/v16_power/primepower/ef1/idle_muted_ffg0p99v125c/power_hierarchy.rpt": "71d322ebfca27403411a681263cad8f47081160ad06c9f18cc2eb5e05b760470",
+      "runs/v16_power/primepower/ef1/idle_muted_ffg0p99v125c/switching_activity_summary.rpt": "e19e9bd9897dea1e8bb7691cd9f1ce9f7fdeef20042af6e934f2a1d5f1f95c8b",
+      "runs/v16p1_final_audit.6nQQVI/power/ef1/cg_idle_tt0p9v25c/summary.txt": "079c7e42ca9f1badf270909d3ff76910b7110cfce28ff29f1d215165cf8678e5",
+      "runs/v16p1_final_audit.6nQQVI/power/ef1/cg_idle_tt0p9v25c/power_summary.rpt": "821d6e20b32139fab61561a01b6eda74fe1f96f452d3c1ee0fe594aacfdee0cb",
+      "runs/v16p1_final_audit.6nQQVI/power/ef1/cg_idle_tt0p9v25c/power_hierarchy.rpt": "7fd4d844aa6d23bda6e174580c7848f31992e629e9eb95346a2dc04ed293cff6",
+      "runs/v16p1_final_audit.6nQQVI/power/ef1/cg_idle_tt0p9v25c/switching_activity_summary.rpt": "1fc21f7cceb3c6219b3a269eb9c738f471dfd8c79f7d8d9a76967fc5e65d5eb4",
+      "runs/v16p1_final_audit.6nQQVI/power/ef1/cg_idle_tt0p9v25c/clock_activity.rpt": "7e2dabd34daeb3fe1a30b1ff93621e264f0990c30ae2c1e0fe346b895692e30d",
+      "runs/v16p1_cg/power/ef1/idle_muted_ffg0p99v125c/summary.txt": "1e3f04d72283447d7f8e98b93bcba9f1f269e12f86927573867a3ff663dcaf70",
+      "runs/v16p1_cg/power/ef1/idle_muted_ffg0p99v125c/power_summary.rpt": "7c22df45a652c4fa786a94b9b90ea27e9fa361b7086ec4b703b5c3485e27da9e",
+      "runs/v16p1_cg/power/ef1/idle_muted_ffg0p99v125c/power_hierarchy.rpt": "90edbbe4ff86f5914b99e231777bdd5f9b2b9df350e5bd5b2f82665870c44ab5",
+      "runs/v16p1_cg/power/ef1/idle_muted_ffg0p99v125c/switching_activity_summary.rpt": "70164f0f766a473aa3e8032ab5b9945cc9d74a0e950dad00cdb542b71564b765",
+      "runs/v16p1_final_audit.6nQQVI/mash11_active_256qam.saif": "915c26f064892f89c2caced9d4c16acfa88e23d4e93094c022b3e619cef1d321",
+      "runs/v16_power/activity/mash11/active_256qam.log": "e85763bcb09f959f6dae9116138012df8d2ad064f317995b9a3cbd5508f1b8aa",
+      "runs/v16p1_final_audit.6nQQVI/power/mash11/baseline_tt0p9v25c/summary.txt": "35848acf2affbe9fb53d03610b0fa9fc474fd090cf531abab1e4835758588ae2",
+      "runs/v16p1_final_audit.6nQQVI/power/mash11/baseline_tt0p9v25c/power_summary.rpt": "a160695abff3a3e9c710e97cf5959abdce2290ca0f50746d243d3ccc37a35d5b",
+      "runs/v16p1_final_audit.6nQQVI/power/mash11/baseline_tt0p9v25c/power_hierarchy.rpt": "e63e8e887a8eb18346e3f1b7b3a2b219a875508746d59439ecbb409448f491b9",
+      "runs/v16p1_final_audit.6nQQVI/power/mash11/baseline_tt0p9v25c/switching_activity_summary.rpt": "46ac07bf35d02aef1dd4039071068ec787d2e46f8447845b4dada3e7c26c681f",
+      "runs/v16p1_final_audit.6nQQVI/power/mash11/baseline_ffg0p99v125c/summary.txt": "2f540183a79ceaace3b127334b44ce7f3b139e3045bdb57d187a3e9276d20886",
+      "runs/v16p1_final_audit.6nQQVI/power/mash11/baseline_ffg0p99v125c/power_summary.rpt": "a186135cadb4c23ffa5498ca97b8cb524cf35fd16ba17079dd9770dc6b026f90",
+      "runs/v16p1_final_audit.6nQQVI/power/mash11/baseline_ffg0p99v125c/power_hierarchy.rpt": "626a699ce949d692ee96fb439b2304a9cdaaad0aa556b1d4eeda861bbb6c463a",
+      "runs/v16p1_final_audit.6nQQVI/power/mash11/baseline_ffg0p99v125c/switching_activity_summary.rpt": "735ae7b62167769b2ebcfe70e2836a739b5c68fc6d792e7b4220fda5d9e5f510",
+      "runs/v16p1_final_audit.6nQQVI/power/mash11/baseline_ffg0p99v125c/clock_activity.rpt": "a8e3ba84ab679fd18e7f9773846a4750c7c93dc1f2f1bd4e2e11ec9b9bc4005a",
+      "runs/v16p1_final_audit.6nQQVI/power/mash11/cg_tt0p9v25c/summary.txt": "35848acf2affbe9fb53d03610b0fa9fc474fd090cf531abab1e4835758588ae2",
+      "runs/v16p1_final_audit.6nQQVI/power/mash11/cg_tt0p9v25c/power_summary.rpt": "dae15f958b694a231e83de5d386f895c40a32522817cf2a70e43f620f046cf06",
+      "runs/v16p1_final_audit.6nQQVI/power/mash11/cg_tt0p9v25c/power_hierarchy.rpt": "33897d19e9e0912f71d5a8a31e81954282dcb14f6c27941a2f0daa150211fef4",
+      "runs/v16p1_final_audit.6nQQVI/power/mash11/cg_tt0p9v25c/switching_activity_summary.rpt": "bdbdd5a430b94d0cc80a6ec1c8cf69ab100023443e40ae93076494bc1cf33a5b",
+      "runs/v16p1_final_audit.6nQQVI/power/mash11/cg_tt0p9v25c/clock_activity.rpt": "7b3569ab132dc77fa8cd5464368efb1ea3486a0ba8cc36ff1f8738e39121f4ed",
+      "runs/v16p1_final_audit.6nQQVI/power/mash11/cg_ffg0p99v125c/summary.txt": "2f540183a79ceaace3b127334b44ce7f3b139e3045bdb57d187a3e9276d20886",
+      "runs/v16p1_final_audit.6nQQVI/power/mash11/cg_ffg0p99v125c/power_summary.rpt": "9a6ae27a28c2c8d8390303d6f5532bacaa64d98bf5fb6e90eb59ddcd3b3d1e7f",
+      "runs/v16p1_final_audit.6nQQVI/power/mash11/cg_ffg0p99v125c/power_hierarchy.rpt": "ef79c0b4c5245fb2f7d949e77336937c50bf799e2581913c1740285eed78c602",
+      "runs/v16p1_final_audit.6nQQVI/power/mash11/cg_ffg0p99v125c/switching_activity_summary.rpt": "172699f37e439a0785dcca342d502ae0b463355b83583c106a55192895df60cf",
+      "runs/v16p1_final_audit.6nQQVI/power/mash11/cg_ffg0p99v125c/clock_activity.rpt": "290776f63edde0e664723b2ac19808b61472fcaaed41c852de33166544e628b3",
+      "runs/v16_power/activity/mash11/mash11_duty_50.saif": "04ed57b14344ed7e81391a2bc7d386ed8c5e786f490336ba4e75ed1d2d40bdb8",
+      "runs/v16_power/activity/mash11/duty_50.log": "05191cbef9edd45039fd3019ba1caafecc7ff38c2357340500d1eafd4155c4bf",
+      "runs/v16_power/primepower/mash11/duty_50_tt0p9v25c/summary.txt": "36a1d3fb81ff962299994ce39b824b4cdc0a14350a155c06e7869440d63c7380",
+      "runs/v16_power/primepower/mash11/duty_50_tt0p9v25c/power_summary.rpt": "5fa983d654e3ff8c0bd32f212141e9f85d2ede7f2040e41ec99092b0757923bb",
+      "runs/v16_power/primepower/mash11/duty_50_tt0p9v25c/power_hierarchy.rpt": "ce37c4651947e18a1261c7b648395201a715378eb19d1242a300f56c9b7911c1",
+      "runs/v16_power/primepower/mash11/duty_50_tt0p9v25c/switching_activity_summary.rpt": "385c7ff6d781fe89050ae9b556290a32f9dfa26dcc53f805f9f83199c1622b47",
+      "runs/v16p1_cg/power/mash11/duty_50_tt0p9v25c/summary.txt": "36a1d3fb81ff962299994ce39b824b4cdc0a14350a155c06e7869440d63c7380",
+      "runs/v16p1_cg/power/mash11/duty_50_tt0p9v25c/power_summary.rpt": "528977149d08bcae0e39600eb4a6bb999e9bd8e487dece7c6eb7944bb689a803",
+      "runs/v16p1_cg/power/mash11/duty_50_tt0p9v25c/power_hierarchy.rpt": "534a079ff0d203574115effdeb49f6b952ccf80a1f5929d66e687a163a75e023",
+      "runs/v16p1_cg/power/mash11/duty_50_tt0p9v25c/switching_activity_summary.rpt": "6896b8302f00df2303dbed0dbef6904c2a194a992e72bfc7b03e5f38ecfea0ea",
+      "runs/v16_power/activity/mash11/mash11_duty_10.saif": "904cc1a2e073c888d4c54f79fde64eed254b45b5c707854720e44ed8dd079660",
+      "runs/v16_power/activity/mash11/duty_10.log": "f47e7d006cf9b0f6ed71d7b66978726c698f51a07856e95c3d9fb474d79c39e3",
+      "runs/v16_power/primepower/mash11/duty_10_tt0p9v25c/summary.txt": "26be2bd09fa41d436d32a9d16fdfbc90caeb4b8455034a90fd75a0840101de38",
+      "runs/v16_power/primepower/mash11/duty_10_tt0p9v25c/power_summary.rpt": "0294acec65a0867750a6d3f3accef556b1f5bb98f8c5a36fb368325c6aab9991",
+      "runs/v16_power/primepower/mash11/duty_10_tt0p9v25c/power_hierarchy.rpt": "009213a661b10e312dae0e21fc4f8a4542404975b9d7f52c75bfc4a1f9efa358",
+      "runs/v16_power/primepower/mash11/duty_10_tt0p9v25c/switching_activity_summary.rpt": "6a90075ecdfb7888c2a3129954ce1f6d6e24f970caa2e368a1d63e0daeb53bd6",
+      "runs/v16p1_cg/power/mash11/duty_10_tt0p9v25c/summary.txt": "26be2bd09fa41d436d32a9d16fdfbc90caeb4b8455034a90fd75a0840101de38",
+      "runs/v16p1_cg/power/mash11/duty_10_tt0p9v25c/power_summary.rpt": "ff8fcfc7138d1806961c03da308e7632fe8aa83d6b3a1ae9054513d2303db6db",
+      "runs/v16p1_cg/power/mash11/duty_10_tt0p9v25c/power_hierarchy.rpt": "fa2f877a1b6466163d2de01f0b63ba63fdbfb445c39eaecedfa5f9295c820aba",
+      "runs/v16p1_cg/power/mash11/duty_10_tt0p9v25c/switching_activity_summary.rpt": "aabba6dccff7d7e0de352063ccb47527130d71863985e48d0eeda5007afe5cee",
+      "runs/v16_power/activity/mash11/mash11_idle_muted.saif": "7a98c6f992f9f26a2851e08e73b8bee05317e672ec136549d7bde43fb2637917",
+      "runs/v16_power/activity/mash11/idle_muted.log": "cde69b288bea79cfe02f02f9c54435ebcd95462c88fd54f961d922fdc48fd81e",
+      "runs/v16_power/primepower/mash11/idle_muted_tt0p9v25c/summary.txt": "b51d0a730f25b6e295a485ee4cd595357ab66047b9611d9467ab9e712b267b09",
+      "runs/v16_power/primepower/mash11/idle_muted_tt0p9v25c/power_summary.rpt": "fb70d991fe63267f303b74166216dc436b8f21d7b9c698dfbdf8e55b2dc4ef82",
+      "runs/v16_power/primepower/mash11/idle_muted_tt0p9v25c/power_hierarchy.rpt": "50ddf8edb1496f650347a4ef9973c5937e67ee571aff960e5ad7234f10ecfcf4",
+      "runs/v16_power/primepower/mash11/idle_muted_tt0p9v25c/switching_activity_summary.rpt": "aeaf2b4ac8ba5ffe08f23328ae7c8cb0a5f367b91bc3d21f8c2667bb698ef7fd",
+      "runs/v16_power/primepower/mash11/idle_muted_ffg0p99v125c/summary.txt": "d8df71dc8c0f3bcafa64431873dd5ba1e672fa741aa48c3cbcd33a3e5a5f4348",
+      "runs/v16_power/primepower/mash11/idle_muted_ffg0p99v125c/power_summary.rpt": "4471966f73640b9d516cb3e7c88d52a814a1e40eace60a130ebbe22ade356f7f",
+      "runs/v16_power/primepower/mash11/idle_muted_ffg0p99v125c/power_hierarchy.rpt": "1da9ecd6ff1a55bd566e5df935b3f979cf16d4a36ca18d62f33d896cee78c87f",
+      "runs/v16_power/primepower/mash11/idle_muted_ffg0p99v125c/switching_activity_summary.rpt": "c21666b6664bfa9df4f3f36dd3ec2269738813cdc14bed91ca337ed9a9275e56",
+      "runs/v16p1_final_audit.6nQQVI/power/mash11/cg_idle_tt0p9v25c/summary.txt": "b51d0a730f25b6e295a485ee4cd595357ab66047b9611d9467ab9e712b267b09",
+      "runs/v16p1_final_audit.6nQQVI/power/mash11/cg_idle_tt0p9v25c/power_summary.rpt": "4cf0ad7d9a3bd8401ea3220da9be4e5e7febdf69c6feaa615bcc0456159e1325",
+      "runs/v16p1_final_audit.6nQQVI/power/mash11/cg_idle_tt0p9v25c/power_hierarchy.rpt": "9867d3a40077ff889ae0393c1408ef7a2199096336fd26b95f88dd554798d7ea",
+      "runs/v16p1_final_audit.6nQQVI/power/mash11/cg_idle_tt0p9v25c/switching_activity_summary.rpt": "b409d19d605ed06a6c661700ae3cc27ddca7c1bf241272453b409223a353aa77",
+      "runs/v16p1_final_audit.6nQQVI/power/mash11/cg_idle_tt0p9v25c/clock_activity.rpt": "fbf501f4391b87edcf412276caf892c858874c467d6540218b4963058a347456",
+      "runs/v16p1_cg/power/mash11/idle_muted_ffg0p99v125c/summary.txt": "d8df71dc8c0f3bcafa64431873dd5ba1e672fa741aa48c3cbcd33a3e5a5f4348",
+      "runs/v16p1_cg/power/mash11/idle_muted_ffg0p99v125c/power_summary.rpt": "1829af225c0cd7d87c8792141966981680aecc2c9202f1362fb8cbe2acc11fdf",
+      "runs/v16p1_cg/power/mash11/idle_muted_ffg0p99v125c/power_hierarchy.rpt": "791450de1c53c532ba3fe92a0f714aae5dd57716abcf62498db94515b7179974",
+      "runs/v16p1_cg/power/mash11/idle_muted_ffg0p99v125c/switching_activity_summary.rpt": "a1f2d450bd4e0914646d412466aff6253772e58e4578bcca265119e8abbd5a6e"
+    }
+  },
+  "current_power_comparison_path": "final_audit.power.measurements"
+}

@@ -1,0 +1,8 @@
+# Block-level clocks and active-low resets for structural screening.
+current_design thermo5_asic_tx_top
+clock -name s_axis_aclk -period 8.000
+clock -name s_axil_aclk -period 10.000
+clock -name core_clk -period 4.571
+reset -name s_axis_aresetn -value 0
+reset -name s_axil_aresetn -value 0
+reset -name core_aresetn -value 0
