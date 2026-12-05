@@ -1,0 +1,71 @@
+{
+  "release": "Thermo5 V1.6.1",
+  "status": "APPROVED_FOR_DFT_HANDOFF",
+  "scope": "Pre-layout ASIC synthesis, functional equivalence, STA and activity-based power",
+  "integration_merge": "7b4cddb",
+  "original_baseline_tag": "thermo5-v1.6-original-baseline",
+  "final_audit_tag": "thermo5-v1.6.1-cg-audit",
+  "top": "thermo5_asic_tx_top",
+  "default_inputs": {
+    "ef1": {
+      "netlist": {
+        "path": "runs/v16p1_cg/dc/ef1/netlist/thermo5_asic_ef1_cg_syn.v",
+        "sha256": "a6a4bf0897ef0764603ba32c6d7677e7320b851b3d45a9ec750b20616d47c741"
+      },
+      "ddc": {
+        "path": "runs/v16p1_cg/dc/ef1/netlist/thermo5_asic_ef1_cg.ddc",
+        "sha256": "d2dc68440b2ff47f008790df96f577401f4b28cb6743356a83965248f1152f3c"
+      },
+      "sdc": {
+        "path": "runs/v16p1_cg/dc/ef1/netlist/thermo5_asic_ef1_cg.sdc",
+        "sha256": "1018313e5e11db44bc1e5e304cff517b5f5e0cc855c096a46062a59fe08f33fa"
+      },
+      "svf": {
+        "path": "runs/v16p1_cg/dc/ef1/netlist/thermo5_asic_ef1_cg.svf",
+        "sha256": "fede6a3543f5dfe3e513a4ad20986f74bb4e04bd9115b90d5712741d58f05ee5"
+      }
+    },
+    "mash11": {
+      "netlist": {
+        "path": "runs/v16p1_cg/dc/mash11/netlist/thermo5_asic_mash11_cg_syn.v",
+        "sha256": "3cc60f44cdbddc17064c6efcb16e23d37acdd7e72103736b77b057b1652f7957"
+      },
+      "ddc": {
+        "path": "runs/v16p1_cg/dc/mash11/netlist/thermo5_asic_mash11_cg.ddc",
+        "sha256": "0222679fb57e5364ec753c1f7cebbf5a6eeed05db02049912e18faa37b562c59"
+      },
+      "sdc": {
+        "path": "runs/v16p1_cg/dc/mash11/netlist/thermo5_asic_mash11_cg.sdc",
+        "sha256": "aab0c1ffd629bbbf78f0f0287a98dcd069cf6d4d67c72bcd40d76aeb9b51f7b7"
+      },
+      "svf": {
+        "path": "runs/v16p1_cg/dc/mash11/netlist/thermo5_asic_mash11_cg.svf",
+        "sha256": "cde770b0d461004e71f8efef5e26109a6e350bb9522e69e39c2200163ede983c"
+      }
+    }
+  },
+  "evidence": {
+    "original": "docs/asic/data/thermo5-v16-lec-power-manifest.json",
+    "original_ppa": "docs/asic/THERMO5_V16_LEC_AND_POWER_REPORT.md",
+    "audit": "docs/asic/data/thermo5-v16p1-cg-manifest.json",
+    "formality": "final_audit.formality",
+    "primetime": "final_audit.sta",
+    "corrected_primepower": "final_audit.power.measurements",
+    "frozen_inputs": "docs/asic/data/thermo5-v15-final-handoff-manifest.json",
+    "verified_counts": {
+      "formality_passes": 4,
+      "sta_corners": 10,
+      "frozen_input_hashes": 82,
+      "final_audit_hashes": 227,
+      "closure_artifact_hashes": 29,
+      "promoted_input_hashes": 8
+    }
+  },
+  "open_items": {
+    "mailbox": "121 async-grouped endpoints per SKU, including 99 mailbox capture endpoints. Review held-data timing at the parent SoC.",
+    "reset_and_rdc": "Common-epoch reset contract, EF1 inherited pre-layout removal risk, and mapped RDC remain open. New reported mailbox bits are 334, 384, 385 and 386 for both SKUs.",
+    "untested_checks": "Typical corner has untested minimum pulse-width, asynchronous-reset no_clock, and constant-disabled checks. The pre-DFT functional ICG test-enable timing checks are constant-disabled.",
+    "mash11_evidence_refresh": "Pipelined MASH11 URG coverage/waivers, FPV, CDC/RDC, XSim, and Vivado OOC.",
+    "physical": "CTS, routing, extracted timing/power and physical signoff."
+  }
+}

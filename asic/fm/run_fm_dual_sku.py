@@ -10,9 +10,11 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from release_inputs import ARCHIVE, ROOT, resolve_inputs
 FM_TCL = ROOT / "asic" / "fm" / "run_fm_thermo5_asic.tcl"
 DEFAULT_DB_NAME = "tcbn28hpcplusbwp7t40p140ssg0p81vm40c.db"
 
@@ -85,17 +87,14 @@ def parse_fm_reports(run_dir: Path) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run Formality RTL-to-Netlist LEC for Thermo5 V1.6")
     parser.add_argument("--skus", nargs="+", default=["ef1", "mash11"], choices=["ef1", "mash11"])
-    parser.add_argument("--mode", default="baseline", choices=["baseline", "cg"])
-    parser.add_argument("--cg-dir", default=ROOT / "runs" / "v16p1_cg", type=Path)
+    parser.add_argument("--mode", default="cg", choices=["baseline", "cg"])
+    parser.add_argument("--cg-dir", default=ARCHIVE, type=Path)
     parser.add_argument("--nldm-dir", default=os.environ.get("TSMC28_STD_NLDM", ""), type=Path)
     parser.add_argument("--db-name", default=DEFAULT_DB_NAME)
     parser.add_argument("--out-dir", default=None, type=Path)
     parser.add_argument("--max-cores", default="4")
     parser.add_argument("--fm-bin", default=os.environ.get("FM_SHELL", "fm_shell"))
     args = parser.parse_args()
-
-    if args.out_dir is None:
-        args.out_dir = args.cg_dir / "fm" if args.mode == "cg" else ROOT / "runs" / "v16_fm"
 
     if not args.nldm_dir or not args.nldm_dir.is_dir():
         print(f"ERROR: NLDM library directory not found: {args.nldm_dir}", file=sys.stderr)
@@ -106,6 +105,12 @@ def main() -> int:
         return 2
 
     fm_bin = shutil.which(args.fm_bin) or args.fm_bin
+    if args.out_dir is None:
+        if args.mode == "cg" and args.cg_dir.resolve() != ARCHIVE:
+            args.out_dir = args.cg_dir / "fm"
+        else:
+            (ROOT / "runs").mkdir(exist_ok=True)
+            args.out_dir = Path(tempfile.mkdtemp(prefix="thermo5_fm.", dir=ROOT / "runs"))
     args.out_dir.mkdir(parents=True, exist_ok=True)
 
     results = {}
@@ -119,6 +124,12 @@ def main() -> int:
             svf_r7 = netlist_dir / f"thermo5_asic_{sku}_cg.svf"
             svf_r8 = None
             netlist = netlist_dir / f"thermo5_asic_{sku}_cg_syn.v"
+            if args.cg_dir.resolve() == ARCHIVE:
+                try:
+                    frozen = resolve_inputs(sku)
+                except (OSError, ValueError) as exc:
+                    parser.error(str(exc))
+                netlist, svf_r7 = frozen["netlist"], frozen["svf"]
             req_list = (svf_r7, netlist)
         else:
             svf_r7 = ROOT / "runs" / "v15_r7_dc_0p9v" / sku / "netlist" / f"thermo5_asic_{sku}.svf"

@@ -1,3 +1,16 @@
+## 2026-12-05 14:00 SGT — Thermo5 V1.6.1 ASIC promotion
+
+- Merged the audited clock-gated implementation into the V1.6 ASIC
+  mainline and tagged both the original mapping and the V1.6.1 audit.
+- Added the V1.6.1 release manifest and resolver. Updated the root and
+  ASIC READMEs, Formality, PrimeTime and PrimePower defaults, and the
+  execution frontier. Archived reports and original PPA remain available.
+- Rechecked 82 original input hashes, 227 final-audit hashes, 29 closure
+  hashes, and eight promoted input hashes. Reused the four Formality
+  passes, ten PrimeTime corner reports and corrected PrimePower evidence.
+- Approved the pre-layout DFT handoff. Parent Mailbox timing, reset/RDC,
+  untested check entries and the MASH11 verification refresh remain open.
+
 ## 2026-12-05 13:13 SGT — Thermo5 V1.6.1 Clock Gating Final Audit
 
 - **Changed files** are the activity and PrimePower scripts in

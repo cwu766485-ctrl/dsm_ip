@@ -10,9 +10,11 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from release_inputs import ARCHIVE, MANIFEST, ROOT, file_hash, resolve_inputs
 PWR_TCL = ROOT / "asic" / "power" / "run_pwr_thermo5_asic.tcl"
 DEFAULT_SDC = ROOT / "asic" / "constraints" / "thermo5_asic_tx_top.sdc"
 
@@ -168,22 +170,14 @@ def parse_hierarchy(path: Path) -> list[dict]:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run PrimePower dual-SKU analysis for Thermo5 V1.6 / V1.6.1")
     parser.add_argument("--skus", nargs="+", default=["ef1", "mash11"], choices=["ef1", "mash11"])
-    parser.add_argument("--mode", default="baseline", choices=["baseline", "baseline_duty", "cg"])
-    parser.add_argument("--cg-dir", default=ROOT / "runs" / "v16p1_cg", type=Path)
+    parser.add_argument("--mode", default="cg", choices=["baseline", "baseline_duty", "cg"])
+    parser.add_argument("--cg-dir", default=ARCHIVE, type=Path)
     parser.add_argument("--nldm-dir", default=os.environ.get("TSMC28_STD_NLDM", ""), type=Path)
-    parser.add_argument("--activity-dir", default=ROOT / "runs" / "v16_power" / "activity", type=Path)
+    parser.add_argument("--activity-dir", default=None, type=Path)
     parser.add_argument("--out-dir", default=None, type=Path)
-    parser.add_argument("--sdc", default=DEFAULT_SDC, type=Path)
+    parser.add_argument("--sdc", default=None, type=Path)
     parser.add_argument("--pwr-bin", default=os.environ.get("PT_SHELL", "pt_shell"))
     args = parser.parse_args()
-
-    if args.out_dir is None:
-        if args.mode == "cg":
-            args.out_dir = args.cg_dir / "power"
-        elif args.mode == "baseline_duty":
-            args.out_dir = args.cg_dir / "power_baseline_duty"
-        else:
-            args.out_dir = ROOT / "runs" / "v16_power" / "primepower"
 
     if args.mode == "cg":
         matrix = CG_MATRIX
@@ -197,14 +191,34 @@ def main() -> int:
         return 2
 
     pwr_bin = shutil.which(args.pwr_bin) or args.pwr_bin
+    if args.out_dir is None:
+        if args.mode in ("cg", "baseline_duty") and args.cg_dir.resolve() != ARCHIVE:
+            args.out_dir = args.cg_dir / ("power" if args.mode == "cg" else "power_baseline_duty")
+        else:
+            (ROOT / "runs").mkdir(exist_ok=True)
+            args.out_dir = Path(tempfile.mkdtemp(prefix="thermo5_power.", dir=ROOT / "runs"))
     args.out_dir.mkdir(parents=True, exist_ok=True)
+    captures = {}
+    if args.activity_dir is None:
+        audit_path = json.loads(MANIFEST.read_text())["evidence"]["audit"]
+        audit = json.loads((ROOT / audit_path).read_text())
+        captures = audit["final_audit"]["power"]["capture_windows"]
+
     results = []
     overall_pass = True
 
     for sku in args.skus:
+        sdc = args.sdc or DEFAULT_SDC
         if args.mode == "cg":
             netlist = args.cg_dir / "dc" / sku / "netlist" / f"thermo5_asic_{sku}_cg_syn.v"
             fm_map = args.cg_dir / "fm" / sku / "reports" / "fm_primepower_saif_map.tcl"
+            if args.cg_dir.resolve() == ARCHIVE:
+                try:
+                    frozen = resolve_inputs(sku)
+                except (OSError, ValueError) as exc:
+                    parser.error(str(exc))
+                netlist = frozen["netlist"]
+                sdc = args.sdc or frozen["sdc"]
         else:
             netlist = ROOT / "runs" / "v15_r8_dc" / sku / "netlist" / f"thermo5_asic_{sku}_syn.v"
             fm_map = ROOT / "runs" / "v16_fm" / sku / "reports" / "fm_primepower_saif_map.tcl"
@@ -231,12 +245,18 @@ def main() -> int:
                 "DSM_PWR_SCENARIO": scenario,
                 "DSM_PWR_CORNER": corner,
                 "DSM_PWR_NETLIST": str(netlist.resolve()),
-                "DSM_PWR_SDC": str(args.sdc.resolve()),
+                "DSM_PWR_SDC": str(sdc.resolve()),
                 "DSM_PWR_LIB_DB": str(db_path.resolve()),
                 "DSM_PWR_RUN_DIR": str(run_dir.resolve()),
             })
             if scenario != "vectorless":
-                saif_path = args.activity_dir / sku / f"{sku}_{scenario}.saif"
+                if args.activity_dir is None:
+                    capture = captures[sku][scenario]
+                    saif_path = ROOT / capture["saif"]
+                    if not saif_path.is_file() or file_hash(saif_path) != capture["saif_sha256"]:
+                        parser.error(f"missing or modified audited SAIF: {saif_path}")
+                else:
+                    saif_path = args.activity_dir / sku / f"{sku}_{scenario}.saif"
                 if not saif_path.exists():
                     print(f"ERROR: Missing SAIF file: {saif_path}", file=sys.stderr)
                     return 2

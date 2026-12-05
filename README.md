@@ -1,5 +1,13 @@
 # thermo5 Digital Transmitter IP
 
+## V1.6.1 ASIC handoff
+
+EF1 and MASH11 use the audited clock-gated Verilog, DDC, SDC and SVF
+by default. This pre-layout release is **APPROVED_FOR_DFT_HANDOFF**.
+The original V1.6 implementation remains the PPA reference under
+`thermo5-v1.6-original-baseline`. See the [ASIC flow](asic/README.md)
+and the [release manifest](docs/asic/data/thermo5-v16p1-release-manifest.json).
+
 ## V1.5 ASIC integration
 
 EF1 and four-plane MASH11 use a shared AXI-Lite digital core and separate

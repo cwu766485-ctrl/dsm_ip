@@ -1,6 +1,31 @@
 # Execution frontier
 
-## Current execution state: Thermo5 V1.6.1 — Conditional Clock-Gating Experiment (`dsm_v1.6.1_asic_clock_gating`) (2026-12-05)
+## Current execution state — Thermo5 V1.6.1 ASIC promotion (2026-12-05)
+
+The V1.6.1 audit commit `eaaf129` is integrated into the V1.6 ASIC mainline
+by merge `7b4cddb`. The original mapping is frozen at
+`thermo5-v1.6-original-baseline`, and the experiment audit is frozen at
+`thermo5-v1.6.1-cg-audit`. The promoted rate and configuration evidence
+is indexed by the [release manifest](../../asic/data/thermo5-v16p1-release-manifest.json).
+Both SKUs are **APPROVED_FOR_DFT_HANDOFF** at the pre-layout boundary.
+
+Verified 82 original input hash records, 227 final-audit hashes, 29 closure
+artifact hashes and all eight promoted implementation-file hashes.
+Inherited four Formality PASS reports, ten PrimeTime corner results, and
+the corrected PrimePower capture windows and power measurements.
+
+**Open:** Per SKU, 121 setup/hold endpoints are covered by inherited
+asynchronous groups, including 99 mailbox capture endpoints. Parent
+held-data Mailbox timing and common-epoch reset, mapped RDC and the four
+additional reported mailbox bits, minimum pulse-width and constant/reset
+untested checks, and the independent pipelined MASH11 verification refresh
+remain in the ledger. No new RDC waiver or RDC run was performed.
+CTS and extracted physical closure remain deferred.
+
+**Next:** Start V1.7 from the frozen integration commit and qualify scan
+controls, scan chains and stuck-at ATPG on both promoted implementations.
+
+## Previous execution state: Thermo5 V1.6.1 — Conditional Clock-Gating Experiment (`dsm_v1.6.1_asic_clock_gating`) (2026-12-05)
 
 The V1.6.1 experiment uses the closed V1.6 Baseline (`be56b5a4`) and an
 independent synthesis run. The audit verified all 82 frozen V1.5 manifest

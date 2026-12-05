@@ -6,9 +6,13 @@ import json
 import os
 import re
 import subprocess
+import sys
 from pathlib import Path
 
 from run_pt_multicorner import CORNER_SETS, DEFAULT_SDC, parse_summary
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from release_inputs import resolve_inputs
 
 PT_TCL = Path(__file__).with_suffix(".tcl").resolve()
 
@@ -48,14 +52,25 @@ def parse_clock_gating_checks(report: Path) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sku", required=True, choices=["ef1", "mash11"])
-    parser.add_argument("--netlist", required=True, type=Path)
+    parser.add_argument("--netlist", type=Path)
+    parser.add_argument("--sdc", type=Path)
     parser.add_argument("--nldm-dir", default=os.environ.get("TSMC28_STD_NLDM"), type=Path)
     parser.add_argument("--out-dir", required=True, type=Path)
     args = parser.parse_args()
 
     if args.nldm_dir is None:
         parser.error("set TSMC28_STD_NLDM or provide --nldm-dir")
-    for file in (args.netlist, *(args.nldm_dir / db for _, db in CORNER_SETS["0p9v"])):
+    if args.netlist is None:
+        try:
+            frozen = resolve_inputs(args.sku)
+        except (OSError, ValueError) as exc:
+            parser.error(str(exc))
+        args.netlist = frozen["netlist"]
+        default_sdc = frozen["sdc"]
+    else:
+        default_sdc = DEFAULT_SDC
+    sdc = args.sdc or default_sdc
+    for file in (args.netlist, sdc, *(args.nldm_dir / db for _, db in CORNER_SETS["0p9v"])):
         if not file.is_file():
             parser.error(f"missing input: {file}")
 
@@ -70,7 +85,7 @@ def main() -> int:
             DSM_PT_CORNER=corner,
             DSM_PT_NETLIST=str(args.netlist.resolve()),
             DSM_PT_LIB_DB=str((args.nldm_dir / db).resolve()),
-            DSM_PT_SDC=str(DEFAULT_SDC),
+            DSM_PT_SDC=str(sdc.resolve()),
             DSM_PT_RUN_DIR=str(folder.resolve()),
             DSM_PT_OCV_EARLY="0.95",
             DSM_PT_OCV_LATE="1.05",

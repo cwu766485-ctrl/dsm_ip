@@ -27,9 +27,22 @@
 
 V1.5 Status: **`CONDITIONAL_RELEASE`** (frozen baseline).
 V1.6 Status: **COMPLETE** (Baseline LEC + Activity-Based Power).
-V1.6.1 is the separate automatic fine-grained clock-gating experiment. See
-`docs/asic/THERMO5_V16_1_CLOCK_GATING_REPORT.md` and
-`docs/asic/data/thermo5-v16p1-cg-manifest.json`.
+V1.6.1 Status: **`APPROVED_FOR_DFT_HANDOFF`** for both ASIC SKUs.
+The [release manifest](../docs/asic/data/thermo5-v16p1-release-manifest.json)
+selects the four clock-gated implementation inputs per SKU and binds them
+to their archived SHA-256 values.
+
+```bash
+python3 asic/release_inputs.py --sku ef1
+python3 asic/release_inputs.py --sku mash11
+```
+
+Formality and PrimePower default to the promoted mapping. PrimePower uses
+the audited SAIF windows unless given `--activity-dir`. The V1.6.1 STA
+driver resolves the promoted netlist and its exported SDC when called
+without `--netlist`. Use `--mode baseline` for the original Formality
+and PrimePower mappings. With an explicit experimental run root, the
+reproduction commands below retain their isolated output layout.
 
 ## Reproduce the V1.6.1 experiment
 
