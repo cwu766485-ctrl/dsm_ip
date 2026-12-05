@@ -1,6 +1,24 @@
 # Execution frontier
 
-## Current execution state — Thermo5 V1.7 DFT Lite Round 2 (2026-12-05)
+## Current execution state — Thermo5 V1.8 Academic/Portfolio freeze (2026-12-05)
+
+V1.8 uses commit `19deda4` as the baseline. EF1 is the Round 1 Post-DFT
+candidate and MASH11 is the sized Post-DFT candidate. The audit matched
+604 inherited path/hash references, 23 package files and the standard-cell
+model. VCS zero-delay UVM passed 4/4 cases per SKU with zero oracle
+mismatches. The prior eight independent serial patterns per SKU remain
+separate V1.7 evidence. Max/Min timing GLS remains open pending matched
+SDF. DFT maintains `DFT_QUALIFICATION_COMPLETE_OPEN`.
+
+The [release manifest](../../asic/data/thermo5-v18-release-manifest.json),
+[GLS report](../../asic/THERMO5_V18_DUAL_SKU_GLS_FINAL_REPORT.md) and
+[open issue register](../../asic/THERMO5_V18_OPEN_ISSUE_REGISTER.md)
+define the academic freeze. The next integration decision is acceptance
+of the academic release scope. Formal release still requires DFT DRC,
+FIFO electrical, parent timing/CDC/RDC, pipelined MASH11 evidence, timing
+GLS and physical closure.
+
+## Previous execution state — Thermo5 V1.7 DFT Lite Round 2 (2026-12-05)
 
 **Release status is `DFT_QUALIFICATION_COMPLETE_OPEN`.** Both selected
 Post-DFT candidates passed eight independent zero-delay VCS serial

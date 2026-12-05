@@ -15,11 +15,27 @@ v15-core-regression:
 	$(MAKE) -C verification/uvm/sim dsm-v13-mash11-product-regression dsm-v13-mash11-axil-config dsm-v13-mash11-axil-stop-restart DSM_V13_OUT="$(V15_OUT)/core_mash11" PYTHON=$(PYTHON)
 
 v15-infrastructure:
+	@mkdir -p runs
 	$(PYTHON) -m unittest discover -s tests/infrastructure
 	$(PYTHON) -m unittest discover -s tools/hw/tests
 
-GLS_SKU ?= ef1
+GLS_SKU ?= all
 
 .PHONY: v18-gls-inputs
 v18-gls-inputs:
-	$(PYTHON) asic/release_inputs.py --stage gls --sku "$(GLS_SKU)"
+	@set -e; set -- "$(GLS_SKU)"; \
+	if [ "$$1" = all ]; then set -- ef1 mash11; fi; \
+	for sku do $(PYTHON) asic/release_inputs.py --stage gls --allow-candidate --sku "$$sku"; done
+
+GLS_OUT ?= $(CURDIR)/runs/v18_gls
+GLS_HANDOFF ?=
+VCS ?= vcs
+
+.PHONY: v18-gls v18-baseline-audit
+v18-gls:
+	$(PYTHON) asic/gls/run_gls.py --sku "$(GLS_SKU)" --cell-model "$(GLS_CELL_MODEL)" \
+		--out-dir "$(GLS_OUT)" --vcs "$(VCS)" $(if $(GLS_HANDOFF),--handoff "$(GLS_HANDOFF)")
+
+v18-baseline-audit:
+	$(PYTHON) asic/gls/audit_baseline.py --cell-model "$(GLS_CELL_MODEL)" \
+		--output "$(GLS_OUT)/baseline.json" $(if $(GLS_HANDOFF),--handoff "$(GLS_HANDOFF)")

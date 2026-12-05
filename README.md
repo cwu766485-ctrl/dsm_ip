@@ -1,5 +1,20 @@
 # thermo5 Digital Transmitter IP
 
+## V1.8 ASIC Academic/Portfolio Release
+
+The Thermo5 digital ASIC products are EF1 and MASH11. The V1.8
+implementation pair is Round 1 EF1 Post-DFT and sized MASH11 Post-DFT.
+DFT remains `DFT_QUALIFICATION_COMPLETE_OPEN`. Run `make v18-gls` with
+the licensed cell model and the hash-checked candidate artifacts, as
+described in the [reproducibility guide](docs/asic/THERMO5_V18_REPRODUCIBILITY_GUIDE.md).
+
+- [Release manifest](docs/asic/data/thermo5-v18-release-manifest.json)
+- [Dual-SKU GLS report](docs/asic/THERMO5_V18_DUAL_SKU_GLS_FINAL_REPORT.md)
+- [PPA comparison](docs/asic/THERMO5_V18_FINAL_PPA.md)
+- [Verification summary](docs/verification/THERMO5_V18_FINAL_VERIFICATION_SUMMARY.md)
+- [ASIC implementation report](docs/asic/THERMO5_V18_ASIC_FLOW_SUMMARY.md)
+- [Open issue register](docs/asic/THERMO5_V18_OPEN_ISSUE_REGISTER.md)
+
 ## V1.6.1 ASIC handoff
 
 EF1 and MASH11 use the audited clock-gated Verilog, DDC, SDC and SVF

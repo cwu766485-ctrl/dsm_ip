@@ -4,6 +4,17 @@ This contract applies to `thermo5_asic_tx_top` with compile-time EF1
 (`DSM_ARCH=1`) or four-plane MASH11 (`DSM_ARCH=3`). Both pinouts are identical.
 The two link formats carry different RF weight profiles.
 
+## V1.8 implementation freeze
+
+The selected implementations are the EF1 Round 1 Post-DFT netlist and
+the MASH11 sized Post-DFT netlist. The compile-time product parameters,
+functional pinout, clock rates, payload lane ordering, DSM arithmetic
+and AXI-Lite protocol in this specification govern both candidates.
+The ASIC uses one active DPD tap. The scan-pins supplement is
+documented in the [DFT handoff](../asic/THERMO5_V18_GLS_HANDOFF.md).
+The [V1.8 release manifest](../asic/data/thermo5-v18-release-manifest.json)
+binds the implementations, verification scope and open items.
+
 ## Data path and cut
 
 ```text

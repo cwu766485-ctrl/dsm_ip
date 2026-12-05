@@ -44,14 +44,17 @@ without `--netlist`. Use `--mode baseline` for the original Formality
 and PrimePower mappings. With an explicit experimental run root, the
 reproduction commands below retain their isolated output layout.
 
-## V1.8 gate-level simulation inputs
+## V1.8 ASIC release
 
-`make v18-gls-inputs GLS_SKU=ef1` and
-`make v18-gls-inputs GLS_SKU=mash11` resolve the measured post-DFT
-implementation from the Round 2 release manifest. The resolver checks
-the netlist, tester data and mode constraints by SHA-256. For an open
-handoff, investigation uses the explicit `--allow-candidate` option.
-See the [V1.8 GLS handoff](../docs/asic/THERMO5_V18_GLS_HANDOFF.md).
+`make v18-gls-inputs` resolves both selected Post-DFT candidate input
+sets. `make v18-baseline-audit` checks inherited local artifacts and
+the matching cell model. `make v18-gls` runs the focused UVM regression
+on both SKUs. The final academic freeze retains
+`DFT_QUALIFICATION_COMPLETE_OPEN`.
+
+- [ASIC implementation report](../docs/asic/THERMO5_V18_ASIC_FLOW_SUMMARY.md)
+- [Reproducibility guide](../docs/asic/THERMO5_V18_REPRODUCIBILITY_GUIDE.md)
+- [Historical evidence index](../docs/asic/archive/README.md)
 
 ## Reproduce the V1.6.1 experiment
 

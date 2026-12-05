@@ -1,3 +1,23 @@
+## 2026-12-05 22:28 SGT — Thermo5 V1.8 ASIC Academic/Portfolio freeze
+
+- Added `asic/gls/`, `verification/uvm/gls/` and the root V1.8 Make
+  targets to audit and exercise both selected Post-DFT netlists. The
+  starvation check now verifies the emitted prefix and immediate mute
+  instead of waiting for the rest of the queued RF payload.
+- Updated README, architecture and verification navigation, ASIC reports,
+  release manifest and execution frontier. Indexed historical evidence
+  in `docs/asic/archive/` and removed four empty tool command/log files
+  and two stale PID records from the tracked tree. The infrastructure
+  target now creates its run directory when invoked from a fresh extract.
+- Ran the baseline hash audit (604 reference records and 23 package
+  payload files, zero missing/mismatched), VCS zero-delay GLS (4/4 per
+  SKU, zero mismatches), `make v18-gls-inputs`, Python compile checks,
+  `make v15-infrastructure` (49/49), and Git and package verification.
+- Froze Round 1 EF1 and sized MASH11 under `thermo5-v1.8-academic`.
+  Matched SDF is unavailable. Post-DFT power and measured Fmax remain
+  open, along with DFT DRC, FIFO electrical violations, the ATPG target,
+  parent CDC/RDC, pipelined MASH11 verification and physical closure.
+
 ## 2026-12-05 19:03 SGT — Thermo5 V1.7 DFT Lite final review
 
 - Updated the DFT scripts, ASIC input resolver, root Make target and README

@@ -1,6 +1,14 @@
 <!-- organize-chip-project:generated-file -->
 # Design and verification index
 
+## V1.8 ASIC verification
+
+- Product config and source selection: `configs/sku/` and `filelists/`.
+- Gate-level output and audit drivers: `asic/gls/`.
+- ASIC boundary UVM testbench: `verification/uvm/gls/`.
+- Candidate identities, historical evidence and remaining gates:
+  [V1.8 release manifest](../asic/data/thermo5-v18-release-manifest.json).
+
 ## V1.5 operational entry
 
 - Official SKU configuration lives in `configs/sku/{ef1,mash11}.yaml`.
