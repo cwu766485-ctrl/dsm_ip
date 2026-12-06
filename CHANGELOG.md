@@ -5,7 +5,7 @@
 - Select Round 1 EF1 and sized MASH11 Post-DFT from V1.7 commit `19deda4`.
 - Add hash-verified dual-SKU GLS, PPA and implementation reports, and a
   local release package recipe. DFT remains `DFT_QUALIFICATION_COMPLETE_OPEN`.
-- [Release manifest](docs/asic/data/thermo5-v18-release-manifest.json)
+- [Release manifest](asic/release/manifest/thermo5-v18-release-manifest.json)
 
 ## V1.5 Round 1
 

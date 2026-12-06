@@ -2,7 +2,7 @@
 
 For the Thermo5 ASIC EF1/MASH11 product architecture, see the
 [Digital/RF interface specification](interface/THERMO5_DIGITAL_RF_INTERFACE_SPEC.md)
-and the [V1.8 ASIC implementation report](asic/THERMO5_V18_ASIC_FLOW_SUMMARY.md).
+and the [V1.8 ASIC implementation report](../asic/release/signoff_summary/THERMO5_V18_ASIC_FLOW_SUMMARY.md).
 
 ## Scope
 

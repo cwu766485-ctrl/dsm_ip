@@ -10559,5 +10559,387 @@
     "moved_paths": 429,
     "byte_identical_moves": 365,
     "path_only_consumer_moves": 64
+  },
+  "v18_asic_layout": {
+    "baseline": "618b7638f0120ca171147efbfb8d3b1057a2a797",
+    "entries": [
+      {
+        "from": "asic/dc/run_dc_r8_closure.tcl",
+        "to": "asic/synthesis/run_dc_r8_closure.tcl",
+        "role": "synthesis",
+        "action": "compatibility_shim",
+        "consumers": [
+          "docs/UPDATE_LOG.md",
+          "docs/asic/THERMO5_V15_ROUND8_FINAL_CLOSURE_REPORT.md",
+          "docs/asic/data/thermo5-v15-final-handoff-manifest.json",
+          "docs/asic/data/thermo5-v15-round8-final-manifest.json",
+          "docs/exec-plans/active/execution-frontier.md"
+        ],
+        "validation": [
+          "Git blob and link audit",
+          "V1.7 baseline hash audit",
+          "GLS and infrastructure smoke"
+        ],
+        "status": "completed",
+        "content": "byte_identical"
+      },
+      {
+        "from": "asic/dc/run_dc_r8p1_ef1_reset_eco.tcl",
+        "to": "asic/synthesis/run_dc_r8p1_ef1_reset_eco.tcl",
+        "role": "synthesis",
+        "action": "compatibility_shim",
+        "consumers": [
+          "docs/UPDATE_LOG.md",
+          "docs/asic/THERMO5_V15_ROUND8_1_FINAL_HANDOFF_AUDIT.md",
+          "docs/asic/THERMO5_V15_ROUND8_FINAL_CLOSURE_REPORT.md",
+          "docs/asic/data/thermo5-v15-final-handoff-manifest.json",
+          "docs/exec-plans/active/execution-frontier.md"
+        ],
+        "validation": [
+          "Git blob and link audit",
+          "V1.7 baseline hash audit",
+          "GLS and infrastructure smoke"
+        ],
+        "status": "completed",
+        "content": "byte_identical"
+      },
+      {
+        "from": "asic/dc/run_dc_thermo5_asic.tcl",
+        "to": "asic/synthesis/run_dc_thermo5_asic.tcl",
+        "role": "synthesis",
+        "action": "compatibility_shim",
+        "consumers": [
+          "docs/UPDATE_LOG.md",
+          "docs/asic/THERMO5_V15_ROUND2_5_SDC_DC_PT_REPORT.md",
+          "docs/asic/data/thermo5-v15-final-handoff-manifest.json",
+          "docs/asic/data/thermo5-v15-round8-final-manifest.json"
+        ],
+        "validation": [
+          "Git blob and link audit",
+          "V1.7 baseline hash audit",
+          "GLS and infrastructure smoke"
+        ],
+        "status": "completed",
+        "content": "byte_identical"
+      },
+      {
+        "from": "asic/dc/run_dc_v16p1_clock_gating.tcl",
+        "to": "asic/synthesis/run_dc_v16p1_clock_gating.tcl",
+        "role": "synthesis",
+        "action": "compatibility_shim",
+        "consumers": [
+          "asic/README.md",
+          "docs/UPDATE_LOG.md",
+          "docs/asic/THERMO5_V16_1_CLOCK_GATING_REPORT.md",
+          "docs/asic/data/thermo5-v16p1-cg-manifest.json",
+          "docs/exec-plans/active/execution-frontier.md"
+        ],
+        "validation": [
+          "Git blob and link audit",
+          "V1.7 baseline hash audit",
+          "GLS and infrastructure smoke"
+        ],
+        "status": "completed",
+        "content": "byte_identical"
+      },
+      {
+        "from": "asic/pt/run_pt_multicorner.py",
+        "to": "asic/sta/run_pt_multicorner.py",
+        "role": "sta",
+        "action": "compatibility_shim",
+        "consumers": [
+          "docs/UPDATE_LOG.md",
+          "docs/asic/THERMO5_V15_ROUND2_5_SDC_DC_PT_REPORT.md",
+          "docs/asic/THERMO5_V15_ROUND6_MASH11_RECONCILIATION_REPORT.md",
+          "docs/asic/data/thermo5-v15-final-handoff-manifest.json",
+          "docs/asic/data/thermo5-v15-round8-final-manifest.json",
+          "docs/exec-plans/active/execution-frontier.md"
+        ],
+        "validation": [
+          "Git blob and link audit",
+          "V1.7 baseline hash audit",
+          "GLS and infrastructure smoke"
+        ],
+        "status": "completed",
+        "content": "byte_identical"
+      },
+      {
+        "from": "asic/pt/run_pt_thermo5_asic.tcl",
+        "to": "asic/sta/run_pt_thermo5_asic.tcl",
+        "role": "sta",
+        "action": "compatibility_shim",
+        "consumers": [
+          "docs/UPDATE_LOG.md",
+          "docs/asic/THERMO5_V15_ROUND2_5_SDC_DC_PT_REPORT.md",
+          "docs/asic/data/thermo5-v15-final-handoff-manifest.json",
+          "docs/asic/data/thermo5-v15-round8-final-manifest.json"
+        ],
+        "validation": [
+          "Git blob and link audit",
+          "V1.7 baseline hash audit",
+          "GLS and infrastructure smoke"
+        ],
+        "status": "completed",
+        "content": "byte_identical"
+      },
+      {
+        "from": "asic/pt/run_pt_v16p1_clock_gating.py",
+        "to": "asic/sta/run_pt_v16p1_clock_gating.py",
+        "role": "sta",
+        "action": "compatibility_shim",
+        "consumers": [
+          "asic/README.md"
+        ],
+        "validation": [
+          "Git blob and link audit",
+          "V1.7 baseline hash audit",
+          "GLS and infrastructure smoke"
+        ],
+        "status": "completed",
+        "content": "byte_identical"
+      },
+      {
+        "from": "asic/pt/run_pt_v16p1_clock_gating.tcl",
+        "to": "asic/sta/run_pt_v16p1_clock_gating.tcl",
+        "role": "sta",
+        "action": "compatibility_shim",
+        "consumers": [
+          "historical tool entry or published evidence path"
+        ],
+        "validation": [
+          "Git blob and link audit",
+          "V1.7 baseline hash audit",
+          "GLS and infrastructure smoke"
+        ],
+        "status": "completed",
+        "content": "byte_identical"
+      },
+      {
+        "from": "asic/fm/run_fm_dual_sku.py",
+        "to": "asic/lec/run_fm_dual_sku.py",
+        "role": "lec",
+        "action": "compatibility_shim",
+        "consumers": [
+          "asic/README.md",
+          "docs/UPDATE_LOG.md",
+          "docs/asic/THERMO5_V16_1_CLOCK_GATING_REPORT.md",
+          "docs/asic/THERMO5_V16_LEC_AND_POWER_REPORT.md"
+        ],
+        "validation": [
+          "Git blob and link audit",
+          "V1.7 baseline hash audit",
+          "GLS and infrastructure smoke"
+        ],
+        "status": "completed",
+        "content": "byte_identical"
+      },
+      {
+        "from": "asic/fm/run_fm_thermo5_asic.tcl",
+        "to": "asic/lec/run_fm_thermo5_asic.tcl",
+        "role": "lec",
+        "action": "compatibility_shim",
+        "consumers": [
+          "docs/UPDATE_LOG.md",
+          "docs/asic/THERMO5_V16_LEC_AND_POWER_REPORT.md"
+        ],
+        "validation": [
+          "Git blob and link audit",
+          "V1.7 baseline hash audit",
+          "GLS and infrastructure smoke"
+        ],
+        "status": "completed",
+        "content": "byte_identical"
+      },
+      {
+        "from": "verification/uvm/gls/thermo5_asic_gls_tb.sv",
+        "to": "asic/gls/tb/thermo5_asic_gls_tb.sv",
+        "role": "dv",
+        "action": "compatibility_shim",
+        "consumers": [
+          "docs/asic/data/thermo5-v18-release-manifest.json"
+        ],
+        "validation": [
+          "Git blob and link audit",
+          "V1.7 baseline hash audit",
+          "GLS and infrastructure smoke"
+        ],
+        "status": "completed",
+        "content": "byte_identical_when_include_is_expanded"
+      },
+      {
+        "from": "asic/gls/audit_baseline.py",
+        "to": "asic/gls/scripts/audit_baseline.py",
+        "role": "gls tool",
+        "action": "compatibility_shim",
+        "consumers": [
+          "Makefile",
+          "docs/asic/data/thermo5-v18-release-manifest.json"
+        ],
+        "validation": [
+          "Git blob and link audit",
+          "V1.7 baseline hash audit",
+          "GLS and infrastructure smoke"
+        ],
+        "status": "completed",
+        "content": "path_resolution_updated"
+      },
+      {
+        "from": "asic/gls/run_gls.py",
+        "to": "asic/gls/scripts/run_gls.py",
+        "role": "gls tool",
+        "action": "compatibility_shim",
+        "consumers": [
+          "Makefile",
+          "docs/asic/data/thermo5-v18-release-manifest.json"
+        ],
+        "validation": [
+          "Git blob and link audit",
+          "V1.7 baseline hash audit",
+          "GLS and infrastructure smoke"
+        ],
+        "status": "completed",
+        "content": "path_resolution_updated"
+      },
+      {
+        "from": "asic/gls/build_release.py",
+        "to": "asic/gls/scripts/build_release.py",
+        "role": "gls tool",
+        "action": "compatibility_shim",
+        "consumers": [
+          "docs/asic/THERMO5_V18_REPRODUCIBILITY_GUIDE.md",
+          "docs/asic/data/thermo5-v18-release-manifest.json"
+        ],
+        "validation": [
+          "Git blob and link audit",
+          "V1.7 baseline hash audit",
+          "GLS and infrastructure smoke"
+        ],
+        "status": "completed",
+        "content": "path_resolution_updated"
+      },
+      {
+        "from": "docs/asic/THERMO5_V18_DUAL_SKU_GLS_FINAL_REPORT.md",
+        "to": "asic/release/signoff_summary/THERMO5_V18_DUAL_SKU_GLS_FINAL_REPORT.md",
+        "role": "release report",
+        "action": "compatibility_shim",
+        "consumers": [
+          "README.md",
+          "docs/asic/data/thermo5-v18-release-manifest.json"
+        ],
+        "validation": [
+          "Git blob and link audit",
+          "V1.7 baseline hash audit",
+          "GLS and infrastructure smoke"
+        ],
+        "status": "completed",
+        "content": "relative_links_rebased"
+      },
+      {
+        "from": "docs/asic/THERMO5_V18_FINAL_PPA.md",
+        "to": "asic/release/signoff_summary/THERMO5_V18_FINAL_PPA.md",
+        "role": "release report",
+        "action": "compatibility_shim",
+        "consumers": [
+          "README.md",
+          "docs/asic/data/thermo5-v18-release-manifest.json"
+        ],
+        "validation": [
+          "Git blob and link audit",
+          "V1.7 baseline hash audit",
+          "GLS and infrastructure smoke"
+        ],
+        "status": "completed",
+        "content": "relative_links_rebased"
+      },
+      {
+        "from": "docs/asic/THERMO5_V18_ASIC_FLOW_SUMMARY.md",
+        "to": "asic/release/signoff_summary/THERMO5_V18_ASIC_FLOW_SUMMARY.md",
+        "role": "release report",
+        "action": "compatibility_shim",
+        "consumers": [
+          "README.md",
+          "asic/README.md",
+          "docs/asic/data/thermo5-v18-release-manifest.json"
+        ],
+        "validation": [
+          "Git blob and link audit",
+          "V1.7 baseline hash audit",
+          "GLS and infrastructure smoke"
+        ],
+        "status": "completed",
+        "content": "relative_links_rebased"
+      },
+      {
+        "from": "docs/asic/THERMO5_V18_REPRODUCIBILITY_GUIDE.md",
+        "to": "asic/release/signoff_summary/THERMO5_V18_REPRODUCIBILITY_GUIDE.md",
+        "role": "release report",
+        "action": "compatibility_shim",
+        "consumers": [
+          "README.md",
+          "asic/README.md",
+          "docs/asic/data/thermo5-v18-release-manifest.json"
+        ],
+        "validation": [
+          "Git blob and link audit",
+          "V1.7 baseline hash audit",
+          "GLS and infrastructure smoke"
+        ],
+        "status": "completed",
+        "content": "relative_links_rebased"
+      },
+      {
+        "from": "docs/verification/THERMO5_V18_FINAL_VERIFICATION_SUMMARY.md",
+        "to": "asic/release/signoff_summary/THERMO5_V18_FINAL_VERIFICATION_SUMMARY.md",
+        "role": "release report",
+        "action": "compatibility_shim",
+        "consumers": [
+          "README.md",
+          "docs/asic/data/thermo5-v18-release-manifest.json"
+        ],
+        "validation": [
+          "Git blob and link audit",
+          "V1.7 baseline hash audit",
+          "GLS and infrastructure smoke"
+        ],
+        "status": "completed",
+        "content": "relative_links_rebased"
+      },
+      {
+        "from": "docs/asic/THERMO5_V18_OPEN_ISSUE_REGISTER.md",
+        "to": "asic/release/known_issues/THERMO5_V18_OPEN_ISSUE_REGISTER.md",
+        "role": "release issue register",
+        "action": "compatibility_shim",
+        "consumers": [
+          "README.md",
+          "docs/asic/data/thermo5-v18-release-manifest.json"
+        ],
+        "validation": [
+          "Git blob and link audit",
+          "V1.7 baseline hash audit",
+          "GLS and infrastructure smoke"
+        ],
+        "status": "completed",
+        "content": "relative_links_rebased"
+      },
+      {
+        "from": "docs/asic/data/thermo5-v18-release-manifest.json",
+        "to": "asic/release/manifest/thermo5-v18-release-manifest.json",
+        "role": "release manifest",
+        "action": "compatibility_shim",
+        "consumers": [
+          "CHANGELOG.md",
+          "README.md",
+          "asic/gls/build_release.py"
+        ],
+        "validation": [
+          "Git blob and link audit",
+          "V1.7 baseline hash audit",
+          "GLS and infrastructure smoke"
+        ],
+        "status": "completed",
+        "content": "byte_identical"
+      }
+    ],
+    "evidence_root": "runs/v18_layout.LzaxEv"
   }
 }

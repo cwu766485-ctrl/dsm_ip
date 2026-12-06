@@ -1,6 +1,22 @@
 # Execution frontier
 
-## Current execution state — Thermo5 V1.8 Academic/Portfolio freeze (2026-12-05)
+## Current working tree — V1.8 ASIC repository layout (2026-12-05)
+
+The working branch organizes ASIC flows under `asic/synthesis/`,
+`asic/sta/`, `asic/lec/`, `asic/power/`, `asic/dft/` and `asic/gls/`.
+The release index is `asic/release/README.md`. The frozen
+`thermo5-v1.8-academic` tag and its local archive retain the original
+release evidence. Compatibility paths are recorded in the
+[physical migration map](physical-migration-map.json).
+
+The post-move VCS regression passed four zero-delay cases per SKU
+with the same vectors, netlist hashes and result counters as the frozen
+release. The inherited audit matched 604 hash references and 23 handoff
+files. Infrastructure passed 49 tests. The next release-integration
+decision remains acceptance of the academic scope. Timing GLS is waiting
+for matched SDF. Migration evidence is under `runs/v18_layout.LzaxEv/`.
+
+## Frozen execution state — Thermo5 V1.8 Academic/Portfolio freeze (2026-12-05)
 
 V1.8 uses commit `19deda4` as the baseline. EF1 is the Round 1 Post-DFT
 candidate and MASH11 is the sized Post-DFT candidate. The audit matched
@@ -10,9 +26,9 @@ mismatches. The prior eight independent serial patterns per SKU remain
 separate V1.7 evidence. Max/Min timing GLS remains open pending matched
 SDF. DFT maintains `DFT_QUALIFICATION_COMPLETE_OPEN`.
 
-The [release manifest](../../asic/data/thermo5-v18-release-manifest.json),
-[GLS report](../../asic/THERMO5_V18_DUAL_SKU_GLS_FINAL_REPORT.md) and
-[open issue register](../../asic/THERMO5_V18_OPEN_ISSUE_REGISTER.md)
+The [release manifest](../../../asic/release/manifest/thermo5-v18-release-manifest.json),
+[GLS report](../../../asic/release/signoff_summary/THERMO5_V18_DUAL_SKU_GLS_FINAL_REPORT.md) and
+[open issue register](../../../asic/release/known_issues/THERMO5_V18_OPEN_ISSUE_REGISTER.md)
 define the academic freeze. The next integration decision is acceptance
 of the academic release scope. Formal release still requires DFT DRC,
 FIFO electrical, parent timing/CDC/RDC, pipelined MASH11 evidence, timing

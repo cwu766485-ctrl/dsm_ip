@@ -1,3 +1,20 @@
+## 2026-12-05 22:54 SGT — Thermo5 ASIC directory migration
+
+- Moved DC, PrimeTime and Formality sources to `asic/synthesis/`,
+  `asic/sta/` and `asic/lec/`. Moved the GLS scripts, testbench and UVM
+  scenarios into `asic/gls/` and added SKU and report indexes.
+- Moved the V1.8 manifest, summaries and issue register into `asic/release/`.
+  Retained legacy path aliases for existing commands and evidence references.
+  The frozen tag and release archive identify commit `618b763`.
+- Checked 21 path mappings, ran both VCS zero-delay GLS regressions
+  (4/4 each, zero mismatches, frozen result counters matched),
+  `make v18-baseline-audit` (604 inherited references and 23 handoff
+  files matched), and `make v15-infrastructure` (49/49).
+  Rebuilt the frozen package with the relocated entry and verified
+  1,360 internal checksums. Evidence is local under `runs/v18_layout.LzaxEv/`.
+- P&R, STA and LEC were not rerun during the path migration. Max/Min
+  timing GLS remains open pending matched SDF.
+
 ## 2026-12-05 22:28 SGT — Thermo5 V1.8 ASIC Academic/Portfolio freeze
 
 - Added `asic/gls/`, `verification/uvm/gls/` and the root V1.8 Make

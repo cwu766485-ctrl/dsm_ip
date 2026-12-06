@@ -4,7 +4,7 @@
 ## V1.8 ASIC release entry
 
 Use `make v18-gls` for both final Post-DFT candidates. The
-[reproducibility guide](../asic/THERMO5_V18_REPRODUCIBILITY_GUIDE.md)
+[reproducibility guide](../../asic/release/signoff_summary/THERMO5_V18_REPRODUCIBILITY_GUIDE.md)
 has the local model, portable handoff, input audit and package commands.
 
 ## V1.5 operational entry

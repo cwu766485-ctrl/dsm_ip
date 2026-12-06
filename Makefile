@@ -33,9 +33,9 @@ VCS ?= vcs
 
 .PHONY: v18-gls v18-baseline-audit
 v18-gls:
-	$(PYTHON) asic/gls/run_gls.py --sku "$(GLS_SKU)" --cell-model "$(GLS_CELL_MODEL)" \
+	$(PYTHON) asic/gls/scripts/run_gls.py --sku "$(GLS_SKU)" --cell-model "$(GLS_CELL_MODEL)" \
 		--out-dir "$(GLS_OUT)" --vcs "$(VCS)" $(if $(GLS_HANDOFF),--handoff "$(GLS_HANDOFF)")
 
 v18-baseline-audit:
-	$(PYTHON) asic/gls/audit_baseline.py --cell-model "$(GLS_CELL_MODEL)" \
+	$(PYTHON) asic/gls/scripts/audit_baseline.py --cell-model "$(GLS_CELL_MODEL)" \
 		--output "$(GLS_OUT)/baseline.json" $(if $(GLS_HANDOFF),--handoff "$(GLS_HANDOFF)")

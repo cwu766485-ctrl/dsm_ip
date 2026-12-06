@@ -4,10 +4,11 @@
 ## V1.8 ASIC map
 
 - Product config and source selection: `configs/sku/` and `filelists/`.
-- Gate-level output and audit drivers: `asic/gls/`.
-- ASIC boundary UVM testbench: `verification/uvm/gls/`.
+- ASIC implementation: `asic/synthesis/`, `asic/sta/`, `asic/lec/`, `asic/power/`, and `asic/dft/`.
+- Gate-level regression and audit drivers: `asic/gls/scripts/`.
+- ASIC boundary testbench and UVM scenarios: `asic/gls/tb/` and `asic/gls/tests/`.
 - Candidate identities, historical evidence and remaining gates:
-  [V1.8 release manifest](../asic/data/thermo5-v18-release-manifest.json).
+  [V1.8 release manifest](../../asic/release/manifest/thermo5-v18-release-manifest.json).
 
 ## V1.5 operational entry
 

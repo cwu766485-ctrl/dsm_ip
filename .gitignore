@@ -231,3 +231,11 @@ docs/RESUME.md
 /verdiLog/
 /simv
 /ucli.key
+
+# Track documentation indexes in the ASIC GLS reports tree.
+!/asic/gls/reports/
+/asic/gls/reports/**
+!/asic/gls/reports/zero_delay/
+!/asic/gls/reports/sdf_max/
+!/asic/gls/reports/sdf_min/
+!/asic/gls/reports/*/README.md
