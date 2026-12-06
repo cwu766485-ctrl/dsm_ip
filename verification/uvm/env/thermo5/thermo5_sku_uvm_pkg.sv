@@ -75,6 +75,7 @@ package thermo5_sku_uvm_pkg;
   `include "thermo5_sku_axil_round22_restarts_test.svh"
   `include "thermo5_sku_axil_early_restart_reproducer_test.svh"
   `include "thermo5_sku_axil_register_access_test.svh"
+  `include "thermo5_sku_axil_stateful_lifecycle_test.svh"
   `include "thermo5_sku_axil_coeff_transport_test.svh"
   `include "thermo5_sku_axil_nonlinear_dpd_test.svh"
   `include "thermo5_sku_axil_nonlinear_bittrue_test.svh"

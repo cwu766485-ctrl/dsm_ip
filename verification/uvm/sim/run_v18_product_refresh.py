@@ -115,10 +115,10 @@ def vectors(case_dir, profile, seed, order, step, model):
     return parent, words, packet
 
 
-def run_matrix(output, sku, axil, urg):
+def build_product(output, sku, axil):
     target = output / sku / "uvm" / f"axil_{axil}"
     target.mkdir(parents=True)
-    arch, order, step, model = CONFIG[sku]
+    arch, order, step, _ = CONFIG[sku]
     status = run([
         "make", "-C", SIM, "thermo5-vcs", "THERMO5_CHECK_VECTORS=0",
         "THERMO5_FIFO_IMPL=generic", "THERMO5_CENTERED_CUBIC=1", "THERMO5_LOW_POWER=0",
@@ -130,6 +130,12 @@ def run_matrix(output, sku, axil, urg):
     ], target / "build.log")
     if status:
         raise RuntimeError(f"VCS build failed in {target}")
+    return target
+
+
+def run_matrix(output, sku, axil, urg):
+    target = build_product(output, sku, axil)
+    _, order, step, model = CONFIG[sku]
     executable = target / "simv"
     records, databases = [], []
     for name, seed, profile, extra in suite(axil, sku):

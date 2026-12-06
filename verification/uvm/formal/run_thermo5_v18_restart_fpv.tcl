@@ -12,6 +12,9 @@ foreach list_name {common.f ef1_backend.f mash11_backend.f} {
 }
 lappend files $repo/rtl/datapath/dsm/experimental/ef2/tid32_cartesian_ef2_fs4_gt_tx.sv
 lappend files $repo/verification/uvm/formal/${top}.sv
+if {[info exists ::env(THERMO5_RESTART_LEMMAS)] && $::env(THERMO5_RESTART_LEMMAS) eq "1"} {
+  lappend files $repo/verification/uvm/formal/thermo5_v18_restart_lemmas.sv
+}
 read_file -top $top -format sverilog -sva -vcs [concat [lsort -unique $files] [list -pvalue+${top}.DSM_ARCH=$::env(THERMO5_RESTART_DSM_ARCH)]]
 # Use a short periodic grid to exercise interleaved edges in FPV. The
 # product simulation uses 10 ns, 8 ns, and 4.572 ns independently.
@@ -30,3 +33,24 @@ report_fv_setup -list > [file join [pwd] setup.txt]
 check_fv -property ${top}.a_closed_ingress_no_handshake -subtype property -block
 check_fv -block
 report_fv -list > [file join [pwd] properties.txt]
+
+if {[info exists ::env(THERMO5_RESTART_COMPOSE)] && $::env(THERMO5_RESTART_COMPOSE) eq "1"} {
+  set stream [open properties.txt]
+  set rows [split [read $stream] "\n"]
+  close $stream
+  set promoted [open composition.txt w]
+  set count 0
+  foreach row $rows {
+    if {[regexp {\]\s+proven\s+.*-\s+(\S+\.candidate_restart\.a_\w+)\s*$} $row match property]} {
+      fvassume $property
+      puts $promoted $property
+      incr count
+    }
+  }
+  close $promoted
+  if {$count != 7} {
+    error "Restart composition requires seven proven local lemmas from this elaboration"
+  }
+  check_fv -property ${top}.a_drained_restart_empty -subtype property -block
+  report_fv -list > composed_properties.txt
+}

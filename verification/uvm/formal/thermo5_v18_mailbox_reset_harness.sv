@@ -4,7 +4,8 @@
 // Boot initializes both domains. After boot the reset inputs stay symbolic.
 module thermo5_v18_mailbox_reset_harness #(
   parameter bit COMMON_RESET = 0,
-  parameter bit COMMIT_ONLY = 0
+  parameter bit COMMIT_ONLY = 0,
+  parameter bit SYNCHRONIZED_RELEASE = 0
 ) (
   input logic axil_clk, core_clk, boot_n,
   input logic reset_axil, reset_core,
@@ -16,8 +17,16 @@ module thermo5_v18_mailbox_reset_harness #(
   input logic [7:0] araddr,
   input logic arvalid, rready, dpd_config_boundary
 );
-  wire axil_rst_n = boot_n && !reset_axil;
-  wire core_rst_n = boot_n && !(COMMON_RESET ? reset_axil : reset_core);
+  wire axil_reset_request_n = boot_n && !reset_axil;
+  wire core_reset_request_n = boot_n && !(COMMON_RESET ? reset_axil : reset_core);
+  wire axil_rst_n, core_rst_n;
+  if (SYNCHRONIZED_RELEASE) begin : g_local_release
+    dsm_reset_sync axil_reset (.clk(axil_clk), .arst_n(axil_reset_request_n), .srst_n(axil_rst_n));
+    dsm_reset_sync core_reset (.clk(core_clk), .arst_n(core_reset_request_n), .srst_n(core_rst_n));
+  end else begin : g_direct_reset
+    assign axil_rst_n = axil_reset_request_n;
+    assign core_rst_n = core_reset_request_n;
+  end
   // The reduced experiment issues only a legal CONTROL.COMMIT transaction.
   // AWVALID/WVALID stay asserted independently until the DUT accepts them.
   logic aw_sent, w_sent;

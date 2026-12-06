@@ -6,25 +6,35 @@ module thermo5_v18_mailbox_reset_replay;
   logic axil_rst_n = 1;
   logic core_rst_n = 1;
   logic commit = 0;
+  logic boundary = 0;
+  logic [7:0] address;
+  logic [31:0] data;
   always #5 axil_clk = !axil_clk;
   always #2.286 core_clk = !core_clk;
 
   thermo5_axil_cfg_coverage_harness cfg (
     .axil_clk(axil_clk), .axil_rst_n(axil_rst_n),
     .core_clk(core_clk), .core_rst_n(core_rst_n),
-    .awaddr(8'h00), .awvalid(commit), .wdata(32'h2), .wstrb(4'h1),
+    .awaddr(address), .awvalid(commit), .wdata(data), .wstrb(4'hf),
     .wvalid(commit), .bready(1'b1), .araddr(8'h00), .arvalid(1'b0),
-    .rready(1'b1), .dpd_config_boundary(1'b0)
+    .rready(1'b1), .dpd_config_boundary(boundary)
   );
 
-  task automatic issue_commit;
+  task automatic write_register(input logic [7:0] reg_addr, input logic [31:0] value);
     @(negedge axil_clk);
+    address = reg_addr;
+    data = value;
     commit = 1;
     @(posedge axil_clk);
     if (!cfg.awready || !cfg.wready) $fatal(1, "CONTROL write was not accepted");
     @(negedge axil_clk);
     commit = 0;
-    if (!cfg.bvalid || cfg.bresp != 0) $fatal(1, "CONTROL.COMMIT response was not OKAY");
+    if (!cfg.bvalid || cfg.bresp != 0) $fatal(1, "Register write response was not OKAY");
+  endtask
+
+  task automatic issue_commit;
+    write_register(8'h10,32'h3000);
+    write_register(8'h00,32'h2);
     wait (cfg.dut.cfg_pending_valid && cfg.dut.cfg_req_sync2);
   endtask
 
@@ -51,8 +61,17 @@ module thermo5_v18_mailbox_reset_replay;
     check_mailbox(1, 1, 0);
     @(negedge core_clk);
     check_mailbox(0, 1, 0);
+    boundary = 1;
+    @(posedge core_clk);
+    if (cfg.c1_re !== 64'h3000 || cfg.dut.cfg_active_core[383:320] !== 64'h4000)
+      $fatal(1, "Expected stale pending C1 at DPD boundary while active bank retained reset image");
+    $display("MAILBOX_RESET_SKEW_BOUNDARY_C1 observed=%0d active=%0d",cfg.c1_re,
+             cfg.dut.cfg_active_core[383:320]);
     @(negedge core_clk);
+    boundary = 0;
     check_mailbox(0, 0, 0);
+    if (cfg.dut.cfg_active_core[383:320] !== 64'h4000)
+      $fatal(1, "Unexpected active-bank update with absent request");
     $display("MAILBOX_INDEPENDENT_RESET_PENDING_IDLE_WITNESS");
 
     axil_rst_n = 1;
