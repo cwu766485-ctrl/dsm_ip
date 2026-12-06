@@ -13,7 +13,13 @@ class thermo5_sku_axil_reset_sweep_test extends thermo5_sku_axil_base_test;
     int target_residual[5]='{2,4,6,10,12};
     int partial_frame_beats[4]='{1,2,3,5};
     bit [1:0] resp;
+    bit reset_during_stall;
+    bit stop_before_traffic;
+    int expected_reset_epochs;
 
+    reset_during_stall=$test$plusargs("THERMO5_RESET_DURING_PA_STALL");
+    stop_before_traffic=$test$plusargs("THERMO5_STOP_BEFORE_TRAFFIC");
+    expected_reset_epochs=11+int'(reset_during_stall)+int'(stop_before_traffic);
     phase.raise_objection(this);
     env.pa_sink.set_ready(4'hf);
     wait(vif.src_rst_n && vif.core_rst_n);
@@ -21,6 +27,59 @@ class thermo5_sku_axil_reset_sweep_test extends thermo5_sku_axil_base_test;
       `uvm_fatal("PRODUCT_DPD_CONFIG",
         $sformatf("Expected product identity DPD with one active tap, got %0d",
           vif.dpd_active_taps))
+
+    if (stop_before_traffic) begin
+      axil_write(8'h00,32'h1,0,0,resp);
+      if (resp!=2'b00)
+        `uvm_fatal("STOP_BEFORE_TRAFFIC_RUN","RUN failed before the empty-stream STOP scenario")
+      wait(vif.core_run_request);
+      axil_write(8'h00,32'h0,0,0,resp);
+      if (resp!=2'b00)
+        `uvm_fatal("STOP_BEFORE_TRAFFIC_STOP","STOP failed before any input traffic")
+      wait(!vif.core_run_request);
+      @(negedge vif.core_clk);
+      if (env.source.monitor.accepted_beats!=0 || vif.axil_outstanding_words!=0 ||
+          vif.protocol_error || vif.underflow)
+        `uvm_fatal("STOP_BEFORE_TRAFFIC_RESULT","Empty-stream STOP produced a transaction or fault")
+      `uvm_info("STOP_BEFORE_TRAFFIC","Observed STOP before any accepted AXIS beat",UVM_NONE)
+      env.control.reset_both();
+    end
+
+    if (reset_during_stall) begin
+      bit stalled;
+      int prefix_beats;
+      int occupancy;
+      prefix_beats=16;
+      occupancy=-1;
+      void'($value$plusargs("THERMO5_RESET_STALL_PREFIX=%d",prefix_beats));
+      void'($value$plusargs("THERMO5_RESET_STALL_OCCUPANCY=%d",occupancy));
+      if (prefix_beats<16 || prefix_beats>=cfg.source_beats ||
+          !(occupancy inside {-1,0,1,2}))
+        `uvm_fatal("RESET_STALL_ARGUMENTS","Use a legal finite prefix and a recognized occupancy")
+      env.pa_sink.set_ready(4'hd);
+      fork
+        send_source(prefix_beats);
+        begin
+          wait(env.source.monitor.accepted_beats>=16);
+          axil_write(8'h00,32'h1,0,0,resp);
+          if (resp!=2'b00)
+            `uvm_fatal("RESET_STALL_RUN","RUN failed before the reset-under-stall scenario")
+        end
+      join
+      stalled=0;
+      for (int cycles=0;cycles<2000 && !stalled;cycles++) begin
+        @(negedge vif.core_clk);
+        stalled=(vif.pa_valid==4'hf && vif.pa_ready==4'hd &&
+          (occupancy<0 || occupancy==(vif.fifo_empty ? 0 : (vif.fifo_full ? 2 : 1))));
+      end
+      if (!stalled || env.scoreboard.checked!=0)
+        `uvm_fatal("RESET_STALL_SETUP","Expected a held atomic PA word before reset")
+      env.control.reset_both();
+      env.pa_sink.set_ready(4'hf);
+      if (vif.pa_valid!=4'h0 || !vif.fifo_empty)
+        `uvm_fatal("RESET_STALL_CLEAR","Reset did not clear FIFO and held PA valid")
+      `uvm_info("RESET_STALL","Observed PA backpressure at common reset",UVM_NONE)
+    end
 
     // The public async FIFO is 16 source beats deep. Reset twice from its
     // observed full state with the DSM still at reset zero, once just after a
@@ -129,10 +188,11 @@ class thermo5_sku_axil_reset_sweep_test extends thermo5_sku_axil_base_test;
     join
 
     check_full(0);
-    if (env.scoreboard.reset_epochs!=11 || env.coverage.reset_reassertions!=11)
+    if (env.scoreboard.reset_epochs!=expected_reset_epochs ||
+        env.coverage.reset_reassertions!=expected_reset_epochs)
       `uvm_fatal("RESET_SWEEP_COUNT",
-        $sformatf("Expected two full-FIFO, four partial-frame, and five residual reset epochs; scoreboard=%0d monitor=%0d",
-          env.scoreboard.reset_epochs,env.coverage.reset_reassertions))
+        $sformatf("Expected %0d reset epochs; scoreboard=%0d monitor=%0d",
+          expected_reset_epochs,env.scoreboard.reset_epochs,env.coverage.reset_reassertions))
     if (vif.protocol_error || vif.underflow)
       `uvm_fatal("RESET_SWEEP_DIAGNOSTIC",
         "Protocol error or underflow observed during reset sweep/replay")

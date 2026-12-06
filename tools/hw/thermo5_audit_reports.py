@@ -68,7 +68,7 @@ def cdc_rows(path):
     return rows
 
 
-def condition_rows(directory, include_covered_toggles=False):
+def condition_rows(directory, include_covered_toggles=False, dut="thermo5_sku_uvm_tb.dut"):
     rows = []
     toggle_rows = []
     branch_rows = []
@@ -82,11 +82,11 @@ def condition_rows(directory, include_covered_toggles=False):
     for file in sorted(directory.glob("mod*.html")):
         page = file.read_text(encoding="utf-8", errors="replace")
         for tag_name, block, single in instance_blocks(page):
-            name = re.search(r"(?:Module Instance|Line Coverage for Instance)\s*:\s*<a[^>]*>(.*?)</a>", block, re.S)
+            name = re.search(r"(?:Module Instance|\w+ Coverage for Instance)\s*:\s*<a[^>]*>(.*?)</a>", block, re.S)
             if not name:
                 continue
             instance = html.unescape(re.sub(r"<[^>]+>", "", name[1])).strip()
-            if not instance.startswith("thermo5_sku_uvm_tb.dut"):
+            if instance != dut and not instance.startswith(dut + "."):
                 continue
             prefix='' if single else tag_name+'_'
             anchor = re.search(r'<a name="%sCond"></a>' % re.escape(prefix), block)

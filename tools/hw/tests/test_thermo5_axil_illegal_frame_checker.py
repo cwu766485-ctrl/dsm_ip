@@ -31,6 +31,13 @@ class TestIllegalFrameLogChecker(unittest.TestCase):
         with self.assertRaises(ExpectedNegativeCheckError):
             audit_log_text(text)
 
+    def test_current_frozen_path_accepts_runtime_only_error(self):
+        text = "\n".join(line for line in valid_log().splitlines()
+                         if "started at" not in line)
+        text = text.replace("rtl/axis/", "rtl/datapath/gearbox/").replace(
+            "thermo5_sku_uvm_tb.dut", "dsm_v13_multi_sku_uvm_tb.g_product.selected_product_sku.dut")
+        self.assertEqual(audit_log_text(text)["status"], "PASS")
+
     def test_unexpected_rtl_assertion_fails_closed(self):
         text = valid_log() + (
             'Error: "rtl/unexpected.sv", 99: dut.unexpected: at time 1 ps\n'

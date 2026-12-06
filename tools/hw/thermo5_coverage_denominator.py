@@ -61,13 +61,13 @@ def disposition(instance, metric, line, statement=''):
     return 'OPEN_PROJECT_BIN_REVIEW'
 
 
-def inventory(report):
+def inventory(report, dut="thermo5_sku_uvm_tb.dut"):
     denominators, lines, branches = [], [], []
     for path in sorted(report.glob('mod*.html')):
         page = path.read_text(errors='replace')
         for tag_name,block,single in audit.instance_blocks(page):
             name = re.search(r'(?:Module Instance|\w+ Coverage for Instance)\s*:\s*<a[^>]*>(.*?)</a>', block, re.S)
-            if not name or not clean(name[1]).startswith('thermo5_sku_uvm_tb.dut'):
+            if not name or not (clean(name[1]) == dut or clean(name[1]).startswith(dut + ".")):
                 continue
             instance = clean(name[1])
             for metric, label in (('Line', 'TOTAL'), ('Cond', 'Conditions'),
@@ -150,12 +150,13 @@ def inventory(report):
     return denominators, lines, branches
 
 
-def fsm_inventory(report):
+def fsm_inventory(report, dut="thermo5_sku_uvm_tb.dut"):
     rows=[]
     for path in sorted(report.glob('mod*.html')):
         for tag_name,block,single in audit.instance_blocks(path.read_text(errors='replace')):
             name=re.search(r'(?:Module Instance|\w+ Coverage for Instance)\s*:\s*<a[^>]*>(.*?)</a>',block,re.S)
-            if not name or not clean(name[1]).startswith('thermo5_sku_uvm_tb.dut'): continue
+            if not name or not (clean(name[1]) == dut or clean(name[1]).startswith(dut + ".")):
+                continue
             instance=clean(name[1]); prefix='' if single else tag_name+'_'
             anchor=re.search(r'<a name="'+prefix+r'FSM"></a>',block)
             if not anchor: continue
@@ -170,7 +171,7 @@ def fsm_inventory(report):
     return rows
 
 
-def fsm_gap_inventory(report):
+def fsm_gap_inventory(report, dut="thermo5_sku_uvm_tb.dut"):
     """Return exact raw-unhit state/transition bins, not only FSM totals."""
     rows=[]
     for path in sorted(report.glob('mod*.html')):
@@ -180,7 +181,7 @@ def fsm_gap_inventory(report):
             if not name:
                 continue
             instance=clean(name[1])
-            if not instance.startswith('thermo5_sku_uvm_tb.dut'):
+            if instance != dut and not instance.startswith(dut + "."):
                 continue
             prefix='' if single else tag_name+'_'
             anchor=re.search(r'<a name="'+prefix+r'FSM"></a>',block)

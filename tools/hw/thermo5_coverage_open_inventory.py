@@ -27,10 +27,10 @@ from thermo5_gap_ledger import source_file_by_instance  # noqa: E402
 FIELDS = ("instance", "metric", "bin", "source_files", "source_line", "condition_expression")
 
 
-def collect(report: Path) -> tuple[list[dict], list[dict]]:
-    totals, lines, branches = inventory(report)
+def collect(report: Path, dut: str = "thermo5_sku_uvm_tb.dut") -> tuple[list[dict], list[dict]]:
+    totals, lines, branches = inventory(report, dut)
     sources = source_file_by_instance(report)
-    conditions, toggles, _, _ = audit.condition_rows(report)
+    conditions, toggles, _, _ = audit.condition_rows(report, dut=dut)
     rows: list[dict] = []
 
     def add(instance, metric, key, line="", expression=""):
@@ -56,7 +56,7 @@ def collect(report: Path) -> tuple[list[dict], list[dict]]:
             for direction, col in (("1_to_0", "one_to_zero"), ("0_to_1", "zero_to_one")):
                 if r[col] == "No":
                     add(r["instance"], "toggle", f"{signal}:{direction}")
-    for r in fsm_gap_inventory(report):
+    for r in fsm_gap_inventory(report, dut):
         add(r["instance"], "fsm", f"{r['fsm']}:{r['metric']}:{r['bin']}", r["line"])
     project_totals = [t for t in totals if t.get("ownership") == "PROJECT_RTL"]
     return rows, project_totals
@@ -96,6 +96,7 @@ def main() -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("paths", nargs=2, type=Path)
     ap.add_argument("--summary", type=Path)
+    ap.add_argument("--dut", default="thermo5_sku_uvm_tb.dut")
     ap.add_argument("--diff", action="store_true",
                     help="compare two expression-qualified inventories by exact instance")
     args = ap.parse_args()
@@ -105,7 +106,7 @@ def main() -> int:
         for key in sorted(new - old)[:200]:
             print("NEW_OPEN", "|".join(key))
         return 0
-    rows, totals = collect(args.paths[0])
+    rows, totals = collect(args.paths[0], args.dut)
     args.paths[1].parent.mkdir(parents=True, exist_ok=True)
     with args.paths[1].open("w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=FIELDS)

@@ -22,8 +22,10 @@ class thermo5_sku_axil_stop_restart_test extends thermo5_sku_axil_base_test;
     bit [31:0] rdata;
     bit idle_seen;
     bit pa_stall_seen;
+    bit commit_on_first_run;
     int expected_dpd_words;
     expected_dpd_words=cfg.core_words+cfg.frame_starts;
+    commit_on_first_run=$test$plusargs("THERMO5_RESTART_AFTER_IDENTITY_COMMIT");
     phase.raise_objection(this);
     fork
       begin
@@ -33,7 +35,7 @@ class thermo5_sku_axil_stop_restart_test extends thermo5_sku_axil_base_test;
             wait(vif.src_rst_n && vif.core_rst_n);
             wait_axil_reset_release();
             wait(env.source.monitor.accepted_beats>=16);
-            axil_write(8'h00,32'h1,2,0,resp);
+            axil_write(8'h00,commit_on_first_run ? 32'h3 : 32'h1,2,0,resp);
             if (resp!=2'b00) `uvm_fatal("AXIL_RUN1","First RUN request failed")
 
             // Stop during packet 1. The already-open packet is accepted
@@ -84,6 +86,8 @@ class thermo5_sku_axil_stop_restart_test extends thermo5_sku_axil_base_test;
             end
             if (!idle_seen)
               `uvm_fatal("AXIL_DRAIN1_TIMEOUT","First packet did not reach drained idle")
+            if (commit_on_first_run && (!vif.cfg_done || vif.cfg_error || vif.cfg_busy))
+              `uvm_fatal("AXIL_RESTART_COMMIT","Identity COMMIT did not complete before restart")
             env.coverage.sample_stop_restart(3'd2);
 
             // Confirm packet 2 has not slipped into the core before RUN.

@@ -51,7 +51,14 @@ class thermo5_sku_axil_reset_pending_commit_test extends thermo5_sku_axil_produc
     int prefix_class;
     int coeff_class;
     bit pending_before_reset;
+    bit reset_at_ack;
+    bit reset_at_request;
+    bit ack_seen;
 
+    reset_at_ack=$test$plusargs("THERMO5_RESET_AT_MAILBOX_ACK");
+    reset_at_request=$test$plusargs("THERMO5_RESET_AT_MAILBOX_REQUEST");
+    if (reset_at_ack && reset_at_request)
+      `uvm_fatal("RESET_MAILBOX_MODE","Select one mailbox reset phase")
     prefix_class=(prefix_beats<8) ? 0 : 1;
     coeff_class=(pending_c1_re_q14<16384) ? 0 : 1;
     phase.raise_objection(this);
@@ -71,26 +78,69 @@ class thermo5_sku_axil_reset_pending_commit_test extends thermo5_sku_axil_produc
     axil_write(8'h14,32'd0,0,0,resp);
     if (resp!=2'b00)
       `uvm_fatal("RESET_PENDING_COEFF_HIGH","Coefficient high-word write failed")
-    axil_write(8'h00,32'h2,0,0,resp);
+    if (reset_at_request) begin
+      fork
+        axil_write(8'h00,32'h2,0,0,resp,4'hf,1'b1);
+        begin
+          bit response_seen;
+          bit request_seen;
+          for (int cycles=0;cycles<100 && !response_seen;cycles++) begin
+            @(posedge env.axil.monitor.vif.aclk);
+            response_seen=env.axil.monitor.vif.bvalid && env.axil.monitor.vif.bready;
+          end
+          #1ps;
+          request_seen=vif.cfg_mailbox_request;
+          for (int cycles=0;cycles<30 && !request_seen;cycles++) begin
+            @(negedge vif.core_clk);
+            request_seen=vif.cfg_mailbox_request;
+          end
+          if (!response_seen || !request_seen || vif.cfg_pending_valid || vif.cfg_ack_core)
+            `uvm_fatal("RESET_REQUEST_SETUP","Expected acknowledged COMMIT before mailbox pending capture")
+          `uvm_info("RESET_REQUEST","Observed mailbox request before pending capture",UVM_NONE)
+          env.control.reset_both();
+        end
+      join
+    end else
+      axil_write(8'h00,32'h2,0,0,resp);
     if (resp!=2'b00)
       `uvm_fatal("RESET_PENDING_COMMIT","Legal COMMIT was rejected")
 
     pending_before_reset=0;
-    for (int cycles=0;cycles<100 && !pending_before_reset;cycles++) begin
-      @(posedge vif.core_clk);
-      pending_before_reset=(vif.cfg_pending_valid===1'b1);
+    if (!reset_at_request) begin
+      for (int cycles=0;cycles<100 && !pending_before_reset;cycles++) begin
+        @(posedge vif.core_clk);
+        pending_before_reset=(vif.cfg_pending_valid===1'b1);
+      end
+      if (!pending_before_reset || vif.dpd_config_boundary)
+        `uvm_fatal("RESET_PENDING_NOT_HELD",
+          "COMMIT did not remain pending without a RUN-driven frame boundary")
     end
-    if (!pending_before_reset || vif.dpd_config_boundary)
-      `uvm_fatal("RESET_PENDING_NOT_HELD",
-        "COMMIT did not remain pending without a RUN-driven frame boundary")
 
-    env.control.reset_both();
+    if (reset_at_ack) begin
+      env.pa_sink.set_ready(4'hd);
+      axil_write(8'h00,32'h1,0,0,resp);
+      if (resp!=2'b00)
+        `uvm_fatal("RESET_ACK_RUN","RUN was rejected during mailbox ACK setup")
+      ack_seen=0;
+      for (int cycles=0;cycles<500 && !ack_seen;cycles++) begin
+        @(negedge vif.core_clk);
+        ack_seen=(vif.cfg_ack_core===1'b1 && vif.cfg_pending_valid===1'b0);
+      end
+      if (!ack_seen || env.scoreboard.checked!=0)
+        `uvm_fatal("RESET_ACK_SETUP","Reset setup missed ACK or accepted unexpected PA data")
+      `uvm_info("RESET_ACK","Observed core mailbox ACK before common reset",UVM_NONE)
+    end
+
+    if (!reset_at_request)
+      env.control.reset_both();
+    env.pa_sink.set_ready(4'hf);
     wait_axil_reset_release();
     if (vif.cfg_pending_valid!==1'b0 || vif.cfg_busy!==1'b0 ||
         vif.cfg_active_payload!==configured_payload())
       `uvm_fatal("RESET_PENDING_CLEAR",
         "Reset did not clear pending COMMIT and restore the product Identity image")
-    reset_pending_cg.sample(prefix_class,coeff_class,pending_before_reset);
+    if (!reset_at_ack && !reset_at_request)
+      reset_pending_cg.sample(prefix_class,coeff_class,pending_before_reset);
 
     fork
       send_source(cfg.source_beats);
@@ -121,9 +171,9 @@ class thermo5_sku_axil_reset_pending_commit_test extends thermo5_sku_axil_produc
         if (!drained || vif.protocol_error || vif.underflow)
           `uvm_fatal("RESET_PENDING_RESULT",
             "Post-reset product replay failed drain or protocol/underflow checks")
-        `uvm_info("SKU_PASS",
-          "THERMO5_AXIL_RESET_PENDING_COMMIT_UVM_PASS: reset aborted pending non-identity COMMIT; post-reset four-plane Identity replay matched",
-          UVM_NONE)
+        `uvm_info("SKU_PASS",$sformatf(
+          "THERMO5_AXIL_RESET_PENDING_COMMIT_UVM_PASS: reset at mailbox %s; post-reset four-plane Identity replay matched",
+          reset_at_request ? "request" : (reset_at_ack ? "ack" : "pending")),UVM_NONE)
       end
     join
     phase.drop_objection(this);

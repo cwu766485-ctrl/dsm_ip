@@ -49,6 +49,8 @@ module tb_thermo5_asic_tx_top;
   int words=112, packets=2, accepted, checked, serial_words, serial_bits;
   int packet_beats, packet_words;
   bit compare_payload=0, fault_test=0;
+  realtime first_axis_ps, first_payload_ps, last_payload_ps;
+  int core_cycles, last_payload_cycle, max_payload_gap;
   string vectors;
 
   function automatic int ideal_level(input logic [3:0] lane_bits);
@@ -58,10 +60,21 @@ module tb_thermo5_asic_tx_top;
     return 2*$countones(lane_bits)-4;
   endfunction
 
+  always @(posedge s_axis_aclk)
+    if (compare_payload && first_axis_ps == 0 && s_axis_tvalid && s_axis_tready)
+      first_axis_ps = $realtime;
+
   always @(posedge core_clk) if (core_aresetn) begin
+    core_cycles++;
     if (rf_mute_request !== !rf_payload)
       $fatal(1, "parallel mute does not agree with payload");
     if (rf_payload && compare_payload) begin
+      if (checked == 0)
+        first_payload_ps = $realtime;
+      else if (core_cycles - last_payload_cycle > max_payload_gap)
+        max_payload_gap = core_cycles - last_payload_cycle;
+      last_payload_cycle = core_cycles;
+      last_payload_ps = $realtime;
       if (checked >= words)
         $fatal(1, "extra payload word");
       for (int lane = 0; lane < 4; lane++)
@@ -199,6 +212,12 @@ module tb_thermo5_asic_tx_top;
       $fatal(1, "stream or configuration totals mismatch");
     $display("THERMO5_ASIC_PAYLOAD_PASS mash=%0d words=%0d serial_bits_per_lane=%0d packets=%0d",
              MASH, checked, serial_bits, packets);
+    if (packets == 1) begin
+      if (first_axis_ps == 0 || first_payload_ps <= first_axis_ps || max_payload_gap != 1)
+        $fatal(1, "single-packet benchmark timestamps or payload cadence are invalid");
+      $display("THERMO5_ASIC_PAYLOAD_TIMING first_axis_ps=%.3f first_payload_ps=%.3f last_payload_ps=%.3f max_gap_core_cycles=%0d",
+               first_axis_ps, first_payload_ps, last_payload_ps, max_payload_gap);
+    end
     compare_payload=0;
 
     if (packets > 1) begin

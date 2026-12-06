@@ -24,6 +24,7 @@ def main():
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--step", type=int, required=True)
     parser.add_argument("--tidsm-order", type=int, choices=(1, 2), required=True)
+    parser.add_argument("--dsm-mode", choices=("tidsm", "mash11"), default="tidsm")
     args = parser.parse_args()
 
     i_words, q_words, starts, gains = read_source_vectors(args.input_dir)
@@ -35,7 +36,7 @@ def main():
     short_gains = [gains[0]] * 7
     expected = run_centered_cubic_frontend(
         short_i, short_q, short_starts, short_gains,
-        step=args.step, tidsm_order=args.tidsm_order)
+        step=args.step, tidsm_order=args.tidsm_order, dsm_mode=args.dsm_mode)
     if len(expected) != 7:
         raise SystemExit(f"short-frame model produced {len(expected)} PA words, expected 7")
     write_vectors(args.output_dir, short_i, short_q, short_starts,
@@ -71,6 +72,7 @@ def main():
         "file_padding": "source/metadata memories copied from parent; PA oracle words 7+ are inert parent-vector filler",
         "frame_contract": "one 7-word centered-cubic frame, TLAST after four 14-sample AXIS beats",
         "tidsm_order": args.tidsm_order,
+        "dsm_mode": args.dsm_mode,
         "step": args.step,
         "pa_words_per_plane": len(expected),
         "sha256": {

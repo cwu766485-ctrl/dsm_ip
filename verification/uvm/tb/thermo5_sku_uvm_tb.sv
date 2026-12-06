@@ -91,6 +91,8 @@ module thermo5_sku_uvm_tb #(parameter int DSM_ARCH=2);
   assign bus.cfg_pending_payload=dut.u_cfg.cfg_pending_core;
   assign bus.cfg_pending_valid=dut.u_cfg.cfg_pending_valid;
   assign bus.cfg_ack_core=dut.u_cfg.cfg_ack_core;
+  assign bus.cfg_mailbox_request=dut.u_cfg.cfg_req_sync2;
+  assign bus.axil_outstanding_words=dut.outstanding_words_q;
   assign bus.core_draining=dut.core_draining;
   assign bus.cfg_active_payload=dut.u_cfg.cfg_active_core;
 `else
@@ -122,6 +124,8 @@ module thermo5_sku_uvm_tb #(parameter int DSM_ARCH=2);
   assign bus.cfg_active_payload='0;
   assign bus.cfg_pending_valid=1'b0;
   assign bus.cfg_ack_core=1'b0;
+  assign bus.cfg_mailbox_request=1'b0;
+  assign bus.axil_outstanding_words='0;
   assign bus.core_draining=1'b0;
   assign bus.core_run_request=1'b0;
   assign bus.core_tx_active=1'b0;

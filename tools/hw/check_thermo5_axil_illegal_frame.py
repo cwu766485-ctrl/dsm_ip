@@ -17,11 +17,12 @@ EXPECTED_EVENTS = (
     (
         "cdc_frame_alignment",
         re.compile(
-            r'^"rtl/axis/dsm_axis14_to_core8_cdc\.sv", 262: '
+            r'^(?:(?P<runtime>Error: "rtl/datapath/gearbox/)|"rtl/(?:axis|datapath/gearbox)/)'
+            r'dsm_axis14_to_core8_cdc\.sv", 262: '
             r'(?:thermo5_sku_uvm_tb|'
             r'dsm_v13_multi_sku_uvm_tb\.g_product\.selected_product_sku)'
             r'\.dut\.u_cdc\.unnamed\$\$_1: '
-            r"started at \d+ps failed at \d+ps$",
+            r"(?(runtime)at time \d+\s*ps|started at \d+ps failed at \d+ps)$",
             re.MULTILINE,
         ),
         "DSM frame_start was not aligned to a 56-sample boundary",
@@ -34,7 +35,9 @@ def audit_log_text(text: str) -> dict[str, object]:
     """Validate exact assertion identity/count and public reset recovery."""
     found: dict[str, int] = {}
     for name, event_re, _message in EXPECTED_EVENTS:
-        events = event_re.findall(text)
+        events = list(event_re.finditer(text))
+        runtime_events = [event for event in events if event["runtime"]]
+        events = runtime_events or events
         if len(events) != 1:
             raise ExpectedNegativeCheckError(
                 f"{name}: expected one matching RTL event; found {len(events)}"

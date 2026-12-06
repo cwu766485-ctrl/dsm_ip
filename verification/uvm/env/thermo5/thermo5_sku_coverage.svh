@@ -25,6 +25,47 @@ class thermo5_sku_coverage extends uvm_component;
 
   uvm_analysis_imp_event#(thermo5_transaction_event,thermo5_sku_coverage) event_imp;
   uvm_analysis_imp_pa_cov#(thermo5_pa_word,thermo5_sku_coverage) pa_cov_imp;
+  bit lifecycle_observed, previous_core_run, packet_tlast_seen;
+  bit applied_config_seen;
+
+  covergroup commit_run_boundary_cg with function sample(bit pending, bit running, bit boundary);
+    cp_pending: coverpoint pending;
+    cp_run: coverpoint running;
+    cp_boundary: coverpoint boundary;
+    x_commit_run_boundary: cross cp_pending, cp_run, cp_boundary;
+  endgroup
+
+  covergroup reset_mailbox_cg with function sample(bit reset_seen, bit pending, int mailbox);
+    cp_reset: coverpoint reset_seen { bins asserted = {1}; }
+    cp_pending: coverpoint pending;
+    cp_mailbox: coverpoint mailbox { bins idle = {0}; bins request = {1}; bins ack = {2}; }
+    x_reset_pending_mailbox: cross cp_reset, cp_pending, cp_mailbox;
+  endgroup
+
+  covergroup reset_fifo_stall_cg with function sample(int occupancy, bit stalled, bit reset_seen);
+    cp_fifo: coverpoint occupancy { bins empty = {0}; bins partial = {1}; bins full = {2}; }
+    cp_stalled: coverpoint stalled;
+    cp_reset: coverpoint reset_seen { bins asserted = {1}; }
+    x_fifo_backpressure_reset: cross cp_fifo, cp_stalled, cp_reset;
+  endgroup
+
+  covergroup stop_tlast_outstanding_cg with function sample(bit stop_seen, bit tlast_seen, bit outstanding);
+    cp_stop: coverpoint stop_seen { bins observed = {1}; }
+    cp_tlast: coverpoint tlast_seen;
+    cp_outstanding: coverpoint outstanding;
+    x_stop_tlast_outstanding: cross cp_stop, cp_tlast, cp_outstanding;
+  endgroup
+
+  covergroup restart_fifo_config_cg with function sample(bit restart_seen, int occupancy, bit applied);
+    cp_restart: coverpoint restart_seen { bins drained_restart = {1}; }
+    cp_fifo: coverpoint occupancy { bins empty = {0}; bins partial = {1}; bins full = {2}; }
+    cp_epoch: coverpoint applied { bins reset_image = {0}; bins applied_commit = {1}; }
+    x_restart_fifo_config_epoch: cross cp_restart, cp_fifo, cp_epoch;
+  endgroup
+
+  function int observed_fifo_state();
+    return vif.fifo_empty ? 0 : (vif.fifo_full ? 2 : 1);
+  endfunction
   virtual thermo5_sku_if vif;
   thermo5_sku_config cfg;
   int unsigned event_counts[10];
@@ -331,6 +372,14 @@ class thermo5_sku_coverage extends uvm_component;
     if (uvm_config_db#(thermo5_sku_config)::get(this,"","cfg",constructor_cfg)) begin
       if (constructor_cfg.dsm_arch==2) ef2_cg=new();
       if (constructor_cfg.dsm_arch==3) mash11_product_cg=new();
+      lifecycle_observed=constructor_cfg.axil_control && $test$plusargs("THERMO5_SOFTWARE_LIFECYCLE_COV");
+      if (lifecycle_observed) begin
+        commit_run_boundary_cg=new();
+        reset_mailbox_cg=new();
+        reset_fifo_stall_cg=new();
+        stop_tlast_outstanding_cg=new();
+        restart_fifo_config_cg=new();
+      end
       if (constructor_cfg.axil_control) begin
         stop_restart_cg=new();
         run_prefill_gap_cg=new();
@@ -426,6 +475,7 @@ class thermo5_sku_coverage extends uvm_component;
     transaction_event_cg.sample(tr.kind);
     case (tr.kind)
       THERMO5_EVENT_RESET: begin
+        applied_config_seen=0;
         packet_cross.delete();
         packet_cross_keys.delete();
         last_source_packet_valid=0;
@@ -483,6 +533,8 @@ class thermo5_sku_coverage extends uvm_component;
                   end else
                     `uvm_error("AXIL_RESTART_STATUS_FIFO",
                       "STATUS reported drained idle before RUN, but ingress FIFO was not empty")
+                  if (lifecycle_observed)
+                    restart_fifo_config_cg.sample(1'b1,observed_fifo_state(),applied_config_seen);
                 end
                 stop_armed_for_restart=0;
                 restart_idle_seen=0;
@@ -716,6 +768,7 @@ class thermo5_sku_coverage extends uvm_component;
         if (accepted_last && ((packet_beats_since_boundary+1)%32)==0)
           sampled_packet_quanta=(packet_beats_since_boundary+1)/32;
         if (vif.src_valid && vif.src_ready) begin
+          packet_tlast_seen=accepted_last;
           for (int lane=0;lane<14;lane++) begin
             if (vif.src_i[lane*16+:16]===16'h8000 ||
                 vif.src_q[lane*16+:16]===16'h8000) accepted_min=1;
@@ -783,6 +836,16 @@ class thermo5_sku_coverage extends uvm_component;
                        vif.pa_valid==4'hf && vif.pa_ready!=4'hf,
                        vif.pa_valid==4'hf && vif.pa_ready==4'hf);
         if (vif.core_rst_n) begin
+          if (lifecycle_observed) begin
+            commit_run_boundary_cg.sample(vif.cfg_pending_valid,
+                                          vif.core_run_request,vif.dpd_config_boundary);
+            if (vif.cfg_pending_valid && vif.dpd_config_boundary)
+              applied_config_seen=1;
+            if (previous_core_run && !vif.core_run_request)
+              stop_tlast_outstanding_cg.sample(1'b1,packet_tlast_seen,
+                                              vif.axil_outstanding_words!=0);
+            previous_core_run=vif.core_run_request;
+          end
           if (vif.pa_valid==4'hf && vif.pa_ready!=4'hf &&
               last_source_packet_valid && output_words_per_packet!=0) begin
             int unsigned output_packet_id;
@@ -864,6 +927,14 @@ class thermo5_sku_coverage extends uvm_component;
       end
       forever begin
         @(negedge vif.core_rst_n);
+        if (lifecycle_observed) begin
+          reset_mailbox_cg.sample(1'b1,vif.cfg_pending_valid,
+            vif.cfg_ack_core ? 2 : (vif.cfg_mailbox_request ? 1 : 0));
+          reset_fifo_stall_cg.sample(observed_fifo_state(),
+            vif.pa_valid==4'hf && vif.pa_ready!=4'hf,1'b1);
+          previous_core_run=0;
+          packet_tlast_seen=0;
+        end
         reset_context_cg.sample(1'b0,
           vif.fifo_empty ? 0 : (vif.fifo_full ? 2 : 1),
           |(vif.tidsm_state_zero ^ 4'hf),

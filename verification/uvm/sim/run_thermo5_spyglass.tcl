@@ -39,6 +39,17 @@ if {[info exists ::env(THERMO5_LINT_SKU)]} {
   lappend sources $ROOT/syn/rtl/thermo5_frozen_asic.sv
 }
 read_file -type verilog $sources
+if {[info exists ::env(THERMO5_STATIC_RTL)] && $::env(THERMO5_STATIC_RTL) eq "1"} {
+  if {![info exists sku]} {error "THERMO5_STATIC_RTL requires THERMO5_LINT_SKU"}
+  current_methodology $::env(SPYGLASS_HOME)/GuideWare/2021.09/block/initial_rtl
+  read_file -type sgdc $ROOT/asic/constraints/thermo5_asic_tx_top_struct.sgdc
+  foreach goal {lint/lint_rtl cdc/cdc_verify_struct rdc/rdc_verify_struct} {
+    current_goal $goal
+    run_goal
+    write_report moresimple > $run/[file tail $goal].rpt
+  }
+  exit
+}
 current_goal lint/lint_rtl
 run_goal
 write_report moresimple > $run/moresimple.rpt

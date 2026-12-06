@@ -42,6 +42,10 @@ class thermo5_sku_axil_graceful_stop_test extends thermo5_sku_axil_base_test;
     bit [31:0] rdata;
     bit drain_complete;
     bit partial_stall_seen;
+    bit commit_during_stop;
+    commit_during_stop=$test$plusargs("THERMO5_STOP_WITH_IDENTITY_COMMIT");
+    if (commit_during_stop && cfg.frame_starts<2)
+      `uvm_fatal("AXIL_STOP_COMMIT_VECTORS","STOP+COMMIT requires a later DPD frame boundary")
     phase.raise_objection(this);
     fork
       begin
@@ -63,7 +67,7 @@ class thermo5_sku_axil_graceful_stop_test extends thermo5_sku_axil_base_test;
             // Request STOP with twelve beats left in the first 32-beat
             // quantum. The source must continue accepting through packet TLAST.
             wait(env.source.monitor.accepted_beats>=20);
-            axil_write(8'h00,32'd0,0,1,resp);
+            axil_write(8'h00,commit_during_stop ? 32'd2 : 32'd0,0,1,resp);
             if (resp!=2'b00) `uvm_fatal("AXIL_STOP","Graceful STOP request failed")
 
             axil_read(8'h04,rdata,resp);
@@ -127,6 +131,10 @@ class thermo5_sku_axil_graceful_stop_test extends thermo5_sku_axil_base_test;
             end
             if (!drain_complete)
               `uvm_fatal("AXIL_DRAIN_TIMEOUT","RUN_ACTIVE/DRAINING did not clear after final output handshake")
+            if (commit_during_stop) begin
+              wait_for_commit();
+              `uvm_info("STOP_COMMIT","Identity COMMIT completed during legal STOP/drain",UVM_NONE)
+            end
 
             axil_read(8'h00,rdata,resp);
             if (resp!=2'b00 || rdata[0])
@@ -142,5 +150,12 @@ class thermo5_sku_axil_graceful_stop_test extends thermo5_sku_axil_base_test;
     join_any
     disable fork;
     phase.drop_objection(this);
+  endtask
+
+  task wait_for_commit();
+    for (int cycles=0;cycles<100 && vif.cfg_busy;cycles++)
+      @(negedge vif.core_clk);
+    if (!vif.cfg_done || vif.cfg_error || vif.cfg_busy)
+      `uvm_fatal("AXIL_STOP_COMMIT","Identity COMMIT did not complete after STOP")
   endtask
 endclass
