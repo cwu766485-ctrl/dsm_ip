@@ -15,7 +15,7 @@ from run_v18_product_refresh import CONFIG, ROOT
 DUT="dsm_v13_multi_sku_uvm_tb.g_product.selected_product_sku.dut"
 
 
-def merge(sku, axil, baseline, output, targeted, stateful, urg):
+def merge(sku, axil, baseline, output, targeted, stateful, urg, dpd=None):
     previous=baseline/f"combined_{sku}_{axil}"
     dashboard=(previous/"urg_raw/dashboard.txt").read_text()
     native=next(line.removeprefix("Command line: ") for line in dashboard.splitlines()
@@ -29,6 +29,10 @@ def merge(sku, axil, baseline, output, targeted, stateful, urg):
     if axil:
         additions.extend(stateful/sku/str(row["seed"])/"case.vdb"
                          for row in json.loads((stateful/"results.json").read_text())["cases"]
+                         if row["sku"]==sku and row["status"]=="PASS")
+    if axil and dpd:
+        additions.extend(dpd/sku/str(row["seed"])/"case.vdb"
+                         for row in json.loads((dpd/"results.json").read_text())
                          if row["sku"]==sku and row["status"]=="PASS")
     if not inherited or not additions or any(not path.is_dir() for path in inherited + additions):
         raise RuntimeError(f"Missing coverage inputs for {sku}/{mode}")
@@ -52,13 +56,15 @@ def main():
     parser.add_argument("--baseline",type=Path,required=True)
     parser.add_argument("--targeted",type=Path,required=True)
     parser.add_argument("--stateful",type=Path,required=True)
+    parser.add_argument("--dpd",type=Path,help="optional scoped DPD gap executions")
     parser.add_argument("--urg",default=str(Path(os.environ["VCS_HOME"])/"bin/urg")
                         if "VCS_HOME" in os.environ else "urg")
     args=parser.parse_args()
     args.output.resolve().mkdir(parents=True,exist_ok=False)
     with ThreadPoolExecutor(max_workers=4) as pool:
         jobs=[pool.submit(merge,sku,axil,args.baseline.resolve(),args.output.resolve(),
-                          args.targeted.resolve(),args.stateful.resolve(),args.urg)
+                          args.targeted.resolve(),args.stateful.resolve(),args.urg,
+                          args.dpd.resolve() if args.dpd else None)
               for sku in CONFIG for axil in (0,1)]
         for job in jobs:
             job.result()
