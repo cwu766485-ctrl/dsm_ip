@@ -16,7 +16,10 @@ and 60/66 functional and 30/31 cross bins for Pipelined MASH11. The
 remaining Parallel MASH11 bins map to the old even levels and +2 startup
 code. Both AXI-Lite populations still have open restart/mailbox bins,
 and their raw code totals are in the final DV report. The scoped
-independent-reset witness is reproduced at the mailbox block.
+independent-reset witness is reproduced at the mailbox block. Gate 3
+passed 100/100 seeds per SKU, including 10/10 102,400-beat stress cases.
+Each SKU compared 692,715,520 output bits across the three packet tiers
+with zero mismatches.
 [Final DV report and campaign checkpoint](V18_FINAL_DV.md)
 
 ## Previous verification closure checkpoint

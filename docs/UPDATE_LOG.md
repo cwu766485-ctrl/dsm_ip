@@ -1,3 +1,17 @@
+## 2026-12-07 00:47 SGT — Thermo5 V1.8 completed Gate 3 campaign
+
+- Validated 200 completed VCS seed records against the original case
+  plan and simulator log SHA-256 values. Each SKU passed 10 smoke,
+  50 standard random, 10 stress random and 30 software lifecycle cases.
+- Each SKU accepted 1,546,240 input beats and compared 692,715,520
+  output bits in the packet tiers. Both SKUs had zero bit-true
+  mismatches, unexpected assertions and pending expected transactions
+  in those tiers.
+- Updated the evidence manifest, product metrics and release report.
+  Formal restart, the shared-reset mailbox invariant and unapproved
+  raw coverage gaps remain open.
+- [Completed seed campaign](evidence/V18_FINAL_DV.md#gate-3-randomized-campaign)
+
 ## 2026-12-06 22:32 SGT — Thermo5 V1.8 final DV checkpoint
 
 - Added independent-reset mailbox Formal analysis and a VCS replay,

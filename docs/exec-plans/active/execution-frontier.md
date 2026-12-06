@@ -9,7 +9,8 @@ Common-reset applicability and unbounded drained-restart closure remain
 open. The VCS restart checker samples the actual accepted RUN write and
 observes the FIFO pointers and gearbox. Coverage waivers remain at zero.
 
-The Gate 3 seed checkpoint, RAL and checker qualification, directed
+Gate 3 passed 100/100 seeds in each SKU, including the 102,400-beat
+stress tier. The full campaigns, RAL and checker qualification, directed
 arithmetic, and raw URG details are indexed in the final DV report.
 The academic freeze and engineering signoff status still apply.
 

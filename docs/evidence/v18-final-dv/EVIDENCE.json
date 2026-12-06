@@ -8,10 +8,14 @@
     "path": "docs/evidence/PRODUCT_BASELINE.json",
     "sha256": "c7a7627d38051211b11bbc8d0474b268444b1560bd6bcd5e16fb3108e0de3f14"
   },
-  "snapshot_at": "2026-12-06T22:32:55+08:00",
+  "snapshot_at": "2026-12-07T00:48:28+08:00",
   "gate3_manifest": {
     "path": "runs/v18_final_dv.ihKsrt/gate3/manifest.json",
     "sha256": "26d8cc7f1690aeba7e46ecec7be15d5dc16d83dfe0495b56a02a5a444fa24ae3"
+  },
+  "gate3_results": {
+    "path": "runs/v18_final_dv.ihKsrt/gate3/results.json",
+    "sha256": "0864a83d06448c6874519125faef6ad1e01b9e941b6e4c3b0685579b6aae70fb"
   },
   "gate3_checkpoint": {
     "ef1": {
@@ -43,26 +47,26 @@
       },
       "standard": {
         "planned": 50,
-        "pass": 40,
+        "pass": 50,
         "fail": 0,
         "error": 0,
-        "pending": 10,
-        "accepted_source_beats": 409600,
-        "compared_pa_words": 716800,
-        "compared_pa_bits": 183500800,
+        "pending": 0,
+        "accepted_source_beats": 512000,
+        "compared_pa_words": 896000,
+        "compared_pa_bits": 229376000,
         "unexpected_assertions": 0,
         "mismatches": 0,
         "pending_expected_transactions": 0
       },
       "stress": {
         "planned": 10,
-        "pass": 0,
+        "pass": 10,
         "fail": 0,
         "error": 0,
-        "pending": 10,
-        "accepted_source_beats": 0,
-        "compared_pa_words": 0,
-        "compared_pa_bits": 0,
+        "pending": 0,
+        "accepted_source_beats": 1024000,
+        "compared_pa_words": 1792000,
+        "compared_pa_bits": 458752000,
         "unexpected_assertions": 0,
         "mismatches": 0,
         "pending_expected_transactions": 0
@@ -97,26 +101,26 @@
       },
       "standard": {
         "planned": 50,
-        "pass": 41,
+        "pass": 50,
         "fail": 0,
         "error": 0,
-        "pending": 9,
-        "accepted_source_beats": 419840,
-        "compared_pa_words": 734720,
-        "compared_pa_bits": 188088320,
+        "pending": 0,
+        "accepted_source_beats": 512000,
+        "compared_pa_words": 896000,
+        "compared_pa_bits": 229376000,
         "unexpected_assertions": 0,
         "mismatches": 0,
         "pending_expected_transactions": 0
       },
       "stress": {
         "planned": 10,
-        "pass": 0,
+        "pass": 10,
         "fail": 0,
         "error": 0,
-        "pending": 10,
-        "accepted_source_beats": 0,
-        "compared_pa_words": 0,
-        "compared_pa_bits": 0,
+        "pending": 0,
+        "accepted_source_beats": 1024000,
+        "compared_pa_words": 1792000,
+        "compared_pa_bits": 458752000,
         "unexpected_assertions": 0,
         "mismatches": 0,
         "pending_expected_transactions": 0
@@ -547,7 +551,7 @@
   "indexes": {
     "CASE_RESULTS.csv": {
       "path": "docs/evidence/v18-final-dv/CASE_RESULTS.csv",
-      "sha256": "3d16f452dd93b368e113d377c71f231c03d9675d162f982e79e9d627bda67485"
+      "sha256": "c6a0c00a9530c1ba7dfc0905cc7fc63ee27d50164a019faf7d26596a13021b5b"
     },
     "CODE_COVERAGE.csv": {
       "path": "docs/evidence/v18-final-dv/CODE_COVERAGE.csv",

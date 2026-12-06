@@ -130,8 +130,8 @@
       "result": "78 executed and accepted over the four current SKU and control-mode builds. Raw code and AXI-Lite cross coverage remain OPEN.",
       "evidence": {
         "path": "docs/evidence/v18-final-dv/EVIDENCE.json",
-        "sha256": "7e76620a2b7c9624752cc740775f5b56a8129618c16694ce6ab64234235a5a04",
-        "bytes": 24293
+        "sha256": "08dd1393b4d1a3b28b9de0ca0e674206fc68fec1ef2e5c2784aad9b3f32ba22d",
+        "bytes": 24498
       }
     }
   },
@@ -230,8 +230,8 @@
     },
     {
       "path": "docs/UPDATE_LOG.md",
-      "sha256": "02dad91550ade86b2da026c314f032219e19d1c7bc3791b40c2ac11e77591f99",
-      "bytes": 530026
+      "sha256": "ec17fcdc480214630493fc7d8dd89e900c736321cb3022f0d96608c7a3c97a00",
+      "bytes": 530772
     },
     {
       "path": "docs/VPLAN.md",
@@ -280,13 +280,13 @@
     },
     {
       "path": "docs/evidence/PRODUCT_METRICS.json",
-      "sha256": "938e3c611bfec19648b76db0328bd168ca87da04df9bb6515b005768b656888c",
-      "bytes": 47095
+      "sha256": "d422b9a8a22dcde95f1549cad143cf29990b32e65ac9b7fe6c26070ba444dca9",
+      "bytes": 47135
     },
     {
       "path": "docs/evidence/PRODUCT_METRICS.md",
-      "sha256": "f6b555b47f5d2310d9a05123941a509a5100105ba0d44e1ca0c605b9db193c75",
-      "bytes": 8246
+      "sha256": "4ee722759719c3d5b67940034a5482015369622e870fb9bdbbf2f64515294a14",
+      "bytes": 8420
     },
     {
       "path": "docs/evidence/RESUME_DESIGN.md",
@@ -305,8 +305,8 @@
     },
     {
       "path": "docs/evidence/V18_FINAL_DV.md",
-      "sha256": "9e5b3454581790804370c2248645340d97f9cfb2c29d13d3a6a8b1efc5b89e7c",
-      "bytes": 9528
+      "sha256": "0dd68a6a03555e9482e9a70c3d6fabea847fde2e8dea42d687a639eb867a0c84",
+      "bytes": 10238
     },
     {
       "path": "docs/evidence/V18_SPECIAL_A_B.md",
@@ -510,8 +510,8 @@
     },
     {
       "path": "docs/evidence/v18-final-dv/CASE_RESULTS.csv",
-      "sha256": "3d16f452dd93b368e113d377c71f231c03d9675d162f982e79e9d627bda67485",
-      "bytes": 46550
+      "sha256": "c6a0c00a9530c1ba7dfc0905cc7fc63ee27d50164a019faf7d26596a13021b5b",
+      "bytes": 53976
     },
     {
       "path": "docs/evidence/v18-final-dv/CODE_COVERAGE.csv",
@@ -525,8 +525,8 @@
     },
     {
       "path": "docs/evidence/v18-final-dv/EVIDENCE.json",
-      "sha256": "7e76620a2b7c9624752cc740775f5b56a8129618c16694ce6ab64234235a5a04",
-      "bytes": 24293
+      "sha256": "08dd1393b4d1a3b28b9de0ca0e674206fc68fec1ef2e5c2784aad9b3f32ba22d",
+      "bytes": 24498
     },
     {
       "path": "docs/evidence/v18-final-dv/FORMAL_PROPERTIES.csv",
@@ -640,8 +640,8 @@
     },
     {
       "path": "docs/exec-plans/active/execution-frontier.md",
-      "sha256": "3f2791e11d467b78f3270969e484b4810f6218017fdaf4b32d76ca1de5f23acd",
-      "bytes": 122533
+      "sha256": "471787b41e4b30f073e16d477f809b981d78cf07affc37cb1f0298c58be785ba",
+      "bytes": 122606
     },
     {
       "path": "docs/exec-plans/active/thermo5-gap-closure.md",

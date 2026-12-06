@@ -69,7 +69,23 @@ reset image and after an applied identity COMMIT.
 
 ## Gate 3 randomized campaign
 
-The target is 100 seeds per SKU. Smoke uses 1,024 input beats per seed,
+VCS accepted **100/100 seeds per SKU** across the agreed tiers.
+
+| Workload | EF1 | Pipelined MASH11 | Input beats per seed |
+| --- | ---: | ---: | ---: |
+| Smoke | 10/10 | 10/10 | 1,024 |
+| Standard random | 50/50 | 50/50 | 10,240 |
+| Stress random | 10/10 | 10/10 | 102,400 |
+| Software lifecycle variants | 30/30 | 30/30 | Scenario-specific |
+
+Each SKU accepted 1,546,240 input beats and compared 2,705,920
+four-plane words (692,715,520 bits) in the three packet tiers. All
+200 seeds had zero unexpected assertions and zero UVM errors or fatals.
+The 140 packet-tier cases had zero bit-true mismatches and no pending
+expected transactions at completion. Lifecycle cases have their own
+checks and are outside the packet-tier volume totals.
+
+Smoke uses 1,024 input beats per seed,
 standard uses 10,240, and stress uses 102,400. Those cases vary I/Q,
 frame gain, PA readiness and bounded source prefill gaps, with legal
 TLAST and no intentional underflow. The software lifecycle variants
@@ -86,7 +102,7 @@ four-plane word. Lifecycle tests retain the separate case markers
 and their oracle-specific checks. Standard and stress are longer packet
 runs with code coverage instrumentation disabled at runtime. Smoke and
 lifecycle provide per-case VDBs.
-[Measured seed checkpoint and per-SKU counts](v18-final-dv/EVIDENCE.json)
+[Completed seed campaign and per-SKU counts](v18-final-dv/EVIDENCE.json)
 
 ## Code coverage
 
@@ -169,8 +185,8 @@ done
 ```
 
 The local campaign was interrupted by a WSL restart. Completed log hashes
-were revalidated when the campaign resumed. The evidence checkpoint
-counts completed cases at the recorded time.
+were revalidated when the campaign resumed. The evidence index
+binds all 200 completed native VCS logs by SHA-256.
 
 Pass `--resume` with the same build root to revalidate completed packet
 logs and restart interrupted cases. To replay the mailbox witness,
