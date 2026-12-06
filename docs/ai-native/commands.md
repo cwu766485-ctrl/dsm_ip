@@ -1,5 +1,10 @@
 <!-- organize-chip-project:generated-file -->
+
 # Command index
+
+For the current EF1 and Pipelined MASH11 evidence refresh, use the
+[reproduction commands](../evidence/PRODUCT_EVIDENCE_AUDIT.md#reproduction).
+The recipes below retain their original stage and configuration scopes.
 
 ## V1.8 ASIC release entry
 

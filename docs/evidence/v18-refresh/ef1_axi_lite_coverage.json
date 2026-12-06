@@ -1,0 +1,205 @@
+{
+  "open_bins": 6545,
+  "open_by_metric": {
+    "line": 156,
+    "branch": 81,
+    "cond": 90,
+    "toggle": 6218
+  },
+  "metric_totals": {
+    "line": {
+      "total": 2886,
+      "covered": 2730,
+      "missing": 156
+    },
+    "cond": {
+      "total": 677,
+      "covered": 587,
+      "missing": 90
+    },
+    "toggle": {
+      "total": 96554,
+      "covered": 90336,
+      "missing": 6218
+    },
+    "branch": {
+      "total": 536,
+      "covered": 455,
+      "missing": 81
+    },
+    "fsm": {
+      "covered": 35,
+      "total": 35,
+      "missing": 0
+    }
+  },
+  "open_by_file_metric": {
+    "rtl/datapath/dpd/dpd_memory_poly_core.v|toggle": 3264,
+    "rtl/interface/axi_lite/thermo5_dpd_axi_lite_cfg.sv|toggle": 1168,
+    "rtl/datapath/dsm_frame_gain_vector.sv|toggle": 424,
+    "rtl/core/tid32_thermo5_frontend_tx.sv|toggle": 324,
+    "rtl/datapath/dsm/ef1/tid32_cartesian_fs4_gt_tx.sv|toggle": 314,
+    "rtl/core/tid32_thermo5_axi_lite_axis_frontend_tx.sv|toggle": 252,
+    "rtl/datapath/dpd/dpd_vector16_memory_poly.sv|toggle": 198,
+    "rtl/datapath/gearbox/dsm_axis14_to_core8_cdc.sv|toggle": 146,
+    "rtl/datapath/dpd/dpd_poly.v|line": 128,
+    "rtl/datapath/dpd/dpd_poly.v|branch": 64,
+    "rtl/datapath/dpd/dpd_poly.v|toggle": 64,
+    "rtl/common/fifo/dsm_async_fifo.sv|toggle": 48,
+    "rtl/datapath/interpolation/dsm_interp_x2_centered_cubic_vector.sv|cond": 40,
+    "rtl/datapath/dpd/dpd_memory_poly_core.v|cond": 32,
+    "rtl/datapath/interpolation/dsm_interp_x2_centered_cubic_vector.sv|line": 18,
+    "rtl/datapath/interpolation/dsm_interp_x2_centered_cubic_vector.sv|toggle": 16,
+    "rtl/datapath/gearbox/dsm_axis14_to_core8_cdc.sv|cond": 6,
+    "rtl/datapath/interpolation/dsm_interp_x2_centered_cubic_vector.sv|branch": 5,
+    "rtl/core/tid32_thermo5_axi_lite_axis_frontend_tx.sv|cond": 5,
+    "rtl/datapath/dsm/ef1/tid32_cartesian_fs4_gt_tx.sv|line": 4,
+    "rtl/datapath/dsm/ef1/tid32_cartesian_fs4_gt_tx.sv|branch": 4,
+    "rtl/interface/axi_lite/thermo5_dpd_axi_lite_cfg.sv|branch": 3,
+    "rtl/interface/axi_lite/thermo5_dpd_axi_lite_cfg.sv|cond": 3,
+    "rtl/datapath/dsm_frame_gain_vector.sv|line": 2,
+    "rtl/interface/axi_lite/thermo5_dpd_axi_lite_cfg.sv|line": 2,
+    "rtl/datapath/gearbox/dsm_axis14_to_core8_cdc.sv|line": 2,
+    "rtl/datapath/dsm_frame_gain_vector.sv|branch": 2,
+    "rtl/core/tid32_thermo5_axi_lite_axis_frontend_tx.sv|branch": 2,
+    "rtl/datapath/dsm_frame_gain_vector.sv|cond": 2,
+    "rtl/core/tid32_thermo5_frontend_tx.sv|cond": 2,
+    "rtl/datapath/gearbox/dsm_axis14_to_core8_cdc.sv|branch": 1
+  },
+  "raw_urg_group_score_pct": 94.81,
+  "raw_urg_fsm_score_pct": 100.0,
+  "approved_waivers": 0,
+  "approved_adjusted_coverage": null,
+  "completion": "OPEN",
+  "binding": "3e7d032f2357c66f9bd3c77e6f6992d85b1b704c0cf69d334a7b682f8b2ed58b",
+  "groups": {
+    "restart_fifo_state_cg": 55.56,
+    "reset_pending_cg": 56.25,
+    "stop_restart_cg": 100.0,
+    "stop_tlast_drain_cg": 100.0,
+    "plane_atomic_cg": 100.0,
+    "source_gap_pa_fifo_cg": 100.0,
+    "stop_pa_backpressure_cg": 100.0,
+    "read_cg": 100.0,
+    "transaction_event_cg": 100.0,
+    "config_run_cg": 100.0,
+    "write_cg": 100.0,
+    "reset_cg": 100.0,
+    "reset_context_cg": 100.0,
+    "axis_valid_ready_cg": 100.0,
+    "source_cg": 100.0,
+    "run_prefill_gap_cg": 100.0,
+    "core_cg": 100.0
+  },
+  "crosses": {
+    "x_config_run_state": {
+      "covered": 8,
+      "total": 8,
+      "uncovered": 0,
+      "uncovered_detail": ""
+    },
+    "x_frame_packet_end": {
+      "covered": 3,
+      "total": 3,
+      "uncovered": 0,
+      "uncovered_detail": ""
+    },
+    "x_reset_clock_phase": {
+      "covered": 4,
+      "total": 4,
+      "uncovered": 0,
+      "uncovered_detail": ""
+    },
+    "x_reset_dsm_state": {
+      "covered": 4,
+      "total": 4,
+      "uncovered": 0,
+      "uncovered_detail": ""
+    },
+    "x_reset_fifo_state": {
+      "covered": 6,
+      "total": 6,
+      "uncovered": 0,
+      "uncovered_detail": ""
+    },
+    "x_reset_pending_config": {
+      "covered": 1,
+      "total": 4,
+      "uncovered": 3,
+      "uncovered_detail": ""
+    },
+    "x_restart_fifo_state": {
+      "covered": 1,
+      "total": 3,
+      "uncovered": 2,
+      "uncovered_detail": ""
+    },
+    "x_run_prefill_source_gap": {
+      "covered": 1,
+      "total": 1,
+      "uncovered": 0,
+      "uncovered_detail": ""
+    },
+    "x_source_gap_pa_stall_fifo_full": {
+      "covered": 1,
+      "total": 1,
+      "uncovered": 0,
+      "uncovered_detail": ""
+    },
+    "x_stop_pa_backpressure": {
+      "covered": 1,
+      "total": 1,
+      "uncovered": 0,
+      "uncovered_detail": ""
+    },
+    "x_stop_tlast_drain": {
+      "covered": 1,
+      "total": 1,
+      "uncovered": 0,
+      "uncovered_detail": ""
+    },
+    "x_valid_ready": {
+      "covered": 4,
+      "total": 4,
+      "uncovered": 0,
+      "uncovered_detail": ""
+    },
+    "x_valid_ready_atomicity": {
+      "covered": 4,
+      "total": 4,
+      "uncovered": 0,
+      "uncovered_detail": ""
+    }
+  },
+  "unreported_project_crosses": [],
+  "raw_reports": [
+    {
+      "path": "runs/v18_product_refresh.PFFJ5i/ef1/uvm/axil_1/urg_raw/dashboard.txt",
+      "sha256": "ce632fbc80a1933f7e2c29e7bc3e7258064b47d4791a0a65b2e4e170de68bde8"
+    },
+    {
+      "path": "runs/v18_product_refresh.PFFJ5i/ef1/uvm/axil_1/urg_raw/hierarchy.txt",
+      "sha256": "31a5d377bbee58e0735f369d4c76c6e862c1393b8f72e84993c4f1eb0c798e24"
+    },
+    {
+      "path": "runs/v18_product_refresh.PFFJ5i/ef1/uvm/axil_1/urg_raw/groups.txt",
+      "sha256": "88270a6640502f78833b1038e59673e6530cb3c0f5dc9fecca00b20cc08b8667"
+    },
+    {
+      "path": "runs/v18_product_refresh.PFFJ5i/ef1/uvm/axil_1/urg_raw/grpinfo.txt",
+      "sha256": "2407bcc8cd37d38c8a6bd429ec04f3f2dda39c277cc00b1f401dbec17b4f25f0"
+    },
+    {
+      "path": "runs/v18_product_refresh.PFFJ5i/ef1/uvm/axil_1/urg_raw/modinfo.txt",
+      "sha256": "4fc49d9a3aa3091c57d2339e1391b3cb5c1b2f251829d9392c21fd323220f30e"
+    }
+  ],
+  "local_open_bins": {
+    "path": "runs/v18_product_refresh.PFFJ5i/ef1/uvm/axil_1/open_bins.csv",
+    "sha256": "ec604f857704c2ce336a3fa0e4c0506867a1ac339bd8e346ec0bc383e3232cdb"
+  },
+  "open_bin_inventory": {
+    "path": "docs/evidence/v18-refresh/ef1_axi_lite_open_bins.csv.gz",
+    "sha256": "5c487dc047fa6546670c292fc3bb4ee3b4e596a4b50a55b735d4fd96180974c2"
+  }
+}

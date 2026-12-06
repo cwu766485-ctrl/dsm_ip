@@ -1,0 +1,53 @@
+
+  Summary Results
+   Property Summary: FPV
+   -----------------
+   > Assertion
+     - # found        : 10
+     - # proven       : 10
+
+   > Vacuity
+     - # found        : 10
+     - # non_vacuous  : 1
+     - # not_run      : 9
+
+   > Cover
+     - # found        : 4
+     - # not_run      : 4
+
+   > Constraint
+     - # found        : 4
+
+
+  List Results
+   Property List:
+   --------------
+   > Assertion
+     # Assertion: 10
+     [   0] proven                                  -  thermo5_v18_mash11_protocol_harness.a_capacity_bounded
+     [   1] proven                   (not_run)      -  thermo5_v18_mash11_protocol_harness.a_core_accepts_issued_word
+     [   3] proven                   (not_run)      -  thermo5_v18_mash11_protocol_harness.a_no_fifo_overwrite
+     [   5] proven                   (not_run)      -  thermo5_v18_mash11_protocol_harness.a_reset_clears_valid
+     [   6] proven                   (not_run)      -  thermo5_v18_mash11_protocol_harness.a_valid_hold
+     [   7] proven                                  -  thermo5_v18_mash11_protocol_harness.a_valid_lockstep
+     [  13] proven                   (not_run)      -  thermo5_v18_mash11_protocol_harness.g_hold[0].a_payload_hold
+     [  14] proven                   (not_run)      -  thermo5_v18_mash11_protocol_harness.g_hold[1].a_payload_hold
+     [  15] proven                   (not_run)      -  thermo5_v18_mash11_protocol_harness.g_hold[2].a_payload_hold
+     [  16] proven                   (not_run)      -  thermo5_v18_mash11_protocol_harness.g_hold[3].a_payload_hold
+
+   > Cover
+     # Cover: 4
+     [   8] not_run                                 -  thermo5_v18_mash11_protocol_harness.c_accept
+     [   9] not_run                                 -  thermo5_v18_mash11_protocol_harness.c_full_then_reopen
+     [  10] not_run                                 -  thermo5_v18_mash11_protocol_harness.c_inflight_reset
+     [  11] not_run                                 -  thermo5_v18_mash11_protocol_harness.c_partial_ready_then_retire
+
+   > Constraint
+     # Constraint: 4
+     [   2] constrained                             -  thermo5_v18_mash11_protocol_harness.a_credits_conserved
+     [   4] constrained              (not_run)      -  thermo5_v18_mash11_protocol_harness.a_no_unaccepted_retire
+     [  12] constrained              (non_vacuous)  -  thermo5_v18_mash11_protocol_harness.env_initial_reset
+     [  17] constrained                             -  constant_17 - formal_reset_n==1
+
+
+

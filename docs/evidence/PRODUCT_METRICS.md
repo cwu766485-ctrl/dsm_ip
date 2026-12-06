@@ -1,0 +1,135 @@
+# Thermo5 V1.8 Product Metrics
+
+**Audit entry `c4033e0`. EF1 and Pipelined MASH11 are the product SKUs.**
+The product RTL matches that commit. The release is Academic/Portfolio and
+DFT remains `DFT_QUALIFICATION_COMPLETE_OPEN`. All coverage closure and
+product-level signoff gates remain open.
+[Source and configuration binding](PRODUCT_BASELINE.json)
+[Machine-readable metrics](PRODUCT_METRICS.json)
+[Evidence and SHA-256 manifest](EVIDENCE_MANIFEST.json)
+[Matched benchmark and verification completeness](V18_SPECIAL_A_B.md)
+
+## Latest verification closure
+
+Both SKUs passed the 23 original executions and all 37 executions
+in the current regression, with 32/32 checker-linked testpoints.
+COMMIT × RUN × frame boundary, FIFO × backpressure × reset and STOP ×
+TLAST × outstanding are fully hit on both SKU configurations. Mailbox
+reset is 4/6 raw and restart/config epoch is 2/6 raw. The earlier
+MASH11 adapter result remains 12/12 assertions, including the
+compositional credit-bound proof. Coverage disposition and formal
+engineering signoff remain open.
+[Latest regression and bin dispositions](V18_COVERAGE_FOLLOWUP.md)
+
+## Initial V1.8 RTL refresh snapshot
+
+VCS V-2023.12-SP1, UVM 1.1d and URG V-2023.12-SP1 ran the two SKUs
+independently. Each SKU ran 21 positive cases and two negative cases. All positive
+cases and each AXI-Lite negative case met the acceptance checks. Each
+parallel-config negative case raised an additional interpolator assertion
+and is recorded as FAIL. AXI-Lite and parallel configuration are separate
+elaborations with separate raw coverage databases. The passing bit-true
+cases compared all four output planes against the configuration-specific
+Python oracle. A 1,232-word seeded stream passed in both SKUs.
+
+| Measurement | EF1 | Pipelined MASH11 |
+| --- | ---: | ---: |
+| UVM accepted / total | 22/23 | 22/23 |
+| Parallel-config VDBs merged | 8 | 8 |
+| AXI-Lite VDBs merged | 14 | 14 |
+| ASIC RTL with ideal serializer | 112 and 1,232 words | 112 and 1,232 words |
+| Long ASIC RTL stream checked per lane | 78,848 serialized bits | 78,848 serialized bits |
+| SpyGlass Lint errors / warnings | 0 / 105 | 0 / 115 |
+| SpyGlass CDC errors / warnings | 0 / 17 | 0 / 17 |
+| SpyGlass RDC errors / warnings | 10,364 / 4 | 10,492 / 4 |
+| Scoped Formal assertion results | Shared one-tap DPD 33/33 proven, 3/3 covers | MASH adapter 11/12 proven, 4/4 covers. Encoder 64/64 proven, 1/1 cover. |
+
+The 1,232-word ASIC RTL test uses a one-symbol 256-QAM OFDM stimulus
+and the modeled serializer. The continuous boundary checks for a sticky
+stream fault on a mid-stream gap and the test fails on an unexpected fault.
+It also compares the parallel words and serial bits with the oracle. This
+evidence applies to the tested stimulus, ready behavior and clock rates.
+[Case, source, tool and oracle evidence](PRODUCT_METRICS.json)
+[ASIC smoke test](../../integration/tests/tb_thermo5_asic_tx_top.sv)
+
+### Raw code and functional coverage
+
+| SKU and control mode | Line | Branch | Condition | Toggle | FSM | URG group score |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| EF1 AXI-Lite | 2730/2886 | 455/536 | 587/677 | 90336/96554 | 35/35 | 94.81% |
+| EF1 parallel | 2496/2651 | 355/432 | 439/540 | 84678/90334 | 35/35 | 96.85% |
+| MASH11 AXI-Lite | 2703/2862 | 480/565 | 593/712 | 90956/97152 | 41/42 | 93.33% |
+| MASH11 parallel | 2469/2627 | 380/461 | 479/575 | 85294/90932 | 41/42 | 93.27% |
+
+There are zero approved waivers for these four current populations.
+Approved-adjusted fields are empty. Group scores are URG's scores for
+the elaborated covergroups. Exact mandatory cross counts are listed
+separately in the matrix. See the audit for the remaining crosses and
+the legacy MASH startup-bin disposition.
+[Coverage and mandatory cross matrix](COVERAGE_FINAL_MATRIX.csv)
+[Coverage artifacts and open bins](PRODUCT_EVIDENCE_AUDIT.md#coverage-and-formal)
+
+## Design rates and DSP evidence
+
+The interface targets 218.75 MHz core/RF parallel, 125 MHz ingress and
+100 MHz AXI-Lite. At the design rate, 32 complex samples per word yield
+7.0 Gcomplex samples/s. The four 64-bit planes correspond to 14 Gb/s
+serialized per lane, conditional on continuous service. These are
+interface design rates. Measured Fmax, physical RF bandwidth and ACLR
+are unverified. The smoke test uses a 250 MHz nominal OFDM stimulus with
+584 active bins spanning 249.512 MHz by the generator’s definition. The matched RTL smoke recorded first-word latency of 246.286 ns for EF1
+and 264.571 ns for MASH11. The latency distribution across traffic
+patterns remains pending. The MASH adapter's
+seven-cycle value describes the no-stall bypass design point and excludes
+front-end assembly, configuration, DPD, RF boundary and serializer.
+[Digital/RF interface](../interface/THERMO5_DIGITAL_RF_INTERFACE_SPEC.md)
+[Adapter RTL](../../rtl/datapath/dsm/mash11/tid32_mash11_weighted_pa_tx.sv)
+
+The current four-seed, 224,256-bit ideal benchmark measured 3.267% EVM,
+29.718 dB SNDR and 697 bit errors for EF1. Pipelined MASH11 measured
+2.491% EVM, 32.072 dB SNDR and 41 bit errors. The specialized report
+includes lower/upper adjacent leakage, plus EF1 STEP sensitivity.
+[Matched DSP benchmark](V18_SPECIAL_A_B.md#a-ef1-versus-pipelined-mash11)
+
+The Round 7 four-symbol ideal digital-RF experiment used 256-QAM OFDM,
+seed 281001, and 0.09 target RMS input drive. EF1 measured 2.521% EVM,
+31.97 dB SNDR and 6/2,336 symbol errors. Pipelined MASH11 measured
+1.025% EVM, 39.78 dB SNDR and 0/2,336 errors. Retain these results
+as historical digital-model observations. The separate historical
+ZU15EG OOC result is a routed FPGA implementation under its modeled
+constraints. Physical PA/DPA performance, board measurements and
+measured ASIC frequency have no supporting evidence here.
+[Round 7 experiment](../asic/THERMO5_V15_ROUND7_DUAL_SKU_CLOSURE_REPORT.md)
+[Scope reconciliation](METRIC_RECONCILIATION.csv)
+
+## Frozen pre-layout ASIC evidence
+
+| Metric | EF1 | Pipelined MASH11 |
+| --- | --- | --- |
+| Selected netlist | Round 1 Post-DFT | Sized Post-DFT |
+| Cell area, Pre-CG → Post-CG → Post-DFT (µm²) | 769,293.63 → 669,256.21 → 755,571.57 | 539,219.13 → 467,352.79 → 520,882.06 |
+| Final setup WNS, slow / fast (ns) | +0.001548 / +2.340667 | +0.009308 / +2.362145 |
+| Final worst hold WNS (ns) | +0.030321 | +0.030321 |
+| Scan area increment vs Post-CG | 12.90% | 11.45% |
+| TT idle total power Pre-CG → Post-CG (mW) | 131.6 → 26.3 | 82.5 → 22.4 |
+| TT full-load power Pre-CG → Post-CG (mW) | 204.9 → 214.3 | 135.2 → 138.0 |
+| Selected netlist zero-delay GLS | 4/4, 0 mismatches | 4/4, 0 mismatches |
+| Promoted CG → selected netlist LEC | 188,635 passing points | 119,763 passing points |
+| Stuck-at | 96.48% original ATPG | 97.26% original ATPG, 97.21% sized replay |
+
+These figures are inherited from their respective DC, PrimeTime,
+PrimePower, Formality, TestMAX and VCS stages. Final Post-DFT power,
+direct RTL-to-final LEC, timed GLS, electrical FIFO closure and physical
+signoff remain open. See the stage report for all 12 STA rows and
+typical-corner dynamic/leakage power.
+[Frozen PPA comparison](../../asic/release/signoff_summary/THERMO5_V18_FINAL_PPA.md)
+[ASIC stage and corner evidence](../../asic/release/signoff_summary/THERMO5_V18_ASIC_FLOW_SUMMARY.md)
+[R0 artifact manifest](../../asic/release/manifest/BASELINE_ARTIFACT_MANIFEST.json)
+
+## Experimental EF2
+
+Round 23 is historical evidence scoped to the experimental EF2
+configuration. The owner approved 258 waivers for that scope. Raw
+Condition is 626/677 and approved-adjusted Condition is 626/626.
+The C3 proof establishes observational irrelevance of a reachable bin.
+[Approval, disposition and proof recovery](ef2-round23/README.md)

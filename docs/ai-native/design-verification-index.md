@@ -1,5 +1,10 @@
 <!-- organize-chip-project:generated-file -->
+
 # Design and verification index
+
+The current two-SKU UVM, coverage and formal record is in
+[Product Metrics](../evidence/PRODUCT_METRICS.md). The historical campaigns
+below apply to their reported configurations.
 
 ## V1.8 ASIC verification
 

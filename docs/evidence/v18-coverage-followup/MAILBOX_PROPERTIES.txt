@@ -1,0 +1,51 @@
+
+  Summary Results
+   Property Summary: FPV
+   -----------------
+   > Assertion
+     - # found        : 6
+     - # proven       : 5
+     - # inconclusive : 1
+
+   > Vacuity
+     - # found        : 4
+     - # non_vacuous  : 4
+
+   > Cover
+     - # found        : 7
+     - # covered      : 4
+     - # uncoverable  : 3
+
+   > Constraint
+     - # found        : 2
+
+
+  List Results
+   Property List:
+   --------------
+   > Assertion
+     # Assertion: 6
+     [   0] proven                   (non_vacuous)  -  thermo5_axil_cfg_coverage_harness.a_bvalid_clears_pending
+     [   1] proven                   (non_vacuous)  -  thermo5_axil_cfg_coverage_harness.a_coeff_read_default_unreachable
+     [   2] proven                                  -  thermo5_axil_cfg_coverage_harness.a_line88_tuple_unreachable
+     [   3] proven                   (non_vacuous)  -  thermo5_axil_cfg_coverage_harness.a_write_case_default_unreachable
+     [   8] proven                                  -  thermo5_axil_cfg_coverage_harness.dut.v18_mailbox_bins.a_no_pending_ack
+     [   9] inconclusive(depth=10)   (non_vacuous)  -  thermo5_axil_cfg_coverage_harness.dut.v18_mailbox_bins.a_pending_has_request
+
+   > Cover
+     # Cover: 7
+     [   4] uncoverable                             -  thermo5_axil_cfg_coverage_harness.c_coeff_read_default_arm_unreachable
+     [   5] covered     (depth=2)                   -  thermo5_axil_cfg_coverage_harness.c_coeff_read_transaction
+     [   6] uncoverable                             -  thermo5_axil_cfg_coverage_harness.c_line88_tuple_unreachable
+     [   7] uncoverable                             -  thermo5_axil_cfg_coverage_harness.c_write_case_default_unreachable
+     [  10] covered     (depth=6)                   -  thermo5_axil_cfg_coverage_harness.dut.v18_mailbox_bins.c_completed_ack
+     [  11] covered     (depth=5)                   -  thermo5_axil_cfg_coverage_harness.dut.v18_mailbox_bins.c_pending_request
+     [  12] covered     (depth=4)                   -  thermo5_axil_cfg_coverage_harness.dut.v18_mailbox_bins.c_request_before_pending
+
+   > Constraint
+     # Constraint: 2
+     [  13] constrained                             -  constant_13 - axil_rst_n==1
+     [  14] constrained                             -  constant_14 - core_rst_n==1
+
+
+

@@ -1,5 +1,8 @@
 # Thermo5 ASIC flow
 
+[Current RTL Product Metrics](../docs/evidence/PRODUCT_METRICS.md) links the
+qualified implementation evidence to its selected Post-DFT candidates.
+
 The [GLS workspace](gls/README.md) and [release index](release/README.md)
 contain the dual-SKU tools, final evidence and reproduction guide.
 

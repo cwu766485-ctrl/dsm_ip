@@ -1,0 +1,41 @@
+{
+  "scope": "VCS V-2023.12-SP1 ASIC RTL single-frame QAM smoke. First AXIS accepted beat to first core rising edge observing RF payload, includes RUN prefill/wait and registered boundary.",
+  "tb": {
+    "path": "integration/tests/tb_thermo5_asic_tx_top.sv",
+    "sha256": "637e9149be0e14a0497fc46c5481d8eb5f6f94b2acae816b4c752be32a9eb860"
+  },
+  "skus": {
+    "ef1": {
+      "first_axis_ps": 204000.0,
+      "first_payload_ps": 450285.658,
+      "last_payload_ps": 6077713.526,
+      "latency_ns": 246.28565799999998,
+      "period_ns": 4.571428,
+      "max_gap_core_cycles": 1,
+      "payload_words": 1232,
+      "per_lane_serial_bits": 78848,
+      "complex_gsample_per_second": 7.00000087500011,
+      "serial_gbit_per_second_per_lane": 14.00000175000022,
+      "log": {
+        "path": "runs/v18-qam-compare.Io8NPn/rtl/ef1/qam.log",
+        "sha256": "11c80cbeb0f3c15ad9d04e16028d546c4ad71998eb7bcfbda53eb10bbc694018"
+      }
+    },
+    "mash11": {
+      "first_axis_ps": 204000.0,
+      "first_payload_ps": 468571.37,
+      "last_payload_ps": 6095999.238,
+      "latency_ns": 264.57137,
+      "period_ns": 4.571428,
+      "max_gap_core_cycles": 1,
+      "payload_words": 1232,
+      "per_lane_serial_bits": 78848,
+      "complex_gsample_per_second": 7.00000087500011,
+      "serial_gbit_per_second_per_lane": 14.00000175000022,
+      "log": {
+        "path": "runs/v18-qam-compare.Io8NPn/rtl/mash11/qam.log",
+        "sha256": "3f1790a2bd2902e4ebcbf1181d185256f6bda37de8e4139aab711b1c6c930103"
+      }
+    }
+  }
+}

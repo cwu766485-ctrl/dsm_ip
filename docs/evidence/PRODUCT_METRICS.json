@@ -1,0 +1,882 @@
+{
+  "schema_version": "dsm-product-metrics/1",
+  "audit_entry_commit": "c4033e0fb4c6333058d90314283b31dbaa1d9da3",
+  "status": "EVIDENCE_REFRESH_WITH_OPEN_ITEMS",
+  "baseline": "docs/evidence/PRODUCT_BASELINE.json",
+  "approved_current_product_waivers": 0,
+  "coverage_closure": "OPEN",
+  "skus": {
+    "ef1": {
+      "spyglass": {
+        "status": "CURRENT_VALID",
+        "scope": "unwaived ASIC product RTL, block-initial GuideWare, parent reset sequencing open",
+        "goals": {
+          "lint": {
+            "counts": {
+              "fatal": 0,
+              "error": 0,
+              "warning": 105,
+              "info": 3
+            },
+            "rule_counts": {
+              "Info": {
+                "checkCMD_ignore01": 1,
+                "DetectTopDesignUnits": 1,
+                "ElabSummary": 1
+              },
+              "SynthesisWarning": {
+                "SYNTH_5143": 1
+              },
+              "Warning": {
+                "WRN_1024": 3,
+                "FlopEConst": 1,
+                "STARC05-1.3.1.3": 2,
+                "STARC05-2.1.3.1": 8,
+                "STARC05-2.11.3.1": 2,
+                "STARC05-2.2.3.3": 12,
+                "W287b": 3,
+                "W415a": 39,
+                "W426": 25,
+                "W486": 2,
+                "W528": 7
+              }
+            },
+            "report": {
+              "path": "runs/v18_product_refresh.PFFJ5i/ef1/spyglass_entry/lint_rtl.rpt",
+              "sha256": "1c6f998a43719d9174a50eab508553f57818aad10ff7aa7ed02a34a814e2dc95"
+            },
+            "qualification": "OPEN"
+          },
+          "cdc": {
+            "counts": {
+              "fatal": 0,
+              "error": 0,
+              "warning": 17,
+              "info": 4284
+            },
+            "rule_counts": {
+              "Info": {
+                "checkCMD_ignore01": 1,
+                "DetectTopDesignUnits": 1,
+                "ElabSummary": 1,
+                "Info_Case_Analysis": 1,
+                "Ac_crossing01": 1,
+                "Ac_sync01": 13,
+                "Ac_sync02": 9,
+                "Ar_sync01": 5,
+                "Ar_syncdeassert01": 5,
+                "Clock_info01": 3,
+                "Clock_info03b": 4229,
+                "Clock_info15": 1,
+                "Propagate_Clocks": 3,
+                "Propagate_Resets": 3,
+                "Reset_info01": 5,
+                "Setup_port01": 2,
+                "Setup_quasi_static01": 1
+              },
+              "SynthesisWarning": {
+                "SYNTH_5143": 1
+              },
+              "Warning": {
+                "WRN_1024": 3,
+                "Ac_conv01": 4,
+                "Ac_conv02": 2,
+                "Ac_conv03": 2,
+                "Reset_sync04": 5
+              }
+            },
+            "report": {
+              "path": "runs/v18_product_refresh.PFFJ5i/ef1/spyglass_entry/cdc_verify_struct.rpt",
+              "sha256": "865e70b1542e80745cc152271989f905c043459ef3d356f8089d8b86c22594ac"
+            },
+            "qualification": "OPEN"
+          },
+          "rdc": {
+            "counts": {
+              "fatal": 0,
+              "error": 10364,
+              "warning": 4,
+              "info": 4256
+            },
+            "rule_counts": {
+              "Info": {
+                "checkCMD_ignore01": 1,
+                "DetectTopDesignUnits": 1,
+                "ElabSummary": 1,
+                "Info_Case_Analysis": 1,
+                "Ar_resetcross01": 13,
+                "Ar_resetcross_matrix01": 1,
+                "Clock_info03b": 4229,
+                "Clock_info15": 1,
+                "Propagate_Clocks": 3,
+                "Propagate_Resets": 3,
+                "Setup_port01": 2
+              },
+              "SynthesisWarning": {
+                "SYNTH_5143": 1
+              },
+              "Warning": {
+                "WRN_1024": 3
+              },
+              "Error": {
+                "Ar_resetcross01": 10364
+              }
+            },
+            "report": {
+              "path": "runs/v18_product_refresh.PFFJ5i/ef1/spyglass_entry/rdc_verify_struct.rpt",
+              "sha256": "4de30fe2988571b3ae41ef79d65ad6bc9732947d7d1431ab05d80da6fe0195a2"
+            },
+            "qualification": "OPEN"
+          }
+        }
+      },
+      "formal": {
+        "status": "CURRENT_VALID",
+        "scope": "16-lane one-tap shared DPD payload and metadata hold, EF1 evidence entry",
+        "assertions": 33,
+        "proven": 33,
+        "covers": 3,
+        "covered": 3,
+        "report": {
+          "path": "docs/evidence/v18-refresh/ef1_formal_properties.txt",
+          "sha256": "061773fb7c0283894c279ddb8de54dc7a0ced7392b39a500ee534aeb51fef0e0"
+        },
+        "source_sha256": {
+          "rtl/datapath/dpd/dpd_memory_poly.v": "fd098db0237cfa33dfc5ca80f8e788e8cd84697ead27107b61b7bcfa33cb2ae1",
+          "rtl/datapath/dpd/dpd_memory_poly_core.v": "2d85bbaee2755d356a2773fa677ce17e0bec44ea1b7349e3e22d1a25743fe726",
+          "rtl/datapath/dpd/dpd_poly.v": "d694fcfd6a47f66f0e3fd23e3de84afc3092740ba8457d9df4abc576701a8e3a",
+          "rtl/datapath/dpd/dpd_vector16_memory_poly.sv": "6d43b2d132c47187aca87b1fe9365fe30c9966ecb1ecdc8f659689e0e2c49d4f",
+          "verification/uvm/formal/run_thermo5_dpd_payload_hold_fpv.tcl": "85a5dd1980d5be501817f3f23aa66d99e82a289c22b8e2fa221d3a18cdd97ee3",
+          "verification/uvm/formal/thermo5_dpd_payload_hold_harness.sv": "117f52544947a1fd7d8721e88d4a84a8a571cef5f4708a20e69e85b7c4a99413"
+        },
+        "open": [],
+        "full_product": "OPEN"
+      },
+      "uvm": {
+        "status": "CURRENT_VALID",
+        "modes": {
+          "parallel_config": {
+            "passed": 8,
+            "failed": 1,
+            "expected_negative": 1,
+            "raw_vdbs_merged": 8,
+            "cases": {
+              "path": "docs/evidence/v18-refresh/ef1_parallel_config_cases.json",
+              "sha256": "bb1638281cfa85889e41382b4bdbbf2881519d6fee945d613ea61adc89a08e6a"
+            },
+            "coverage": {
+              "path": "docs/evidence/v18-refresh/ef1_parallel_config_coverage.json",
+              "sha256": "a2e20bdf9237e63d296da58d485528173f43e4326f23845ebc0f8e0918168357"
+            }
+          },
+          "axi_lite": {
+            "passed": 14,
+            "failed": 0,
+            "expected_negative": 1,
+            "raw_vdbs_merged": 14,
+            "cases": {
+              "path": "docs/evidence/v18-refresh/ef1_axi_lite_cases.json",
+              "sha256": "8f2defdbe97a7ea0513ca957dc95dd9a024160c90cbe66c196329c7f955f90c6"
+            },
+            "coverage": {
+              "path": "docs/evidence/v18-refresh/ef1_axi_lite_coverage.json",
+              "sha256": "92925046e696835821713477f273fe87ec58aefc5ad7ca07fba0bb0dea75efc3"
+            }
+          }
+        }
+      },
+      "asic_rtl_smoke": {
+        "status": "CURRENT_VALID",
+        "rtl_sha256": "067444bbae9c7a7b31c95551135fb08185135447d4ceb982b405f2978dd128af",
+        "payload_cases": [
+          {
+            "case": "directed",
+            "words": 112,
+            "serial_bits_per_lane": 7168,
+            "packets": 2,
+            "markers": [
+              "THERMO5_ASIC_PAYLOAD_PASS mash=0 words=112 serial_bits_per_lane=7168 packets=2",
+              "THERMO5_ASIC_RESET_UNDERFLOW_PASS",
+              "THERMO5_ASIC_LINK_LOSS_PASS"
+            ],
+            "log": {
+              "path": "runs/v18_product_refresh.PFFJ5i/asic_rtl_smoke/ef1/directed.log",
+              "sha256": "853ce839197d9e1c2b67c176f2c574889f81e00c2e07247a7d18ebcf49bb4c22"
+            },
+            "vector_sha256": {
+              "runs/v18_product_refresh.PFFJ5i/asic_rtl_smoke/ef1/directed_vectors/tid32_thermo5_frontend_ef2_i.mem": "21c6b0edcc0cd29a408a7dcbf757e90d8d40d8c0f5d53e388389d8fc6c70d9c3",
+              "runs/v18_product_refresh.PFFJ5i/asic_rtl_smoke/ef1/directed_vectors/tid32_thermo5_frontend_ef2_q.mem": "110131a2b3cf15f8a23822ebf16c0938b8c6bd3725190ca1122eeaaad338822f",
+              "runs/v18_product_refresh.PFFJ5i/asic_rtl_smoke/ef1/directed_vectors/tid32_thermo5_frontend_frame_gain.mem": "868677178744c95f898a8f42d31bf8f9057369fffa702635db03688230b056dd",
+              "runs/v18_product_refresh.PFFJ5i/asic_rtl_smoke/ef1/directed_vectors/tid32_thermo5_frontend_frame_start.mem": "3368b3597dd1e2814ac44cfc6c8a969c5b188a546418a386e250d376e82b060f",
+              "runs/v18_product_refresh.PFFJ5i/asic_rtl_smoke/ef1/directed_vectors/tid32_thermo5_frontend_i.mem": "fc8a25b143c3f94d2b9cb74f7f165393416b324bc4c30180bb6607137dcaaa0b",
+              "runs/v18_product_refresh.PFFJ5i/asic_rtl_smoke/ef1/directed_vectors/tid32_thermo5_frontend_pa0.mem": "09054a655f5d937517dc004214859eb382f8b5cb23f9b7954afd327b29844cf8",
+              "runs/v18_product_refresh.PFFJ5i/asic_rtl_smoke/ef1/directed_vectors/tid32_thermo5_frontend_pa1.mem": "6e9692d4a59c090f8cac6c308ce5b16f72255b7907792be52eaa576522ddf8a0",
+              "runs/v18_product_refresh.PFFJ5i/asic_rtl_smoke/ef1/directed_vectors/tid32_thermo5_frontend_pa2.mem": "297e15456e0d96a52d9c6788abde2d79de29232b37048246903dbdd51a26ff1e",
+              "runs/v18_product_refresh.PFFJ5i/asic_rtl_smoke/ef1/directed_vectors/tid32_thermo5_frontend_pa3.mem": "abf5cabe951d042a5cebd98124322af951345b8ace8355fed306dc8a6ee7053c",
+              "runs/v18_product_refresh.PFFJ5i/asic_rtl_smoke/ef1/directed_vectors/tid32_thermo5_frontend_q.mem": "c7c47cb08afce5e84300fad69fb2f01123a745f7e9862254d7d3f3bd5a7265f3"
+            }
+          },
+          {
+            "case": "qam",
+            "words": 1232,
+            "serial_bits_per_lane": 78848,
+            "packets": 1,
+            "markers": [
+              "THERMO5_ASIC_PAYLOAD_PASS mash=0 words=1232 serial_bits_per_lane=78848 packets=1"
+            ],
+            "log": {
+              "path": "runs/v18_product_refresh.PFFJ5i/asic_rtl_smoke/ef1/qam.log",
+              "sha256": "48c4328a3ed032f0ff0bf7da712aa633e563d8e2dd49a3ddaf3c9df36ad002d7"
+            },
+            "vector_sha256": {
+              "runs/v18_product_refresh.PFFJ5i/asic_rtl_smoke/ef1/qam_vectors/tid32_thermo5_frontend_frame_gain.mem": "3fc1406610bac539dd5d265c875e4d8601bf52b62a1f1f7e67225e8dfecf1725",
+              "runs/v18_product_refresh.PFFJ5i/asic_rtl_smoke/ef1/qam_vectors/tid32_thermo5_frontend_frame_start.mem": "eb656eab146dc9a3599be7eb862bfae093d34955a9e73fdf7f780ef9723afa47",
+              "runs/v18_product_refresh.PFFJ5i/asic_rtl_smoke/ef1/qam_vectors/tid32_thermo5_frontend_i.mem": "31ea8aa1f137bd0c9df060086219ce86791892e61871ce850222d88102b9b502",
+              "runs/v18_product_refresh.PFFJ5i/asic_rtl_smoke/ef1/qam_vectors/tid32_thermo5_frontend_pa0.mem": "317a7c784c27f4d7c64ed339d077d8313e256a57c252d158b258a57b5d07b712",
+              "runs/v18_product_refresh.PFFJ5i/asic_rtl_smoke/ef1/qam_vectors/tid32_thermo5_frontend_pa1.mem": "66b4ea564cef390cccde3c1ad73f1a494986c45e0a643a8712508e8215555939",
+              "runs/v18_product_refresh.PFFJ5i/asic_rtl_smoke/ef1/qam_vectors/tid32_thermo5_frontend_pa2.mem": "ec27f14b16265f86bf593d5eacdbd0c6030f1da16314770ef9ec8ba08180e216",
+              "runs/v18_product_refresh.PFFJ5i/asic_rtl_smoke/ef1/qam_vectors/tid32_thermo5_frontend_pa3.mem": "6b556d128ef673a606b98a60a5d9c8309608181276eafcdcbb6cb2717c1d0d68",
+              "runs/v18_product_refresh.PFFJ5i/asic_rtl_smoke/ef1/qam_vectors/tid32_thermo5_frontend_q.mem": "fdf34d86299dadcf32619cfefd57a4c7c2bdc7cae62d59f7a1eb82852a5ef567"
+            }
+          }
+        ]
+      },
+      "implementation": {
+        "status": "HISTORICAL_VALID",
+        "scope": "Frozen exact ASIC candidate and stage citations. No new DC/PrimeTime/PrimePower/Formality measurement.",
+        "selected_netlist_sha256": "e46c77aae108bb66b1ba9426fa5250e3181ac70655b1e5d066bdba8b79b16c6b",
+        "pre_cg_area_um2": 769293.63,
+        "post_cg_area_um2": 669256.21,
+        "post_dft_area_um2": 755571.57,
+        "post_dft_setup_wns_ns_slow_fast": [
+          0.001548,
+          2.340667
+        ],
+        "post_dft_worst_hold_ns": 0.030321,
+        "pre_cg_power_tt_mw": {
+          "full_dynamic": 204.3,
+          "full_leakage": 0.5545,
+          "total_full_50pct_10pct_idle": [
+            204.9,
+            162.6,
+            139.1,
+            131.6
+          ]
+        },
+        "post_cg_power_tt_mw": {
+          "full_dynamic": 213.9,
+          "full_leakage": 0.4641,
+          "total_full_50pct_10pct_idle": [
+            214.3,
+            119.7,
+            37.8,
+            26.3
+          ]
+        },
+        "post_dft_power": {
+          "status": "PENDING_REFRESH",
+          "value": null
+        },
+        "scan_area_overhead_pct": 12.9,
+        "clock_gating_area_reduction_pct": 13.0,
+        "functional_gls_passed": 4,
+        "functional_gls_mismatches": 0,
+        "functional_lec_points_stage_to_final": 188635,
+        "stuck_at_test_coverage_pct_original_atpg": 96.48,
+        "stuck_at_test_coverage_pct_sized_replay": null,
+        "reports": [
+          {
+            "path": "asic/release/signoff_summary/THERMO5_V18_FINAL_PPA.md",
+            "sha256": "9e367cafbbec4a96401c1ffecd327fe285fa639617706c013e011ac10aeaa412"
+          },
+          {
+            "path": "asic/release/signoff_summary/THERMO5_V18_ASIC_FLOW_SUMMARY.md",
+            "sha256": "1eda1d8dffb73b9801d1d64909b8a258cdb37c7aa2f6101d161998c8828538e4"
+          },
+          {
+            "path": "asic/release/manifest/BASELINE_ARTIFACT_MANIFEST.json",
+            "sha256": "13c3406c043f05a8e3a3c6ac5ebc9d24e1ac5acb78982ed8c466f7b18a00a733"
+          },
+          {
+            "path": "asic/release/manifest/thermo5-v18-release-manifest.json",
+            "sha256": "7bd8755d5d8be85eb8932654df2879b13bf9d27be0ab8a3dc770da216e904911"
+          }
+        ],
+        "evidence_stage_bindings": {
+          "source_revision": "19deda4cd965db074022ad89381332a561161f68",
+          "v15_golden_source_manifest": {
+            "path": "docs/asic/data/thermo5-v15-final-handoff-manifest.json",
+            "sha256": "f1be436e2d42c9edc8c4bba1c5777e4d7adbdbf3d5b0780fb23798fbb0617154"
+          },
+          "pre_cg_netlist": {
+            "path": "runs/v15_r8_dc/ef1/netlist/thermo5_asic_ef1_syn.v",
+            "sha256": "d17ea77d9fcf1db1ec09f8f64847a7f7f4318a739cf42ecad13188cc8b6ac703"
+          },
+          "pre_cg_dc_area_report": {
+            "path": "runs/v15_r8_dc/ef1/reports/area.rpt",
+            "sha256": "c34f3dc27bf7738003eecf602d9fa1aecee70eaa84288f1aaf2beedf62ba7f61"
+          },
+          "pre_cg_sdc": {
+            "path": "asic/constraints/thermo5_asic_tx_top.sdc",
+            "sha256": "0bef2d9c6277c47a11e5156c8097e5fef50902096cfaac3134618c20d562aea5"
+          },
+          "post_cg_netlist": {
+            "path": "runs/v16p1_cg/dc/ef1/netlist/thermo5_asic_ef1_cg_syn.v",
+            "sha256": "a6a4bf0897ef0764603ba32c6d7677e7320b851b3d45a9ec750b20616d47c741"
+          },
+          "post_cg_sdc": {
+            "path": "runs/v16p1_cg/dc/ef1/netlist/thermo5_asic_ef1_cg.sdc",
+            "sha256": "1018313e5e11db44bc1e5e304cff517b5f5e0cc855c096a46062a59fe08f33fa"
+          },
+          "final_lec_report": {
+            "path": "runs/v17_qualification.1OqJl9/ef1/lec/lec/status.rpt",
+            "sha256": "a11b7b9af72ad26b07bee4d87b4b16e82bac105626b4d60fae5d2315bd0105d7"
+          },
+          "power_source_manifest": {
+            "path": "docs/asic/data/thermo5-v16p1-cg-manifest.json",
+            "sha256": "5322907d9a2a8b62bffc6e103d03d1da74700f9989d2eed4252144f18849f24a"
+          }
+        }
+      },
+      "historical_ideal_dsp": {
+        "status": "HISTORICAL_VALID",
+        "evidence_commit": "e0ff6abd0c24aa601d49447e1b1d5bee79ba574d",
+        "scope": "Round 7 four-symbol 256-QAM ideal digital-RF comparison, seed 281001, RMS drive 0.09",
+        "rms_evm_pct": 2.521,
+        "sndr_db": 31.97,
+        "symbol_errors": 6,
+        "symbols_compared": 2336,
+        "report": {
+          "path": "docs/asic/THERMO5_V15_ROUND7_DUAL_SKU_CLOSURE_REPORT.md",
+          "sha256": "ea689c0e8fc4856329c8c7a50f09fe955d6d7f424f671b7acc2666af33344734"
+        },
+        "round7_asic_rtl_files_sha256": {
+          "rtl/common/fifo/dsm_async_fifo.sv": "3bc75fefda23b2661bd3c95a147191a02df7162fc0104c037ede6fca5a08c7fc",
+          "rtl/common/reset/dsm_reset_sync.sv": "106db4f838c8cc4274718c326c4637f149f41f473389b34bb034c58fe9b36e1f",
+          "rtl/core/tid32_thermo5_axi_lite_axis_frontend_tx.sv": "a10738afe51c382a662010f659393df8483561e5bc98254a5819fac985ac7b52",
+          "rtl/core/tid32_thermo5_frontend_tx.sv": "e881530aa651b24caf90f638897526f42d69bf4c3db6633560483d066b7ebda9",
+          "rtl/datapath/dpd/dpd_memory_poly.v": "fd098db0237cfa33dfc5ca80f8e788e8cd84697ead27107b61b7bcfa33cb2ae1",
+          "rtl/datapath/dpd/dpd_memory_poly_core.v": "2d85bbaee2755d356a2773fa677ce17e0bec44ea1b7349e3e22d1a25743fe726",
+          "rtl/datapath/dpd/dpd_poly.v": "d694fcfd6a47f66f0e3fd23e3de84afc3092740ba8457d9df4abc576701a8e3a",
+          "rtl/datapath/dpd/dpd_vector16_memory_poly.sv": "6d43b2d132c47187aca87b1fe9365fe30c9966ecb1ecdc8f659689e0e2c49d4f",
+          "rtl/datapath/dpd/dpd_vector_elastic_buffer.sv": "f125e11aaa97b0ac52e5d013948dec32eb6587aaee883ec011bcb5544ea0d38d",
+          "rtl/datapath/dsm/ef1/tid32_cartesian_fs4_gt_tx.sv": "0ff8b1f6ddc0285bb61c068088b79dea3c0045402a7c0b451b78e9ea84cc19cf",
+          "rtl/datapath/dsm_frame_gain_vector.sv": "ca48484e0a3dace44fb2e2221ed2d9cc9951f54aed9136ae1ff764ae86a4f05f",
+          "rtl/datapath/gearbox/dsm_axis14_to_core8_cdc.sv": "b87a2a287f6311841131e96751fb6cdb61dcb44e1360c4d3966f91c2674d6a14",
+          "rtl/datapath/interpolation/dsm_interp_x2_centered_cubic_vector.sv": "4c39feb14530547f991e8dcbc9d8c063460d3e64347f4aa6d3a649fa93428926",
+          "rtl/datapath/interpolation/dsm_interp_x2_polyphase_vector.sv": "74dac42f69e8c8e5e859d3afddf9facaa66439398967984f1bc3001588977309",
+          "rtl/datapath/ti_duc/tid32_thermo5_fs4_multipa_tx.sv": "65dbc541221b304778066365e5c1cac37a94c5e4bc680cc4ca451b734e262ea4",
+          "rtl/interface/axi_lite/thermo5_dpd_axi_lite_cfg.sv": "05ed22d75693a800630a183b1d3e60f4f97f5986df5282070586a4461c478cf3",
+          "rtl/rf_interface/gt_tx_raw64_boundary.sv": "9db0a4c767f7c8e0f496357d9b19785380c46af4ce77f568e0acbeeca46f4a4e",
+          "rtl/rf_interface/gt_tx_user_bridge.sv": "2b4ba81ead241aeede000886fe41640a90f54170935244de7eac33ab34ed2f98",
+          "rtl/rf_interface/thermo5_raw64_continuous_tx.sv": "c61dbddd070404a173744fbcce8d7cf1be5beac68695dcc897d9ca68025460fc",
+          "rtl/top/asic/thermo5_asic_tx_top.sv": "72dccdafb090112b75ec3c82e4775894c763bb3622d747b902d5cef7cd793a6f"
+        },
+        "unresolved_historical_sources": [],
+        "round7_asic_rtl_sha256": "067444bbae9c7a7b31c95551135fb08185135447d4ceb982b405f2978dd128af"
+      }
+    },
+    "mash11": {
+      "spyglass": {
+        "status": "CURRENT_VALID",
+        "scope": "unwaived ASIC product RTL, block-initial GuideWare, parent reset sequencing open",
+        "goals": {
+          "lint": {
+            "counts": {
+              "fatal": 0,
+              "error": 0,
+              "warning": 115,
+              "info": 3
+            },
+            "rule_counts": {
+              "Info": {
+                "checkCMD_ignore01": 1,
+                "DetectTopDesignUnits": 1,
+                "ElabSummary": 1
+              },
+              "SynthesisWarning": {
+                "SYNTH_5143": 1
+              },
+              "Warning": {
+                "WRN_1024": 3,
+                "FlopEConst": 3,
+                "STARC05-1.3.1.3": 2,
+                "STARC05-2.11.3.1": 3,
+                "STARC05-2.2.3.3": 12,
+                "W287b": 7,
+                "W415a": 49,
+                "W426": 25,
+                "W486": 2,
+                "W528": 8
+              }
+            },
+            "report": {
+              "path": "runs/v18_product_refresh.PFFJ5i/mash11/spyglass_entry/lint_rtl.rpt",
+              "sha256": "9048c219a288c27e852ade27998193f0dce21648253ee9232d4d5064a6d359e7"
+            },
+            "qualification": "OPEN"
+          },
+          "cdc": {
+            "counts": {
+              "fatal": 0,
+              "error": 0,
+              "warning": 17,
+              "info": 2206
+            },
+            "rule_counts": {
+              "Info": {
+                "checkCMD_ignore01": 1,
+                "DetectTopDesignUnits": 1,
+                "ElabSummary": 1,
+                "Info_Case_Analysis": 1,
+                "Ac_crossing01": 1,
+                "Ac_sync01": 13,
+                "Ac_sync02": 9,
+                "Ar_sync01": 5,
+                "Ar_syncdeassert01": 5,
+                "Clock_info01": 3,
+                "Clock_info03b": 2151,
+                "Clock_info15": 1,
+                "Propagate_Clocks": 3,
+                "Propagate_Resets": 3,
+                "Reset_info01": 5,
+                "Setup_port01": 2,
+                "Setup_quasi_static01": 1
+              },
+              "SynthesisWarning": {
+                "SYNTH_5143": 1
+              },
+              "Warning": {
+                "WRN_1024": 3,
+                "Ac_conv01": 4,
+                "Ac_conv02": 2,
+                "Ac_conv03": 2,
+                "Reset_sync04": 5
+              }
+            },
+            "report": {
+              "path": "runs/v18_product_refresh.PFFJ5i/mash11/spyglass_entry/cdc_verify_struct.rpt",
+              "sha256": "5db0a86dbc7714d9e28ad2bb58a8cf65fd40d06ab0d4511ccf3407ccb020de19"
+            },
+            "qualification": "OPEN"
+          },
+          "rdc": {
+            "counts": {
+              "fatal": 0,
+              "error": 10492,
+              "warning": 4,
+              "info": 2178
+            },
+            "rule_counts": {
+              "Info": {
+                "checkCMD_ignore01": 1,
+                "DetectTopDesignUnits": 1,
+                "ElabSummary": 1,
+                "Info_Case_Analysis": 1,
+                "Ar_resetcross01": 13,
+                "Ar_resetcross_matrix01": 1,
+                "Clock_info03b": 2151,
+                "Clock_info15": 1,
+                "Propagate_Clocks": 3,
+                "Propagate_Resets": 3,
+                "Setup_port01": 2
+              },
+              "SynthesisWarning": {
+                "SYNTH_5143": 1
+              },
+              "Warning": {
+                "WRN_1024": 3
+              },
+              "Error": {
+                "Ar_resetcross01": 10492
+              }
+            },
+            "report": {
+              "path": "runs/v18_product_refresh.PFFJ5i/mash11/spyglass_entry/rdc_verify_struct.rpt",
+              "sha256": "9fb291b5332c3a45c586bf3c5219edfa02c62c0c57a9149d8a9fc7c69178e04e"
+            },
+            "qualification": "OPEN"
+          }
+        }
+      },
+      "formal": {
+        "status": "CURRENT_VALID",
+        "scope": "32-lane pipelined MASH adapter API, single clock and scoreboard credits",
+        "assertions": 12,
+        "proven": 11,
+        "covers": 4,
+        "covered": 4,
+        "report": {
+          "path": "docs/evidence/v18-refresh/mash11_formal_properties.txt",
+          "sha256": "1f5d60819f35c0a3a9bc42936c9b2146c9fdc4cde6d11fadc81af4a51872b10a"
+        },
+        "source_sha256": {
+          "rtl/datapath/dsm/mash11/thermo5_mash11_core.sv": "1628869010f44925670ed835ab082940536a510283421e10ef5d17f6c8251b7d",
+          "rtl/datapath/dsm/mash11/thermo5_mash_cartesian_stage.sv": "28019eca9478e76a4a1a183c3a14c6af9e147fd1c1c03cd1aee8c60b70039639",
+          "rtl/datapath/dsm/mash11/thermo5_mash_fourplane_encoder.sv": "154970306df41b974495e57f9c2fcb54fc5601474a2f21bf334bcf7c141c8060",
+          "rtl/datapath/dsm/mash11/tid32_mash11_weighted_pa_tx.sv": "85f327da5e2d95dcbde2b2bdfdcb10adbc9b4b0b464d44089c0413e38fb303f7",
+          "rtl/rf_interface/gt_tx_raw64_boundary.sv": "9db0a4c767f7c8e0f496357d9b19785380c46af4ce77f568e0acbeeca46f4a4e",
+          "rtl/rf_interface/gt_tx_user_bridge.sv": "2b4ba81ead241aeede000886fe41640a90f54170935244de7eac33ab34ed2f98",
+          "verification/uvm/formal/run_thermo5_v18_mash11_protocol_fpv.tcl": "b4361a7e552e8daef6a56a1e6ae14fb7f2b9c970f3bb09fba01eda85b796427c",
+          "verification/uvm/formal/thermo5_v18_mash11_protocol_harness.sv": "5dd88f3d5d6a22928f846451bc25850108764527440841446eaeffa08728e5dd"
+        },
+        "open": [
+          "     [   0] inconclusive(depth=33)                  -  thermo5_v18_mash11_protocol_harness.a_capacity_bounded"
+        ],
+        "full_product": "OPEN",
+        "encoder_code_domain": {
+          "assertions": 64,
+          "proven": 64,
+          "covers": 1,
+          "covered": 1,
+          "scope": "Current 32-lane encoder after reset, valid output after undoing Fs/4 sign polarity",
+          "report": {
+            "path": "docs/evidence/v18-refresh/mash11_encoder_properties.txt",
+            "sha256": "82fbab3f7059688882d2b3abe05b52a4cdf5a009d2e2365a4e3ac2a2088a6654"
+          },
+          "approval": "PENDING_SKU_SPECIFIC_REVIEW",
+          "rtl_sha256": "9a750fa78c7a711c022d63531b05facc6dceb0a793e1abaaad38a445026172b9",
+          "source_sha256": {
+            "rtl/datapath/dsm/mash11/thermo5_mash_fourplane_encoder.sv": "154970306df41b974495e57f9c2fcb54fc5601474a2f21bf334bcf7c141c8060",
+            "verification/uvm/formal/run_thermo5_v18_mash11_encoder_fpv.tcl": "6b018c3b4f1891273ef82cf4922824847bc3ab26c43680981641c5c3837e3375",
+            "verification/uvm/formal/thermo5_v18_mash11_encoder_harness.sv": "6f12b6abd3ba02e261a8f864bb51241b4e62416364872f50ea21ec93fa2d57d6"
+          }
+        }
+      },
+      "uvm": {
+        "status": "CURRENT_VALID",
+        "modes": {
+          "parallel_config": {
+            "passed": 8,
+            "failed": 1,
+            "expected_negative": 1,
+            "raw_vdbs_merged": 8,
+            "cases": {
+              "path": "docs/evidence/v18-refresh/mash11_parallel_config_cases.json",
+              "sha256": "ca61778867c3f42c20a8b9b46043299b995308948e6315097b6f61e15ef13360"
+            },
+            "coverage": {
+              "path": "docs/evidence/v18-refresh/mash11_parallel_config_coverage.json",
+              "sha256": "abd9c18526dd10052eddba3366771c8fef06a4d2d92e0414028fd3a4528c53b2"
+            }
+          },
+          "axi_lite": {
+            "passed": 14,
+            "failed": 0,
+            "expected_negative": 1,
+            "raw_vdbs_merged": 14,
+            "cases": {
+              "path": "docs/evidence/v18-refresh/mash11_axi_lite_cases.json",
+              "sha256": "83a1020f27de4fa51dce6bd8228dfe618cfd0af0780b3b78b50899efd0a795d1"
+            },
+            "coverage": {
+              "path": "docs/evidence/v18-refresh/mash11_axi_lite_coverage.json",
+              "sha256": "072f05ed3d698a7e8b7682b1b748fb8e56842792a0d63ac712e8ca75bdcc1eb6"
+            }
+          }
+        }
+      },
+      "asic_rtl_smoke": {
+        "status": "CURRENT_VALID",
+        "rtl_sha256": "9a750fa78c7a711c022d63531b05facc6dceb0a793e1abaaad38a445026172b9",
+        "payload_cases": [
+          {
+            "case": "directed",
+            "words": 112,
+            "serial_bits_per_lane": 7168,
+            "packets": 2,
+            "markers": [
+              "THERMO5_ASIC_PAYLOAD_PASS mash=1 words=112 serial_bits_per_lane=7168 packets=2",
+              "THERMO5_ASIC_RESET_UNDERFLOW_PASS",
+              "THERMO5_ASIC_LINK_LOSS_PASS"
+            ],
+            "log": {
+              "path": "runs/v18_product_refresh.PFFJ5i/asic_rtl_smoke/mash11/directed.log",
+              "sha256": "fc9231ae958301da910a182ba77cd6e542b0f16d3a04df7fe146add3c23776ce"
+            },
+            "vector_sha256": {
+              "runs/v18_product_refresh.PFFJ5i/asic_rtl_smoke/mash11/directed_vectors/tid32_thermo5_frontend_ef2_i.mem": "21c6b0edcc0cd29a408a7dcbf757e90d8d40d8c0f5d53e388389d8fc6c70d9c3",
+              "runs/v18_product_refresh.PFFJ5i/asic_rtl_smoke/mash11/directed_vectors/tid32_thermo5_frontend_ef2_q.mem": "110131a2b3cf15f8a23822ebf16c0938b8c6bd3725190ca1122eeaaad338822f",
+              "runs/v18_product_refresh.PFFJ5i/asic_rtl_smoke/mash11/directed_vectors/tid32_thermo5_frontend_frame_gain.mem": "868677178744c95f898a8f42d31bf8f9057369fffa702635db03688230b056dd",
+              "runs/v18_product_refresh.PFFJ5i/asic_rtl_smoke/mash11/directed_vectors/tid32_thermo5_frontend_frame_start.mem": "3368b3597dd1e2814ac44cfc6c8a969c5b188a546418a386e250d376e82b060f",
+              "runs/v18_product_refresh.PFFJ5i/asic_rtl_smoke/mash11/directed_vectors/tid32_thermo5_frontend_i.mem": "fc8a25b143c3f94d2b9cb74f7f165393416b324bc4c30180bb6607137dcaaa0b",
+              "runs/v18_product_refresh.PFFJ5i/asic_rtl_smoke/mash11/directed_vectors/tid32_thermo5_frontend_pa0.mem": "6d2cffbd1dc59ea1326212cfc9633c5a95ad0a9c530bd156028f988324fa23f0",
+              "runs/v18_product_refresh.PFFJ5i/asic_rtl_smoke/mash11/directed_vectors/tid32_thermo5_frontend_pa1.mem": "69a672177da6faa218b6f4e5d06de6a3bb062341d102ce94af61ae16395ef571",
+              "runs/v18_product_refresh.PFFJ5i/asic_rtl_smoke/mash11/directed_vectors/tid32_thermo5_frontend_pa2.mem": "0e77e93a4aea2f59a99a64bd22ebf941aa7d25763acd4398644d66e016ed2bc5",
+              "runs/v18_product_refresh.PFFJ5i/asic_rtl_smoke/mash11/directed_vectors/tid32_thermo5_frontend_pa3.mem": "a3c7ba567afe85d16f75144f87fdbca0f02a8e5ead2a22737c54cd72645f5a02",
+              "runs/v18_product_refresh.PFFJ5i/asic_rtl_smoke/mash11/directed_vectors/tid32_thermo5_frontend_q.mem": "c7c47cb08afce5e84300fad69fb2f01123a745f7e9862254d7d3f3bd5a7265f3"
+            }
+          },
+          {
+            "case": "qam",
+            "words": 1232,
+            "serial_bits_per_lane": 78848,
+            "packets": 1,
+            "markers": [
+              "THERMO5_ASIC_PAYLOAD_PASS mash=1 words=1232 serial_bits_per_lane=78848 packets=1"
+            ],
+            "log": {
+              "path": "runs/v18_product_refresh.PFFJ5i/asic_rtl_smoke/mash11/qam.log",
+              "sha256": "0c19e1209761246d570680accfadc8fd14eb3f24a4bfecfff49a34959acc38bf"
+            },
+            "vector_sha256": {
+              "runs/v18_product_refresh.PFFJ5i/asic_rtl_smoke/mash11/qam_vectors/tid32_thermo5_frontend_frame_gain.mem": "3fc1406610bac539dd5d265c875e4d8601bf52b62a1f1f7e67225e8dfecf1725",
+              "runs/v18_product_refresh.PFFJ5i/asic_rtl_smoke/mash11/qam_vectors/tid32_thermo5_frontend_frame_start.mem": "eb656eab146dc9a3599be7eb862bfae093d34955a9e73fdf7f780ef9723afa47",
+              "runs/v18_product_refresh.PFFJ5i/asic_rtl_smoke/mash11/qam_vectors/tid32_thermo5_frontend_i.mem": "31ea8aa1f137bd0c9df060086219ce86791892e61871ce850222d88102b9b502",
+              "runs/v18_product_refresh.PFFJ5i/asic_rtl_smoke/mash11/qam_vectors/tid32_thermo5_frontend_pa0.mem": "97b81951004ef50d4c88b1de1b8b2cd00ecb8bef12165b392adf75740f3eed82",
+              "runs/v18_product_refresh.PFFJ5i/asic_rtl_smoke/mash11/qam_vectors/tid32_thermo5_frontend_pa1.mem": "05e2b5934053d7a8e75dd659de5f367cc831fe4d5211ab74fc1e1e6631867b94",
+              "runs/v18_product_refresh.PFFJ5i/asic_rtl_smoke/mash11/qam_vectors/tid32_thermo5_frontend_pa2.mem": "19edfbb1ebcab9770b2df03433caf1320cdf2d9b4f6e1d80d3173b991f764c74",
+              "runs/v18_product_refresh.PFFJ5i/asic_rtl_smoke/mash11/qam_vectors/tid32_thermo5_frontend_pa3.mem": "5a5f6044e9d5adb1c4b1fbbcd16897dc6811e6ca03bb5e0551fa2dc47c54221a",
+              "runs/v18_product_refresh.PFFJ5i/asic_rtl_smoke/mash11/qam_vectors/tid32_thermo5_frontend_q.mem": "fdf34d86299dadcf32619cfefd57a4c7c2bdc7cae62d59f7a1eb82852a5ef567"
+            }
+          }
+        ]
+      },
+      "implementation": {
+        "status": "HISTORICAL_VALID",
+        "scope": "Frozen exact ASIC candidate and stage citations. No new DC/PrimeTime/PrimePower/Formality measurement.",
+        "selected_netlist_sha256": "9b7f614295203396d2a0f6c20f3af5fa021a62b31a4fc144036197893745025e",
+        "pre_cg_area_um2": 539219.13,
+        "post_cg_area_um2": 467352.79,
+        "post_dft_area_um2": 520882.06,
+        "post_dft_setup_wns_ns_slow_fast": [
+          0.009308,
+          2.362145
+        ],
+        "post_dft_worst_hold_ns": 0.030321,
+        "pre_cg_power_tt_mw": {
+          "full_dynamic": 134.9,
+          "full_leakage": 0.3838,
+          "total_full_50pct_10pct_idle": [
+            135.2,
+            105.0,
+            88.0,
+            82.5
+          ]
+        },
+        "post_cg_power_tt_mw": {
+          "full_dynamic": 137.6,
+          "full_leakage": 0.3231,
+          "total_full_50pct_10pct_idle": [
+            138.0,
+            79.4,
+            30.2,
+            22.4
+          ]
+        },
+        "post_dft_power": {
+          "status": "PENDING_REFRESH",
+          "value": null
+        },
+        "scan_area_overhead_pct": 11.45,
+        "clock_gating_area_reduction_pct": 13.33,
+        "functional_gls_passed": 4,
+        "functional_gls_mismatches": 0,
+        "functional_lec_points_stage_to_final": 119763,
+        "stuck_at_test_coverage_pct_original_atpg": 97.26,
+        "stuck_at_test_coverage_pct_sized_replay": 97.21,
+        "reports": [
+          {
+            "path": "asic/release/signoff_summary/THERMO5_V18_FINAL_PPA.md",
+            "sha256": "9e367cafbbec4a96401c1ffecd327fe285fa639617706c013e011ac10aeaa412"
+          },
+          {
+            "path": "asic/release/signoff_summary/THERMO5_V18_ASIC_FLOW_SUMMARY.md",
+            "sha256": "1eda1d8dffb73b9801d1d64909b8a258cdb37c7aa2f6101d161998c8828538e4"
+          },
+          {
+            "path": "asic/release/manifest/BASELINE_ARTIFACT_MANIFEST.json",
+            "sha256": "13c3406c043f05a8e3a3c6ac5ebc9d24e1ac5acb78982ed8c466f7b18a00a733"
+          },
+          {
+            "path": "asic/release/manifest/thermo5-v18-release-manifest.json",
+            "sha256": "7bd8755d5d8be85eb8932654df2879b13bf9d27be0ab8a3dc770da216e904911"
+          }
+        ],
+        "evidence_stage_bindings": {
+          "source_revision": "19deda4cd965db074022ad89381332a561161f68",
+          "v15_golden_source_manifest": {
+            "path": "docs/asic/data/thermo5-v15-final-handoff-manifest.json",
+            "sha256": "f1be436e2d42c9edc8c4bba1c5777e4d7adbdbf3d5b0780fb23798fbb0617154"
+          },
+          "pre_cg_netlist": {
+            "path": "runs/v15_r8_dc/mash11/netlist/thermo5_asic_mash11_syn.v",
+            "sha256": "a04c7eb335a51ac9c78ed9f6c3f00bff8acd155f94c25b26fc821ad7bb7da644"
+          },
+          "pre_cg_dc_area_report": {
+            "path": "runs/v15_r8_dc/mash11/reports/area.rpt",
+            "sha256": "b5bbe3b1e414627c76e2f11587a5f1adcd8a2ef3ee6afcde34a966c803c3ade9"
+          },
+          "pre_cg_sdc": {
+            "path": "asic/constraints/thermo5_asic_tx_top.sdc",
+            "sha256": "0bef2d9c6277c47a11e5156c8097e5fef50902096cfaac3134618c20d562aea5"
+          },
+          "post_cg_netlist": {
+            "path": "runs/v16p1_cg/dc/mash11/netlist/thermo5_asic_mash11_cg_syn.v",
+            "sha256": "3cc60f44cdbddc17064c6efcb16e23d37acdd7e72103736b77b057b1652f7957"
+          },
+          "post_cg_sdc": {
+            "path": "runs/v16p1_cg/dc/mash11/netlist/thermo5_asic_mash11_cg.sdc",
+            "sha256": "aab0c1ffd629bbbf78f0f0287a98dcd069cf6d4d67c72bcd40d76aeb9b51f7b7"
+          },
+          "final_lec_report": {
+            "path": "runs/v17_round2/mash11_sized/lec/status.rpt",
+            "sha256": "57c910b2af97bfa6eab09cc2c49a70091616f3be2584900df1e14419ed038d6a"
+          },
+          "power_source_manifest": {
+            "path": "docs/asic/data/thermo5-v16p1-cg-manifest.json",
+            "sha256": "5322907d9a2a8b62bffc6e103d03d1da74700f9989d2eed4252144f18849f24a"
+          }
+        }
+      },
+      "historical_ideal_dsp": {
+        "status": "HISTORICAL_VALID",
+        "evidence_commit": "e0ff6abd0c24aa601d49447e1b1d5bee79ba574d",
+        "scope": "Round 7 four-symbol 256-QAM ideal digital-RF comparison, seed 281001, RMS drive 0.09",
+        "rms_evm_pct": 1.025,
+        "sndr_db": 39.78,
+        "symbol_errors": 0,
+        "symbols_compared": 2336,
+        "report": {
+          "path": "docs/asic/THERMO5_V15_ROUND7_DUAL_SKU_CLOSURE_REPORT.md",
+          "sha256": "ea689c0e8fc4856329c8c7a50f09fe955d6d7f424f671b7acc2666af33344734"
+        },
+        "round7_asic_rtl_files_sha256": {
+          "rtl/common/fifo/dsm_async_fifo.sv": "3bc75fefda23b2661bd3c95a147191a02df7162fc0104c037ede6fca5a08c7fc",
+          "rtl/common/reset/dsm_reset_sync.sv": "106db4f838c8cc4274718c326c4637f149f41f473389b34bb034c58fe9b36e1f",
+          "rtl/core/tid32_thermo5_axi_lite_axis_frontend_tx.sv": "a10738afe51c382a662010f659393df8483561e5bc98254a5819fac985ac7b52",
+          "rtl/core/tid32_thermo5_frontend_tx.sv": "e881530aa651b24caf90f638897526f42d69bf4c3db6633560483d066b7ebda9",
+          "rtl/datapath/dpd/dpd_memory_poly.v": "fd098db0237cfa33dfc5ca80f8e788e8cd84697ead27107b61b7bcfa33cb2ae1",
+          "rtl/datapath/dpd/dpd_memory_poly_core.v": "2d85bbaee2755d356a2773fa677ce17e0bec44ea1b7349e3e22d1a25743fe726",
+          "rtl/datapath/dpd/dpd_poly.v": "d694fcfd6a47f66f0e3fd23e3de84afc3092740ba8457d9df4abc576701a8e3a",
+          "rtl/datapath/dpd/dpd_vector16_memory_poly.sv": "6d43b2d132c47187aca87b1fe9365fe30c9966ecb1ecdc8f659689e0e2c49d4f",
+          "rtl/datapath/dpd/dpd_vector_elastic_buffer.sv": "f125e11aaa97b0ac52e5d013948dec32eb6587aaee883ec011bcb5544ea0d38d",
+          "rtl/datapath/dsm/mash11/thermo5_mash11_core.sv": "1628869010f44925670ed835ab082940536a510283421e10ef5d17f6c8251b7d",
+          "rtl/datapath/dsm/mash11/thermo5_mash_cartesian_stage.sv": "28019eca9478e76a4a1a183c3a14c6af9e147fd1c1c03cd1aee8c60b70039639",
+          "rtl/datapath/dsm/mash11/thermo5_mash_fourplane_encoder.sv": "154970306df41b974495e57f9c2fcb54fc5601474a2f21bf334bcf7c141c8060",
+          "rtl/datapath/dsm/mash11/tid32_mash11_weighted_pa_tx.sv": "85f327da5e2d95dcbde2b2bdfdcb10adbc9b4b0b464d44089c0413e38fb303f7",
+          "rtl/datapath/dsm_frame_gain_vector.sv": "ca48484e0a3dace44fb2e2221ed2d9cc9951f54aed9136ae1ff764ae86a4f05f",
+          "rtl/datapath/gearbox/dsm_axis14_to_core8_cdc.sv": "b87a2a287f6311841131e96751fb6cdb61dcb44e1360c4d3966f91c2674d6a14",
+          "rtl/datapath/interpolation/dsm_interp_x2_centered_cubic_vector.sv": "4c39feb14530547f991e8dcbc9d8c063460d3e64347f4aa6d3a649fa93428926",
+          "rtl/datapath/interpolation/dsm_interp_x2_polyphase_vector.sv": "74dac42f69e8c8e5e859d3afddf9facaa66439398967984f1bc3001588977309",
+          "rtl/interface/axi_lite/thermo5_dpd_axi_lite_cfg.sv": "05ed22d75693a800630a183b1d3e60f4f97f5986df5282070586a4461c478cf3",
+          "rtl/rf_interface/gt_tx_raw64_boundary.sv": "9db0a4c767f7c8e0f496357d9b19785380c46af4ce77f568e0acbeeca46f4a4e",
+          "rtl/rf_interface/gt_tx_user_bridge.sv": "2b4ba81ead241aeede000886fe41640a90f54170935244de7eac33ab34ed2f98",
+          "rtl/rf_interface/thermo5_raw64_continuous_tx.sv": "c61dbddd070404a173744fbcce8d7cf1be5beac68695dcc897d9ca68025460fc",
+          "rtl/top/asic/thermo5_asic_tx_top.sv": "72dccdafb090112b75ec3c82e4775894c763bb3622d747b902d5cef7cd793a6f"
+        },
+        "unresolved_historical_sources": [],
+        "round7_asic_rtl_sha256": "9a750fa78c7a711c022d63531b05facc6dceb0a793e1abaaad38a445026172b9"
+      }
+    }
+  },
+  "experimental_ef2_round23": {
+    "status": "HISTORICAL_VALID",
+    "recovery": "docs/evidence/ef2-round23/RECOVERY.json",
+    "approved_waivers": 258,
+    "raw_condition": [
+      626,
+      677
+    ],
+    "approved_adjusted_condition": [
+      626,
+      626
+    ]
+  },
+  "digital_design_rate": {
+    "status": "ANALYSIS_ONLY",
+    "scope": "design clock and width arithmetic. No measured Fmax or throughput under arbitrary backpressure.",
+    "core_clock_mhz": 218.75,
+    "complex_output_samples_per_second": 7000000000,
+    "serial_bits_per_second_per_lane": 14000000000
+  },
+  "unmeasured": {
+    "current_product_aclr": "UNVERIFIED",
+    "measured_rf_bandwidth": "UNVERIFIED",
+    "measured_fmax": "UNVERIFIED",
+    "end_to_end_latency_distribution": "PENDING_REFRESH",
+    "full_product_formal": "PENDING_REFRESH",
+    "sdf_min_max_gls": "PENDING_REFRESH",
+    "post_dft_power": "PENDING_REFRESH"
+  },
+  "historical_classifications": "docs/evidence/METRIC_RECONCILIATION.csv",
+  "qam_stimulus_bandwidth": {
+    "status": "CURRENT_VALID",
+    "scope": "Digital OFDM generator parameters for the ideal serializer smoke stimulus, not RF occupied bandwidth",
+    "requested_hz": 250000000,
+    "active_bins_times_spacing_hz": 249511718.75,
+    "active_bins": 584,
+    "seed": 281001,
+    "generator": "verification/uvm/refmodel/python/benchmark_thermo5_tid_receiver.py",
+    "generator_sha256": "c5ee76a5761104e24bfbcbbcf3243b4d2f7e45c57d0a97b54da27b229e75e06a"
+  },
+  "current_qam_benchmark": {
+    "status": "CURRENT_VALID",
+    "scope": "Ideal numerical models, four held-out seeds, 12 symbols/seed and common 0.10 RMS input",
+    "benchmark": {
+      "path": "docs/evidence/v18-special-audit/HELDOUT_QAM.json",
+      "sha256": "cf5b397189234bd7d761109cf05dc321726cbc179cb51963f2c6f3babade0e4f"
+    },
+    "round7_stimulus_profile_recheck": {
+      "path": "docs/evidence/v18-special-audit/ROUND7_PROFILE_RECHECK.json",
+      "sha256": "06720892f4b0f446a44bc5f49884f78066cb14cabc4065027318034197d4dc25"
+    },
+    "rtl_timing": {
+      "path": "docs/evidence/v18-special-audit/RTL_TIMING.json",
+      "sha256": "a250dea781e10f0dbe8c9b77f73791f55465d7e3dac3942c7dba5fb6d7f9d559"
+    },
+    "summary": {
+      "path": "docs/evidence/V18_SPECIAL_A_B.md",
+      "sha256": "d08ae75a236fc0ddbb709d7ebd4d21d5335bf16da0021ceb3a1de0c74768fdba"
+    }
+  },
+  "verification_completeness": {
+    "status": "CURRENT_VALID",
+    "scope": "Current 23-case regression per SKU",
+    "counts": {
+      "path": "docs/evidence/v18-special-audit/VERIFICATION_COMPLETENESS.json",
+      "sha256": "56f55d49f8a1f06973d1d5a9ee43eeded35bfc26236283b913216a8b055d900e"
+    },
+    "trace": {
+      "path": "docs/evidence/v18-special-audit/TRACEABILITY.csv",
+      "sha256": "c31f80a7e09f62466c2a7fee8d9a478d05cdf0cb04f5c95099c5df88d19038af"
+    },
+    "checkpoint": "Initial V1.8 product refresh"
+  },
+  "latest_verification_closure": {
+    "status": "CURRENT_VALID",
+    "per_sku_original_accepted": 23,
+    "per_sku_expanded_accepted": 37,
+    "per_sku_testpoints_passed": 32,
+    "per_sku_requirement_count": 12,
+    "coverage_closure": "OPEN",
+    "approved_waivers": 0,
+    "mash11_adapter_assertions_proven": 12,
+    "report": {
+      "path": "docs/evidence/V18_COVERAGE_FOLLOWUP.md",
+      "sha256": "61c9f7d68cd88858b3e0024ff8b6508fd6f9ced3c89503cc4107e37c420823b1"
+    },
+    "evidence": {
+      "path": "docs/evidence/v18-coverage-followup/EVIDENCE.json",
+      "sha256": "4f69b2e4ad4b642bba02ca347d5aa1c0fedbd6e6f9e5cf3eb72a68852923ba0f"
+    }
+  },
+  "verification_closure_checkpoint": {
+    "status": "CURRENT_VALID",
+    "per_sku_original_accepted": 23,
+    "per_sku_expanded_accepted": 30,
+    "per_sku_testpoints_passed": 25,
+    "per_sku_requirement_count": 12,
+    "coverage_closure": "OPEN",
+    "approved_waivers": 0,
+    "mash11_adapter_assertions_proven": 12,
+    "report": {
+      "path": "docs/evidence/V18_VERIFICATION_CLOSURE.md",
+      "sha256": "2e569f77d1d4b439b846b57f1eef65aff7697b43f43829f91d73efc8ac3a2786"
+    },
+    "evidence": {
+      "path": "docs/evidence/v18-closure/CLOSURE_EVIDENCE.json",
+      "sha256": "969291e561fb6548333c9ebca5b6c6038aa5ee685ab45e7c4800bcc97a5f27d3"
+    }
+  }
+}

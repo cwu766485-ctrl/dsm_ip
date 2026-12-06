@@ -1,5 +1,10 @@
 # DSM V1.3 MASH 1-1 Product Candidate Contract
 
+This historical contract covers the legacy unrolled implementation. The
+current Pipelined MASH11 uses the 32-lane Firmansyah datapath, credit FIFO
+and four-plane encoder. Use the [Digital/RF interface](interface/THERMO5_DIGITAL_RF_INTERFACE_SPEC.md)
+and [Product Metrics](evidence/PRODUCT_METRICS.md) for V1.8.
+
 Status: Round 2 candidate RTL contract; physical PA weighting is not yet
 approved. This contract defines the simulation-visible behavior used by the
 Round 2 MASH Product regression.

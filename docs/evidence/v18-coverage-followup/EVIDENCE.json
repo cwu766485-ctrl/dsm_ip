@@ -1,0 +1,444 @@
+{
+  "audit_source_anchor": "c4033e0fb4c6333058d90314283b31dbaa1d9da3",
+  "post_layout_signoff": "OPEN",
+  "release_status": "ACADEMIC_PORTFOLIO_RELEASE",
+  "dft_status": "DFT_QUALIFICATION_COMPLETE_OPEN",
+  "tools": {
+    "vcs": "V-2023.12-SP1",
+    "urg": "V-2023.12-SP1",
+    "vc_formal": "V-2023.12-SP2"
+  },
+  "waivers_approved": 0,
+  "requirements": 12,
+  "testpoints_per_sku": 32,
+  "mapped_per_sku": 32,
+  "trace": {
+    "path": "docs/evidence/v18-coverage-followup/TRACEABILITY.csv",
+    "sha256": "fcdce16dc6223158df46e62d33bfe76a61de63120855015c6b15c0be91861305"
+  },
+  "uvm_source_sha256": {
+    "rtl/common/fifo/dsm_async_fifo.sv": "3bc75fefda23b2661bd3c95a147191a02df7162fc0104c037ede6fca5a08c7fc",
+    "rtl/common/reset/dsm_reset_sync.sv": "106db4f838c8cc4274718c326c4637f149f41f473389b34bb034c58fe9b36e1f",
+    "rtl/control/dsm_frame_power_ctrl.sv": "52704291f8653e42fdb541df2017043618901137d86f53ba6a892623fad13fd7",
+    "rtl/core/tid32_thermo5_axi_lite_axis_frontend_tx.sv": "a10738afe51c382a662010f659393df8483561e5bc98254a5819fac985ac7b52",
+    "rtl/core/tid32_thermo5_frontend_tx.sv": "e881530aa651b24caf90f638897526f42d69bf4c3db6633560483d066b7ebda9",
+    "rtl/datapath/dpd/dpd_memory_poly.v": "fd098db0237cfa33dfc5ca80f8e788e8cd84697ead27107b61b7bcfa33cb2ae1",
+    "rtl/datapath/dpd/dpd_memory_poly_core.v": "2d85bbaee2755d356a2773fa677ce17e0bec44ea1b7349e3e22d1a25743fe726",
+    "rtl/datapath/dpd/dpd_poly.v": "d694fcfd6a47f66f0e3fd23e3de84afc3092740ba8457d9df4abc576701a8e3a",
+    "rtl/datapath/dpd/dpd_vector16_memory_poly.sv": "6d43b2d132c47187aca87b1fe9365fe30c9966ecb1ecdc8f659689e0e2c49d4f",
+    "rtl/datapath/dpd/dpd_vector_elastic_buffer.sv": "f125e11aaa97b0ac52e5d013948dec32eb6587aaee883ec011bcb5544ea0d38d",
+    "rtl/datapath/dsm/ef1/tid32_cartesian_fs4_gt_tx.sv": "0ff8b1f6ddc0285bb61c068088b79dea3c0045402a7c0b451b78e9ea84cc19cf",
+    "rtl/datapath/dsm/experimental/ef2/tid32_cartesian_ef2_fs4_gt_tx.sv": "b0ad4044d73df7a5e3a5f622bedbe379d33d48c40438d50ce4b52b356c25388e",
+    "rtl/datapath/dsm/mash11/thermo5_mash11_core.sv": "1628869010f44925670ed835ab082940536a510283421e10ef5d17f6c8251b7d",
+    "rtl/datapath/dsm/mash11/thermo5_mash_cartesian_stage.sv": "28019eca9478e76a4a1a183c3a14c6af9e147fd1c1c03cd1aee8c60b70039639",
+    "rtl/datapath/dsm/mash11/thermo5_mash_fourplane_encoder.sv": "154970306df41b974495e57f9c2fcb54fc5601474a2f21bf334bcf7c141c8060",
+    "rtl/datapath/dsm/mash11/tid32_mash11_weighted_pa_tx.sv": "85f327da5e2d95dcbde2b2bdfdcb10adbc9b4b0b464d44089c0413e38fb303f7",
+    "rtl/datapath/dsm_frame_gain_vector.sv": "ca48484e0a3dace44fb2e2221ed2d9cc9951f54aed9136ae1ff764ae86a4f05f",
+    "rtl/datapath/gearbox/dsm_axis14_to_core8_cdc.sv": "b87a2a287f6311841131e96751fb6cdb61dcb44e1360c4d3966f91c2674d6a14",
+    "rtl/datapath/interpolation/dsm_interp_x2_centered_cubic_vector.sv": "4c39feb14530547f991e8dcbc9d8c063460d3e64347f4aa6d3a649fa93428926",
+    "rtl/datapath/interpolation/dsm_interp_x2_polyphase_vector.sv": "74dac42f69e8c8e5e859d3afddf9facaa66439398967984f1bc3001588977309",
+    "rtl/datapath/ti_duc/tid32_thermo5_fs4_multipa_tx.sv": "65dbc541221b304778066365e5c1cac37a94c5e4bc680cc4ca451b734e262ea4",
+    "rtl/interface/axi_lite/thermo5_dpd_axi_lite_cfg.sv": "05ed22d75693a800630a183b1d3e60f4f97f5986df5282070586a4461c478cf3",
+    "rtl/interface/axis/tid32_thermo5_axis_frontend_tx.sv": "77aee80384f91f16aa232d7fc3b268740cfe312a8d896df4ae002259c0db0be3",
+    "rtl/rf_interface/gt_tx_raw64_boundary.sv": "9db0a4c767f7c8e0f496357d9b19785380c46af4ce77f568e0acbeeca46f4a4e",
+    "rtl/rf_interface/gt_tx_user_bridge.sv": "2b4ba81ead241aeede000886fe41640a90f54170935244de7eac33ab34ed2f98",
+    "rtl/top/fpga/dsm_xpm_async_fifo.sv": "53c6143ca99ac2743a64c9c1cf09b1463ef51262d8fcd82e89362eee70fa174b",
+    "tools/hw/check_thermo5_axil_illegal_frame.py": "78ad45f1f8627ab00664b607fd43009cc11e03621d15a3a7f466e34a9441f921",
+    "verification/uvm/agent/axi_lite_thermo5/thermo5_axil_agent.svh": "372854b0025b32a5a0fb81e7ce818ed3aa5fc8f640c72bc870e158a9d73e9561",
+    "verification/uvm/agent/axi_lite_thermo5/thermo5_axil_driver.svh": "e7773a16bc113c3bcaf979cc71acb73a0f5f382f0cbfc85bf5588c5626471e74",
+    "verification/uvm/agent/axi_lite_thermo5/thermo5_axil_item.svh": "3ae7c12ba6786d9e8912f6df2a9eb0fc1b0e2945dd6e6388c1f6863d1492c65b",
+    "verification/uvm/agent/axi_lite_thermo5/thermo5_axil_monitor.svh": "b73001ec85cebdbc35f87a3c2134f09eadf3ba45a9b7f1173e8f5e407dbb4764",
+    "verification/uvm/agent/axi_lite_thermo5/thermo5_axil_sequencer.svh": "8b478d5b6d24ae1628339c1b58ebd00c3067af276fe8f4b3dc59cdfa9de64ec8",
+    "verification/uvm/agent/axis/thermo5_source_agent.svh": "c72f7f5368d4363949f4cb4676f03a010462788ddd8caad16ea45ce177df2f69",
+    "verification/uvm/agent/axis/thermo5_source_driver.svh": "b99567302e21a39b9b7ba782b2b24fa362dc162411ebc2a032369ff945e87217",
+    "verification/uvm/agent/axis/thermo5_source_item.svh": "c28dcbaee11cb1cbd52cd7159c60266234a6ecdb95d46d0c9b15a09ca27f5a9d",
+    "verification/uvm/agent/axis/thermo5_source_monitor.svh": "c39ef3c3bc7d74b1cdad27eb86eee12280a4c5121b4c58d0c7eeb9f7787d39a2",
+    "verification/uvm/agent/axis/thermo5_source_sequencer.svh": "0fb0f8ddfd1942ae88816741efa217ca905648e4e2dd35f049769e6b3b1e82ba",
+    "verification/uvm/agent/interfaces/thermo5_axil_if.sv": "9e5e2c979e324de6ef8cffdc3f4ba316d551302cc837ba6d254f1a4a9d40e984",
+    "verification/uvm/agent/interfaces/thermo5_sku_if.sv": "2903aed9455425cbd6b71c31787c119625b4b8ab8147b95674d6b2a8b2779a56",
+    "verification/uvm/agent/rf/thermo5_pa_monitor.svh": "3fff3a029d9b08e9305f6e892c1cb844e55124119c41f45f80e9f832389129c1",
+    "verification/uvm/agent/rf/thermo5_pa_sink_agent.svh": "b3674ffc69966b92e001a342731f5836e1d9ed08a8b037947f90eab87d8936b9",
+    "verification/uvm/agent/rf/thermo5_pa_sink_driver.svh": "cda1a32e88d7f7898e925bb8b9638e92c982c7181493bbd1debfe6ecbcf988ca",
+    "verification/uvm/env/thermo5/thermo5_axil_register_predictor.svh": "88ce274f60ec47c932f88987b8efc0b23108fd2866f4ab07c383d08664ea3dfe",
+    "verification/uvm/env/thermo5/thermo5_cdc_core_monitor.svh": "4fa0236e86206a5791a163b899ec3fff3911cfa55855eb0563ad3deadadfcdd0",
+    "verification/uvm/env/thermo5/thermo5_control_agent.svh": "62cd5c583d16718522780cf3b4757cb05c806d5958248a37ac3fb3ebbbbd84a3",
+    "verification/uvm/env/thermo5/thermo5_dsp_boundary_monitor.svh": "e69c0375cdab0b04195b28cd4049a63d09583aa07aaacee6de9ecb0c32462b6d",
+    "verification/uvm/env/thermo5/thermo5_ef2_input_monitor.svh": "1a89a06525a92c0258e6374d4e006cb63e169b4d08a2f8376eed25cd0d5d426b",
+    "verification/uvm/env/thermo5/thermo5_pa_scoreboard.svh": "4ff9fa13de0e0c985d5dc2b8f3d1271f3da23a0c7579f961ab3fe6fd4d3f0c1b",
+    "verification/uvm/env/thermo5/thermo5_sku_config.svh": "97e0d637e1b4a7bc787fa239a7db672ac0297bbebfc0c73dd35e97dc4d0fd6b3",
+    "verification/uvm/env/thermo5/thermo5_sku_coverage.svh": "6e47e2490aab21a6faf7b2a3a3dba43b233a3f3f86e4feb4b267229bcc7336b6",
+    "verification/uvm/env/thermo5/thermo5_sku_env.svh": "f5f868b93a4f2b924692986358918a4fccd340d37e4206159201efdb01928dfe",
+    "verification/uvm/env/thermo5/thermo5_sku_uvm_pkg.sv": "b0b4bbfc15114f704793944ba0ed6d0c1795615a358727ae56e36d94087a1518",
+    "verification/uvm/env/thermo5/thermo5_sku_virtual_sequencer.svh": "7d64e8bc58a3996666e07c0313b6c2a89b7965b580886457ab005cf0c13a235e",
+    "verification/uvm/env/thermo5/thermo5_trace_recorder.svh": "22ffa33779d22c2c1417f426c36efba6eadb07fabd02ee291aafb4736e32abef",
+    "verification/uvm/env/thermo5/thermo5_transaction_event.svh": "fc4f973e788ade752031e05ffeecc0bef46773fd750a8142e27b0041f9baba19",
+    "verification/uvm/env/thermo5/thermo5_transaction_event_bus.svh": "4b2794a18e872f2f4b6305ec5aeddeff9c3b4aa6480c314f04de3228ae1803d3",
+    "verification/uvm/env/thermo5/thermo5_unified_scoreboard.svh": "866a9ccec737d574b467c5c4094479eae37e245cc1c32e6f3daf9028edf9beaf",
+    "verification/uvm/env/thermo5/thermo5_unified_scoreboard_mutation_test.svh": "0c33784f426a655f6022f66bc0c01500cceed4a2d6802fd19bf93d3913190ae9",
+    "verification/uvm/refmodel/python/dsm_refmodel/__init__.py": "9668d1c89934ab16eeba4424c3ffdf2501fafe3bcea240f230b65ab96750630a",
+    "verification/uvm/refmodel/python/dsm_refmodel/dpd.py": "c14ac979007d6fa32244025ea976ce9f9f4079a34443aea849751d95582c65c0",
+    "verification/uvm/refmodel/python/dsm_refmodel/fixed.py": "c0a0f035ecf8033ebd1dd9f69823343bbeac2526f0cf91a0a2b3e0fc2e0b028e",
+    "verification/uvm/refmodel/python/dsm_refmodel/interp.py": "d122573a4dc8382e053ada621cb2f2912ac336b73f4bd64b7c919ccdccfad5db",
+    "verification/uvm/refmodel/python/dsm_refmodel/link_models.py": "b99383f3e39b9eb3e39ceef4bec420ef08265d25f6f59689072ca5f74f6dad3d",
+    "verification/uvm/refmodel/python/dsm_refmodel/mash11.py": "fd1d965d851acd39b8d8b2c4adbbb311c7a246fe3a90f0e396186185819c8e8a",
+    "verification/uvm/refmodel/python/dsm_refmodel/monitor_trace.py": "d9a401b3895ad5947cd2966c8262487580ae15e66639d5f577ce39618dc662ce",
+    "verification/uvm/refmodel/python/dsm_refmodel/thermo5.py": "67c00ad3d9d71deb1d9fe5ee9ce1436314246c42eb1567bfaf899d7e8336879a",
+    "verification/uvm/refmodel/python/dsm_refmodel/thermo5_experiments.py": "abf0976e2dbe3d2ca590e492d48693c849f4bd948095d776e05f315f0f3e35d1",
+    "verification/uvm/refmodel/python/dsm_refmodel/thermo5_mash.py": "a5907d9989dae0271f3b4e079a70c47640776b5aa40b8e9ececac48e2757f8c6",
+    "verification/uvm/refmodel/python/dsm_refmodel/thermo5_receiver.py": "464d5da90968e3a3c2feea5660c1e889ce198f2ac502c7907fdc9ad84b5a0ecc",
+    "verification/uvm/refmodel/python/generate_thermo5_fifo_empty_vectors.py": "b10cd7cbf0cc1bd49e040ef93f98a01af6bd0a8b57f1c730706cc6aac2c07f89",
+    "verification/uvm/refmodel/python/generate_thermo5_frontend_vectors.py": "51d9c8bc659d374cd34c66080b4100ea156d41d16755d5bef435a9c24ff3d4f1",
+    "verification/uvm/sequences/thermo5/thermo5_axil_access_sequence.svh": "101881f5f33c5d3cebd180fedc504aa21430058857bc29ab0d4da5dfa8bb75ad",
+    "verification/uvm/sequences/thermo5/thermo5_sku_virtual_sequence.svh": "d59f802c7115b106c43dc7520a1b8efc248d70e56b441536a57a5a7edfb78441",
+    "verification/uvm/sequences/thermo5/thermo5_source_sequence.svh": "3b9bc9cb1e4df47c7f17db53a0ab93359a523dcbf9a0c9626f1f2c897307aed8",
+    "verification/uvm/sim/Makefile": "a8637aba9ebf563c6d29a29165ea4c22f289a05adab5f9989f29b6e919d345e8",
+    "verification/uvm/sim/dsm_v13_product_dut_coverage.hier": "ed1068a99a0287ec6089cdeaab1289997e597db93ba73a93b6f6df21035f4cab",
+    "verification/uvm/sim/run_v18_product_refresh.py": "535f18d29795e07189ccbc28f1155043ed273db71a1e725317176d67b34f30d6",
+    "verification/uvm/sim/thermo5_sku_filelist.f": "3ccf97d03e997f4b150323cf9ba3aa27926fc40d9d320cfe046c32918608ebd8",
+    "verification/uvm/tb/dsm_v13_multi_sku_uvm_tb.sv": "ab9f36cf3ae4c2430c2fb99a5507311ed555ba90fc5a5ce30f6417ffa58c416e",
+    "verification/uvm/tb/thermo5_sku_uvm_tb.sv": "072620c76a89efd1bf44181f8846cba4b04c1a657519dfa997e99e2b4d2b59e3",
+    "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_boundary_phase_test.svh": "c4a8a91f4cd1528515c9a93003c8a93b286d43cff36e875699629f640c967db9",
+    "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_coeff_transport_test.svh": "dd834ad386ca61a0e730b67dcea10146e3adcd51aeae90b61789363bf27e97d9",
+    "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_config_test.svh": "ca4661d82a4f9a4bd3ffdabd1268fb74c4b58dfb0365a21ddc3ef48f45a9c5e8",
+    "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_counter_soak_test.svh": "b187162867330c97a2a3939fbad16f1ff6684ca7ef4fc6bd82734161754289ea",
+    "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_dpd_saturation_bittrue_test.svh": "1b0f07e11bb6400db54a8a0407c4c969e8da421ef18dbf072e35c69c7d2cbf40",
+    "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_early_restart_reproducer_test.svh": "2e5a4f4b99b7c71e8d8d6f55d0be4f67909601b0ce49d738d3b3c8a42807f064",
+    "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_early_tlast_test.svh": "8bceb58e5210fc09b3870f00f53ddfca6712e527fcb1763266b815d3d5649280",
+    "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_ef2_corner_test.svh": "12c127fa3edc089173dad91549706163506b9c3cfe8e920bf2cbb05cca125807",
+    "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_frame_replacement_test.svh": "670dc7946b39dce62d48f6714035479fbd5a308ecfba8554eced66b6a64b7b2b",
+    "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_graceful_stop_test.svh": "35d5ca0340ef4474e479684c9f74b3ceb65f4a9e1196cfc81e6e2aee7df94f75",
+    "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_illegal_frame_test.svh": "3469443f226f7ce3a33b43cb054338e5f13ed67874580741ee16e727191c65c9",
+    "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_mailbox_fault_test.svh": "f55fa75bf36bcbc2f7e6708bc221c2ff53affe67591f2225670ce67613aad28f",
+    "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_mash11_rail_history_test.svh": "ed4070159ca32768b097adea59ebe399d9e3277afebd921e4a30d200b9a74737",
+    "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_nonlinear_bittrue_test.svh": "5615d2ebe699388b727c1f4f04593c939ce322c09a04aed3406d513c3b38c1b3",
+    "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_nonlinear_dpd_test.svh": "980333f4aa273879f01144fdfe577b2de248d4337f4b82aa360867e3540efc24",
+    "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_nonlinear_tap4_bittrue_test.svh": "3701ab2629b332c5ee6849d68ac023bee471e302717fd5cf9ebe73b67451373e",
+    "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_outstanding_bounds_test.svh": "cebad9f88e307d39a46347566602260200969032243a201a02be756a6930cbe3",
+    "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_random_dpd_bittrue_test.svh": "dd52398fdc19379380edf4d9825d713bf9bdab570bc37e1a32ad5a9d04920e0a",
+    "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_random_packet_test.svh": "77177a176d70d08787059c229870959c623ed38a50a0d48b5625d0a8d9731d06",
+    "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_register_access_test.svh": "12c091d0821429df0ee507b1b25d3667b41c82d3703e57468b90a0c9cca5c9db",
+    "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_reset_pending_commit_test.svh": "2bf70f8edcbfb014ef5d8781d5c30d5d2b4ac792b43db4480edbb58fe26058da",
+    "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_reset_sweep_test.svh": "4ef8c02eee78c3f326fa202d4d99a7293c3115abf88ee70332cca3997850b7fb",
+    "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_round22_restarts_test.svh": "77dec3a9ee22aa8e28dc0699cb68d308a754e0a50e7c5794f7a32d940277692f",
+    "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_starvation_test.svh": "54d18f764f93a3f6c965d1d221b2a76d73e5ae564e9d64948fc1e253ae4fd245",
+    "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_stop_restart_test.svh": "46c2a3709d134dcd6e638122ecea876c3993301421b55e8fc2955992ceebc9f6",
+    "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_tap4_identity_test.svh": "1c47a5ec8f744a5cfc65bd7c1578c045ae861ac703bf849c710ec9b353bbd6bd",
+    "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_virtual_sequence_smoke_test.svh": "eb70953c3128dfec08dd8756b0479df5fd6bde86875dd1d2cb41dd39ba44ab56",
+    "verification/uvm/tests/thermo5/axil/thermo5_sku_outstanding_guard_sva.sv": "b7bf82de592033725776160419367de214300474fc554dbfcec57960472f0c61",
+    "verification/uvm/tests/thermo5/full_ip/thermo5_sku_bubble_backpressure_test.svh": "4a9b68650d6d744af4ad54bb640cf1b3b3910655cc42dcb9e609147caa425908",
+    "verification/uvm/tests/thermo5/full_ip/thermo5_sku_ef2_corner_test.svh": "f14b04786eb16be1482dc5c930c21e33aab3ef60dbfa513655acda625772b721",
+    "verification/uvm/tests/thermo5/full_ip/thermo5_sku_fifo_boundary_test.svh": "24ed3cf69137eebfbee1e187c97f52ed9783c02e07039ce14ee4bae00f55faf8",
+    "verification/uvm/tests/thermo5/full_ip/thermo5_sku_fifo_empty_test.svh": "20b0717786ef2900af54b8c7d1c11bb14ecdf88aaaaa28e2ca9458a64aa968b4",
+    "verification/uvm/tests/thermo5/full_ip/thermo5_sku_fifo_full_reset_test.svh": "43cd6e52b4aaae16c652481eecd3151e455cd2557c71c0d1458e1d34a2902e64",
+    "verification/uvm/tests/thermo5/full_ip/thermo5_sku_fifo_reset_phase_test.svh": "64cc5b6829f0b907419ce30d80060674500fd9d434f63a018fec733f4553ad40",
+    "verification/uvm/tests/thermo5/full_ip/thermo5_sku_illegal_frame_test.svh": "c41fda1a133d473aa557b83288d5bcc72af121479341838d20c7193d59189a72",
+    "verification/uvm/tests/thermo5/full_ip/thermo5_sku_interp1_empty_blocked_test.svh": "4506a041b7cf49defb2e7258626b893659b34f17d4831d2e196719ed2b442bef",
+    "verification/uvm/tests/thermo5/full_ip/thermo5_sku_long_counter_test.svh": "f199f9cceebe3ca1ba5e45a130670db3b174a46370d9464b469395ecef9500a5",
+    "verification/uvm/tests/thermo5/full_ip/thermo5_sku_prestart_empty_test.svh": "d3933b459668b2219f43804dc4df4f59aaf2e135c89b0a73c44f0f1a0da20e06",
+    "verification/uvm/tests/thermo5/full_ip/thermo5_sku_reset_sweep_test.svh": "f63e62c522baa40bbe8049652f826b19701400b6a333f4c1430dea702f333c40",
+    "verification/uvm/tests/thermo5/full_ip/thermo5_sku_reset_test.svh": "919968928f7224d5531b36177ceed4b8ab49c37dfd355cf0a8aff67d8caac59d",
+    "verification/uvm/tests/thermo5/full_ip/thermo5_sku_sustained_test.svh": "884bf0ee30d0c5150f1f46166be5691a1d6e6d3b98bf59d144394083ebb1a92f",
+    "verification/uvm/tests/thermo5/thermo5_sku_base_test.svh": "6e295b4567c9a82cc6c7fcd3be24335247aca8dbbc50a036328bb8e76f70b4a1",
+    "verification/uvm/tests/thermo5/thermo5_sku_bittrue_test.svh": "b6576af0484c3880cfafd8ddb12e07b74975dabfa34ea1b6dbcbfdffbf40431e",
+    "verification/uvm/tests/thermo5/thermo5_sku_corner_tests.svh": "c68a85efe67ff7ec2fbaca09ed092b3197a36c56ca9a4fa7158d23ec22bb1ea2",
+    "verification/uvm/tests/thermo5/thermo5_sku_low_power_drain_test.svh": "04624cec7c64c9cc494497e756a7ddcf8b4a1dbd93f4ffbae1b97c68efdc267c",
+    "verification/uvm/tests/thermo5/thermo5_sku_product_random_test.svh": "dbb2e1e24ea95d0cf27fd43be8284495bf837c5084c87aaf433b49ffab87e18f"
+  },
+  "new_formal": {
+    "properties": {
+      "path": "docs/evidence/v18-coverage-followup/MAILBOX_PROPERTIES.txt",
+      "sha256": "4d2f8a552da5d94f184aa07203c944e88eebb31bcf2c0149c9e3ee331b4ebb26"
+    },
+    "inputs": [
+      {
+        "path": "verification/uvm/formal/thermo5_v18_mailbox_bins.sv",
+        "sha256": "fe4983ab2105fddf309c63fa8cdfec370ced9e108e65bec70435f7ec8064ecbf"
+      },
+      {
+        "path": "verification/uvm/formal/run_thermo5_v18_mailbox_bins.tcl",
+        "sha256": "e4451820887a0859d485aee1caceef747d7c7187c539e845d14cb47700b6d309"
+      },
+      {
+        "path": "verification/uvm/formal/thermo5_axil_cfg_coverage_harness.sv",
+        "sha256": "74082a80a8ff232eb16996d63f231db07a2c1bd2fd8df48ba7e7c0d75855dc9c"
+      },
+      {
+        "path": "rtl/interface/axi_lite/thermo5_dpd_axi_lite_cfg.sv",
+        "sha256": "05ed22d75693a800630a183b1d3e60f4f97f5986df5282070586a4461c478cf3"
+      }
+    ],
+    "extended": {
+      "path": "docs/evidence/v18-coverage-followup/MAILBOX_EXTENDED_PROPERTIES.txt",
+      "sha256": "4d2f8a552da5d94f184aa07203c944e88eebb31bcf2c0149c9e3ee331b4ebb26"
+    }
+  },
+  "skus": {
+    "ef1": {
+      "rtl_sha256": "067444bbae9c7a7b31c95551135fb08185135447d4ceb982b405f2978dd128af",
+      "modes": {
+        "parallel_config": {
+          "executions": 9,
+          "accepted": 9,
+          "cases": {
+            "path": "docs/evidence/v18-coverage-followup/ef1_parallel_config_cases.json",
+            "sha256": "96b821d44db607dc299c27646a326742c57e2679f1c0abbc0e64014eeb85eb35"
+          },
+          "original_raw_counts": {
+            "functional": {
+              "total": 52,
+              "open": 1,
+              "hit": 51
+            },
+            "cross": {
+              "total": 26,
+              "open": 2,
+              "hit": 24
+            }
+          },
+          "all_raw_counts": {
+            "functional": {
+              "total": 52,
+              "open": 1,
+              "hit": 51
+            },
+            "cross": {
+              "total": 26,
+              "open": 2,
+              "hit": 24
+            }
+          },
+          "native_urg_report": {
+            "path": "runs/v18_publish_closure.B7qOke/published/ef1/uvm/axil_0/urg_raw/grpinfo.txt",
+            "sha256": "9e63d0d719cb17e6de52927dd205ad547f0a44703074f40c765f8cc0a805c7e6"
+          },
+          "open_code_bin_inventory": {
+            "path": "runs/v18_publish_closure.B7qOke/published/ef1/uvm/axil_0/code_gaps.csv",
+            "sha256": "ca0434f19801a77856ede8770c1679117fe68a0cf4f02f4f53315a635bd2187a"
+          },
+          "code_metrics": {
+            "line": {
+              "total": 2651,
+              "covered": 2497,
+              "missing": 154
+            },
+            "cond": {
+              "total": 540,
+              "covered": 441,
+              "missing": 99
+            },
+            "toggle": {
+              "total": 90334,
+              "covered": 84682,
+              "missing": 5652
+            },
+            "branch": {
+              "total": 432,
+              "covered": 356,
+              "missing": 76
+            }
+          }
+        },
+        "axi_lite": {
+          "executions": 28,
+          "accepted": 28,
+          "cases": {
+            "path": "docs/evidence/v18-coverage-followup/ef1_axi_lite_cases.json",
+            "sha256": "9ada3a55db03995ebd297510353202c5c0d28af2548c4eb642f87f3ec22ee7d9"
+          },
+          "original_raw_counts": {
+            "functional": {
+              "total": 115,
+              "open": 2,
+              "hit": 113
+            },
+            "cross": {
+              "total": 44,
+              "open": 2,
+              "hit": 42
+            }
+          },
+          "all_raw_counts": {
+            "functional": {
+              "total": 144,
+              "open": 4,
+              "hit": 140
+            },
+            "cross": {
+              "total": 74,
+              "open": 8,
+              "hit": 66
+            }
+          },
+          "native_urg_report": {
+            "path": "runs/v18_publish_closure.B7qOke/published/ef1/uvm/axil_1/urg_raw/grpinfo.txt",
+            "sha256": "dda0625aaccf17d8efb940340f7d7900bfdc85d5c51bf7272cade64ef81182c7"
+          },
+          "open_code_bin_inventory": {
+            "path": "runs/v18_publish_closure.B7qOke/published/ef1/uvm/axil_1/code_gaps.csv",
+            "sha256": "e9665bfa87b876412549d46fd04b9000164b5b4ccf7804003c3270476e31fea4"
+          },
+          "code_metrics": {
+            "line": {
+              "total": 2886,
+              "covered": 2730,
+              "missing": 156
+            },
+            "cond": {
+              "total": 677,
+              "covered": 588,
+              "missing": 89
+            },
+            "toggle": {
+              "total": 96554,
+              "covered": 90468,
+              "missing": 6086
+            },
+            "branch": {
+              "total": 536,
+              "covered": 455,
+              "missing": 81
+            }
+          }
+        }
+      }
+    },
+    "mash11": {
+      "rtl_sha256": "9a750fa78c7a711c022d63531b05facc6dceb0a793e1abaaad38a445026172b9",
+      "modes": {
+        "parallel_config": {
+          "executions": 9,
+          "accepted": 9,
+          "cases": {
+            "path": "docs/evidence/v18-coverage-followup/mash11_parallel_config_cases.json",
+            "sha256": "0d84bc83fc0f4f3b762b9b2df3ed433a724e32b8dabb2791ace79ea3375facad"
+          },
+          "original_raw_counts": {
+            "functional": {
+              "total": 66,
+              "open": 7,
+              "hit": 59
+            },
+            "cross": {
+              "total": 31,
+              "open": 3,
+              "hit": 28
+            }
+          },
+          "all_raw_counts": {
+            "functional": {
+              "total": 66,
+              "open": 7,
+              "hit": 59
+            },
+            "cross": {
+              "total": 31,
+              "open": 3,
+              "hit": 28
+            }
+          },
+          "native_urg_report": {
+            "path": "runs/v18_publish_closure.B7qOke/published/mash11/uvm/axil_0/urg_raw/grpinfo.txt",
+            "sha256": "5cb3800f72d6ff639d4059f416cd73584352a18dfa0a00d64873013e10a0c20d"
+          },
+          "open_code_bin_inventory": {
+            "path": "runs/v18_publish_closure.B7qOke/published/mash11/uvm/axil_0/code_gaps.csv",
+            "sha256": "9d4a70b45365f04c336f346ec2fc98583f03c78dfef393b8c739ad30711b4d22"
+          },
+          "code_metrics": {
+            "line": {
+              "total": 2627,
+              "covered": 2470,
+              "missing": 157
+            },
+            "cond": {
+              "total": 575,
+              "covered": 481,
+              "missing": 94
+            },
+            "toggle": {
+              "total": 90932,
+              "covered": 85298,
+              "missing": 5634
+            },
+            "branch": {
+              "total": 461,
+              "covered": 381,
+              "missing": 80
+            }
+          }
+        },
+        "axi_lite": {
+          "executions": 28,
+          "accepted": 28,
+          "cases": {
+            "path": "docs/evidence/v18-coverage-followup/mash11_axi_lite_cases.json",
+            "sha256": "cd10e233500a6a9b1411b352537690664c1ae75d5c00dfdfc31b85d3d571b306"
+          },
+          "original_raw_counts": {
+            "functional": {
+              "total": 129,
+              "open": 8,
+              "hit": 121
+            },
+            "cross": {
+              "total": 49,
+              "open": 3,
+              "hit": 46
+            }
+          },
+          "all_raw_counts": {
+            "functional": {
+              "total": 158,
+              "open": 10,
+              "hit": 148
+            },
+            "cross": {
+              "total": 79,
+              "open": 9,
+              "hit": 70
+            }
+          },
+          "native_urg_report": {
+            "path": "runs/v18_publish_closure.B7qOke/published/mash11/uvm/axil_1/urg_raw/grpinfo.txt",
+            "sha256": "bfd51dcff4036a67ebe41123effafacf0ecacfc9449823c55d51dc60178e1469"
+          },
+          "open_code_bin_inventory": {
+            "path": "runs/v18_publish_closure.B7qOke/published/mash11/uvm/axil_1/code_gaps.csv",
+            "sha256": "745fb79b32b716b849f3068e3a02e4f6f9f02838564ee768568935a884487dad"
+          },
+          "code_metrics": {
+            "line": {
+              "total": 2862,
+              "covered": 2703,
+              "missing": 159
+            },
+            "cond": {
+              "total": 712,
+              "covered": 595,
+              "missing": 117
+            },
+            "toggle": {
+              "total": 97152,
+              "covered": 91088,
+              "missing": 6064
+            },
+            "branch": {
+              "total": 565,
+              "covered": 480,
+              "missing": 85
+            }
+          }
+        }
+      }
+    }
+  },
+  "crosses": {
+    "path": "docs/evidence/v18-coverage-followup/LIFECYCLE_CROSSES.csv",
+    "sha256": "d0d6ecd518c78c95cf053c121784f8de60265ea4ecfe2d66cee459215aba8db2"
+  },
+  "verified_dv_commit": "3223db3da141b47406090d0e3d9d4399a91e999b",
+  "bin_dispositions": {
+    "path": "docs/evidence/v18-coverage-followup/AXI_LITE_BIN_DISPOSITIONS.csv",
+    "sha256": "3a64a6aec87c1b7e049dbb5f5fe1f4c8211c96ad55856a23c1c11058e2bc5174"
+  }
+}

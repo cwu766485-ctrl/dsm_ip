@@ -1,5 +1,9 @@
 # BP EFDSM2 数字发射机 IP 验证计划
 
+See the [current Thermo5 Product Metrics](evidence/PRODUCT_METRICS.md) for
+EF1 and Pipelined MASH11. The scopes below describe their respective projects
+and historical verification campaigns.
+
 ## 1. 目标与边界
 
 本计划验证冻结主 SKU 的数字 RTL 行为、定点一致性、AXI 协议与安全控制行为。验证对象止于同步数字 `rf_bit/rf_signed/rf_valid` 输出；PA、匹配网络、天线、物理 RF 链路和实测 EVM/ACLR 不属于本计划的 RTL 签核范围。

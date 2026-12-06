@@ -1,3 +1,69 @@
+## 2026-12-06 20:18 SGT — Thermo5 V1.8 lifecycle coverage publication
+
+- Expanded the legal product suite to 37/37 accepted executions and 32
+  checked testpoints per SKU. Added request/ACK reset cases, full/partial/
+  empty FIFO under PA stall, STOP before traffic and STOP+COMMIT drain.
+- Closed three complete lifecycle crosses in the native URG reports.
+  Preserved raw denominators and classified residual restart, mailbox
+  and legacy MASH encoder bins. Applied no coverage waivers.
+- Reran 50 infrastructure checks and the selected Post-DFT GLS input
+  audit. Product RTL, SKU configuration and filelist bytes match
+  `c4033e0`. The academic freeze and DFT status remain in effect.
+- [Coverage results and bin dispositions](evidence/V18_COVERAGE_FOLLOWUP.md)
+
+## 2026-12-06 19:56 SGT — Thermo5 verification closure follow-up
+
+- Isolated the parallel malformed-frame stimulus and preserved the combined
+  diagnostic. Recompiled all four SKU/mode populations and passed 30/30
+  executions and 25/25 mapped scenarios per SKU.
+- Added five lifecycle crosses, reset-pending and PA-stall variants, and
+  real RUN+COMMIT and restarted config epoch coverage. Raw bins remain
+  open and zero new waivers are applied.
+- Qualified five requested checker fault classes in both SV scoreboard
+  builds. Replayed four fixed/mutant controls for two historical Commit
+  defects with VCD exports. Proved the MASH11 adapter capacity using
+  two previously proven same-source lemmas. Infrastructure passed 50/50.
+- [Closure audit and reproduction](evidence/V18_VERIFICATION_CLOSURE.md)
+
+## 2026-12-06 15:00 SGT — Thermo5 V1.8 benchmark and completeness audit
+
+- Added a matched current-SKU QAM benchmark and raw per-seed results,
+  covering EVM, SNDR, BER, ideal adjacent leakage and EF1 STEP sensitivity.
+  Rechecked the Round 7 stimulus profile with the current receiver and
+  preserved the archived results at their original scope.
+- Added timestamp and gap checks to the ASIC RTL smoke testbench.
+  The two 1,232-word QAM cases passed with 246.286 ns and 264.571 ns
+  first-word latency. Both sustained one payload word per core clock.
+- Added a requirements/testpoint/checker matrix and cross-checked
+  independent URG bins, case/seed records, explicit scoreboard totals,
+  scoped formal and historical ECO examples. The malformed-frame
+  coverage and product signoff gaps remain open.
+- Ran the receiver unit tests (8/8), infrastructure (50/50) and the
+  full dual-SKU ASIC smoke. Product RTL and filelists match the baseline.
+  [Benchmark and completeness report](evidence/V18_SPECIAL_A_B.md)
+
+## 2026-12-06 13:20 SGT — Thermo5 V1.8 Product Evidence Refresh
+
+- Bound EF1 and Pipelined MASH11 to the unchanged `c4033e0` RTL, SKU
+  configurations and exact pre-layout candidates. Reconciled the
+  README, SPEC, Digital/RF interface, inherited ASIC summaries and coverage
+  references through `docs/evidence/PRODUCT_METRICS.md`. Corrected the
+  valid Pipelined MASH11 code domain and its legacy accumulator attribution.
+- Added the independent VCS/URG runner, portable SpyGlass entry, open-bin
+  export, MASH11 protocol and encoder proofs, and independent case and
+  coverage manifests. Restored and verified the EF2 Round 23 approval
+  and artifact lineage without promoting EF2 to a product SKU.
+- Ran four independent current RTL compilations. Each SKU accepted 22
+  of 23 VCS/UVM cases. The parallel malformed-frame case has an extra
+  interpolator assertion. Both AXI-Lite negative cases met the acceptance
+  checks. The raw coverage and mandatory cross matrices remain open.
+- Ran dual-SKU ASIC RTL smoke, 50 infrastructure tests, three SpyGlass
+  goals per SKU, scoped VC Formal and selected-netlist input checks.
+  RDC, the MASH credit-capacity proof, full product formal, timing GLS,
+  direct final LEC, final power and physical results remain open.
+- [Audit and reproduction](evidence/PRODUCT_EVIDENCE_AUDIT.md)
+  [Claim ledger](evidence/METRIC_RECONCILIATION.csv)
+
 ## 2026-12-06 11:37 SGT — Thermo5 GitHub branch consolidation
 
 - Backed up the 19 remote branch tips and remote tags alongside local

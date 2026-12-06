@@ -1,0 +1,415 @@
+{
+  "schema_version": "thermo5-bound-signoff-manifest/v3",
+  "generated_utc": "2026-12-02T04:53:00Z",
+  "git_base_commit": "2adcce7",
+  "eco_description": "Post-ECO Round 21: registered 4 CDC launch signals (prefill_gray_s_q, ingress_closed_s_q, core_tx_active_cdc_q, core_draining_cdc_q) in tid32_thermo5_axi_lite_axis_frontend_tx.sv to eliminate all 5 SpyGlass CDC Ac_glitch03 errors; updated AXIL predictor lifecycle settle window (+4 -> +6 cycles).",
+  "frozen_sku": {
+    "top_module": "tid32_thermo5_axi_lite_axis_frontend_tx",
+    "W": 16,
+    "GAIN_W": 16,
+    "STEP": 5120,
+    "TIDSM_ORDER": 2,
+    "DPD_MAX_TAPS": 1,
+    "INTERP_TAPS": 2,
+    "INTERP_CENTERED_CUBIC": 1,
+    "BYPASS_DPD": 0,
+    "FPGA_USE_XPM_FIFO": 0,
+    "fifo_impl": "generic"
+  },
+  "compile_configuration": {
+    "filelist": "dv/uvm/sim/thermo5_sku_filelist.f",
+    "filelist_sha256": "051f8dd3c60394c450a1ac6acf2c417bd6362a3328f7cb437d6f4975d7a2f97d",
+    "defines": [
+      "THERMO5_AXIL_CONTROL",
+      "THERMO5_CENTERED_CUBIC",
+      "THERMO5_TIDSM_ORDER=2",
+      "THERMO5_STEP=5120"
+    ],
+    "coverage_options": "-cm line+cond+fsm+tgl+branch+assert",
+    "simv_binary": "runs/thermo5_r21_cdc_eco_20261201/cov_closure_v3/axil_product/simv",
+    "simv_sha256": "90556a3458e87d48f6b5b78745a91133d1a11e17b879edf3bb189ed027364101",
+    "design_vdb": "runs/thermo5_r21_cdc_eco_20261201/cov_closure_v3/axil_product/simv.vdb",
+    "test_vdb_count": 503
+  },
+  "tool_versions": {
+    "vcs": "V-2023.12-SP1",
+    "urg": "V-2023.12-SP1",
+    "vc_formal": "V-2023.12-SP2",
+    "spyglass": "V-2023.12-SP1",
+    "formality": "V-2023.12-SP3",
+    "windows_xsim": "NOT_INSTALLED_ON_LINUX_HOST",
+    "vivado_ooc": "NOT_INSTALLED_ON_LINUX_HOST"
+  },
+  "rtl_source_manifest": [
+    {
+      "path": "rtl/axis/dsm_reset_sync.sv",
+      "sha256": "106db4f838c8cc4274718c326c4637f149f41f473389b34bb034c58fe9b36e1f",
+      "bytes": 1410
+    },
+    {
+      "path": "rtl/axis/dsm_frame_power_ctrl.sv",
+      "sha256": "52704291f8653e42fdb541df2017043618901137d86f53ba6a892623fad13fd7",
+      "bytes": 4577
+    },
+    {
+      "path": "rtl/axis/dsm_async_fifo.sv",
+      "sha256": "3bc75fefda23b2661bd3c95a147191a02df7162fc0104c037ede6fca5a08c7fc",
+      "bytes": 4020
+    },
+    {
+      "path": "rtl/axis/dsm_xpm_async_fifo.sv",
+      "sha256": "53c6143ca99ac2743a64c9c1cf09b1463ef51262d8fcd82e89362eee70fa174b",
+      "bytes": 3843
+    },
+    {
+      "path": "rtl/axis/dsm_axis14_to_core8_cdc.sv",
+      "sha256": "b87a2a287f6311841131e96751fb6cdb61dcb44e1360c4d3966f91c2674d6a14",
+      "bytes": 12937
+    },
+    {
+      "path": "rtl/frontend/dsm_frame_gain_vector.sv",
+      "sha256": "ca48484e0a3dace44fb2e2221ed2d9cc9951f54aed9136ae1ff764ae86a4f05f",
+      "bytes": 6129
+    },
+    {
+      "path": "rtl/gt/gt_tx_user_bridge.sv",
+      "sha256": "2b4ba81ead241aeede000886fe41640a90f54170935244de7eac33ab34ed2f98",
+      "bytes": 1227
+    },
+    {
+      "path": "rtl/gt/gt_tx_raw64_boundary.sv",
+      "sha256": "9db0a4c767f7c8e0f496357d9b19785380c46af4ce77f568e0acbeeca46f4a4e",
+      "bytes": 1054
+    },
+    {
+      "path": "rtl/dpd/dpd_poly.v",
+      "sha256": "d694fcfd6a47f66f0e3fd23e3de84afc3092740ba8457d9df4abc576701a8e3a",
+      "bytes": 14285
+    },
+    {
+      "path": "rtl/dpd/dpd_memory_poly_core.v",
+      "sha256": "2d85bbaee2755d356a2773fa677ce17e0bec44ea1b7349e3e22d1a25743fe726",
+      "bytes": 13435
+    },
+    {
+      "path": "rtl/dpd/dpd_memory_poly.v",
+      "sha256": "fd098db0237cfa33dfc5ca80f8e788e8cd84697ead27107b61b7bcfa33cb2ae1",
+      "bytes": 4317
+    },
+    {
+      "path": "rtl/dpd/dpd_vector16_memory_poly.sv",
+      "sha256": "6d43b2d132c47187aca87b1fe9365fe30c9966ecb1ecdc8f659689e0e2c49d4f",
+      "bytes": 5922
+    },
+    {
+      "path": "rtl/dpd/dpd_vector_elastic_buffer.sv",
+      "sha256": "f125e11aaa97b0ac52e5d013948dec32eb6587aaee883ec011bcb5544ea0d38d",
+      "bytes": 2449
+    },
+    {
+      "path": "rtl/interp/dsm_interp_x2_centered_cubic_vector.sv",
+      "sha256": "4c39feb14530547f991e8dcbc9d8c063460d3e64347f4aa6d3a649fa93428926",
+      "bytes": 13934
+    },
+    {
+      "path": "rtl/interp/dsm_interp_x2_polyphase_vector.sv",
+      "sha256": "74dac42f69e8c8e5e859d3afddf9facaa66439398967984f1bc3001588977309",
+      "bytes": 10837
+    },
+    {
+      "path": "rtl/tx_bandpass_if/tid32_cartesian_fs4_gt_tx.sv",
+      "sha256": "0ff8b1f6ddc0285bb61c068088b79dea3c0045402a7c0b451b78e9ea84cc19cf",
+      "bytes": 7939
+    },
+    {
+      "path": "rtl/tx_bandpass_if/tid32_cartesian_ef2_fs4_gt_tx.sv",
+      "sha256": "b0ad4044d73df7a5e3a5f622bedbe379d33d48c40438d50ce4b52b356c25388e",
+      "bytes": 16712
+    },
+    {
+      "path": "rtl/tx_bandpass_if/tid32_thermo5_fs4_multipa_tx.sv",
+      "sha256": "65dbc541221b304778066365e5c1cac37a94c5e4bc680cc4ca451b734e262ea4",
+      "bytes": 4037
+    },
+    {
+      "path": "rtl/tx_bandpass_if/tid32_thermo5_frontend_tx.sv",
+      "sha256": "6585ebf3b19f5313e79b4b1a3483b0c4ca923d4c78c67a67876d1ffae4e61f9d",
+      "bytes": 13025
+    },
+    {
+      "path": "rtl/tx_bandpass_if/tid32_thermo5_axis_frontend_tx.sv",
+      "sha256": "9141a1510ea9527f4b0a20c4347f925892c8d52baf389810af5bc57753118c2a",
+      "bytes": 7216
+    },
+    {
+      "path": "rtl/tx_bandpass_if/thermo5_dpd_axi_lite_cfg.sv",
+      "sha256": "05ed22d75693a800630a183b1d3e60f4f97f5986df5282070586a4461c478cf3",
+      "bytes": 13848
+    },
+    {
+      "path": "rtl/tx_bandpass_if/tid32_thermo5_axi_lite_axis_frontend_tx.sv",
+      "sha256": "b0773c0030ef49c36e9d55d734dc3647ced278c50e3022b6287eca1357ceb6ba",
+      "bytes": 13190
+    }
+  ],
+  "coverage_closure_post_eco": {
+    "suites_passed": 6,
+    "test_vdbs_passed": 503,
+    "raw_metric_totals": {
+      "line": {
+        "total": 3058,
+        "covered": 3046,
+        "missing": 12
+      },
+      "cond": {
+        "total": 677,
+        "covered": 626,
+        "missing": 51
+      },
+      "toggle": {
+        "total": 93866,
+        "covered": 93676,
+        "missing": 190
+      },
+      "branch": {
+        "total": 536,
+        "covered": 531,
+        "missing": 5
+      }
+    },
+    "candidates255_metric_totals": {
+      "line": {
+        "total": 3046,
+        "covered": 3046,
+        "missing": 0
+      },
+      "cond": {
+        "total": 629,
+        "covered": 626,
+        "missing": 3
+      },
+      "toggle": {
+        "total": 93676,
+        "covered": 93676,
+        "missing": 0
+      },
+      "branch": {
+        "total": 531,
+        "covered": 531,
+        "missing": 0
+      }
+    },
+    "strict_urg_warnings": 0,
+    "covered_bin_harm": 0,
+    "functional_covergroup_pct": 100.0,
+    "fsm_pct": 100.0,
+    "disposition_summary": {
+      "open_bins": 258,
+      "by_status": {
+        "EXCLUSION_CANDIDATE": 255,
+        "FORMAL_OPEN": 3
+      },
+      "by_category": {
+        "SPEC_CONSTANT_TAP_COUNT": 144,
+        "FORMAL_PROVEN_EF2_OBSERVER": 24,
+        "PARAM_CONSTANT_STAGE2_NO_TAIL": 20,
+        "PARAM_CONSTANT_STAGE1_TAIL_INPUT": 19,
+        "OUTSTANDING_COUNTER_BOUND": 9,
+        "ENABLE_LIFECYCLE_INVARIANT": 8,
+        "INTEGRATION_GATED_OPERAND": 6,
+        "CHECKER_CODE_IMPOSSIBLE_TERM": 6,
+        "PARAM_CONSTANT_TIED_META": 4,
+        "FORMAL_PROVEN_CDC_DEFAULT_ARM": 3,
+        "FORMAL_PROVEN_AXIL_CFG_R17": 3,
+        "LEGAL_TAIL_ASSERTION_CONTEXT": 2,
+        "LIFECYCLE_TIMING_CORNER": 2,
+        "FORMAL_PROVEN_PRODUCT_LIFECYCLE_R17": 2,
+        "FORMAL_PROVEN_CDC_DATA_EMPTY": 2,
+        "FORMAL_PROVEN_CDC_RESIDUAL_EVEN": 2,
+        "QUEUE_CADENCE_OR_ENABLE_CORNER": 1,
+        "STAGE2_TAIL_PROTOCOL": 1
+      },
+      "by_status_metric": {
+        "EXCLUSION_CANDIDATE|branch": 5,
+        "EXCLUSION_CANDIDATE|cond": 48,
+        "EXCLUSION_CANDIDATE|line": 12,
+        "EXCLUSION_CANDIDATE|toggle": 190,
+        "FORMAL_OPEN|cond": 3
+      },
+      "note": "Review queues only; no exclusion applied. Approved exclusions = 0."
+    },
+    "approved_waivers": 258,
+    "waiver_ledger_files": {
+      "disposition_csv": {
+        "path": "docs/verification/data/thermo5-r21/thermo5_r21_open_bin_disposition.csv",
+        "sha256": "431df72c5e64d1d55bff32ca4d64fefa15637228c05023da98d45bdb8fa55d62"
+      },
+      "whatif_bin_mapping_csv": {
+        "path": "docs/verification/data/thermo5-r21/thermo5_r21_whatif_bin_mapping.csv",
+        "sha256": "293bbf04adb6e40fbe8bd714b5d5bcc628efcf76ea085031ab97824e7a3048cc"
+      },
+      "analysis_only_el": {
+        "path": "docs/verification/data/thermo5-r21/thermo5_r21_candidates255.ANALYSIS_ONLY.el",
+        "sha256": "cbb6ac1a4d6af5081f0d2268adc490d9ecf7e012fa8a625c70aacd13ff6676e3"
+      },
+      "approved_el": {
+        "path": "docs/verification/data/thermo5-r21/thermo5_r21_approved255.el",
+        "sha256": "663f98cf158da5f7ea07fabddfdfcaf8f997fff6242a43c65b4f1b21bd1d9884",
+        "approved_by": "project_owner",
+        "approved_date": "2026-12-02"
+      },
+      "approved258_el": {
+        "path": "docs/verification/data/thermo5-r23/thermo5_r23_approved258.el",
+        "sha256": "a4cd3f4fb1d6adcf044126b5670b9411a3cc73a5491d2e4db38665f52082a026",
+        "approved_by": "project_owner",
+        "approved_date": "2026-12-02"
+      },
+      "final3_candidates_csv": {
+        "path": "docs/verification/data/thermo5-r23/thermo5_r23_final3_waiver_candidates.csv",
+        "sha256": "13d4fc6bf455523b82257fc7da28afb10ce4ade661d31c4e5d399ce9b159400a"
+      }
+    },
+    "unwaived_formal_open_bins": [],
+    "approved_metric_totals": {
+      "line": {
+        "total": 3046,
+        "covered": 3046,
+        "missing": 0
+      },
+      "cond": {
+        "total": 629,
+        "covered": 626,
+        "missing": 3
+      },
+      "toggle": {
+        "total": 93676,
+        "covered": 93676,
+        "missing": 0
+      },
+      "branch": {
+        "total": 531,
+        "covered": 531,
+        "missing": 0
+      }
+    },
+    "approved258_metric_totals": {
+      "line": {
+        "total": 3046,
+        "covered": 3046,
+        "missing": 0
+      },
+      "cond": {
+        "total": 626,
+        "covered": 626,
+        "missing": 0
+      },
+      "toggle": {
+        "total": 93676,
+        "covered": 93676,
+        "missing": 0
+      },
+      "branch": {
+        "total": 531,
+        "covered": 531,
+        "missing": 0
+      }
+    }
+  },
+  "static_and_formal_evidence_post_eco": {
+    "spyglass_lint_rtl": {
+      "fatals": 0,
+      "errors": 0,
+      "warnings": 144,
+      "infos": 9
+    },
+    "spyglass_cdc_verify_struct": {
+      "fatals": 0,
+      "errors": 0,
+      "warnings": 19,
+      "infos": 59,
+      "ac_glitch03_errors": 0
+    },
+    "spyglass_rdc": {
+      "ar_resetcross01_without_parent_sgdc": 10364,
+      "honest_status": "OPEN_PARENT_INTEGRATION_CONTRACT: No artificial equivalent-reset SGDC was added. Local async-assert/sync-release reset synchronizers exist per clock domain; parent SoC/FPGA must guarantee common-epoch reset sequencing during STOP/Drain/Backpressure or provide formal parent reset SGDC."
+    },
+    "scoped_vc_formal": {
+      "status": "PASS",
+      "job_count": 2,
+      "errors": []
+    },
+    "product_lifecycle_fpv_20_20_10": {
+      "harness": "dv/uvm/formal/thermo5_product_lifecycle_fpv_harness.sv",
+      "clocks": "axil=20, source=20, core=10",
+      "blackboxes": 0,
+      "base_lemmas_proven": 6,
+      "target_assertions_proven": 6,
+      "vacuity_non_vacuous": "7/7",
+      "c_dut_218_0_1": "uncoverable",
+      "witness_covers_hit": [
+        "c_core_accept",
+        "c_drain_done",
+        "c_output_accept"
+      ]
+    },
+    "ctrl_plane_compositional_fpv_35_28_16": {
+      "clocks": "axil=70(14,48), source=56(6,34), core=32(0,16) [exact 100/125/218.75 MHz with non-aligned phases]",
+      "abstraction": "u_cdc and u_frontend blackboxed (sound over-approximation)",
+      "a_ingress_closed_implies_run_seen": "proven (non_vacuous)",
+      "a_h_ctrl_fsm_inv": "bounded_hold depth=299 (0 falsifications; c_restart hit at depth=46)",
+      "a_h_enable_sticky_until_drain": "bounded_hold depth=244 (non_vacuous, 0 falsifications)"
+    },
+    "frame_gain_seq_equiv_fpv": {
+      "baseline_commit": "c8fe429",
+      "assertions_proven": 4,
+      "properties": [
+        "a_s0_markers_imply_valid (proven, unbounded)",
+        "a_s1_markers_imply_valid (proven, unbounded)",
+        "a_out_markers_imply_valid (proven, unbounded)",
+        "a_seq_equiv_ctrl_and_markers (proven, unbounded)"
+      ],
+      "assumptions": 0,
+      "covers_hit": 2
+    }
+  },
+  "post_eco_checkpoint_commit": "4bb4c40",
+  "round21_approval_commit": "500dad4",
+  "round23_checkpoint_commit": "1411629",
+  "round23_final3_formal_and_audit": {
+    "task1_c3_ctrl_miter": {
+      "bin": "thermo5_sku_uvm_tb.dut.u_frontend.g_interp2_centered.u_interp_2:66:0/1",
+      "category": "INVALID_SLOT_OBSERVATIONAL_IRRELEVANCE",
+      "locally_reachable": true,
+      "harness": "dv/uvm/formal/thermo5_round23_c3_ctrl_miter.sv",
+      "assertions_proven": 22,
+      "covers_hit": 4,
+      "assumptions": 0
+    },
+    "task2_c2_fifo_vis": {
+      "bin": "thermo5_sku_uvm_tb.dut.u_cdc:231:0/1/1",
+      "category": "FORMAL_PROVEN_C2_FIFO_VISIBILITY",
+      "harness": "dv/uvm/formal/thermo5_round23_c2_fifo_vis_harness.sv",
+      "clocks_20_20_10": "8/8 PROVEN unboundedly (6 inductive lemmas + a_c2_fifo_vis_at_startup + a_c2), c_c2 UNCOVERABLE",
+      "clocks_70_56_32": "bounded hold depth=75, 0 falsifications",
+      "fifo_visibility_assumptions": 0
+    },
+    "task3_c1_decomp": {
+      "bin": "thermo5_sku_uvm_tb.dut:100:1/0/1/1/1",
+      "category": "FORMAL_PROVEN_C1_PREDICATE_DECOMP",
+      "harness": "dv/uvm/formal/thermo5_round23_c1_decomp_harness.sv",
+      "clocks_20_20_10": "7/7 PROVEN unboundedly, 5/5 covers UNCOVERABLE",
+      "clocks_70_56_32": "2 PROVEN, 5 bounded hold depth=69-93, 0 falsifications",
+      "clocks_16_14_8": "2 PROVEN, 5 bounded hold depth=72-224, 0 falsifications"
+    },
+    "task4_623_vs_626_audit": {
+      "status": "AUDITED_VALID",
+      "extra_cond_bins": [
+        "thermo5_sku_uvm_tb.dut:180:1/0",
+        "thermo5_sku_uvm_tb.dut.u_cdc:218:1/0",
+        "thermo5_sku_uvm_tb.dut.u_cdc:224:1/1"
+      ],
+      "source_test": "thermo5_sku_axil_illegal_frame_test (UVM_ERROR=0, UVM_FATAL=0, [SKU_PASS]=1, explicit error detection + reset recovery)",
+      "failed_test_coverage_count": 0
+    }
+  }
+}

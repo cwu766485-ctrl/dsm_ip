@@ -1,5 +1,10 @@
 # Thermo5 V1.8 final verification summary
 
+The table records verification at the original academic freeze. The current
+RTL refresh is summarized in [Product Metrics](../../../docs/evidence/PRODUCT_METRICS.md).
+The subsequent R0 audit exported four matched pre-layout SDF candidates.
+Annotation and timed GLS remain open. [R0 audit](FRONTEND_SIGNOFF_MATRIX.md)
+
 The release covers EF1 Round 1 Post-DFT and sized MASH11 Post-DFT at
 the parallel Digital/RF ASIC boundary. V1.8 is an Academic/Portfolio
 freeze. The DFT decision remains `DFT_QUALIFICATION_COMPLETE_OPEN`.

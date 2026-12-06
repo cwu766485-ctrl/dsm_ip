@@ -1,0 +1,173 @@
+{
+  "open_bins": 5974,
+  "open_by_metric": {
+    "line": 158,
+    "branch": 81,
+    "cond": 96,
+    "toggle": 5638,
+    "fsm": 1
+  },
+  "metric_totals": {
+    "line": {
+      "total": 2627,
+      "covered": 2469,
+      "missing": 158
+    },
+    "cond": {
+      "total": 575,
+      "covered": 479,
+      "missing": 96
+    },
+    "toggle": {
+      "total": 90932,
+      "covered": 85294,
+      "missing": 5638
+    },
+    "branch": {
+      "total": 461,
+      "covered": 380,
+      "missing": 81
+    },
+    "fsm": {
+      "covered": 41,
+      "total": 42,
+      "missing": 1
+    }
+  },
+  "open_by_file_metric": {
+    "rtl/datapath/dpd/dpd_memory_poly_core.v|toggle": 3264,
+    "rtl/interface/axis/tid32_thermo5_axis_frontend_tx.sv|toggle": 854,
+    "rtl/datapath/dsm_frame_gain_vector.sv|toggle": 424,
+    "rtl/core/tid32_thermo5_frontend_tx.sv|toggle": 324,
+    "rtl/datapath/dsm/mash11/thermo5_mash_cartesian_stage.sv|toggle": 268,
+    "rtl/datapath/dpd/dpd_vector16_memory_poly.sv|toggle": 198,
+    "rtl/datapath/gearbox/dsm_axis14_to_core8_cdc.sv|toggle": 150,
+    "rtl/datapath/dpd/dpd_poly.v|line": 128,
+    "rtl/datapath/dpd/dpd_poly.v|branch": 64,
+    "rtl/datapath/dpd/dpd_poly.v|toggle": 64,
+    "rtl/common/fifo/dsm_async_fifo.sv|toggle": 48,
+    "rtl/datapath/interpolation/dsm_interp_x2_centered_cubic_vector.sv|cond": 35,
+    "rtl/datapath/dpd/dpd_memory_poly_core.v|cond": 32,
+    "rtl/datapath/interpolation/dsm_interp_x2_centered_cubic_vector.sv|line": 18,
+    "rtl/datapath/interpolation/dsm_interp_x2_centered_cubic_vector.sv|toggle": 16,
+    "rtl/datapath/gearbox/dsm_axis14_to_core8_cdc.sv|cond": 10,
+    "rtl/rf_interface/gt_tx_user_bridge.sv|toggle": 8,
+    "rtl/rf_interface/gt_tx_raw64_boundary.sv|toggle": 8,
+    "rtl/datapath/dsm/mash11/thermo5_mash11_core.sv|toggle": 6,
+    "rtl/datapath/dsm/mash11/tid32_mash11_weighted_pa_tx.sv|toggle": 6,
+    "rtl/datapath/dsm/mash11/thermo5_mash11_core.sv|line": 5,
+    "rtl/datapath/interpolation/dsm_interp_x2_centered_cubic_vector.sv|branch": 5,
+    "rtl/interface/axis/tid32_thermo5_axis_frontend_tx.sv|cond": 5,
+    "rtl/datapath/dsm/mash11/thermo5_mash11_core.sv|branch": 4,
+    "rtl/rf_interface/gt_tx_user_bridge.sv|cond": 4,
+    "rtl/datapath/dsm/mash11/thermo5_mash_cartesian_stage.sv|cond": 4,
+    "rtl/datapath/gearbox/dsm_axis14_to_core8_cdc.sv|line": 3,
+    "rtl/datapath/dsm_frame_gain_vector.sv|line": 2,
+    "rtl/datapath/dsm/mash11/thermo5_mash_cartesian_stage.sv|line": 2,
+    "rtl/datapath/dsm_frame_gain_vector.sv|branch": 2,
+    "rtl/rf_interface/gt_tx_user_bridge.sv|branch": 2,
+    "rtl/datapath/dsm/mash11/thermo5_mash_cartesian_stage.sv|branch": 2,
+    "rtl/datapath/gearbox/dsm_axis14_to_core8_cdc.sv|branch": 2,
+    "rtl/datapath/dsm_frame_gain_vector.sv|cond": 2,
+    "rtl/datapath/dsm/mash11/thermo5_mash11_core.sv|cond": 2,
+    "rtl/core/tid32_thermo5_frontend_tx.sv|cond": 2,
+    "rtl/datapath/dsm/mash11/thermo5_mash11_core.sv|fsm": 1
+  },
+  "raw_urg_group_score_pct": 93.27,
+  "raw_urg_fsm_score_pct": 96.15,
+  "approved_waivers": 0,
+  "approved_adjusted_coverage": null,
+  "completion": "OPEN",
+  "binding": "9588e10a53e9bcf4c15b910209e02c0942882607d874dbb68073b3bf2a2125de",
+  "groups": {
+    "mash11_product_cg": 68.15,
+    "core_cg": 87.5,
+    "reset_context_cg": 90.48,
+    "plane_atomic_cg": 100.0,
+    "source_gap_pa_fifo_cg": 100.0,
+    "transaction_event_cg": 100.0,
+    "axis_valid_ready_cg": 100.0,
+    "source_cg": 100.0
+  },
+  "crosses": {
+    "x_frame_packet_end": {
+      "covered": 3,
+      "total": 3,
+      "uncovered": 0,
+      "uncovered_detail": ""
+    },
+    "x_level_x_code": {
+      "covered": 4,
+      "total": 5,
+      "uncovered": 1,
+      "uncovered_detail": "NAME               COUNT AT LEAST NUMBER \nstartup_plus2_code 0     1        1"
+    },
+    "x_reset_clock_phase": {
+      "covered": 4,
+      "total": 4,
+      "uncovered": 0,
+      "uncovered_detail": ""
+    },
+    "x_reset_dsm_state": {
+      "covered": 4,
+      "total": 4,
+      "uncovered": 0,
+      "uncovered_detail": ""
+    },
+    "x_reset_fifo_state": {
+      "covered": 4,
+      "total": 6,
+      "uncovered": 2,
+      "uncovered_detail": ""
+    },
+    "x_source_gap_pa_stall_fifo_full": {
+      "covered": 1,
+      "total": 1,
+      "uncovered": 0,
+      "uncovered_detail": ""
+    },
+    "x_valid_ready": {
+      "covered": 4,
+      "total": 4,
+      "uncovered": 0,
+      "uncovered_detail": ""
+    },
+    "x_valid_ready_atomicity": {
+      "covered": 4,
+      "total": 4,
+      "uncovered": 0,
+      "uncovered_detail": ""
+    }
+  },
+  "unreported_project_crosses": [],
+  "raw_reports": [
+    {
+      "path": "runs/v18_product_refresh.PFFJ5i/mash11/uvm/axil_0/urg_raw/dashboard.txt",
+      "sha256": "5248b37bce4ff1427af6c4ec812de2a2cd03deeca61267b1035875f3d0d63ae0"
+    },
+    {
+      "path": "runs/v18_product_refresh.PFFJ5i/mash11/uvm/axil_0/urg_raw/hierarchy.txt",
+      "sha256": "1eddefaae6d01fcec6863596be197dc8582903c1d942dfb24ba779d65afd32b0"
+    },
+    {
+      "path": "runs/v18_product_refresh.PFFJ5i/mash11/uvm/axil_0/urg_raw/groups.txt",
+      "sha256": "26eb613e953b7b6b7f1f3bf9d378aea429528842260a7735f2f74efc586efaf9"
+    },
+    {
+      "path": "runs/v18_product_refresh.PFFJ5i/mash11/uvm/axil_0/urg_raw/grpinfo.txt",
+      "sha256": "2516a2ed9e2dc39660e73f93b30a807e9e424db4f8438ee28fa7dfe67b3e8964"
+    },
+    {
+      "path": "runs/v18_product_refresh.PFFJ5i/mash11/uvm/axil_0/urg_raw/modinfo.txt",
+      "sha256": "2fe8fcf4b82e9e31d7eeec14cddec10b4148750fb8fe11742ce0e115eec33253"
+    }
+  ],
+  "local_open_bins": {
+    "path": "runs/v18_product_refresh.PFFJ5i/mash11/uvm/axil_0/open_bins.csv",
+    "sha256": "bac862a1247423d2bb66158fe3ceee5ab3bc37f4c6779ea883bacc56c5bb55d6"
+  },
+  "open_bin_inventory": {
+    "path": "docs/evidence/v18-refresh/mash11_parallel_config_open_bins.csv.gz",
+    "sha256": "1ffa68066793a964ede1d835fb0dd51a6c635d985f7d5a28750c0d2863364322"
+  }
+}

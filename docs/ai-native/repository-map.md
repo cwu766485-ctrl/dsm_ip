@@ -1,5 +1,9 @@
 <!-- organize-chip-project:generated-file -->
+
 # Repository map
+
+The current two-SKU source/configuration and evidence binding is in
+[Product Metrics](../evidence/PRODUCT_METRICS.md).
 
 ## V1.8 ASIC map
 

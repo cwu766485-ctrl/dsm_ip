@@ -1,0 +1,50 @@
+
+  Summary Results
+   Property Summary: FPV
+   -----------------
+   > Assertion
+     - # found        : 7
+     - # proven       : 2
+     - # inconclusive : 5
+
+   > Vacuity
+     - # found        : 2
+     - # non_vacuous  : 2
+
+   > Cover
+     - # found        : 5
+     - # inconclusive : 5
+
+   > Constraint
+     - # found        : 3
+
+
+  List Results
+   Property List:
+   --------------
+   > Assertion
+     # Assertion: 7
+     [   0] proven                                  -  thermo5_round23_c1_decomp_harness.a_c1_decomp_complete
+     [   1] inconclusive(depth=93)                  -  thermo5_round23_c1_decomp_harness.a_c1_en0_fifo
+     [   2] inconclusive(depth=93)                  -  thermo5_round23_c1_decomp_harness.a_c1_en0_outval
+     [   3] inconclusive(depth=90)                  -  thermo5_round23_c1_decomp_harness.a_c1_en0_remnz
+     [   4] inconclusive(depth=90)                  -  thermo5_round23_c1_decomp_harness.a_c1_en1_fifo
+     [   5] proven                                  -  thermo5_round23_c1_decomp_harness.a_c1_en1_outval
+     [   6] inconclusive(depth=69)                  -  thermo5_round23_c1_decomp_harness.a_c1_en1_remnz
+
+   > Cover
+     # Cover: 5
+     [   9] inconclusive(depth=93)                  -  thermo5_round23_c1_decomp_harness.c_c1_en0_fifo
+     [  10] inconclusive(depth=93)                  -  thermo5_round23_c1_decomp_harness.c_c1_en0_outval
+     [  11] inconclusive(depth=91)                  -  thermo5_round23_c1_decomp_harness.c_c1_en0_remnz
+     [  12] inconclusive(depth=91)                  -  thermo5_round23_c1_decomp_harness.c_c1_en1_fifo
+     [  13] inconclusive(depth=69)                  -  thermo5_round23_c1_decomp_harness.c_c1_en1_remnz
+
+   > Constraint
+     # Constraint: 3
+     [   7] constrained              (non_vacuous)  -  thermo5_round23_c1_decomp_harness.as_proven_pa_requires_outstanding
+     [   8] constrained              (non_vacuous)  -  thermo5_round23_c1_decomp_harness.as_source_hold_when_stalled
+     [  14] constrained                             -  constant_14 - rst_n==1
+
+
+

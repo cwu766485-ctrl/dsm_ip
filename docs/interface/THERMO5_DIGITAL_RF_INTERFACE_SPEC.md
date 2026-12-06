@@ -1,5 +1,8 @@
 # Thermo5 V1.5 Digital/RF Interface Specification
 
+See the [Product Metrics](../evidence/PRODUCT_METRICS.md) for the current
+EF1 and Pipelined MASH11 evidence and the scope of digital rate claims.
+
 This contract applies to `thermo5_asic_tx_top` with compile-time EF1
 (`DSM_ARCH=1`) or four-plane MASH11 (`DSM_ARCH=3`). Both pinouts are identical.
 The two link formats carry different RF weight profiles.
@@ -69,24 +72,24 @@ complex samples.
   nominal amplitude. With (b_k) the four raw bits, the ideal normalized
   result is `(sum(2*b[k]-1))/4`. The per-plane offsets are digital
   thresholds.
-- **MASH11:** both quantizers run in the digital core. The combined
-  level is `L[n] = q1[n-1] + q2[n] - q2[n-1]`, with each q ∈ {−1,+1}
-  after reset history fills. Stage 2 consumes the previous sample's
-  Stage 1 residue. The digital combiner has already applied noise
-  cancellation before the four-plane encoder. The four plane weights
-  reproduce this encoded level on the RF side.
+- **Pipelined MASH11:** both quantizers run in the digital core. The core
+  aligns their outputs before the encoder computes
+  `L[n] = q1_aligned[n] + q2[n] - q2[n-1]`, with each quantizer term
+  in {−1,+1}. The encoder initializes its previous Stage 2 term to −1.
+  It emits the four valid levels below, including the first valid word
+  after reset. [Encoder RTL](../../rtl/datapath/dsm/mash11/thermo5_mash_fourplane_encoder.sv)
+  [Current code-domain proof](../evidence/v18-refresh/mash11_encoder_properties.txt)
 
 | MASH level L | Asserted logical planes before LO complement |
 | --- | --- |
 | −3 | 0 |
 | −1 | 1 |
 | +1 | 2 |
-| +2 (startup transient) | 1 and 3 |
 | +3 | 3 |
 
 Use signed encoded weights `w = [-3,-1,+1,+3]` in a common unit.
 `sum(w[k]*b[k])` reconstructs L. The weights sum to zero, so complementing
-all four bits changes the sign, including the startup code. For bipolar
+all four bits changes the sign. For bipolar
 switching (2b-1), the equivalent weights are w/2. This defines effective
 amplitude and polarity, with the circuit implementation and calibration
 owned by RF. Equal weighting cannot reproduce the existing MASH mapping.

@@ -1,0 +1,61 @@
+
+  Summary Results
+   Property Summary: FPV
+   -----------------
+   > Assertion
+     - # found        : 22
+     - # proven       : 22
+
+   > Vacuity
+     - # found        : 1
+     - # non_vacuous  : 1
+
+   > Cover
+     - # found        : 4
+     - # covered      : 4
+
+   > Constraint
+     - # found        : 1
+
+
+  List Results
+   Property List:
+   --------------
+   > Assertion
+     # Assertion: 22
+     [   0] proven                                  -  thermo5_round23_c3_ctrl_miter.a_datapath_mux_and_hist_ctrl_eq
+     [   1] proven                                  -  thermo5_round23_c3_ctrl_miter.a_history_eq
+     [   2] proven                                  -  thermo5_round23_c3_ctrl_miter.a_io_ctrl_and_meta_eq
+     [   3] proven                   (non_vacuous)  -  thermo5_round23_c3_ctrl_miter.a_q1_reload_from_legal_input
+     [   4] proven                                  -  thermo5_round23_c3_ctrl_miter.a_queue_ctrl_eq_norm
+     [   5] proven                                  -  thermo5_round23_c3_ctrl_miter.a_queue_ctrl_eq_pert
+     [  10] proven                                  -  thermo5_round23_c3_ctrl_miter.g_slot[0].a_slot_payload_eq
+     [  11] proven                                  -  thermo5_round23_c3_ctrl_miter.g_slot[10].a_slot_payload_eq
+     [  12] proven                                  -  thermo5_round23_c3_ctrl_miter.g_slot[11].a_slot_payload_eq
+     [  13] proven                                  -  thermo5_round23_c3_ctrl_miter.g_slot[12].a_slot_payload_eq
+     [  14] proven                                  -  thermo5_round23_c3_ctrl_miter.g_slot[13].a_slot_payload_eq
+     [  15] proven                                  -  thermo5_round23_c3_ctrl_miter.g_slot[14].a_slot_payload_eq
+     [  16] proven                                  -  thermo5_round23_c3_ctrl_miter.g_slot[15].a_slot_payload_eq
+     [  17] proven                                  -  thermo5_round23_c3_ctrl_miter.g_slot[1].a_slot_payload_eq
+     [  18] proven                                  -  thermo5_round23_c3_ctrl_miter.g_slot[2].a_slot_payload_eq
+     [  19] proven                                  -  thermo5_round23_c3_ctrl_miter.g_slot[3].a_slot_payload_eq
+     [  20] proven                                  -  thermo5_round23_c3_ctrl_miter.g_slot[4].a_slot_payload_eq
+     [  21] proven                                  -  thermo5_round23_c3_ctrl_miter.g_slot[5].a_slot_payload_eq
+     [  22] proven                                  -  thermo5_round23_c3_ctrl_miter.g_slot[6].a_slot_payload_eq
+     [  23] proven                                  -  thermo5_round23_c3_ctrl_miter.g_slot[7].a_slot_payload_eq
+     [  24] proven                                  -  thermo5_round23_c3_ctrl_miter.g_slot[8].a_slot_payload_eq
+     [  25] proven                                  -  thermo5_round23_c3_ctrl_miter.g_slot[9].a_slot_payload_eq
+
+   > Cover
+     # Cover: 4
+     [   6] covered     (depth=6)                   -  thermo5_round23_c3_ctrl_miter.c_c3_bin_hit_on_orig
+     [   7] covered     (depth=6)                   -  thermo5_round23_c3_ctrl_miter.c_divergent_invalid_slot
+     [   8] covered     (depth=2)                   -  thermo5_round23_c3_ctrl_miter.c_observable_transfer
+     [   9] covered     (depth=10)                  -  thermo5_round23_c3_ctrl_miter.c_q1_reloaded_after_diverge
+
+   > Constraint
+     # Constraint: 1
+     [  26] constrained                             -  constant_26 - rst_n==1
+
+
+

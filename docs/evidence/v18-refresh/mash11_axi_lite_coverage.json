@@ -1,0 +1,224 @@
+{
+  "open_bins": 6560,
+  "open_by_metric": {
+    "line": 159,
+    "branch": 85,
+    "cond": 119,
+    "toggle": 6196,
+    "fsm": 1
+  },
+  "metric_totals": {
+    "line": {
+      "total": 2862,
+      "covered": 2703,
+      "missing": 159
+    },
+    "cond": {
+      "total": 712,
+      "covered": 593,
+      "missing": 119
+    },
+    "toggle": {
+      "total": 97152,
+      "covered": 90956,
+      "missing": 6196
+    },
+    "branch": {
+      "total": 565,
+      "covered": 480,
+      "missing": 85
+    },
+    "fsm": {
+      "covered": 41,
+      "total": 42,
+      "missing": 1
+    }
+  },
+  "open_by_file_metric": {
+    "rtl/datapath/dpd/dpd_memory_poly_core.v|toggle": 3264,
+    "rtl/interface/axi_lite/thermo5_dpd_axi_lite_cfg.sv|toggle": 1168,
+    "rtl/datapath/dsm_frame_gain_vector.sv|toggle": 424,
+    "rtl/core/tid32_thermo5_frontend_tx.sv|toggle": 324,
+    "rtl/datapath/dsm/mash11/thermo5_mash_cartesian_stage.sv|toggle": 268,
+    "rtl/core/tid32_thermo5_axi_lite_axis_frontend_tx.sv|toggle": 250,
+    "rtl/datapath/dpd/dpd_vector16_memory_poly.sv|toggle": 198,
+    "rtl/datapath/gearbox/dsm_axis14_to_core8_cdc.sv|toggle": 146,
+    "rtl/datapath/dpd/dpd_poly.v|line": 128,
+    "rtl/datapath/dpd/dpd_poly.v|branch": 64,
+    "rtl/datapath/dpd/dpd_poly.v|toggle": 64,
+    "rtl/datapath/dpd/dpd_memory_poly_core.v|cond": 48,
+    "rtl/common/fifo/dsm_async_fifo.sv|toggle": 48,
+    "rtl/datapath/interpolation/dsm_interp_x2_centered_cubic_vector.sv|cond": 40,
+    "rtl/datapath/interpolation/dsm_interp_x2_centered_cubic_vector.sv|line": 18,
+    "rtl/datapath/interpolation/dsm_interp_x2_centered_cubic_vector.sv|toggle": 16,
+    "rtl/rf_interface/gt_tx_user_bridge.sv|toggle": 8,
+    "rtl/rf_interface/gt_tx_raw64_boundary.sv|toggle": 8,
+    "rtl/datapath/gearbox/dsm_axis14_to_core8_cdc.sv|cond": 7,
+    "rtl/datapath/dsm/mash11/thermo5_mash11_core.sv|toggle": 6,
+    "rtl/datapath/dsm/mash11/thermo5_mash11_core.sv|line": 5,
+    "rtl/datapath/interpolation/dsm_interp_x2_centered_cubic_vector.sv|branch": 5,
+    "rtl/core/tid32_thermo5_axi_lite_axis_frontend_tx.sv|cond": 5,
+    "rtl/datapath/dsm/mash11/thermo5_mash11_core.sv|branch": 4,
+    "rtl/rf_interface/gt_tx_user_bridge.sv|cond": 4,
+    "rtl/datapath/dsm/mash11/thermo5_mash_cartesian_stage.sv|cond": 4,
+    "rtl/datapath/dsm/mash11/tid32_mash11_weighted_pa_tx.sv|toggle": 4,
+    "rtl/interface/axi_lite/thermo5_dpd_axi_lite_cfg.sv|branch": 3,
+    "rtl/datapath/dsm_frame_gain_vector.sv|cond": 3,
+    "rtl/interface/axi_lite/thermo5_dpd_axi_lite_cfg.sv|cond": 3,
+    "rtl/core/tid32_thermo5_frontend_tx.sv|cond": 3,
+    "rtl/datapath/dsm_frame_gain_vector.sv|line": 2,
+    "rtl/interface/axi_lite/thermo5_dpd_axi_lite_cfg.sv|line": 2,
+    "rtl/datapath/dsm/mash11/thermo5_mash_cartesian_stage.sv|line": 2,
+    "rtl/datapath/gearbox/dsm_axis14_to_core8_cdc.sv|line": 2,
+    "rtl/datapath/dsm_frame_gain_vector.sv|branch": 2,
+    "rtl/rf_interface/gt_tx_user_bridge.sv|branch": 2,
+    "rtl/core/tid32_thermo5_axi_lite_axis_frontend_tx.sv|branch": 2,
+    "rtl/datapath/dsm/mash11/thermo5_mash_cartesian_stage.sv|branch": 2,
+    "rtl/datapath/dsm/mash11/thermo5_mash11_core.sv|cond": 2,
+    "rtl/datapath/gearbox/dsm_axis14_to_core8_cdc.sv|branch": 1,
+    "rtl/datapath/dsm/mash11/thermo5_mash11_core.sv|fsm": 1
+  },
+  "raw_urg_group_score_pct": 93.33,
+  "raw_urg_fsm_score_pct": 96.15,
+  "approved_waivers": 0,
+  "approved_adjusted_coverage": null,
+  "completion": "OPEN",
+  "binding": "4dca2dc8e2fa9fb85b38687c7f53a3439efd0b9d8ed75f6192b35d59e322a210",
+  "groups": {
+    "restart_fifo_state_cg": 55.56,
+    "reset_pending_cg": 56.25,
+    "mash11_product_cg": 68.15,
+    "stop_restart_cg": 100.0,
+    "stop_tlast_drain_cg": 100.0,
+    "plane_atomic_cg": 100.0,
+    "source_gap_pa_fifo_cg": 100.0,
+    "stop_pa_backpressure_cg": 100.0,
+    "read_cg": 100.0,
+    "transaction_event_cg": 100.0,
+    "config_run_cg": 100.0,
+    "write_cg": 100.0,
+    "reset_cg": 100.0,
+    "reset_context_cg": 100.0,
+    "axis_valid_ready_cg": 100.0,
+    "source_cg": 100.0,
+    "run_prefill_gap_cg": 100.0,
+    "core_cg": 100.0
+  },
+  "crosses": {
+    "x_config_run_state": {
+      "covered": 8,
+      "total": 8,
+      "uncovered": 0,
+      "uncovered_detail": ""
+    },
+    "x_frame_packet_end": {
+      "covered": 3,
+      "total": 3,
+      "uncovered": 0,
+      "uncovered_detail": ""
+    },
+    "x_level_x_code": {
+      "covered": 4,
+      "total": 5,
+      "uncovered": 1,
+      "uncovered_detail": "NAME               COUNT AT LEAST NUMBER \nstartup_plus2_code 0     1        1"
+    },
+    "x_reset_clock_phase": {
+      "covered": 4,
+      "total": 4,
+      "uncovered": 0,
+      "uncovered_detail": ""
+    },
+    "x_reset_dsm_state": {
+      "covered": 4,
+      "total": 4,
+      "uncovered": 0,
+      "uncovered_detail": ""
+    },
+    "x_reset_fifo_state": {
+      "covered": 6,
+      "total": 6,
+      "uncovered": 0,
+      "uncovered_detail": ""
+    },
+    "x_reset_pending_config": {
+      "covered": 1,
+      "total": 4,
+      "uncovered": 3,
+      "uncovered_detail": ""
+    },
+    "x_restart_fifo_state": {
+      "covered": 1,
+      "total": 3,
+      "uncovered": 2,
+      "uncovered_detail": ""
+    },
+    "x_run_prefill_source_gap": {
+      "covered": 1,
+      "total": 1,
+      "uncovered": 0,
+      "uncovered_detail": ""
+    },
+    "x_source_gap_pa_stall_fifo_full": {
+      "covered": 1,
+      "total": 1,
+      "uncovered": 0,
+      "uncovered_detail": ""
+    },
+    "x_stop_pa_backpressure": {
+      "covered": 1,
+      "total": 1,
+      "uncovered": 0,
+      "uncovered_detail": ""
+    },
+    "x_stop_tlast_drain": {
+      "covered": 1,
+      "total": 1,
+      "uncovered": 0,
+      "uncovered_detail": ""
+    },
+    "x_valid_ready": {
+      "covered": 4,
+      "total": 4,
+      "uncovered": 0,
+      "uncovered_detail": ""
+    },
+    "x_valid_ready_atomicity": {
+      "covered": 4,
+      "total": 4,
+      "uncovered": 0,
+      "uncovered_detail": ""
+    }
+  },
+  "unreported_project_crosses": [],
+  "raw_reports": [
+    {
+      "path": "runs/v18_product_refresh.PFFJ5i/mash11/uvm/axil_1/urg_raw/dashboard.txt",
+      "sha256": "ef1aab6245b160122a85418c29c7ca12e02e964466b4a635d67e6000a35000d3"
+    },
+    {
+      "path": "runs/v18_product_refresh.PFFJ5i/mash11/uvm/axil_1/urg_raw/hierarchy.txt",
+      "sha256": "2a5b7144845108e5af152e71abf6195a9797c682963ccf6ed3e2a7cae2aeb051"
+    },
+    {
+      "path": "runs/v18_product_refresh.PFFJ5i/mash11/uvm/axil_1/urg_raw/groups.txt",
+      "sha256": "4e014856be29179e5607ca338b0c090c2d6a4314b49ab52419444e41c334eaad"
+    },
+    {
+      "path": "runs/v18_product_refresh.PFFJ5i/mash11/uvm/axil_1/urg_raw/grpinfo.txt",
+      "sha256": "d46628492b1ee3c5a874d37df4cbb07aefc9532a8fc048a44014270ae559962b"
+    },
+    {
+      "path": "runs/v18_product_refresh.PFFJ5i/mash11/uvm/axil_1/urg_raw/modinfo.txt",
+      "sha256": "f4017967b0b6c076dc193b390209475b7e5f6ed76e1382f52e3516c519b1afc6"
+    }
+  ],
+  "local_open_bins": {
+    "path": "runs/v18_product_refresh.PFFJ5i/mash11/uvm/axil_1/open_bins.csv",
+    "sha256": "c17893c9e088257788f078bb87e45e46c72049025d63fd76486d1d6023de9303"
+  },
+  "open_bin_inventory": {
+    "path": "docs/evidence/v18-refresh/mash11_axi_lite_open_bins.csv.gz",
+    "sha256": "ea1fb4bac8b7d0cd3d7640a8acb8e2be87043569d32097635d24555ad52a6c8e"
+  }
+}

@@ -1,0 +1,395 @@
+{
+  "scope": "Reconciled traceability for the 23-case product regression per SKU. One requirement can map to multiple testpoints. Repeated random seeds exercise the same scenario. Long and short baseline streams are separate testpoints.",
+  "requirements": 12,
+  "testpoints": 21,
+  "checker_mapped_testpoints": 21,
+  "fully_passing_testpoints_per_sku": 20,
+  "trace": {
+    "path": "docs/evidence/v18-special-audit/TRACEABILITY.csv",
+    "sha256": "c31f80a7e09f62466c2a7fee8d9a478d05cdf0cb04f5c95099c5df88d19038af"
+  },
+  "historical_eco_examples": [
+    {
+      "commit": "a891af3cba2047fe2b6e213e602974da9f69c1ba",
+      "scope": "V1.5 AXIS wrapper low-power latch closure"
+    },
+    {
+      "commit": "4bb4c40e360daa4fdf8acca9d3a3069fb860cdf4",
+      "scope": "Historical EF2 Round 21 CDC ECO, registered four launch signals, five tool errors cleared"
+    }
+  ],
+  "current_refresh_rtl_fixes": 0,
+  "total_project_bug_count": "UNVERIFIED; examples are not a defect census",
+  "skus": {
+    "ef1": {
+      "cases": {
+        "parallel_config": {
+          "executions": 9,
+          "pass": 8,
+          "coverage": {
+            "functional_coverpoint_bins": {
+              "total": 52,
+              "uncovered": 2,
+              "hit": 50
+            },
+            "cross_bins": {
+              "total": 26,
+              "uncovered": 2,
+              "hit": 24
+            }
+          },
+          "native_report": {
+            "path": "runs/v18_product_refresh.PFFJ5i/ef1/uvm/axil_0/urg_raw/grpinfo.txt",
+            "sha256": "7d96a44e1f346c3f47561bcf5e9549f66d590ef268c345ef7838fd7d15845014"
+          },
+          "code_coverage": {
+            "line": {
+              "total": 2651,
+              "covered": 2496,
+              "missing": 155
+            },
+            "cond": {
+              "total": 540,
+              "covered": 439,
+              "missing": 101
+            },
+            "toggle": {
+              "total": 90334,
+              "covered": 84678,
+              "missing": 5656
+            },
+            "branch": {
+              "total": 432,
+              "covered": 355,
+              "missing": 77
+            },
+            "fsm": {
+              "covered": 35,
+              "total": 35,
+              "missing": 0
+            }
+          }
+        },
+        "axi_lite": {
+          "executions": 14,
+          "pass": 14,
+          "coverage": {
+            "functional_coverpoint_bins": {
+              "total": 115,
+              "uncovered": 4,
+              "hit": 111
+            },
+            "cross_bins": {
+              "total": 44,
+              "uncovered": 5,
+              "hit": 39
+            }
+          },
+          "native_report": {
+            "path": "runs/v18_product_refresh.PFFJ5i/ef1/uvm/axil_1/urg_raw/grpinfo.txt",
+            "sha256": "2407bcc8cd37d38c8a6bd429ec04f3f2dda39c277cc00b1f401dbec17b4f25f0"
+          },
+          "code_coverage": {
+            "line": {
+              "total": 2886,
+              "covered": 2730,
+              "missing": 156
+            },
+            "cond": {
+              "total": 677,
+              "covered": 587,
+              "missing": 90
+            },
+            "toggle": {
+              "total": 96554,
+              "covered": 90336,
+              "missing": 6218
+            },
+            "branch": {
+              "total": 536,
+              "covered": 455,
+              "missing": 81
+            },
+            "fsm": {
+              "covered": 35,
+              "total": 35,
+              "missing": 0
+            }
+          }
+        }
+      },
+      "formal": {
+        "status": "CURRENT_VALID",
+        "scope": "16-lane one-tap shared DPD payload and metadata hold, EF1 evidence entry",
+        "assertions": 33,
+        "proven": 33,
+        "covers": 3,
+        "covered": 3,
+        "report": {
+          "path": "docs/evidence/v18-refresh/ef1_formal_properties.txt",
+          "sha256": "061773fb7c0283894c279ddb8de54dc7a0ced7392b39a500ee534aeb51fef0e0"
+        },
+        "source_sha256": {
+          "rtl/datapath/dpd/dpd_memory_poly.v": "fd098db0237cfa33dfc5ca80f8e788e8cd84697ead27107b61b7bcfa33cb2ae1",
+          "rtl/datapath/dpd/dpd_memory_poly_core.v": "2d85bbaee2755d356a2773fa677ce17e0bec44ea1b7349e3e22d1a25743fe726",
+          "rtl/datapath/dpd/dpd_poly.v": "d694fcfd6a47f66f0e3fd23e3de84afc3092740ba8457d9df4abc576701a8e3a",
+          "rtl/datapath/dpd/dpd_vector16_memory_poly.sv": "6d43b2d132c47187aca87b1fe9365fe30c9966ecb1ecdc8f659689e0e2c49d4f",
+          "verification/uvm/formal/run_thermo5_dpd_payload_hold_fpv.tcl": "85a5dd1980d5be501817f3f23aa66d99e82a289c22b8e2fa221d3a18cdd97ee3",
+          "verification/uvm/formal/thermo5_dpd_payload_hold_harness.sv": "117f52544947a1fd7d8721e88d4a84a8a571cef5f4708a20e69e85b7c4a99413"
+        },
+        "open": [],
+        "full_product": "OPEN"
+      },
+      "distinct_case_classes": 20,
+      "distinct_seed_values": 22,
+      "scoreboard_subset": {
+        "scope": "Two nominal bit-true and three AXI-Lite random cases with explicit full-check counts. Aggregate first four planes as one transaction.",
+        "cases": [
+          {
+            "case": "bittrue_1",
+            "compared_four_plane_words": 56,
+            "mismatches": 0,
+            "raw_log": {
+              "path": "runs/v18_product_refresh.PFFJ5i/ef1/uvm/axil_0/cases/bittrue_1/sim.log",
+              "sha256": "21f4f4476cc72b17ca68cbed53ea80345f4b2059ea583aea7c3f75956d06cd0f"
+            }
+          },
+          {
+            "case": "bittrue_101",
+            "compared_four_plane_words": 1232,
+            "mismatches": 0,
+            "raw_log": {
+              "path": "runs/v18_product_refresh.PFFJ5i/ef1/uvm/axil_0/cases/bittrue_101/sim.log",
+              "sha256": "dc87d414e23c833d14fb2d15fba2a2a9de3c761aac5b2381e3a12d4d5a5ea448"
+            }
+          },
+          {
+            "case": "random_packet_211",
+            "compared_four_plane_words": 56,
+            "mismatches": 0,
+            "raw_log": {
+              "path": "runs/v18_product_refresh.PFFJ5i/ef1/uvm/axil_1/cases/random_packet_211/sim.log",
+              "sha256": "b5cd1558f4583c4d7679651ad5f52186ab0ca31c8603fa321341e4ea2812bc53"
+            }
+          },
+          {
+            "case": "random_packet_212",
+            "compared_four_plane_words": 56,
+            "mismatches": 0,
+            "raw_log": {
+              "path": "runs/v18_product_refresh.PFFJ5i/ef1/uvm/axil_1/cases/random_packet_212/sim.log",
+              "sha256": "29a4d83d22e1d106f723e9603a07bb5b9964b5068a50aeefb07305b623c59a51"
+            }
+          },
+          {
+            "case": "random_packet_213",
+            "compared_four_plane_words": 56,
+            "mismatches": 0,
+            "raw_log": {
+              "path": "runs/v18_product_refresh.PFFJ5i/ef1/uvm/axil_1/cases/random_packet_213/sim.log",
+              "sha256": "ea003ad0d4f167e1a73c1eb3668a1b16477d03878763eb9244d89039da74e4ec"
+            }
+          }
+        ],
+        "compared_four_plane_words": 1456,
+        "mismatches": 0
+      }
+    },
+    "mash11": {
+      "cases": {
+        "parallel_config": {
+          "executions": 9,
+          "pass": 8,
+          "coverage": {
+            "functional_coverpoint_bins": {
+              "total": 66,
+              "uncovered": 8,
+              "hit": 58
+            },
+            "cross_bins": {
+              "total": 31,
+              "uncovered": 3,
+              "hit": 28
+            }
+          },
+          "native_report": {
+            "path": "runs/v18_product_refresh.PFFJ5i/mash11/uvm/axil_0/urg_raw/grpinfo.txt",
+            "sha256": "2516a2ed9e2dc39660e73f93b30a807e9e424db4f8438ee28fa7dfe67b3e8964"
+          },
+          "code_coverage": {
+            "line": {
+              "total": 2627,
+              "covered": 2469,
+              "missing": 158
+            },
+            "cond": {
+              "total": 575,
+              "covered": 479,
+              "missing": 96
+            },
+            "toggle": {
+              "total": 90932,
+              "covered": 85294,
+              "missing": 5638
+            },
+            "branch": {
+              "total": 461,
+              "covered": 380,
+              "missing": 81
+            },
+            "fsm": {
+              "covered": 41,
+              "total": 42,
+              "missing": 1
+            }
+          }
+        },
+        "axi_lite": {
+          "executions": 14,
+          "pass": 14,
+          "coverage": {
+            "functional_coverpoint_bins": {
+              "total": 129,
+              "uncovered": 10,
+              "hit": 119
+            },
+            "cross_bins": {
+              "total": 49,
+              "uncovered": 6,
+              "hit": 43
+            }
+          },
+          "native_report": {
+            "path": "runs/v18_product_refresh.PFFJ5i/mash11/uvm/axil_1/urg_raw/grpinfo.txt",
+            "sha256": "d46628492b1ee3c5a874d37df4cbb07aefc9532a8fc048a44014270ae559962b"
+          },
+          "code_coverage": {
+            "line": {
+              "total": 2862,
+              "covered": 2703,
+              "missing": 159
+            },
+            "cond": {
+              "total": 712,
+              "covered": 593,
+              "missing": 119
+            },
+            "toggle": {
+              "total": 97152,
+              "covered": 90956,
+              "missing": 6196
+            },
+            "branch": {
+              "total": 565,
+              "covered": 480,
+              "missing": 85
+            },
+            "fsm": {
+              "covered": 41,
+              "total": 42,
+              "missing": 1
+            }
+          }
+        }
+      },
+      "formal": {
+        "status": "CURRENT_VALID",
+        "scope": "32-lane pipelined MASH adapter API, single clock and scoreboard credits",
+        "assertions": 12,
+        "proven": 11,
+        "covers": 4,
+        "covered": 4,
+        "report": {
+          "path": "docs/evidence/v18-refresh/mash11_formal_properties.txt",
+          "sha256": "1f5d60819f35c0a3a9bc42936c9b2146c9fdc4cde6d11fadc81af4a51872b10a"
+        },
+        "source_sha256": {
+          "rtl/datapath/dsm/mash11/thermo5_mash11_core.sv": "1628869010f44925670ed835ab082940536a510283421e10ef5d17f6c8251b7d",
+          "rtl/datapath/dsm/mash11/thermo5_mash_cartesian_stage.sv": "28019eca9478e76a4a1a183c3a14c6af9e147fd1c1c03cd1aee8c60b70039639",
+          "rtl/datapath/dsm/mash11/thermo5_mash_fourplane_encoder.sv": "154970306df41b974495e57f9c2fcb54fc5601474a2f21bf334bcf7c141c8060",
+          "rtl/datapath/dsm/mash11/tid32_mash11_weighted_pa_tx.sv": "85f327da5e2d95dcbde2b2bdfdcb10adbc9b4b0b464d44089c0413e38fb303f7",
+          "rtl/rf_interface/gt_tx_raw64_boundary.sv": "9db0a4c767f7c8e0f496357d9b19785380c46af4ce77f568e0acbeeca46f4a4e",
+          "rtl/rf_interface/gt_tx_user_bridge.sv": "2b4ba81ead241aeede000886fe41640a90f54170935244de7eac33ab34ed2f98",
+          "verification/uvm/formal/run_thermo5_v18_mash11_protocol_fpv.tcl": "b4361a7e552e8daef6a56a1e6ae14fb7f2b9c970f3bb09fba01eda85b796427c",
+          "verification/uvm/formal/thermo5_v18_mash11_protocol_harness.sv": "5dd88f3d5d6a22928f846451bc25850108764527440841446eaeffa08728e5dd"
+        },
+        "open": [
+          "     [   0] inconclusive(depth=33)                  -  thermo5_v18_mash11_protocol_harness.a_capacity_bounded"
+        ],
+        "full_product": "OPEN",
+        "encoder_code_domain": {
+          "assertions": 64,
+          "proven": 64,
+          "covers": 1,
+          "covered": 1,
+          "scope": "Current 32-lane encoder after reset, valid output after undoing Fs/4 sign polarity",
+          "report": {
+            "path": "docs/evidence/v18-refresh/mash11_encoder_properties.txt",
+            "sha256": "82fbab3f7059688882d2b3abe05b52a4cdf5a009d2e2365a4e3ac2a2088a6654"
+          },
+          "approval": "PENDING_SKU_SPECIFIC_REVIEW",
+          "rtl_sha256": "9a750fa78c7a711c022d63531b05facc6dceb0a793e1abaaad38a445026172b9",
+          "source_sha256": {
+            "rtl/datapath/dsm/mash11/thermo5_mash_fourplane_encoder.sv": "154970306df41b974495e57f9c2fcb54fc5601474a2f21bf334bcf7c141c8060",
+            "verification/uvm/formal/run_thermo5_v18_mash11_encoder_fpv.tcl": "6b018c3b4f1891273ef82cf4922824847bc3ab26c43680981641c5c3837e3375",
+            "verification/uvm/formal/thermo5_v18_mash11_encoder_harness.sv": "6f12b6abd3ba02e261a8f864bb51241b4e62416364872f50ea21ec93fa2d57d6"
+          }
+        }
+      },
+      "distinct_case_classes": 20,
+      "distinct_seed_values": 22,
+      "scoreboard_subset": {
+        "scope": "Two nominal bit-true and three AXI-Lite random cases with explicit full-check counts. Aggregate first four planes as one transaction.",
+        "cases": [
+          {
+            "case": "bittrue_1",
+            "compared_four_plane_words": 56,
+            "mismatches": 0,
+            "raw_log": {
+              "path": "runs/v18_product_refresh.PFFJ5i/mash11/uvm/axil_0/cases/bittrue_1/sim.log",
+              "sha256": "6fd5bdaa5fafe6d10558537ff42385c007bd8cd0f08261362ee34536d70b1e3b"
+            }
+          },
+          {
+            "case": "bittrue_101",
+            "compared_four_plane_words": 1232,
+            "mismatches": 0,
+            "raw_log": {
+              "path": "runs/v18_product_refresh.PFFJ5i/mash11/uvm/axil_0/cases/bittrue_101/sim.log",
+              "sha256": "a24297acb22b5c67d30deacd1bf7a4352fd0e6921b90a505aa98ee3a83ca59cb"
+            }
+          },
+          {
+            "case": "random_packet_211",
+            "compared_four_plane_words": 56,
+            "mismatches": 0,
+            "raw_log": {
+              "path": "runs/v18_product_refresh.PFFJ5i/mash11/uvm/axil_1/cases/random_packet_211/sim.log",
+              "sha256": "1a6d5e54b39e9f5c96eabec05ede8048e54718433d9d33e9e9278b474757efec"
+            }
+          },
+          {
+            "case": "random_packet_212",
+            "compared_four_plane_words": 56,
+            "mismatches": 0,
+            "raw_log": {
+              "path": "runs/v18_product_refresh.PFFJ5i/mash11/uvm/axil_1/cases/random_packet_212/sim.log",
+              "sha256": "5ff8dbc4b489a389bf227c977aefc9d2a27c47564814a743fa9521d124b7dd6d"
+            }
+          },
+          {
+            "case": "random_packet_213",
+            "compared_four_plane_words": 56,
+            "mismatches": 0,
+            "raw_log": {
+              "path": "runs/v18_product_refresh.PFFJ5i/mash11/uvm/axil_1/cases/random_packet_213/sim.log",
+              "sha256": "8a884ca21cbe30b9d2c2eb8bece998a3d805d783679943fdfcc00ab1d6a8351b"
+            }
+          }
+        ],
+        "compared_four_plane_words": 1456,
+        "mismatches": 0
+      }
+    }
+  }
+}

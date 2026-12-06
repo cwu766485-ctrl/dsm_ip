@@ -1,0 +1,53 @@
+
+  Summary Results
+   Property Summary: FPV
+   -----------------
+   > Assertion
+     - # found        : 12
+     - # proven       : 11
+     - # inconclusive : 1
+
+   > Vacuity
+     - # found        : 10
+     - # non_vacuous  : 10
+
+   > Cover
+     - # found        : 4
+     - # covered      : 4
+
+   > Constraint
+     - # found        : 2
+
+
+  List Results
+   Property List:
+   --------------
+   > Assertion
+     # Assertion: 12
+     [   0] inconclusive(depth=33)                  -  thermo5_v18_mash11_protocol_harness.a_capacity_bounded
+     [   1] proven                   (non_vacuous)  -  thermo5_v18_mash11_protocol_harness.a_core_accepts_issued_word
+     [   2] proven                                  -  thermo5_v18_mash11_protocol_harness.a_credits_conserved
+     [   3] proven                   (non_vacuous)  -  thermo5_v18_mash11_protocol_harness.a_no_fifo_overwrite
+     [   4] proven                   (non_vacuous)  -  thermo5_v18_mash11_protocol_harness.a_no_unaccepted_retire
+     [   5] proven                   (non_vacuous)  -  thermo5_v18_mash11_protocol_harness.a_reset_clears_valid
+     [   6] proven                   (non_vacuous)  -  thermo5_v18_mash11_protocol_harness.a_valid_hold
+     [   7] proven                                  -  thermo5_v18_mash11_protocol_harness.a_valid_lockstep
+     [  13] proven                   (non_vacuous)  -  thermo5_v18_mash11_protocol_harness.g_hold[0].a_payload_hold
+     [  14] proven                   (non_vacuous)  -  thermo5_v18_mash11_protocol_harness.g_hold[1].a_payload_hold
+     [  15] proven                   (non_vacuous)  -  thermo5_v18_mash11_protocol_harness.g_hold[2].a_payload_hold
+     [  16] proven                   (non_vacuous)  -  thermo5_v18_mash11_protocol_harness.g_hold[3].a_payload_hold
+
+   > Cover
+     # Cover: 4
+     [   8] covered     (depth=3)                   -  thermo5_v18_mash11_protocol_harness.c_accept
+     [   9] covered     (depth=20)                  -  thermo5_v18_mash11_protocol_harness.c_full_then_reopen
+     [  10] covered     (depth=11)                  -  thermo5_v18_mash11_protocol_harness.c_inflight_reset
+     [  11] covered     (depth=10)                  -  thermo5_v18_mash11_protocol_harness.c_partial_ready_then_retire
+
+   > Constraint
+     # Constraint: 2
+     [  12] constrained              (non_vacuous)  -  thermo5_v18_mash11_protocol_harness.env_initial_reset
+     [  17] constrained                             -  constant_17 - formal_reset_n==1
+
+
+

@@ -1,5 +1,10 @@
 # Thermo5 R0 frontend baseline and signoff audit
 
+The [current Product Metrics](../../../docs/evidence/PRODUCT_METRICS.md)
+bind the pipelined MASH datapath and its DV evidence. The 18-bit saturating
+recurrence is the legacy unrolled implementation. The table below retains
+the R0 implementation-stage evidence.
+
 Audit date 2026-12-05 SGT. R0 reviews evidence on the frozen pair. Product
 RTL, parameters, SDC and netlists retain their frozen content. The release
 is **Academic/Portfolio** and DFT remains **DFT_QUALIFICATION_COMPLETE_OPEN**.
@@ -13,7 +18,7 @@ with zero missing or mismatched references. The issue register records
 
 | Audit object | EF1 | MASH11 | Evidence and scope |
 | --- | --- | --- | --- |
-| RTL | DSM_ARCH=1, TIDSM_ORDER=1, STEP=7168 | DSM_ARCH=3, TIDSM_ORDER=2, STEP=5120, saturating 18-bit MASH accumulators | thermo5_asic_tx_top at V1.7 baseline 19deda4cd965db074022ad89381332a561161f68. V1.8 academic tag 618b7638f0120ca171147efbfb8d3b1057a2a797. Both use one-tap unity reset DPD, centered cubic x2/x2, Generic FIFO of 16 beats and 100/125/218.75 MHz clocks. [EF1 config](../../../configs/sku/ef1.yaml) [MASH11 config](../../../configs/sku/mash11.yaml) |
+| RTL | DSM_ARCH=1, TIDSM_ORDER=1, STEP=7168 | DSM_ARCH=3, Pipelined Firmansyah MASH11 | thermo5_asic_tx_top at V1.7 baseline 19deda4cd965db074022ad89381332a561161f68. V1.8 academic tag 618b7638f0120ca171147efbfb8d3b1057a2a797. Both use one-tap unity reset DPD, centered cubic x2/x2, Generic FIFO of 16 beats and 100/125/218.75 MHz clocks. [EF1 config](../../../configs/sku/ef1.yaml) [MASH11 config](../../../configs/sku/mash11.yaml) |
 | SpyGlass lint / CDC / RDC | Post-CG CDC 13 warnings, RDC 19,672 findings | Post-CG CDC 13 warnings, RDC 19,658 findings | Archived block-structural scope. Each CDC report has four Ac_conv01, two Ac_conv02, two Ac_conv03 and five Reset_sync04 warnings. RDC findings are Ar_resetcross01. Legacy lint uses a different wrapper top and EF2 Round 21 is a separate scope. Final Post-DFT/parent Lint/CDC/RDC and waivers remain OPEN. [CG report](../../../docs/asic/THERMO5_V16_1_CLOCK_GATING_REPORT.md) [Legacy lint](../../../docs/verification/thermo5-spyglass-review.md) |
 | DC synthesis | 769,293.63 → 669,256.21 → 755,571.57 µm² | 539,219.13 → 467,352.79 → 520,882.06 µm² | Original mapped → promoted CG → selected Post-DFT. 28 nm HPC+ 7-track RVT, nominal 0.9 V. Original V1.6 tag be56b5a4 and CG audit tag eaaf129b. Mapping, library inventory, constraints and area reports are indexed. [V1.5 handoff](../../../docs/asic/THERMO5_V15_ROUND8_1_FINAL_HANDOFF_AUDIT.md) [PPA](THERMO5_V18_FINAL_PPA.md) |
 | Selected Post-DFT Verilog | Round 1, SHA-256 e46c77aae108bb66b1ba9426fa5250e3181ac70655b1e5d066bdba8b79b16c6b | Sized, SHA-256 9b7f614295203396d2a0f6c20f3af5fa021a62b31a4fc144036197893745025e | MASH11 sized one DPD lane 11 inverter. [V1.7 handoff](../../../docs/asic/THERMO5_V18_GLS_HANDOFF.md) |

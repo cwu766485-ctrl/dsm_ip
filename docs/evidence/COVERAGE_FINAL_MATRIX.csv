@@ -1,0 +1,67 @@
+sku,mode,metric_or_cross,raw_hit,raw_total,raw_pct,approved_adjusted_hit,approved_adjusted_total,approved_waivers,evidence_status,closure,case_manifest
+EF1,parallel_config,Line,2496,2651,94.15,,,0,CURRENT_VALID,OPEN,docs/evidence/v18-refresh/ef1_parallel_config_cases.json
+EF1,parallel_config,Condition,439,540,81.30,,,0,CURRENT_VALID,OPEN,docs/evidence/v18-refresh/ef1_parallel_config_cases.json
+EF1,parallel_config,Toggle,84678,90334,93.74,,,0,CURRENT_VALID,OPEN,docs/evidence/v18-refresh/ef1_parallel_config_cases.json
+EF1,parallel_config,Branch,355,432,82.18,,,0,CURRENT_VALID,OPEN,docs/evidence/v18-refresh/ef1_parallel_config_cases.json
+EF1,parallel_config,FSM,35,35,100.00,,,0,CURRENT_VALID,RAW_TARGET_MET,docs/evidence/v18-refresh/ef1_parallel_config_cases.json
+EF1,parallel_config,Functional URG group score,,,96.85,,,0,CURRENT_VALID,OPEN,docs/evidence/v18-refresh/ef1_parallel_config_cases.json
+EF1,parallel_config,x_frame_packet_end,3,3,100.00,,,0,CURRENT_VALID,RAW_TARGET_MET,docs/evidence/v18-refresh/ef1_parallel_config_cases.json
+EF1,parallel_config,x_reset_clock_phase,4,4,100.00,,,0,CURRENT_VALID,RAW_TARGET_MET,docs/evidence/v18-refresh/ef1_parallel_config_cases.json
+EF1,parallel_config,x_reset_dsm_state,4,4,100.00,,,0,CURRENT_VALID,RAW_TARGET_MET,docs/evidence/v18-refresh/ef1_parallel_config_cases.json
+EF1,parallel_config,x_reset_fifo_state,4,6,66.67,,,0,CURRENT_VALID,OPEN,docs/evidence/v18-refresh/ef1_parallel_config_cases.json
+EF1,parallel_config,x_source_gap_pa_stall_fifo_full,1,1,100.00,,,0,CURRENT_VALID,RAW_TARGET_MET,docs/evidence/v18-refresh/ef1_parallel_config_cases.json
+EF1,parallel_config,x_valid_ready,4,4,100.00,,,0,CURRENT_VALID,RAW_TARGET_MET,docs/evidence/v18-refresh/ef1_parallel_config_cases.json
+EF1,parallel_config,x_valid_ready_atomicity,4,4,100.00,,,0,CURRENT_VALID,RAW_TARGET_MET,docs/evidence/v18-refresh/ef1_parallel_config_cases.json
+EF1,axi_lite,Line,2730,2886,94.59,,,0,CURRENT_VALID,OPEN,docs/evidence/v18-refresh/ef1_axi_lite_cases.json
+EF1,axi_lite,Condition,587,677,86.71,,,0,CURRENT_VALID,OPEN,docs/evidence/v18-refresh/ef1_axi_lite_cases.json
+EF1,axi_lite,Toggle,90336,96554,93.56,,,0,CURRENT_VALID,OPEN,docs/evidence/v18-refresh/ef1_axi_lite_cases.json
+EF1,axi_lite,Branch,455,536,84.89,,,0,CURRENT_VALID,OPEN,docs/evidence/v18-refresh/ef1_axi_lite_cases.json
+EF1,axi_lite,FSM,35,35,100.00,,,0,CURRENT_VALID,RAW_TARGET_MET,docs/evidence/v18-refresh/ef1_axi_lite_cases.json
+EF1,axi_lite,Functional URG group score,,,94.81,,,0,CURRENT_VALID,OPEN,docs/evidence/v18-refresh/ef1_axi_lite_cases.json
+EF1,axi_lite,x_config_run_state,8,8,100.00,,,0,CURRENT_VALID,RAW_TARGET_MET,docs/evidence/v18-refresh/ef1_axi_lite_cases.json
+EF1,axi_lite,x_frame_packet_end,3,3,100.00,,,0,CURRENT_VALID,RAW_TARGET_MET,docs/evidence/v18-refresh/ef1_axi_lite_cases.json
+EF1,axi_lite,x_reset_clock_phase,4,4,100.00,,,0,CURRENT_VALID,RAW_TARGET_MET,docs/evidence/v18-refresh/ef1_axi_lite_cases.json
+EF1,axi_lite,x_reset_dsm_state,4,4,100.00,,,0,CURRENT_VALID,RAW_TARGET_MET,docs/evidence/v18-refresh/ef1_axi_lite_cases.json
+EF1,axi_lite,x_reset_fifo_state,6,6,100.00,,,0,CURRENT_VALID,RAW_TARGET_MET,docs/evidence/v18-refresh/ef1_axi_lite_cases.json
+EF1,axi_lite,x_reset_pending_config,1,4,25.00,,,0,CURRENT_VALID,OPEN,docs/evidence/v18-refresh/ef1_axi_lite_cases.json
+EF1,axi_lite,x_restart_fifo_state,1,3,33.33,,,0,CURRENT_VALID,OPEN,docs/evidence/v18-refresh/ef1_axi_lite_cases.json
+EF1,axi_lite,x_run_prefill_source_gap,1,1,100.00,,,0,CURRENT_VALID,RAW_TARGET_MET,docs/evidence/v18-refresh/ef1_axi_lite_cases.json
+EF1,axi_lite,x_source_gap_pa_stall_fifo_full,1,1,100.00,,,0,CURRENT_VALID,RAW_TARGET_MET,docs/evidence/v18-refresh/ef1_axi_lite_cases.json
+EF1,axi_lite,x_stop_pa_backpressure,1,1,100.00,,,0,CURRENT_VALID,RAW_TARGET_MET,docs/evidence/v18-refresh/ef1_axi_lite_cases.json
+EF1,axi_lite,x_stop_tlast_drain,1,1,100.00,,,0,CURRENT_VALID,RAW_TARGET_MET,docs/evidence/v18-refresh/ef1_axi_lite_cases.json
+EF1,axi_lite,x_valid_ready,4,4,100.00,,,0,CURRENT_VALID,RAW_TARGET_MET,docs/evidence/v18-refresh/ef1_axi_lite_cases.json
+EF1,axi_lite,x_valid_ready_atomicity,4,4,100.00,,,0,CURRENT_VALID,RAW_TARGET_MET,docs/evidence/v18-refresh/ef1_axi_lite_cases.json
+Pipelined MASH11,parallel_config,Line,2469,2627,93.99,,,0,CURRENT_VALID,OPEN,docs/evidence/v18-refresh/mash11_parallel_config_cases.json
+Pipelined MASH11,parallel_config,Condition,479,575,83.30,,,0,CURRENT_VALID,OPEN,docs/evidence/v18-refresh/mash11_parallel_config_cases.json
+Pipelined MASH11,parallel_config,Toggle,85294,90932,93.80,,,0,CURRENT_VALID,OPEN,docs/evidence/v18-refresh/mash11_parallel_config_cases.json
+Pipelined MASH11,parallel_config,Branch,380,461,82.43,,,0,CURRENT_VALID,OPEN,docs/evidence/v18-refresh/mash11_parallel_config_cases.json
+Pipelined MASH11,parallel_config,FSM,41,42,97.62,,,0,CURRENT_VALID,OPEN,docs/evidence/v18-refresh/mash11_parallel_config_cases.json
+Pipelined MASH11,parallel_config,Functional URG group score,,,93.27,,,0,CURRENT_VALID,OPEN,docs/evidence/v18-refresh/mash11_parallel_config_cases.json
+Pipelined MASH11,parallel_config,x_frame_packet_end,3,3,100.00,,,0,CURRENT_VALID,RAW_TARGET_MET,docs/evidence/v18-refresh/mash11_parallel_config_cases.json
+Pipelined MASH11,parallel_config,x_level_x_code,4,5,80.00,,,0,CURRENT_VALID,OPEN,docs/evidence/v18-refresh/mash11_parallel_config_cases.json
+Pipelined MASH11,parallel_config,x_reset_clock_phase,4,4,100.00,,,0,CURRENT_VALID,RAW_TARGET_MET,docs/evidence/v18-refresh/mash11_parallel_config_cases.json
+Pipelined MASH11,parallel_config,x_reset_dsm_state,4,4,100.00,,,0,CURRENT_VALID,RAW_TARGET_MET,docs/evidence/v18-refresh/mash11_parallel_config_cases.json
+Pipelined MASH11,parallel_config,x_reset_fifo_state,4,6,66.67,,,0,CURRENT_VALID,OPEN,docs/evidence/v18-refresh/mash11_parallel_config_cases.json
+Pipelined MASH11,parallel_config,x_source_gap_pa_stall_fifo_full,1,1,100.00,,,0,CURRENT_VALID,RAW_TARGET_MET,docs/evidence/v18-refresh/mash11_parallel_config_cases.json
+Pipelined MASH11,parallel_config,x_valid_ready,4,4,100.00,,,0,CURRENT_VALID,RAW_TARGET_MET,docs/evidence/v18-refresh/mash11_parallel_config_cases.json
+Pipelined MASH11,parallel_config,x_valid_ready_atomicity,4,4,100.00,,,0,CURRENT_VALID,RAW_TARGET_MET,docs/evidence/v18-refresh/mash11_parallel_config_cases.json
+Pipelined MASH11,axi_lite,Line,2703,2862,94.44,,,0,CURRENT_VALID,OPEN,docs/evidence/v18-refresh/mash11_axi_lite_cases.json
+Pipelined MASH11,axi_lite,Condition,593,712,83.29,,,0,CURRENT_VALID,OPEN,docs/evidence/v18-refresh/mash11_axi_lite_cases.json
+Pipelined MASH11,axi_lite,Toggle,90956,97152,93.62,,,0,CURRENT_VALID,OPEN,docs/evidence/v18-refresh/mash11_axi_lite_cases.json
+Pipelined MASH11,axi_lite,Branch,480,565,84.96,,,0,CURRENT_VALID,OPEN,docs/evidence/v18-refresh/mash11_axi_lite_cases.json
+Pipelined MASH11,axi_lite,FSM,41,42,97.62,,,0,CURRENT_VALID,OPEN,docs/evidence/v18-refresh/mash11_axi_lite_cases.json
+Pipelined MASH11,axi_lite,Functional URG group score,,,93.33,,,0,CURRENT_VALID,OPEN,docs/evidence/v18-refresh/mash11_axi_lite_cases.json
+Pipelined MASH11,axi_lite,x_config_run_state,8,8,100.00,,,0,CURRENT_VALID,RAW_TARGET_MET,docs/evidence/v18-refresh/mash11_axi_lite_cases.json
+Pipelined MASH11,axi_lite,x_frame_packet_end,3,3,100.00,,,0,CURRENT_VALID,RAW_TARGET_MET,docs/evidence/v18-refresh/mash11_axi_lite_cases.json
+Pipelined MASH11,axi_lite,x_level_x_code,4,5,80.00,,,0,CURRENT_VALID,OPEN,docs/evidence/v18-refresh/mash11_axi_lite_cases.json
+Pipelined MASH11,axi_lite,x_reset_clock_phase,4,4,100.00,,,0,CURRENT_VALID,RAW_TARGET_MET,docs/evidence/v18-refresh/mash11_axi_lite_cases.json
+Pipelined MASH11,axi_lite,x_reset_dsm_state,4,4,100.00,,,0,CURRENT_VALID,RAW_TARGET_MET,docs/evidence/v18-refresh/mash11_axi_lite_cases.json
+Pipelined MASH11,axi_lite,x_reset_fifo_state,6,6,100.00,,,0,CURRENT_VALID,RAW_TARGET_MET,docs/evidence/v18-refresh/mash11_axi_lite_cases.json
+Pipelined MASH11,axi_lite,x_reset_pending_config,1,4,25.00,,,0,CURRENT_VALID,OPEN,docs/evidence/v18-refresh/mash11_axi_lite_cases.json
+Pipelined MASH11,axi_lite,x_restart_fifo_state,1,3,33.33,,,0,CURRENT_VALID,OPEN,docs/evidence/v18-refresh/mash11_axi_lite_cases.json
+Pipelined MASH11,axi_lite,x_run_prefill_source_gap,1,1,100.00,,,0,CURRENT_VALID,RAW_TARGET_MET,docs/evidence/v18-refresh/mash11_axi_lite_cases.json
+Pipelined MASH11,axi_lite,x_source_gap_pa_stall_fifo_full,1,1,100.00,,,0,CURRENT_VALID,RAW_TARGET_MET,docs/evidence/v18-refresh/mash11_axi_lite_cases.json
+Pipelined MASH11,axi_lite,x_stop_pa_backpressure,1,1,100.00,,,0,CURRENT_VALID,RAW_TARGET_MET,docs/evidence/v18-refresh/mash11_axi_lite_cases.json
+Pipelined MASH11,axi_lite,x_stop_tlast_drain,1,1,100.00,,,0,CURRENT_VALID,RAW_TARGET_MET,docs/evidence/v18-refresh/mash11_axi_lite_cases.json
+Pipelined MASH11,axi_lite,x_valid_ready,4,4,100.00,,,0,CURRENT_VALID,RAW_TARGET_MET,docs/evidence/v18-refresh/mash11_axi_lite_cases.json
+Pipelined MASH11,axi_lite,x_valid_ready_atomicity,4,4,100.00,,,0,CURRENT_VALID,RAW_TARGET_MET,docs/evidence/v18-refresh/mash11_axi_lite_cases.json

@@ -1,0 +1,10 @@
+sku,metric,group_or_cross,unhit_bins,count,disposition,evidence
+EF1 and Pipelined MASH11,functional,restart_fifo_state_cg.cp_fifo_state,partial|full,2,OUTSIDE_LEGAL_DRAINED_RESTART,The accepted software sequence requires drained idle and an empty FIFO before restart.
+EF1 and Pipelined MASH11,functional,restart_fifo_config_cg.cp_fifo,partial|full,2,OUTSIDE_LEGAL_DRAINED_RESTART,Empty FIFO is checked before legal RUN restart in both tested config epochs.
+EF1 and Pipelined MASH11,cross,x_restart_fifo_state,drained restart with partial|full FIFO,2,OUTSIDE_LEGAL_DRAINED_RESTART,An empty FIFO is required by the checker at the STATUS-qualified restart.
+EF1 and Pipelined MASH11,cross,x_restart_fifo_config_epoch,partial|full FIFO in reset image|applied commit epoch,4,OUTSIDE_LEGAL_DRAINED_RESTART,Both legal empty-FIFO epoch bins are hit.
+EF1 and Pipelined MASH11,cross,x_reset_pending_mailbox,pending and ACK at reset,1,PROVEN_EXCLUSIVE,MAILBOX_PROPERTIES.txt contains an unbounded a_no_pending_ack proof on the shared MAX_TAPS=1 AXI-Lite RTL.
+EF1 and Pipelined MASH11,cross,x_reset_pending_mailbox,pending and idle mailbox at reset,1,OPEN_FORMAL_INCONCLUSIVE,MAILBOX_EXTENDED_PROPERTIES.txt records the inconclusive request property at depth 10.
+Pipelined MASH11,functional,mash11_product_cg.cp_raw_weighted_level,-4|-2|0|+2|+4,5,PROVEN_OUTSIDE_CURRENT_ENCODER_DOMAIN,The 64 proven canonical one-hot assertions constrain the intended output weights to -3|-1|+1|+3.
+Pipelined MASH11,functional,mash11_product_cg.cp_plane_code,level_plus2_startup,1,PROVEN_OUTSIDE_CURRENT_ENCODER_DOMAIN,The former startup code is dual-bit after undoing Fs/4 polarity and cannot satisfy canonical one-hot.
+Pipelined MASH11,cross,x_level_x_code,startup_plus2_code,1,PROVEN_OUTSIDE_CURRENT_ENCODER_DOMAIN,The historical dual-bit startup pairing remains in raw coverage for legacy comparison.

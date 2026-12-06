@@ -1,5 +1,9 @@
 # Thermo5 DV/DE remaining closure plan
 
+This plan records earlier Thermo5 verification scopes. Use the
+[current V1.8 evidence audit](../../evidence/PRODUCT_EVIDENCE_AUDIT.md) for
+EF1 and Pipelined MASH11 case results, open bins and proof applicability.
+
 Updated: 2026-10-08 12:43 SGT. Goal: graduate IC verification/design evidence with explicit
 PASS, HIT, scoped proof and OPEN boundaries. Current results live only in
 [execution-frontier.md](execution-frontier.md); this plan defines remaining work.

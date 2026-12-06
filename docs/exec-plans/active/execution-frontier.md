@@ -1,6 +1,74 @@
 # Execution frontier
 
-## Current execution state — V1.8 R0 baseline audit (2026-12-05)
+## Current execution state — V1.8 lifecycle coverage publication (2026-12-06)
+
+Each SKU passed 37/37 VCS/UVM cases and 32/32 mapped testpoints. New legal
+sequences hit all COMMIT/RUN/frame, FIFO/backpressure/reset and STOP/TLAST/
+outstanding bins. Mailbox reset hit four legal combinations. Pending plus
+ACK is mutually exclusive by a shared block proof. Raw Restart bins still
+include nonempty FIFO states outside the checked drained-restart path.
+Current approvals remain at zero. ASIC signoff and DFT qualification remain open.
+
+[Latest coverage counters, disposition and reproduction](../../evidence/V18_COVERAGE_FOLLOWUP.md)
+
+
+## Previous execution state — V1.8 verification closure follow-up (2026-12-06)
+
+EF1 and Pipelined MASH11 passed all 30 current executions and 25
+checker-linked testpoints per SKU. The independent frame-start
+negative case passes in parallel mode. The previous combined
+malformation remains available as a diagnostic. MASH11's 17-credit
+capacity now proves unboundedly by composition of two same-source
+proofs, giving 12/12 scoped adapter assertions.
+
+All five requested checker fault classes were detected in both
+current AXI-Lite builds. Four historical VCS Commit replay controls
+produced matching diagnostic/status outcomes and waveforms.
+The five added lifecycle crosses have raw open bins. Existing
+RDC/CDC, timing and pre-layout signoff gates remain open.
+
+[Latest results and exact remaining cross bins](../../evidence/V18_VERIFICATION_CLOSURE.md)
+
+**Next:** Review legal coverage of remaining reset/mailbox, STOP
+and restart combinations. Retain the previous combined malformed-frame
+result and the MASH encoder proof for disposition. Parent reset and
+the FIFO electrical paths remain open.
+
+
+## Previous execution state — V1.8 Product Evidence Refresh (2026-12-06)
+
+Golden RTL and SKU configuration match `c4033e0`. Fresh EF1 and
+Pipelined MASH11 regressions each accepted 22/23 cases. The parallel
+negative stream adds an interpolator assertion after the expected CDC
+alignment assertion in both SKUs. AXI-Lite negative recovery passed.
+Failed-case VDBs are outside both aggregate reports. Current RTL
+and physical signoff gates remain open.
+
+C3 in the experimental EF2 Round 23 campaign is a reachable but
+observationally irrelevant condition, included in the original 258
+owner-approved waivers. The current MASH encoder proof supports an
+independent review of the legacy +2 startup bin. The MASH adapter credit
+capacity remains inconclusive to depth 33. Both current SpyGlass runs
+report open `Ar_resetcross01` findings under the block reset contract.
+
+[Product Metrics](../../evidence/PRODUCT_METRICS.md)
+[Evidence audit and reproduction](../../evidence/PRODUCT_EVIDENCE_AUDIT.md)
+[Raw coverage matrix](../../evidence/COVERAGE_FINAL_MATRIX.csv)
+
+**Next:** Split the combined parallel malformed-frame stimuli, map open
+reset/restart and MASH coverage bins to legal tests or reviewed proofs, and
+review parent reset sequencing and the functional FIFO electrical paths.
+The academic freeze remains in force and DFT qualification remains open.
+
+Matched EF1/MASH11 communication modeling and VCS first-word latency
+now have independent results. The four-seed current benchmark
+reproduces the historical EF1 ablation row. The Round 7 same-stimulus
+recheck differs under the current receiver. The audited regression
+has 21 mapped testpoints, of which 20 pass per SKU.
+[Benchmark and verification completeness](../../evidence/V18_SPECIAL_A_B.md)
+
+
+## Previous execution state — V1.8 R0 baseline audit (2026-12-05)
 
 R0 is complete with open downstream gates. Reviewed the exact EF1 Round 1
 and sized MASH11 Post-DFT netlists. The baseline audit matched 604 path/hash

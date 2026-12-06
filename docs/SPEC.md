@@ -4,6 +4,10 @@ For the Thermo5 ASIC EF1/MASH11 product architecture, see the
 [Digital/RF interface specification](interface/THERMO5_DIGITAL_RF_INTERFACE_SPEC.md)
 and the [V1.8 ASIC implementation report](../asic/release/signoff_summary/THERMO5_V18_ASIC_FLOW_SUMMARY.md).
 
+For the current EF1 and Pipelined MASH11 SKU binding, tool scope, and evidence
+status, see [Product Metrics](evidence/PRODUCT_METRICS.md). The contract and
+evidence below describe the legacy BP-EFDSM2 and Cartesian x4/TI64 paths.
+
 ## Scope
 
 This repository contains two deliberately separate synthesizable paths.

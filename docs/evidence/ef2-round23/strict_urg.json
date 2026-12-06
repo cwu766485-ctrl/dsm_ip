@@ -1,0 +1,27 @@
+{
+  "open_bins": 0,
+  "open_by_metric": {},
+  "metric_totals": {
+    "line": {
+      "total": 3046,
+      "covered": 3046,
+      "missing": 0
+    },
+    "cond": {
+      "total": 626,
+      "covered": 626,
+      "missing": 0
+    },
+    "toggle": {
+      "total": 93676,
+      "covered": 93676,
+      "missing": 0
+    },
+    "branch": {
+      "total": 531,
+      "covered": 531,
+      "missing": 0
+    }
+  },
+  "open_by_file_metric": {}
+}

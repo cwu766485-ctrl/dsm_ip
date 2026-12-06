@@ -1,5 +1,8 @@
 # DSM transmitter IP documentation
 
+[Current Thermo5 Product Metrics](evidence/PRODUCT_METRICS.md) covers EF1 and
+Pipelined MASH11. The linked archive reports preserve their original scopes.
+
 The documentation set is intentionally small. Current engineering claims must
 be supported by reproducible RTL, models, regressions, or archived reports.
 

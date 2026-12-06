@@ -1,0 +1,155 @@
+{
+  "source_revision": "c4033e0fb4c6333058d90314283b31dbaa1d9da3",
+  "python_version": "3.12.13",
+  "numpy_version": "2.5.5",
+  "model_sha256": {
+    "verification/uvm/refmodel/python/benchmark_thermo5_product_qam.py": "8fa2a14057392881365a51fc9db43484a0f986596698f7890fdd2d594ed569f9",
+    "verification/uvm/refmodel/python/benchmark_thermo5_tid_receiver.py": "c5ee76a5761104e24bfbcbbcf3243b4d2f7e45c57d0a97b54da27b229e75e06a",
+    "verification/uvm/refmodel/python/dsm_refmodel/__init__.py": "9668d1c89934ab16eeba4424c3ffdf2501fafe3bcea240f230b65ab96750630a",
+    "verification/uvm/refmodel/python/dsm_refmodel/dpd.py": "c14ac979007d6fa32244025ea976ce9f9f4079a34443aea849751d95582c65c0",
+    "verification/uvm/refmodel/python/dsm_refmodel/fixed.py": "c0a0f035ecf8033ebd1dd9f69823343bbeac2526f0cf91a0a2b3e0fc2e0b028e",
+    "verification/uvm/refmodel/python/dsm_refmodel/interp.py": "d122573a4dc8382e053ada621cb2f2912ac336b73f4bd64b7c919ccdccfad5db",
+    "verification/uvm/refmodel/python/dsm_refmodel/link_models.py": "b99383f3e39b9eb3e39ceef4bec420ef08265d25f6f59689072ca5f74f6dad3d",
+    "verification/uvm/refmodel/python/dsm_refmodel/mash11.py": "fd1d965d851acd39b8d8b2c4adbbb311c7a246fe3a90f0e396186185819c8e8a",
+    "verification/uvm/refmodel/python/dsm_refmodel/monitor_trace.py": "d9a401b3895ad5947cd2966c8262487580ae15e66639d5f577ce39618dc662ce",
+    "verification/uvm/refmodel/python/dsm_refmodel/thermo5.py": "67c00ad3d9d71deb1d9fe5ee9ce1436314246c42eb1567bfaf899d7e8336879a",
+    "verification/uvm/refmodel/python/dsm_refmodel/thermo5_experiments.py": "abf0976e2dbe3d2ca590e492d48693c849f4bd948095d776e05f315f0f3e35d1",
+    "verification/uvm/refmodel/python/dsm_refmodel/thermo5_mash.py": "a5907d9989dae0271f3b4e079a70c47640776b5aa40b8e9ececac48e2757f8c6",
+    "verification/uvm/refmodel/python/dsm_refmodel/thermo5_receiver.py": "464d5da90968e3a3c2feea5660c1e889ce198f2ac502c7907fdc9ad84b5a0ecc"
+  },
+  "scope": "Current bit-true Python models, ideal digital reconstruction, identity DPD, centered cubic x2/x2",
+  "symbols_per_seed": 4,
+  "rms_drive": 0.09,
+  "receiver": {
+    "fir_taps_each_stage": 4097,
+    "equalization": "one complex gain per SKU and seed",
+    "digital_alignment_complex_samples": {
+      "EF1": 1024,
+      "EF1 STEP 5120 sensitivity": 1024,
+      "Pipelined MASH11": 2112
+    },
+    "plane_weights": {
+      "EF1": "bipolar equal weight",
+      "Pipelined MASH11": [
+        -3,
+        -1,
+        1,
+        3
+      ]
+    }
+  },
+  "adjacent_leakage_method": "Ideal 14 GS/s real stream, Fs/4 carrier, per-side 249.512 MHz rectangular integrated bands, 16384-point Blackman Welch FFT with 50% overlap, ratio to main-band power in dBc, active payload only",
+  "results": {
+    "EF1": {
+      "mean_rms_evm_pct": 3.4360342104143635,
+      "worst_seed_rms_evm_pct": 3.4360342104143635,
+      "mean_sndr_db": 29.278850416488673,
+      "qam_symbols": 2336,
+      "symbol_errors": 44,
+      "uncoded_bits": 18688,
+      "uncoded_bit_errors_natural_binary": 70,
+      "uncoded_ber_natural_binary": 0.0037457191780821916,
+      "mean_adjacent_leakage_dbc": {
+        "lower_dbc": -20.659499315220266,
+        "upper_dbc": -19.57003772922411
+      }
+    },
+    "EF1 STEP 5120 sensitivity": {
+      "mean_rms_evm_pct": 3.5418327656307294,
+      "worst_seed_rms_evm_pct": 3.5418327656307294,
+      "mean_sndr_db": 29.015438974033447,
+      "qam_symbols": 2336,
+      "symbol_errors": 51,
+      "uncoded_bits": 18688,
+      "uncoded_bit_errors_natural_binary": 94,
+      "uncoded_ber_natural_binary": 0.005029965753424658,
+      "mean_adjacent_leakage_dbc": {
+        "lower_dbc": -19.480745441455063,
+        "upper_dbc": -18.636516703322396
+      }
+    },
+    "Pipelined MASH11": {
+      "mean_rms_evm_pct": 2.5261445395910087,
+      "worst_seed_rms_evm_pct": 2.5261445395910087,
+      "mean_sndr_db": 31.950836076794218,
+      "qam_symbols": 2336,
+      "symbol_errors": 1,
+      "uncoded_bits": 18688,
+      "uncoded_bit_errors_natural_binary": 1,
+      "uncoded_ber_natural_binary": 5.351027397260274e-05,
+      "mean_adjacent_leakage_dbc": {
+        "lower_dbc": -19.158107464051554,
+        "upper_dbc": -18.65977860479036
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 281001,
+      "active_subcarriers": 584,
+      "stimulus_bandwidth_hz": 249511718.75,
+      "results": {
+        "EF1": {
+          "qam_symbols": 2336,
+          "global_complex_equalizer": [
+            0.01636221025581059,
+            -6.578162373552969e-06
+          ],
+          "raw_evm_percent": 6008.094423410315,
+          "evm_percent": 3.4360342104143635,
+          "sndr_db": 29.278850416488673,
+          "symbol_errors": 44,
+          "symbol_error_rate": 0.018835616438356163,
+          "uncoded_bit_errors_natural_binary": 70,
+          "uncoded_ber_natural_binary": 0.0037457191780821916,
+          "gain_corrected_error_energy": 2.7387910180462147,
+          "reference_energy": 2319.7647058823527,
+          "adjacent_leakage": {
+            "lower_dbc": -20.659499315220266,
+            "upper_dbc": -19.57003772922411
+          }
+        },
+        "EF1 STEP 5120 sensitivity": {
+          "qam_symbols": 2336,
+          "global_complex_equalizer": [
+            0.0163594163032653,
+            7.270187118378346e-07
+          ],
+          "raw_evm_percent": 6008.916050482551,
+          "evm_percent": 3.5418327656307294,
+          "sndr_db": 29.015438974033447,
+          "symbol_errors": 51,
+          "symbol_error_rate": 0.02183219178082192,
+          "uncoded_bit_errors_natural_binary": 94,
+          "uncoded_ber_natural_binary": 0.005029965753424658,
+          "gain_corrected_error_energy": 2.9100472402366386,
+          "reference_energy": 2319.7647058823527,
+          "adjacent_leakage": {
+            "lower_dbc": -19.480745441455063,
+            "upper_dbc": -18.636516703322396
+          }
+        },
+        "Pipelined MASH11": {
+          "qam_symbols": 2336,
+          "global_complex_equalizer": [
+            0.06546215270691538,
+            2.1432273744856024e-06
+          ],
+          "raw_evm_percent": 1427.1468945759123,
+          "evm_percent": 2.5261445395910087,
+          "sndr_db": 31.950836076794218,
+          "symbol_errors": 1,
+          "symbol_error_rate": 0.0004280821917808219,
+          "uncoded_bit_errors_natural_binary": 1,
+          "uncoded_ber_natural_binary": 5.351027397260274e-05,
+          "gain_corrected_error_energy": 1.4803360957631297,
+          "reference_energy": 2319.7647058823527,
+          "adjacent_leakage": {
+            "lower_dbc": -19.158107464051554,
+            "upper_dbc": -18.65977860479036
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+requirement_id,requirement,testpoint_id,mode,case_directories,checker_kind,checker_locator,assessment
+REQ-01,Nominal source and four-plane bit-true payload,TP-01,parallel_config,bittrue_1,PA scoreboard + source scoreboard,thermo5_sku_bittrue_test.svh and thermo5_pa_scoreboard.svh,PASS
+REQ-01,Nominal source and four-plane bit-true payload,TP-02,parallel_config,bittrue_101,PA scoreboard + long-stream totals,thermo5_sku_bittrue_test.svh and thermo5_pa_scoreboard.svh,PASS
+REQ-02,Ready-valid stability and plane atomicity,TP-03,parallel_config,bubble_backpressure_2,PA scoreboard + stall and bubble checks,thermo5_sku_bubble_backpressure_test.svh,PASS
+REQ-03,FIFO boundary flow control and starvation,TP-04,parallel_config,fifo_boundary_2,Full/backpressure and data checks,thermo5_sku_fifo_boundary_test.svh,PASS
+REQ-03,FIFO boundary flow control and starvation,TP-05,parallel_config,fifo_empty_5,Underflow status + seven-word oracle,thermo5_sku_fifo_empty_test.svh,PASS
+REQ-04,Reset discards partial state and permits clean replay,TP-06,parallel_config,reset_3,Reset and bit-true replay checks,thermo5_sku_reset_test.svh,PASS
+REQ-04,Reset discards partial state and permits clean replay,TP-07,parallel_config,reset_sweep_6,Reset context and replay checks,thermo5_sku_reset_sweep_test.svh,PASS
+REQ-05,Malformed frame is reported and clears after public reset,TP-08,parallel_config,illegal_frame_4,RTL assertions + exact negative-event check,thermo5_sku_illegal_frame_test.svh and run_v18_product_refresh.py,FAIL_EXTRA_INTERPOLATOR_ASSERTION
+REQ-06,Random source gaps and PA stalls preserve accepted transactions,TP-09,parallel_config,product_random_102,Unified scoreboard + PA scoreboard,thermo5_sku_product_random_test.svh,PASS
+REQ-07,AXI-Lite register and coefficient commit semantics,TP-10,axi_lite,config_201,AXI-Lite register predictor + bit-true stream,thermo5_sku_axil_config_test.svh,PASS
+REQ-06,Random source gaps and PA stalls preserve accepted transactions,TP-11,axi_lite,random_packet_211|random_packet_212|random_packet_213,Unified scoreboard + PA scoreboard + register predictor,thermo5_sku_axil_random_packet_test.svh,PASS
+REQ-08,STOP drain and legal RUN restart retain packet ordering,TP-12,axi_lite,stop_restart_215,STATUS/FIFO exit checks + ordered PA scoreboard,thermo5_sku_axil_stop_restart_test.svh,PASS
+REQ-08,STOP drain and legal RUN restart retain packet ordering,TP-13,axi_lite,graceful_stop_216,STOP/TLAST drain + PA scoreboard,thermo5_sku_axil_graceful_stop_test.svh,PASS
+REQ-07,AXI-Lite register and coefficient commit semantics,TP-14,axi_lite,register_access_217,Register predictor and response checks,thermo5_sku_axil_register_access_test.svh,PASS
+REQ-09,Mailbox transports coefficients atomically,TP-15,axi_lite,coeff_transport_218,Register/commit and PA scoreboard,thermo5_sku_axil_coeff_transport_test.svh,PASS
+REQ-04,Reset discards partial state and permits clean replay,TP-16,axi_lite,reset_sweep_219,Reset context and PA oracle replay,thermo5_sku_axil_reset_sweep_test.svh,PASS
+REQ-10,Reset aborts pending commit and restores identity,TP-17,axi_lite,reset_pending_commit_220,Pending transition and identity PA oracle,thermo5_sku_axil_reset_pending_commit_test.svh,PASS
+REQ-03,FIFO boundary flow control and starvation,TP-18,axi_lite,starvation_221,Underflow timing + PA scoreboard,thermo5_sku_axil_starvation_test.svh,PASS
+REQ-11,Early TLAST follows the programmed drain and recovery contract,TP-19,axi_lite,early_tlast_222,TLAST/drain/error and bit-true scoreboard,thermo5_sku_axil_early_tlast_test.svh,PASS
+REQ-05,Malformed frame is reported and clears after public reset,TP-20,axi_lite,illegal_frame_223,Assertion identity + sticky/reset checking,thermo5_sku_axil_illegal_frame_test.svh and check_thermo5_axil_illegal_frame.py,PASS
+REQ-12,AXI-Lite and AXIS agents coordinate stream lifecycle,TP-21,axi_lite,virtual_sequence_smoke_224,Virtual sequence and agent integrity checks,thermo5_sku_axil_virtual_sequence_smoke_test.svh,PASS
