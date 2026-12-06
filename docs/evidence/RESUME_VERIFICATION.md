@@ -1,14 +1,19 @@
 # Résumé evidence — verification
 
-- Traced 12 functional requirements to 32 testpoints and checker
-  mappings per product SKU. All 37 expanded VCS/UVM executions
-  passed for EF1 and Pipelined MASH11. Tracked raw functional and
-  cross bins independently, including unhit bins.
-  [Latest regression](V18_COVERAGE_FOLLOWUP.md)
-- Qualified five checker fault classes through direct SystemVerilog
-  event injection. Replayed two historical AXI-Lite Commit failure
-  mechanisms and validated fixed behavior with VCS waveforms.
-  [Checker and waveform evidence](V18_VERIFICATION_CLOSURE.md#checker-qualification)
+- Traced 12 functional requirements to 37 checker-linked testpoints.
+  EF1 and Pipelined MASH11 each passed 39 base executions, 100 Gate 3
+  seeds and 24 multistage lifecycle seeds. The packet tiers of Gate 3
+  checked 692,715,520 output bits per SKU with zero mismatches.
+  [Regression evidence and traceability](V18_DV_PORTFOLIO_CANDIDATE.md#software-lifecycle-and-regression-populations)
+- Applied 192 DPD configurations per SKU through real AXI-Lite
+  traffic in the stateful campaign. Checked the RAL mirror, independent
+  configuration predictor, reset recovery and 6,078,464 output bits
+  per SKU with zero mismatches.
+  [Stateful case records](v18-dv-candidate/STATEFUL_CASES.csv)
+- Qualified six faults at the SystemVerilog event boundary. Checked an
+  additional single-bit fault at the PA sample boundary and replayed
+  two historical AXI-Lite COMMIT defects with VCS.
+  [Checker qualification](V18_FINAL_DV.md#register-model-and-checker-qualification)
 - Proved 12 scoped adapter assertions for the full-width Pipelined
   MASH11 path. Proved transaction conservation and no unaccepted
   retirement independently, then reused them for the 17-credit bound.
@@ -19,4 +24,4 @@
   [Candidate SHA-256 and RTL source binding](PRODUCT_BASELINE.json)
 
 Functional and cross coverage signoff remains open. The product
-release remains Academic/Portfolio. [Open coverage](V18_VERIFICATION_CLOSURE.md#lifecycle-coverage)
+release remains Academic/Portfolio. [Open coverage](V18_DV_PORTFOLIO_CANDIDATE.md#coverage-dispositions)

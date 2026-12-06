@@ -153,7 +153,7 @@
         "full_product": "OPEN"
       },
       "uvm": {
-        "status": "CURRENT_VALID",
+        "status": "HISTORICAL_VALID",
         "modes": {
           "parallel_config": {
             "passed": 8,
@@ -183,7 +183,8 @@
               "sha256": "92925046e696835821713477f273fe87ec58aefc5ad7ca07fba0bb0dea75efc3"
             }
           }
-        }
+        },
+        "scope": "Initial V1.8 refresh population. See dv_portfolio_candidate for current data."
       },
       "asic_rtl_smoke": {
         "status": "CURRENT_VALID",
@@ -544,7 +545,7 @@
         }
       },
       "uvm": {
-        "status": "CURRENT_VALID",
+        "status": "HISTORICAL_VALID",
         "modes": {
           "parallel_config": {
             "passed": 8,
@@ -574,7 +575,8 @@
               "sha256": "072f05ed3d698a7e8b7682b1b748fb8e56842792a0d63ac712e8ca75bdcc1eb6"
             }
           }
-        }
+        },
+        "scope": "Initial V1.8 refresh population. See dv_portfolio_candidate for current data."
       },
       "asic_rtl_smoke": {
         "status": "CURRENT_VALID",
@@ -844,7 +846,7 @@
     "checkpoint": "Initial V1.8 product refresh"
   },
   "latest_verification_closure": {
-    "status": "CURRENT_VALID",
+    "status": "HISTORICAL_VALID",
     "per_sku_original_accepted": 23,
     "per_sku_expanded_accepted": 37,
     "per_sku_testpoints_passed": 32,
@@ -859,7 +861,8 @@
     "evidence": {
       "path": "docs/evidence/v18-coverage-followup/EVIDENCE.json",
       "sha256": "4f69b2e4ad4b642bba02ca347d5aa1c0fedbd6e6f9e5cf3eb72a68852923ba0f"
-    }
+    },
+    "superseded_for_current_counts_by": "dv_portfolio_candidate"
   },
   "verification_closure_checkpoint": {
     "status": "CURRENT_VALID",
@@ -1009,6 +1012,67 @@
       "path": "docs/evidence/v18-final-dv/EVIDENCE.json",
       "sha256": "08dd1393b4d1a3b28b9de0ca0e674206fc68fec1ef2e5c2784aad9b3f32ba22d",
       "bytes": 24498
+    }
+  },
+  "dv_portfolio_candidate": {
+    "status": "DV_PORTFOLIO_CANDIDATE_OPEN",
+    "base": "f91f0c7364ced5bff57ab99834b1e0bab3d3f80d",
+    "verification_source_commit": "2a70d54ac5a13605fe5326fefe7c3695784c61f6",
+    "approved_waivers": 0,
+    "review_candidates": 540,
+    "regression_per_sku": {
+      "base": 39,
+      "gate3": 100,
+      "earlier_arithmetic": 7,
+      "multistage_lifecycle": 24,
+      "targeted_positive": 5,
+      "targeted_expected_negative": 1
+    },
+    "lifecycle": {
+      "manifest": {
+        "path": "runs/v18-dv-candidate.FWKRMV/stateful/results.json",
+        "sha256": "bc2ca85d857eaa80a2bacd4c75c513baf06dc58a259c10119f0f28b8a710d8ef",
+        "bytes": 135443
+      },
+      "ef1": {
+        "passed": 24,
+        "accepted_beats": 13568,
+        "checked_words": 23744,
+        "checked_bits": 6078464,
+        "applied": 192,
+        "reset_aborted_commits": 24,
+        "build": {
+          "simv_sha256": "586a587401f5f4a3c1a40cf04e3f04668f942729983687b718beb5d6909862a2",
+          "compile_log_sha256": "d4b032e7b12bfdbc1e333bff65bdfc7ae881441bd3976576863d6de221dc042a"
+        }
+      },
+      "mash11": {
+        "passed": 24,
+        "accepted_beats": 13568,
+        "checked_words": 23744,
+        "checked_bits": 6078464,
+        "applied": 192,
+        "reset_aborted_commits": 24,
+        "build": {
+          "simv_sha256": "9d9f223506358a2aaa3697cc7c4ce1a790b816306de0d68f8c742e842e690573",
+          "compile_log_sha256": "2442020b510c80e76c19ad8651a14914a913b9341340b579c368b5f5b615f3b8"
+        }
+      }
+    },
+    "raw_coverage_matrix": {
+      "path": "docs/evidence/COVERAGE_FINAL_MATRIX.csv",
+      "sha256": "f7c1443ecc18566ba34b2daf5d58094602678bd0728ebc2a694b324cf824b6b6",
+      "bytes": 44594
+    },
+    "report": {
+      "path": "docs/evidence/V18_DV_PORTFOLIO_CANDIDATE.md",
+      "sha256": "a2f8e58f8beb2ff1fae5c02192ed080d7687c448605e5a01fb370848fffa2a5f",
+      "bytes": 9808
+    },
+    "evidence": {
+      "path": "docs/evidence/v18-dv-candidate/EVIDENCE.json",
+      "sha256": "39528cc5e2f5547166584b8a1f926406880781dc73143db81599c820c2d436a2",
+      "bytes": 23696
     }
   }
 }

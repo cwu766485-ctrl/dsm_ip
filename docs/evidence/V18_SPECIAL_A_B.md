@@ -89,10 +89,10 @@ make -j2 v15-asic-smoke V15_OUT="$out/rtl"
 
 The counts below record the initial product refresh. The follow-up
 closed the previously failing testpoint and expanded the lifecycle
-matrix. [Latest verification closure](V18_VERIFICATION_CLOSURE.md)
+matrix. [Current verification record](V18_DV_PORTFOLIO_CANDIDATE.md)
 
 The trace matrix enumerates 12 functional requirements and 21 independently
-scored scenario testpoints for the current product regression. It separates
+scored scenario testpoints for the initial product refresh. It separates
 short and long bit-true scenarios and combines the three random-packet
 seeds under their shared scenario. All 21 testpoints have checker
 mappings. The distinct seed count includes directed cases. The three

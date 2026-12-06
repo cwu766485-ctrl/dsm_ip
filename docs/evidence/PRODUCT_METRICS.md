@@ -9,32 +9,31 @@ product-level signoff gates remain open.
 [Evidence and SHA-256 manifest](EVIDENCE_MANIFEST.json)
 [Matched benchmark and verification completeness](V18_SPECIAL_A_B.md)
 
-## Latest DV closure checkpoint
+## DV Portfolio Candidate
 
-Raw Parallel coverage is 52/52 functional and 26/26 cross bins for EF1,
-and 60/66 functional and 30/31 cross bins for Pipelined MASH11. The
-remaining Parallel MASH11 bins map to the old even levels and +2 startup
-code. Both AXI-Lite populations still have open restart/mailbox bins,
-and their raw code totals are in the final DV report. The scoped
-independent-reset witness is reproduced at the mailbox block. Gate 3
-passed 100/100 seeds per SKU, including 10/10 102,400-beat stress cases.
-Each SKU compared 692,715,520 output bits across the three packet tiers
-with zero mismatches.
-[Final DV report and campaign checkpoint](V18_FINAL_DV.md)
+The base VCS regression is 39/39 per SKU. The prior Gate 3 campaign is
+100/100 per SKU, and the new multistage software lifecycle campaign is
+24/24 per SKU. Each stateful campaign applied 192 configurations and
+compared 6,078,464 output bits with zero mismatches. The raw AXI-Lite
+merge hit 600 additional Toggle items per SKU. EF1 Parallel is
+52/52 functional and 26/26 cross bins. MASH11 Parallel is 60/66
+functional and 30/31 cross bins, with the remaining legacy encoder
+bins pending review. Approved exclusions are zero.
 
-## Previous verification closure checkpoint
+The candidate closes the scoped common-reset mailbox invariant and
+MASH11 live alignment transition proof. The unbounded restart proof,
+parent CDC/RDC and remaining coverage review are open.
+[DV Portfolio Candidate](V18_DV_PORTFOLIO_CANDIDATE.md)
+[Latest raw coverage](COVERAGE_FINAL_MATRIX.csv)
 
-Both SKUs passed the 23 original executions and all 37 executions
-in the current regression, with 32/32 checker-linked testpoints.
-COMMIT × RUN × frame boundary, FIFO × backpressure × reset and STOP ×
-TLAST × outstanding are fully hit on both SKU configurations. Mailbox
-reset is 4/6 raw and restart/config epoch is 2/6 raw. The earlier
-MASH11 adapter result remains 12/12 assertions, including the
-compositional credit-bound proof. Coverage disposition and formal
-engineering signoff remain open.
-[Latest regression and bin dispositions](V18_COVERAGE_FOLLOWUP.md)
+## Earlier verification checkpoints
 
-## Initial V1.8 RTL refresh snapshot
+The 39-case base regression and completed Gate 3 campaign are
+recorded with native log digests and frozen SKU identities.
+[Base and Gate 3 populations](V18_FINAL_DV.md)
+[Historical lifecycle coverage report](V18_COVERAGE_FOLLOWUP.md)
+
+## Historical initial V1.8 RTL refresh snapshot
 
 VCS V-2023.12-SP1, UVM 1.1d and URG V-2023.12-SP1 ran the two SKUs
 independently. Each SKU ran 21 positive cases and two negative cases. All positive
@@ -74,13 +73,12 @@ evidence applies to the tested stimulus, ready behavior and clock rates.
 | MASH11 AXI-Lite | 2703/2862 | 480/565 | 593/712 | 90956/97152 | 41/42 | 93.33% |
 | MASH11 parallel | 2469/2627 | 380/461 | 479/575 | 85294/90932 | 41/42 | 93.27% |
 
-There are zero approved waivers for these four current populations.
+The initial four populations used zero approved waivers.
 Approved-adjusted fields are empty. Group scores are URG's scores for
 the elaborated covergroups. Exact mandatory cross counts are listed
 separately in the matrix. See the audit for the remaining crosses and
 the legacy MASH startup-bin disposition.
-[Coverage and mandatory cross matrix](COVERAGE_FINAL_MATRIX.csv)
-[Coverage artifacts and open bins](PRODUCT_EVIDENCE_AUDIT.md#coverage-and-formal)
+[Historical scope and artifacts](PRODUCT_EVIDENCE_AUDIT.md#coverage-and-formal)
 
 ## Design rates and DSP evidence
 

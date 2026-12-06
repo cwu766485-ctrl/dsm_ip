@@ -9,6 +9,7 @@ the licensed cell model and the hash-checked candidate artifacts, as
 described in the [reproducibility guide](asic/release/signoff_summary/THERMO5_V18_REPRODUCIBILITY_GUIDE.md).
 
 - [Current product metrics and evidence](docs/evidence/PRODUCT_METRICS.md)
+- [DV Portfolio Candidate](docs/evidence/V18_DV_PORTFOLIO_CANDIDATE.md)
 - [Release manifest](asic/release/manifest/thermo5-v18-release-manifest.json)
 - [Dual-SKU GLS report](asic/release/signoff_summary/THERMO5_V18_DUAL_SKU_GLS_FINAL_REPORT.md)
 - [PPA comparison](asic/release/signoff_summary/THERMO5_V18_FINAL_PPA.md)

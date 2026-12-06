@@ -1,3 +1,20 @@
+## 2026-12-07 01:12 SGT — Thermo5 V1.8 DV Portfolio Candidate
+
+- Added a mixed software lifecycle virtual sequence, scoped legal and negative
+  targets, parent-contract mailbox proof and replay, restart composition,
+  MASH11 alignment proof and staged Parallel DPD reachability proof.
+- Accepted 24/24 new stateful seeds, 5/5 targeted positives and 1/1 expected
+  negative for each SKU. The combined raw URG population gained 600
+  Toggle hits per AXI-Lite SKU.
+- Reconciled current product metrics, résumé evidence and requirements
+  traceability. Added the instance-level code ledger and independent
+  waiver review records. Approved exclusions remain zero.
+- Checked the infrastructure suite and the frozen GLS input selection.
+  Product RTL, configurations, filelists and ASIC GLS artifacts retain
+  their baseline identity. The unbounded restart and parent CDC/RDC
+  proofs remain open.
+- [DV Portfolio Candidate](evidence/V18_DV_PORTFOLIO_CANDIDATE.md)
+
 ## 2026-12-07 00:47 SGT — Thermo5 V1.8 completed Gate 3 campaign
 
 - Validated 200 completed VCS seed records against the original case

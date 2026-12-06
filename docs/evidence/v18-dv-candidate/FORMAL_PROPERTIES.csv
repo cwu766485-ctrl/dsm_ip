@@ -1,0 +1,195 @@
+job,stage,property,result
+common,properties.txt,thermo5_v18_mailbox_reset_harness.cfg.a_bvalid_clears_pending,proven                   (non_vacuous)
+common,properties.txt,thermo5_v18_mailbox_reset_harness.cfg.a_coeff_read_default_unreachable,proven                   (non_vacuous)
+common,properties.txt,thermo5_v18_mailbox_reset_harness.cfg.a_line88_tuple_unreachable,proven
+common,properties.txt,thermo5_v18_mailbox_reset_harness.cfg.a_write_case_default_unreachable,proven                   (non_vacuous)
+common,properties.txt,thermo5_v18_mailbox_reset_harness.cfg.dut.candidate_checks.a_active_image_holds,proven                   (non_vacuous)
+common,properties.txt,thermo5_v18_mailbox_reset_harness.cfg.dut.candidate_checks.a_apply_sets_ack_and_image,proven                   (non_vacuous)
+common,properties.txt,thermo5_v18_mailbox_reset_harness.cfg.dut.candidate_checks.a_dpd_uses_pending_at_boundary,proven                   (non_vacuous)
+common,properties.txt,thermo5_v18_mailbox_reset_harness.cfg.dut.candidate_checks.a_pending_ack_exclusive,proven
+common,properties.txt,thermo5_v18_mailbox_reset_harness.a_capture_pending,proven                   (non_vacuous)
+common,properties.txt,thermo5_v18_mailbox_reset_harness.a_no_pending_ack,proven
+common,properties.txt,thermo5_v18_mailbox_reset_harness.a_pending_clears_after_request_fall,proven                   (inconclusive)
+common,properties.txt,thermo5_v18_mailbox_reset_harness.a_pending_has_request,proven                   (non_vacuous)
+common,properties.txt,thermo5_v18_mailbox_reset_harness.cfg.c_coeff_read_default_arm_unreachable,uncoverable
+common,properties.txt,thermo5_v18_mailbox_reset_harness.cfg.c_coeff_read_transaction,covered     (depth=2)
+common,properties.txt,thermo5_v18_mailbox_reset_harness.cfg.c_line88_tuple_unreachable,uncoverable
+common,properties.txt,thermo5_v18_mailbox_reset_harness.cfg.c_write_case_default_unreachable,uncoverable
+common,properties.txt,thermo5_v18_mailbox_reset_harness.cfg.dut.candidate_checks.c_apply,covered     (depth=5)
+common,properties.txt,thermo5_v18_mailbox_reset_harness.cfg.dut.candidate_checks.c_reset_skew_mux_selection,uncoverable
+common,properties.txt,thermo5_v18_mailbox_reset_harness.c_ack,covered     (depth=6)
+common,properties.txt,thermo5_v18_mailbox_reset_harness.c_core_active_source_reset,uncoverable
+common,properties.txt,thermo5_v18_mailbox_reset_harness.c_pending,covered     (depth=5)
+common,properties.txt,thermo5_v18_mailbox_reset_harness.c_pending_without_request,inconclusive(depth=37)
+common,properties.txt,constant_22,constrained
+independent,properties.txt,thermo5_v18_mailbox_reset_harness.cfg.a_bvalid_clears_pending,proven                   (non_vacuous)
+independent,properties.txt,thermo5_v18_mailbox_reset_harness.cfg.a_coeff_read_default_unreachable,proven                   (non_vacuous)
+independent,properties.txt,thermo5_v18_mailbox_reset_harness.cfg.a_line88_tuple_unreachable,proven
+independent,properties.txt,thermo5_v18_mailbox_reset_harness.cfg.a_write_case_default_unreachable,proven                   (non_vacuous)
+independent,properties.txt,thermo5_v18_mailbox_reset_harness.cfg.dut.candidate_checks.a_active_image_holds,proven                   (non_vacuous)
+independent,properties.txt,thermo5_v18_mailbox_reset_harness.cfg.dut.candidate_checks.a_apply_sets_ack_and_image,proven                   (non_vacuous)
+independent,properties.txt,thermo5_v18_mailbox_reset_harness.cfg.dut.candidate_checks.a_dpd_uses_pending_at_boundary,proven                   (non_vacuous)
+independent,properties.txt,thermo5_v18_mailbox_reset_harness.cfg.dut.candidate_checks.a_pending_ack_exclusive,proven
+independent,properties.txt,thermo5_v18_mailbox_reset_harness.a_capture_pending,proven                   (non_vacuous)
+independent,properties.txt,thermo5_v18_mailbox_reset_harness.a_no_pending_ack,proven
+independent,properties.txt,thermo5_v18_mailbox_reset_harness.a_pending_clears_after_request_fall,proven                   (non_vacuous)
+independent,properties.txt,thermo5_v18_mailbox_reset_harness.a_pending_has_request,falsified   (depth=5)    (non_vacuous)
+independent,properties.txt,thermo5_v18_mailbox_reset_harness.cfg.c_coeff_read_default_arm_unreachable,uncoverable
+independent,properties.txt,thermo5_v18_mailbox_reset_harness.cfg.c_coeff_read_transaction,covered     (depth=2)
+independent,properties.txt,thermo5_v18_mailbox_reset_harness.cfg.c_line88_tuple_unreachable,uncoverable
+independent,properties.txt,thermo5_v18_mailbox_reset_harness.cfg.c_write_case_default_unreachable,uncoverable
+independent,properties.txt,thermo5_v18_mailbox_reset_harness.cfg.dut.candidate_checks.c_apply,covered     (depth=5)
+independent,properties.txt,thermo5_v18_mailbox_reset_harness.cfg.dut.candidate_checks.c_reset_skew_mux_selection,inconclusive(depth=11)
+independent,properties.txt,thermo5_v18_mailbox_reset_harness.c_ack,covered     (depth=6)
+independent,properties.txt,thermo5_v18_mailbox_reset_harness.c_core_active_source_reset,covered     (depth=5)
+independent,properties.txt,thermo5_v18_mailbox_reset_harness.c_pending,covered     (depth=5)
+independent,properties.txt,thermo5_v18_mailbox_reset_harness.c_pending_without_request,covered     (depth=5)
+independent,properties.txt,constant_22,constrained
+common_sync,properties.txt,thermo5_v18_mailbox_reset_harness.cfg.a_bvalid_clears_pending,proven                   (non_vacuous)
+common_sync,properties.txt,thermo5_v18_mailbox_reset_harness.cfg.a_coeff_read_default_unreachable,proven                   (non_vacuous)
+common_sync,properties.txt,thermo5_v18_mailbox_reset_harness.cfg.a_line88_tuple_unreachable,proven
+common_sync,properties.txt,thermo5_v18_mailbox_reset_harness.cfg.a_write_case_default_unreachable,proven                   (non_vacuous)
+common_sync,properties.txt,thermo5_v18_mailbox_reset_harness.cfg.dut.candidate_checks.a_active_image_holds,proven                   (non_vacuous)
+common_sync,properties.txt,thermo5_v18_mailbox_reset_harness.cfg.dut.candidate_checks.a_apply_sets_ack_and_image,proven                   (non_vacuous)
+common_sync,properties.txt,thermo5_v18_mailbox_reset_harness.cfg.dut.candidate_checks.a_dpd_uses_pending_at_boundary,proven                   (non_vacuous)
+common_sync,properties.txt,thermo5_v18_mailbox_reset_harness.cfg.dut.candidate_checks.a_pending_ack_exclusive,proven
+common_sync,properties.txt,thermo5_v18_mailbox_reset_harness.a_capture_pending,proven                   (non_vacuous)
+common_sync,properties.txt,thermo5_v18_mailbox_reset_harness.a_no_pending_ack,proven
+common_sync,properties.txt,thermo5_v18_mailbox_reset_harness.a_pending_clears_after_request_fall,vacuous                  (vacuous)
+common_sync,properties.txt,thermo5_v18_mailbox_reset_harness.a_pending_has_request,proven                   (non_vacuous)
+common_sync,properties.txt,thermo5_v18_mailbox_reset_harness.cfg.c_coeff_read_default_arm_unreachable,uncoverable
+common_sync,properties.txt,thermo5_v18_mailbox_reset_harness.cfg.c_coeff_read_transaction,covered     (depth=6)
+common_sync,properties.txt,thermo5_v18_mailbox_reset_harness.cfg.c_line88_tuple_unreachable,uncoverable
+common_sync,properties.txt,thermo5_v18_mailbox_reset_harness.cfg.c_write_case_default_unreachable,uncoverable
+common_sync,properties.txt,thermo5_v18_mailbox_reset_harness.cfg.dut.candidate_checks.c_apply,covered     (depth=9)
+common_sync,properties.txt,thermo5_v18_mailbox_reset_harness.cfg.dut.candidate_checks.c_reset_skew_mux_selection,uncoverable
+common_sync,properties.txt,thermo5_v18_mailbox_reset_harness.c_ack,covered     (depth=10)
+common_sync,properties.txt,thermo5_v18_mailbox_reset_harness.c_core_active_source_reset,uncoverable
+common_sync,properties.txt,thermo5_v18_mailbox_reset_harness.c_pending,covered     (depth=9)
+common_sync,properties.txt,thermo5_v18_mailbox_reset_harness.c_pending_without_request,uncoverable
+common_sync,properties.txt,constant_22,constrained
+fsm,properties.txt,thermo5_mash11_core.candidate_fsm.a_count_matches_phase,proven
+fsm,properties.txt,thermo5_mash11_core.candidate_fsm.a_count_monotone,proven                   (non_vacuous)
+fsm,properties.txt,thermo5_mash11_core.candidate_fsm.a_no_live_one_to_zero,proven                   (non_vacuous)
+fsm,properties.txt,thermo5_mash11_core.candidate_fsm.c_live_one_to_two,covered     (depth=3)
+fsm,properties.txt,constant_4,constrained
+parallel_dpd,properties.txt,thermo5_identity_saturation_harness.a_identity_i_no_negative_saturation,inconclusive(depth=559)
+parallel_dpd,properties.txt,thermo5_identity_saturation_harness.a_identity_i_no_positive_saturation,inconclusive(depth=559)
+parallel_dpd,properties.txt,thermo5_identity_saturation_harness.a_identity_q_no_negative_saturation,inconclusive(depth=499)
+parallel_dpd,properties.txt,thermo5_identity_saturation_harness.a_identity_q_no_positive_saturation,inconclusive(depth=499)
+parallel_dpd,properties.txt,thermo5_identity_saturation_harness.c_accept_input,covered     (depth=1)
+parallel_dpd,properties.txt,thermo5_identity_saturation_harness.c_i_negative_clamp_bin,inconclusive(depth=499)
+parallel_dpd,properties.txt,thermo5_identity_saturation_harness.c_i_positive_clamp_bin,inconclusive(depth=499)
+parallel_dpd,properties.txt,thermo5_identity_saturation_harness.c_produce_output,covered     (depth=12)
+parallel_dpd,properties.txt,thermo5_identity_saturation_harness.c_q_negative_clamp_bin,inconclusive(depth=499)
+parallel_dpd,properties.txt,thermo5_identity_saturation_harness.c_q_positive_clamp_bin,inconclusive(depth=499)
+parallel_dpd,properties.txt,constant_10,constrained
+identity_composed,properties.txt,thermo5_v18_identity_stages.a_i_clamp_unreachable,proven
+identity_composed,properties.txt,thermo5_v18_identity_stages.a_q_clamp_unreachable,proven
+identity_composed,properties.txt,thermo5_v18_identity_stages.c_accepted,covered     (depth=1)
+identity_composed,properties.txt,thermo5_v18_identity_stages.c_stall,covered     (depth=12)
+identity_composed,properties.txt,thermo5_v18_identity_stages.a_stage2_coefficients,constrained              (non_vacuous)
+identity_composed,properties.txt,thermo5_v18_identity_stages.a_stage3_coefficients,constrained              (non_vacuous)
+identity_composed,properties.txt,thermo5_v18_identity_stages.a_stage4_coefficients,constrained              (non_vacuous)
+identity_composed,properties.txt,thermo5_v18_identity_stages.a_stage5_gains,constrained              (non_vacuous)
+identity_composed,properties.txt,thermo5_v18_identity_stages.a_stage6_identity,constrained              (non_vacuous)
+identity_composed,properties.txt,thermo5_v18_identity_stages.a_stage7_products,constrained              (non_vacuous)
+identity_composed,properties.txt,thermo5_v18_identity_stages.a_stage8_terms,constrained
+identity_composed,properties.txt,thermo5_v18_identity_stages.a_stage9_sums,constrained
+identity_composed,properties.txt,constant_12,constrained
+restart_ef1,properties.txt,thermo5_v18_restart_harness.a_closed_ingress_no_handshake,proven                   (non_vacuous)
+restart_ef1,properties.txt,thermo5_v18_restart_harness.a_drain_complete_pointers_equal,inconclusive(depth=53)   (non_vacuous)
+restart_ef1,properties.txt,thermo5_v18_restart_harness.a_drained_restart_empty,inconclusive(depth=53)   (non_vacuous)
+restart_ef1,properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.a_coherent_empty_has_equal_real_pointers,proven                   (non_vacuous)
+restart_ef1,properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.a_drain_exhausts_core_inventory,proven                   (non_vacuous)
+restart_ef1,properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.a_empty_exhausts_gearbox_inventory,proven                   (non_vacuous)
+restart_ef1,properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.a_ingress_closure_blocks_accept,proven                   (non_vacuous)
+restart_ef1,properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.a_outstanding_holds_without_transfer,proven                   (non_vacuous)
+restart_ef1,properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.a_read_empty_matches_sampled_pointer,proven                   (non_vacuous)
+restart_ef1,properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.a_status_response_preserves_sample,proven                   (non_vacuous)
+restart_ef1,properties.txt,thermo5_v18_restart_harness.c_drain_nonempty_then_restart,inconclusive(depth=53)
+restart_ef1,properties.txt,thermo5_v18_restart_harness.c_restart_write,covered     (depth=40)
+restart_ef1,properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.c_core_drain,covered     (depth=27)
+restart_ef1,properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.c_status_response,covered     (depth=13)
+restart_ef1,properties.txt,thermo5_v18_restart_harness.as_stream_stable,constrained              (non_vacuous)
+restart_ef1,properties.txt,constant_15,constrained
+restart_mash11,properties.txt,thermo5_v18_restart_harness.a_closed_ingress_no_handshake,proven                   (non_vacuous)
+restart_mash11,properties.txt,thermo5_v18_restart_harness.a_drain_complete_pointers_equal,inconclusive(depth=49)   (non_vacuous)
+restart_mash11,properties.txt,thermo5_v18_restart_harness.a_drained_restart_empty,inconclusive(depth=49)   (non_vacuous)
+restart_mash11,properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.a_coherent_empty_has_equal_real_pointers,proven                   (non_vacuous)
+restart_mash11,properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.a_drain_exhausts_core_inventory,proven                   (non_vacuous)
+restart_mash11,properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.a_empty_exhausts_gearbox_inventory,proven                   (non_vacuous)
+restart_mash11,properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.a_ingress_closure_blocks_accept,proven                   (non_vacuous)
+restart_mash11,properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.a_outstanding_holds_without_transfer,proven                   (non_vacuous)
+restart_mash11,properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.a_read_empty_matches_sampled_pointer,proven                   (non_vacuous)
+restart_mash11,properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.a_status_response_preserves_sample,proven                   (non_vacuous)
+restart_mash11,properties.txt,thermo5_v18_restart_harness.c_drain_nonempty_then_restart,inconclusive(depth=49)
+restart_mash11,properties.txt,thermo5_v18_restart_harness.c_restart_write,covered     (depth=40)
+restart_mash11,properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.c_core_drain,covered     (depth=27)
+restart_mash11,properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.c_status_response,covered     (depth=13)
+restart_mash11,properties.txt,thermo5_v18_restart_harness.as_stream_stable,constrained              (non_vacuous)
+restart_mash11,properties.txt,constant_15,constrained
+compose_ef1,properties.txt,thermo5_v18_restart_harness.a_closed_ingress_no_handshake,proven                   (non_vacuous)
+compose_ef1,properties.txt,thermo5_v18_restart_harness.a_drain_complete_pointers_equal,inconclusive(depth=52)   (non_vacuous)
+compose_ef1,properties.txt,thermo5_v18_restart_harness.a_drained_restart_empty,inconclusive(depth=52)   (non_vacuous)
+compose_ef1,properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.a_coherent_empty_has_equal_real_pointers,proven                   (non_vacuous)
+compose_ef1,properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.a_drain_exhausts_core_inventory,proven                   (non_vacuous)
+compose_ef1,properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.a_empty_exhausts_gearbox_inventory,proven                   (non_vacuous)
+compose_ef1,properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.a_ingress_closure_blocks_accept,proven                   (non_vacuous)
+compose_ef1,properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.a_outstanding_holds_without_transfer,proven                   (non_vacuous)
+compose_ef1,properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.a_read_empty_matches_sampled_pointer,proven                   (non_vacuous)
+compose_ef1,properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.a_status_response_preserves_sample,proven                   (non_vacuous)
+compose_ef1,properties.txt,thermo5_v18_restart_harness.c_drain_nonempty_then_restart,inconclusive(depth=52)
+compose_ef1,properties.txt,thermo5_v18_restart_harness.c_restart_write,covered     (depth=40)
+compose_ef1,properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.c_core_drain,covered     (depth=27)
+compose_ef1,properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.c_status_response,covered     (depth=13)
+compose_ef1,properties.txt,thermo5_v18_restart_harness.as_stream_stable,constrained              (non_vacuous)
+compose_ef1,properties.txt,constant_15,constrained
+compose_ef1,composed_properties.txt,thermo5_v18_restart_harness.a_closed_ingress_no_handshake,proven                   (not_run)
+compose_ef1,composed_properties.txt,thermo5_v18_restart_harness.a_drain_complete_pointers_equal,not_run                  (not_run)
+compose_ef1,composed_properties.txt,thermo5_v18_restart_harness.a_drained_restart_empty,inconclusive(depth=107)  (not_run)
+compose_ef1,composed_properties.txt,thermo5_v18_restart_harness.c_drain_nonempty_then_restart,not_run
+compose_ef1,composed_properties.txt,thermo5_v18_restart_harness.c_restart_write,not_run
+compose_ef1,composed_properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.c_core_drain,not_run
+compose_ef1,composed_properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.c_status_response,not_run
+compose_ef1,composed_properties.txt,thermo5_v18_restart_harness.as_stream_stable,constrained              (non_vacuous)
+compose_ef1,composed_properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.a_coherent_empty_has_equal_real_pointers,constrained              (not_run)
+compose_ef1,composed_properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.a_drain_exhausts_core_inventory,constrained              (not_run)
+compose_ef1,composed_properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.a_empty_exhausts_gearbox_inventory,constrained              (not_run)
+compose_ef1,composed_properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.a_ingress_closure_blocks_accept,constrained              (not_run)
+compose_ef1,composed_properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.a_outstanding_holds_without_transfer,constrained              (not_run)
+compose_ef1,composed_properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.a_read_empty_matches_sampled_pointer,constrained              (not_run)
+compose_ef1,composed_properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.a_status_response_preserves_sample,constrained              (not_run)
+compose_ef1,composed_properties.txt,constant_15,constrained
+compose_mash11,properties.txt,thermo5_v18_restart_harness.a_closed_ingress_no_handshake,proven                   (non_vacuous)
+compose_mash11,properties.txt,thermo5_v18_restart_harness.a_drain_complete_pointers_equal,inconclusive(depth=51)   (non_vacuous)
+compose_mash11,properties.txt,thermo5_v18_restart_harness.a_drained_restart_empty,inconclusive(depth=51)   (non_vacuous)
+compose_mash11,properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.a_coherent_empty_has_equal_real_pointers,proven                   (non_vacuous)
+compose_mash11,properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.a_drain_exhausts_core_inventory,proven                   (non_vacuous)
+compose_mash11,properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.a_empty_exhausts_gearbox_inventory,proven                   (non_vacuous)
+compose_mash11,properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.a_ingress_closure_blocks_accept,proven                   (non_vacuous)
+compose_mash11,properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.a_outstanding_holds_without_transfer,proven                   (non_vacuous)
+compose_mash11,properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.a_read_empty_matches_sampled_pointer,proven                   (non_vacuous)
+compose_mash11,properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.a_status_response_preserves_sample,proven                   (non_vacuous)
+compose_mash11,properties.txt,thermo5_v18_restart_harness.c_drain_nonempty_then_restart,inconclusive(depth=51)
+compose_mash11,properties.txt,thermo5_v18_restart_harness.c_restart_write,covered     (depth=40)
+compose_mash11,properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.c_core_drain,covered     (depth=27)
+compose_mash11,properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.c_status_response,covered     (depth=13)
+compose_mash11,properties.txt,thermo5_v18_restart_harness.as_stream_stable,constrained              (non_vacuous)
+compose_mash11,properties.txt,constant_15,constrained
+compose_mash11,composed_properties.txt,thermo5_v18_restart_harness.a_closed_ingress_no_handshake,proven                   (not_run)
+compose_mash11,composed_properties.txt,thermo5_v18_restart_harness.a_drain_complete_pointers_equal,not_run                  (not_run)
+compose_mash11,composed_properties.txt,thermo5_v18_restart_harness.a_drained_restart_empty,inconclusive(depth=100)  (not_run)
+compose_mash11,composed_properties.txt,thermo5_v18_restart_harness.c_drain_nonempty_then_restart,not_run
+compose_mash11,composed_properties.txt,thermo5_v18_restart_harness.c_restart_write,not_run
+compose_mash11,composed_properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.c_core_drain,not_run
+compose_mash11,composed_properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.c_status_response,not_run
+compose_mash11,composed_properties.txt,thermo5_v18_restart_harness.as_stream_stable,constrained              (non_vacuous)
+compose_mash11,composed_properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.a_coherent_empty_has_equal_real_pointers,constrained              (not_run)
+compose_mash11,composed_properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.a_drain_exhausts_core_inventory,constrained              (not_run)
+compose_mash11,composed_properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.a_empty_exhausts_gearbox_inventory,constrained              (not_run)
+compose_mash11,composed_properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.a_ingress_closure_blocks_accept,constrained              (not_run)
+compose_mash11,composed_properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.a_outstanding_holds_without_transfer,constrained              (not_run)
+compose_mash11,composed_properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.a_read_empty_matches_sampled_pointer,constrained              (not_run)
+compose_mash11,composed_properties.txt,thermo5_v18_restart_harness.dut.candidate_restart.a_status_response_preserves_sample,constrained              (not_run)
+compose_mash11,composed_properties.txt,constant_15,constrained

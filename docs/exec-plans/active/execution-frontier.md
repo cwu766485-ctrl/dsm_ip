@@ -1,6 +1,18 @@
 # Execution frontier
 
-## Current execution state — V1.8 final DV closure (2026-12-06)
+## Current execution state — V1.8 DV Portfolio Candidate (2026-12-07)
+
+Both SKUs passed 24/24 multistage stateful seeds, five targeted legal
+cases and a separately classified expected negative frame case.
+Raw AXI-Lite Toggle coverage gained 600 items per SKU. The common
+assertion/local synchronized release mailbox proof is non-vacuous.
+The live MASH11 alignment transition proof and instance audit are
+ready for independent review. Approved exclusions remain zero.
+The unbounded restart and parent CDC/RDC gates remain open.
+
+[Candidate and remaining gates](../../evidence/V18_DV_PORTFOLIO_CANDIDATE.md)
+
+## Previous execution state — V1.8 final DV closure (2026-12-06)
 
 Both Parallel builds hit all six reset/FIFO phase crosses. A legal
 block-level COMMIT plus independent AXI-Lite reset now has a Formal
