@@ -13,6 +13,8 @@ class thermo5_pa_monitor extends uvm_component;
   thermo5_sku_config cfg;
   integer trace_fd = 0;
   string trace_path;
+  bit qualify_sample_bit_flip;
+  bit sample_fault_injected;
   function new(string name, uvm_component parent);
     super.new(name,parent); ap=new("ap",this);
   endfunction
@@ -21,6 +23,7 @@ class thermo5_pa_monitor extends uvm_component;
     if (!uvm_config_db#(virtual thermo5_sku_if)::get(this,"","vif",vif) ||
         !uvm_config_db#(thermo5_sku_config)::get(this,"","cfg",cfg))
       `uvm_fatal("NOVIF","thermo5 monitor interface is missing")
+    qualify_sample_bit_flip=$test$plusargs("THERMO5_PA_SAMPLE_BIT_FLIP");
     if ($value$plusargs("PA_TRACE_FILE=%s",trace_path)) begin
       trace_fd=$fopen(trace_path,"w");
       if (trace_fd==0)
@@ -30,6 +33,7 @@ class thermo5_pa_monitor extends uvm_component;
   endfunction
   task run_phase(uvm_phase phase);
     thermo5_pa_word tr;
+    logic [63:0] sampled_plane[4];
     forever begin
       @(posedge vif.core_clk);
       if (vif.core_rst_n) begin
@@ -54,10 +58,18 @@ class thermo5_pa_monitor extends uvm_component;
         if (vif.pa_valid == 4'hf && vif.pa_ready == 4'hf) begin
           accepted_words++;
           output_started=1;
+          for (int p=0;p<4;p++) sampled_plane[p]=vif.pa_data[p];
+          // Qualification changes the sampled payload before allocation and
+          // publication, leaving the DUT and the independent oracle intact.
+          if (qualify_sample_bit_flip && !sample_fault_injected) begin
+            sampled_plane[0][0]=~sampled_plane[0][0];
+            sample_fault_injected=1;
+            `uvm_info("PA_SAMPLE_FAULT","Injected bit flip in accepted plane 0, lane 0",UVM_NONE)
+          end
           tr=thermo5_pa_word::type_id::create("tr");
           tr.epoch=reset_epoch;
           tr.word_index=accepted_words-1;
-          for (int p=0;p<4;p++) tr.plane[p]=vif.pa_data[p];
+          for (int p=0;p<4;p++) tr.plane[p]=sampled_plane[p];
           ap.write(tr);
           if (trace_fd!=0)
             $fdisplay(trace_fd,"%0d,%0d,%0d,%016h,%016h,%016h,%016h",

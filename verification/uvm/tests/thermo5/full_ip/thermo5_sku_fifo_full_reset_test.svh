@@ -24,9 +24,11 @@ class thermo5_sku_fifo_full_reset_test extends thermo5_sku_base_test;
           vif.fifo_full,vif.src_ready,vif.tidsm_state_zero,
           env.source.monitor.accepted_beats))
 
-    // Assert immediately after an observed source-clock edge to exercise the
-    // source_edge_recent phase using the real public reset interface.
-    @(posedge vif.src_clk);
+    // Keep the FIFO full while selecting the most recent public clock edge.
+    if ($test$plusargs("THERMO5_FULL_FIFO_RESET_CORE_EDGE"))
+      @(posedge vif.core_clk);
+    else
+      @(posedge vif.src_clk);
     #1ps;
     env.control.reset_both();
     if (!vif.fifo_empty || vif.tidsm_state_zero!==4'hf)

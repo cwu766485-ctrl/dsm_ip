@@ -28,6 +28,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--sku", action="append", choices=("ef1", "ef2", "mash11"),
+                        help="restrict replay to selected SKU(s)")
     args = parser.parse_args()
     out = args.out.resolve()
     build = args.build.resolve()
@@ -38,6 +40,8 @@ def main():
     arithmetic_seed = 953000
     transport_seed = 953100
     for sku, step, order in (("ef1", 7168, 1), ("ef2", 5120, 2), ("mash11", 5120, 2)):
+        if args.sku and sku not in args.sku:
+            continue
         for interface, cases in CASES.items():
             config = f"{sku}_{interface}"
             simv = build / config / "simv"

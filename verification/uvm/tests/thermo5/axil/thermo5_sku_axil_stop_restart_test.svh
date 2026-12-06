@@ -101,7 +101,20 @@ class thermo5_sku_axil_stop_restart_test extends thermo5_sku_axil_base_test;
                 "Legal RUN restart requires the completed STOP drain to leave the ingress FIFO empty")
             env.coverage.sample_stop_restart(3'd3);
 
-            axil_write(8'h00,32'h1,2,0,resp);
+            fork
+              axil_write(8'h00,32'h1,2,0,resp);
+              begin
+                do @(posedge env.axil.monitor.vif.aclk); while (!vif.axil_run_write_fire);
+                if (!vif.gearbox_empty ||
+                    (vif.fifo_generic_pointers_available && !vif.fifo_generic_pointers_equal))
+                  `uvm_fatal("AXIL_RESTART_ACCEPT_FIFO",
+                    "Drained restart reached an occupied FIFO or gearbox at the accepted RUN write")
+                `uvm_info("AXIL_RESTART_ACCEPT_FIFO",
+                  $sformatf("Accepted RUN after drained STATUS: gearbox_empty=%b ptr_check=%b ptr_equal=%b",
+                            vif.gearbox_empty,vif.fifo_generic_pointers_available,
+                            vif.fifo_generic_pointers_equal),UVM_NONE)
+              end
+            join
             if (resp!=2'b00) `uvm_fatal("AXIL_RUN2","Second RUN request failed")
             env.coverage.sample_stop_restart(3'd4);
 

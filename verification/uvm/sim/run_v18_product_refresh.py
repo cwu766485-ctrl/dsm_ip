@@ -34,6 +34,8 @@ def suite(axil, sku):
             ("fifo_empty", 5, "short", ()),
             ("reset", 3, "multi", ()),
             ("reset_sweep", 6, "multi", ()),
+            ("fifo_full_reset", 239, "multi", ()),
+            ("fifo_full_reset", 240, "multi", ("+THERMO5_FULL_FIFO_RESET_CORE_EDGE",)),
             ("illegal_frame", 4, "multi", ()),
             ("bittrue", 101, "long", ("+STRESS_PA_READY",)),
             ("product_random", 102, "multi", ("+THERMO5_RANDOM_SOURCE_GAP_MAX=4",)),

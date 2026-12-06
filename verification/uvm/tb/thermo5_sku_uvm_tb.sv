@@ -93,6 +93,9 @@ module thermo5_sku_uvm_tb #(parameter int DSM_ARCH=2);
   assign bus.cfg_ack_core=dut.u_cfg.cfg_ack_core;
   assign bus.cfg_mailbox_request=dut.u_cfg.cfg_req_sync2;
   assign bus.axil_outstanding_words=dut.outstanding_words_q;
+  assign bus.axil_run_write_fire = dut.u_cfg.write_fire &&
+    dut.u_cfg.write_addr == 8'h00 && dut.u_cfg.write_resp == 0 &&
+    dut.u_cfg.write_strb[0] && dut.u_cfg.write_data[0];
   assign bus.core_draining=dut.core_draining;
   assign bus.cfg_active_payload=dut.u_cfg.cfg_active_core;
 `else
@@ -128,14 +131,21 @@ module thermo5_sku_uvm_tb #(parameter int DSM_ARCH=2);
   assign bus.axil_outstanding_words='0;
   assign bus.core_draining=1'b0;
   assign bus.core_run_request=1'b0;
+  assign bus.axil_run_write_fire=1'b0;
   assign bus.core_tx_active=1'b0;
 `endif
   assign bus.centered_cubic_enabled = USE_CENTERED_CUBIC;
   assign bus.ef2_order2_enabled = (DSM_ARCH == 2);
-`ifdef THERMO5_AXIL_CONTROL
   assign bus.fifo_empty = dut.u_cdc.fifo_rd_empty;
+  assign bus.gearbox_empty = dut.u_cdc.core_data_empty;
+`ifdef THERMO5_XPM_FIFO
+  assign bus.fifo_generic_pointers_available = 1'b0;
+  assign bus.fifo_generic_pointers_equal = 1'b0;
 `else
-  assign bus.fifo_empty = dut.u_cdc.fifo_rd_empty;
+  assign bus.fifo_generic_pointers_available = 1'b1;
+  assign bus.fifo_generic_pointers_equal =
+    dut.u_cdc.g_generic_fifo.u_async_fifo.wr_gray_q ==
+    dut.u_cdc.g_generic_fifo.u_async_fifo.rd_gray_q;
 `endif
   generate
     if (DSM_ARCH == 2) begin : g_ef2_observe

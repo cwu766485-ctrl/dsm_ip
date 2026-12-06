@@ -51,6 +51,7 @@ package thermo5_sku_uvm_pkg;
   `include "thermo5_pa_sink_agent.svh"
   `include "thermo5_control_agent.svh"
   `include "thermo5_axil_register_predictor.svh"
+  `include "thermo5_axil_regmodel.svh"
   `include "thermo5_trace_recorder.svh"
   `include "thermo5_pa_scoreboard.svh"
   `include "thermo5_sku_coverage.svh"
