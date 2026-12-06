@@ -1062,7 +1062,8 @@
     "raw_coverage_matrix": {
       "path": "docs/evidence/COVERAGE_FINAL_MATRIX.csv",
       "sha256": "f7c1443ecc18566ba34b2daf5d58094602678bd0728ebc2a694b324cf824b6b6",
-      "bytes": 44594
+      "bytes": 44594,
+      "git_ref": "thermo5-v1.8-dv-portfolio-candidate"
     },
     "report": {
       "path": "docs/evidence/V18_DV_PORTFOLIO_CANDIDATE.md",
@@ -1073,6 +1074,181 @@
       "path": "docs/evidence/v18-dv-candidate/EVIDENCE.json",
       "sha256": "39528cc5e2f5547166584b8a1f926406880781dc73143db81599c820c2d436a2",
       "bytes": 23696
+    }
+  },
+  "final_dv_evidence_closure": {
+    "status": "DV_PORTFOLIO_FROZEN_OPEN",
+    "base": "14114ba07e4b93194b89cc579948af8700d9a6c3",
+    "verification_source_commit": "c65c93144619a132af9fb3c129fe0ee6eed20274",
+    "frozen_tag": "thermo5-v1.8-dv-final",
+    "approved_waivers": 0,
+    "adjusted_coverage_available": false,
+    "waiver_review": {
+      "READY_FOR_REVIEW": 536,
+      "NEED_MORE_EVIDENCE": 2,
+      "REJECTED": 2
+    },
+    "raw_code_counts": {
+      "ef1": {
+        "parallel": {
+          "line": {
+            "total": 2651,
+            "covered": 2501,
+            "missing": 150
+          },
+          "cond": {
+            "total": 540,
+            "covered": 441,
+            "missing": 99
+          },
+          "toggle": {
+            "total": 90334,
+            "covered": 85722,
+            "missing": 4612
+          },
+          "branch": {
+            "total": 432,
+            "covered": 360,
+            "missing": 72
+          },
+          "fsm": {
+            "covered": 35,
+            "total": 35,
+            "missing": 0
+          }
+        },
+        "axi_lite": {
+          "line": {
+            "total": 2886,
+            "covered": 2862,
+            "missing": 24
+          },
+          "cond": {
+            "total": 677,
+            "covered": 617,
+            "missing": 60
+          },
+          "toggle": {
+            "total": 96554,
+            "covered": 95067,
+            "missing": 1487
+          },
+          "branch": {
+            "total": 536,
+            "covered": 523,
+            "missing": 13
+          },
+          "fsm": {
+            "covered": 35,
+            "total": 35,
+            "missing": 0
+          }
+        }
+      },
+      "mash11": {
+        "parallel": {
+          "line": {
+            "total": 2627,
+            "covered": 2474,
+            "missing": 153
+          },
+          "cond": {
+            "total": 575,
+            "covered": 481,
+            "missing": 94
+          },
+          "toggle": {
+            "total": 90932,
+            "covered": 86024,
+            "missing": 4908
+          },
+          "branch": {
+            "total": 461,
+            "covered": 385,
+            "missing": 76
+          },
+          "fsm": {
+            "covered": 41,
+            "total": 42,
+            "missing": 1
+          }
+        },
+        "axi_lite": {
+          "line": {
+            "total": 2862,
+            "covered": 2835,
+            "missing": 27
+          },
+          "cond": {
+            "total": 712,
+            "covered": 643,
+            "missing": 69
+          },
+          "toggle": {
+            "total": 97152,
+            "covered": 95373,
+            "missing": 1779
+          },
+          "branch": {
+            "total": 565,
+            "covered": 548,
+            "missing": 17
+          },
+          "fsm": {
+            "covered": 41,
+            "total": 42,
+            "missing": 1
+          }
+        }
+      }
+    },
+    "dpd_per_sku": {
+      "ef1": {
+        "arithmetic": 56,
+        "before_run": 1,
+        "after_first_boundary": 1,
+        "complex": 2
+      },
+      "mash11": {
+        "arithmetic": 56,
+        "before_run": 1,
+        "after_first_boundary": 1,
+        "complex": 2
+      }
+    },
+    "restart": {
+      "ef1": {
+        "nonvacuous_local_lemmas_used_in_composition": 11,
+        "nonempty_restart_witness_depth": 108,
+        "endpoint": "INCONCLUSIVE",
+        "endpoint_depth": 123
+      },
+      "mash11": {
+        "nonvacuous_local_lemmas_used_in_composition": 11,
+        "nonempty_restart_witness_depth": 108,
+        "endpoint": "INCONCLUSIVE",
+        "endpoint_depth": 120
+      }
+    },
+    "report": {
+      "path": "docs/evidence/V18_FINAL_DV_CLOSURE.md",
+      "sha256": "fef80e020f603d838444e0f86c005ed887e925218e2027952d8ec25731af4685",
+      "bytes": 8748
+    },
+    "evidence": {
+      "path": "docs/evidence/v18-dv-final/EVIDENCE.json",
+      "sha256": "dbfb5d6f6ce33485a7bddbc1b537462184e8da26ea3d71fdd3d1b2632bd2362c",
+      "bytes": 24551
+    },
+    "raw_coverage_matrix": {
+      "path": "docs/evidence/COVERAGE_FINAL_MATRIX.csv",
+      "sha256": "4b849e17b602247c2fe347f3a93da33630a6b4de3b8581f9ffaa82432330fb40",
+      "bytes": 43678
+    },
+    "open_issues": {
+      "path": "docs/evidence/v18-dv-final/REMAINING_OPEN_ISSUES.md",
+      "sha256": "a96b383ac781bf77589a1d716d3371d09a094d0471aa4b46efb4d8817cd4fd8f",
+      "bytes": 1582
     }
   }
 }

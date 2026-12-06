@@ -141,6 +141,37 @@
         "sha256": "39528cc5e2f5547166584b8a1f926406880781dc73143db81599c820c2d436a2",
         "bytes": 23696
       }
+    },
+    "v18_final_dv_evidence_closure": {
+      "result": "120 directed DPD executions passed. The nonempty restart witness reached depth 108 for each SKU. The composed endpoint and engineering signoff remain open.",
+      "evidence": {
+        "path": "docs/evidence/v18-dv-final/EVIDENCE.json",
+        "sha256": "dbfb5d6f6ce33485a7bddbc1b537462184e8da26ea3d71fdd3d1b2632bd2362c",
+        "bytes": 24551
+      },
+      "waiver_review": {
+        "READY_FOR_REVIEW": 536,
+        "NEED_MORE_EVIDENCE": 2,
+        "REJECTED": 2
+      },
+      "approved_waivers": 0,
+      "validation": {
+        "infrastructure.log": {
+          "path": "runs/v18-dv-evidence.nm9zX6/infrastructure.log",
+          "sha256": "659a328b5e2daa56cf0a78abce031113ee2ec67136051b38ae94922783eb8edc",
+          "bytes": 353
+        },
+        "asic_smoke.log": {
+          "path": "runs/v18-dv-evidence.nm9zX6/asic_smoke.log",
+          "sha256": "3d5dfbcc6947e3a8c2e70cf0af08a837cd8ca8198150e6da0b9b3325383975d9",
+          "bytes": 13293
+        },
+        "gls_inputs.log": {
+          "path": "runs/v18-dv-evidence.nm9zX6/gls_inputs.log",
+          "sha256": "b5b49b9c0b067d2846d7d0354cd378c5851b3bf6fbdee5555e68bd1df16b3586",
+          "bytes": 2087
+        }
+      }
     }
   },
   "original_frozen_report_hashes": [
@@ -193,8 +224,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "d2492930bce21c887bbf97d0b8ebeb5ecffadf4295c44501dd55400f4c49f57f",
-      "bytes": 5175
+      "sha256": "bc70faef0f4244fd7c6dcf486ba7150dd6ddc206cbd7aed7fa56582ac1a063fc",
+      "bytes": 5174
     },
     {
       "path": "asic/README.md",
@@ -203,8 +234,8 @@
     },
     {
       "path": "asic/release/README.md",
-      "sha256": "5ce24d5ec781ac551fcc623b34d163996797827cfaf30f9e77ff9e81bc6a58d1",
-      "bytes": 4630
+      "sha256": "1a99bb350fe318daa979b16fa6b20e722cbd1f3f7a4c481c4525c9b0fd96ce74",
+      "bytes": 4629
     },
     {
       "path": "asic/release/manifest/BASELINE_ARTIFACT_MANIFEST.json",
@@ -238,8 +269,8 @@
     },
     {
       "path": "docs/UPDATE_LOG.md",
-      "sha256": "02b0a64493929fc73b22e7cd837e54dd0d3a0cf205e5d9bac2c048a7f7518e99",
-      "bytes": 531736
+      "sha256": "c7311b1512ad0e32aa1e8138a0e72decc63078bcfe3ede34fad9fce2b74543bf",
+      "bytes": 532826
     },
     {
       "path": "docs/VPLAN.md",
@@ -268,8 +299,8 @@
     },
     {
       "path": "docs/evidence/COVERAGE_FINAL_MATRIX.csv",
-      "sha256": "f7c1443ecc18566ba34b2daf5d58094602678bd0728ebc2a694b324cf824b6b6",
-      "bytes": 44594
+      "sha256": "4b849e17b602247c2fe347f3a93da33630a6b4de3b8581f9ffaa82432330fb40",
+      "bytes": 43678
     },
     {
       "path": "docs/evidence/METRIC_RECONCILIATION.csv",
@@ -288,13 +319,13 @@
     },
     {
       "path": "docs/evidence/PRODUCT_METRICS.json",
-      "sha256": "1e4b690974992a9e0f8a761dde6a1e969525f729b21e3613ff4f7f79f914e0f7",
-      "bytes": 49549
+      "sha256": "4343978b505bb37044924fc38415bf19bcb18b8a01b889e4076a3733057c5403",
+      "bytes": 54023
     },
     {
       "path": "docs/evidence/PRODUCT_METRICS.md",
-      "sha256": "11518d1e29f618e49d1254ded8e9d85d661d45acde1b32befc92a84b69ef8c3b",
-      "bytes": 8182
+      "sha256": "a7b53db9680ab0a3078f0d4dd49e50cf49d2d913abbb11a92daa1521bd6a1fc9",
+      "bytes": 8963
     },
     {
       "path": "docs/evidence/RESUME_DESIGN.md",
@@ -303,8 +334,8 @@
     },
     {
       "path": "docs/evidence/RESUME_VERIFICATION.md",
-      "sha256": "4d043afdb22875a7af926347dc9a864eb22afa34a6c80a8f8832c0c335252d6b",
-      "bytes": 1761
+      "sha256": "70bbfaac11f24aa5134e18ea657e5ff46fb7d725a05ac5821526bdc2f115317a",
+      "bytes": 2336
     },
     {
       "path": "docs/evidence/V18_COVERAGE_FOLLOWUP.md",
@@ -320,6 +351,11 @@
       "path": "docs/evidence/V18_FINAL_DV.md",
       "sha256": "0dd68a6a03555e9482e9a70c3d6fabea847fde2e8dea42d687a639eb867a0c84",
       "bytes": 10238
+    },
+    {
+      "path": "docs/evidence/V18_FINAL_DV_CLOSURE.md",
+      "sha256": "fef80e020f603d838444e0f86c005ed887e925218e2027952d8ec25731af4685",
+      "bytes": 8748
     },
     {
       "path": "docs/evidence/V18_SPECIAL_A_B.md",
@@ -562,6 +598,61 @@
       "bytes": 144491
     },
     {
+      "path": "docs/evidence/v18-dv-final/CODE_BIN_DISPOSITIONS.csv.gz",
+      "sha256": "100effe9c21d1c02c578a53d93064699ae2d5690be42b327a59a731ac84dc5a8",
+      "bytes": 96040
+    },
+    {
+      "path": "docs/evidence/v18-dv-final/CODE_GAPS_BY_SOURCE.csv",
+      "sha256": "7df88a833eab328ee66410f086d4f255ef7a22a66683d1d14cb30d45556bae8b",
+      "bytes": 12270
+    },
+    {
+      "path": "docs/evidence/v18-dv-final/DPD_GAP_CASES.csv",
+      "sha256": "f3f39219b333297ae073dff6fa5e8a5cc0d08ec6ed6c51d7be559250da41d402",
+      "bytes": 22702
+    },
+    {
+      "path": "docs/evidence/v18-dv-final/EVIDENCE.json",
+      "sha256": "dbfb5d6f6ce33485a7bddbc1b537462184e8da26ea3d71fdd3d1b2632bd2362c",
+      "bytes": 24551
+    },
+    {
+      "path": "docs/evidence/v18-dv-final/FORMAL_PROPERTIES.csv",
+      "sha256": "72b80f7c43a9f8725327b71a32097a33d1252060f4eb30234d5949c528f984d7",
+      "bytes": 34578
+    },
+    {
+      "path": "docs/evidence/v18-dv-final/FUNCTIONAL_DISPOSITIONS.csv",
+      "sha256": "9e62d7d78a1e75dc98015ad082ba135608d5b3de5ed8332d09de3fb84f39e9fe",
+      "bytes": 23987
+    },
+    {
+      "path": "docs/evidence/v18-dv-final/REMAINING_OPEN_ISSUES.md",
+      "sha256": "a96b383ac781bf77589a1d716d3371d09a094d0471aa4b46efb4d8817cd4fd8f",
+      "bytes": 1582
+    },
+    {
+      "path": "docs/evidence/v18-dv-final/TRACEABILITY.csv",
+      "sha256": "c29736fc1ae4cea819e8130eaf2bf4b5da09621cc2ace129ae4113e1d625ecb6",
+      "bytes": 11085
+    },
+    {
+      "path": "docs/evidence/v18-dv-final/WAIVER_GROUPS.csv",
+      "sha256": "5b9b789b3a604596883f7f3b8bbea0e66d459553127f9b82dc4699efce51efad",
+      "bytes": 269
+    },
+    {
+      "path": "docs/evidence/v18-dv-final/WAIVER_REVIEW.csv",
+      "sha256": "8fb26027e5bbc29a5f0b9fb18bfbb6369338271d5a0f85ad5472727579878e5e",
+      "bytes": 383770
+    },
+    {
+      "path": "docs/evidence/v18-dv-final/WAIVER_REVIEW_PACKAGE.md",
+      "sha256": "73224dbecaf4746ed7d68574405b5c0ea495dcb131a341b16c9f061859d0c964",
+      "bytes": 2342
+    },
+    {
       "path": "docs/evidence/v18-final-dv/CASE_RESULTS.csv",
       "sha256": "c6a0c00a9530c1ba7dfc0905cc7fc63ee27d50164a019faf7d26596a13021b5b",
       "bytes": 53976
@@ -693,8 +784,8 @@
     },
     {
       "path": "docs/exec-plans/active/execution-frontier.md",
-      "sha256": "ea90c30752b6a4626e74daf1dbc4cde6db018b7a79b2d1b8a28af91856190435",
-      "bytes": 123216
+      "sha256": "214d72412d13c2f02eac1bd28ba6ec709e63287794a846f6d7354afa0b6eb547",
+      "bytes": 123764
     },
     {
       "path": "docs/exec-plans/active/thermo5-gap-closure.md",
@@ -730,6 +821,11 @@
       "path": "tools/hw/check_thermo5_axil_illegal_frame.py",
       "sha256": "78ad45f1f8627ab00664b607fd43009cc11e03621d15a3a7f466e34a9441f921",
       "bytes": 3737
+    },
+    {
+      "path": "tools/hw/review_v18_waivers.py",
+      "sha256": "4fd833ec4727e125ba369d11438e7375f0b38ec8c67d97430ba52613f07e855a",
+      "bytes": 10733
     },
     {
       "path": "tools/hw/tests/test_thermo5_axil_illegal_frame_checker.py",
@@ -813,13 +909,18 @@
     },
     {
       "path": "verification/uvm/formal/run_thermo5_v18_restart_fpv.tcl",
-      "sha256": "c458b5ffe07113de5593a97fa72cb459885b575e2b8b0cd60c3fac384dc8cf25",
-      "bytes": 2310
+      "sha256": "d7236e95f29d269c090b81e6d852f9b3cdd07555709afeefb603ecb210cd3cff",
+      "bytes": 3892
     },
     {
       "path": "verification/uvm/formal/thermo5_v18_candidate_local.sv",
       "sha256": "1e56251de2e6fcb0e20049c200fb32b585e63466942e76a338651d1aa35fa05b",
       "bytes": 2000
+    },
+    {
+      "path": "verification/uvm/formal/thermo5_v18_fsm_reset_coverage_replay.sv",
+      "sha256": "0b11c4af3b707a2e29892eb3a7e45d810ec354b8f1220a839efe0b7e6be116ec",
+      "bytes": 1330
     },
     {
       "path": "verification/uvm/formal/thermo5_v18_identity_stages.sv",
@@ -852,9 +953,14 @@
       "bytes": 2618
     },
     {
+      "path": "verification/uvm/formal/thermo5_v18_restart_coherence.sv",
+      "sha256": "b22f9352ca394d38a5cb99f255113c9251006f9192d592cfc4b78de2c1d1d75c",
+      "bytes": 2262
+    },
+    {
       "path": "verification/uvm/formal/thermo5_v18_restart_harness.sv",
-      "sha256": "a290f51fe965ae1f11c98d97439ce1e07a83d35d9f0783a97bc06e136bbfceb4",
-      "bytes": 5075
+      "sha256": "c74db7e9657ba69f89e39da8ee881c000fe4c1363d551dab1d7bb51f78b93c18",
+      "bytes": 7289
     },
     {
       "path": "verification/uvm/formal/thermo5_v18_restart_lemmas.sv",
@@ -873,8 +979,8 @@
     },
     {
       "path": "verification/uvm/sim/merge_v18_candidate_coverage.py",
-      "sha256": "41c79ef1177cc364431148cf03cf0849cc25b815927c6dcf34aaf13508ac4920",
-      "bytes": 3132
+      "sha256": "c435448d92b2f43965aec8c3d22741edce588a5a7a800068b327ef4a7c073a8b",
+      "bytes": 3529
     },
     {
       "path": "verification/uvm/sim/run_dsm_v13_round5_arithmetic.py",
@@ -890,6 +996,11 @@
       "path": "verification/uvm/sim/run_v18_candidate_targets.py",
       "sha256": "2f4e76f07d0f31705ff06cd1cb9b197616d458fb756091c697588362268ce4f4",
       "bytes": 4461
+    },
+    {
+      "path": "verification/uvm/sim/run_v18_dpd_gap_targets.py",
+      "sha256": "965a126320f53282d7baed0557ec9f92219106520be108e2006c5df7d19858f2",
+      "bytes": 5414
     },
     {
       "path": "verification/uvm/sim/run_v18_gate3.py",
@@ -972,5 +1083,10 @@
     "ANALYSIS_ONLY": 2
   },
   "coverage_matrix_rows": 276,
-  "local_external_evidence": "Raw build logs, VDBs, simulator executables, restricted technology collateral and implementation work products are held outside tracked evidence. Case and coverage summaries and permitted compact tool exports are indexed here."
+  "local_external_evidence": "Raw build logs, VDBs, simulator executables, restricted technology collateral and implementation work products are held outside tracked evidence. Case and coverage summaries and permitted compact tool exports are indexed here.",
+  "dv_portfolio_freeze": {
+    "tag": "thermo5-v1.8-dv-final",
+    "status": "DV_PORTFOLIO_FROZEN_OPEN",
+    "snapshot_at": "2026-12-07T01:34:32+08:00"
+  }
 }

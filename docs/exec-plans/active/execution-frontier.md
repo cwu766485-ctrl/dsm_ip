@@ -1,6 +1,17 @@
 # Execution frontier
 
-## Current execution state — V1.8 DV Portfolio Candidate (2026-12-07)
+## Current execution state — V1.8 final DV portfolio freeze (2026-12-07)
+
+The independent review pack classifies all 540 candidate rows. The
+DPD arithmetic and COMMIT/stall crosses reached 60/60 and 2/2 for both
+AXI-Lite products. Both Restart Formal witnesses reached real nonempty
+FIFO, STOP, idle STATUS and accepted RUN. Endpoint proofs remain
+inconclusive. Parent CDC/RDC and independent approvals remain open.
+The portfolio evidence is frozen with the engineering status open.
+
+[Final DV evidence](../../evidence/V18_FINAL_DV_CLOSURE.md)
+
+## Previous execution state — V1.8 DV Portfolio Candidate (2026-12-07)
 
 Both SKUs passed 24/24 multistage stateful seeds, five targeted legal
 cases and a separately classified expected negative frame case.

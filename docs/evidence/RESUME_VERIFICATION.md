@@ -1,6 +1,15 @@
 # Résumé evidence — verification
 
-- Traced 12 functional requirements to 37 checker-linked testpoints.
+- Closed the scoped DPD arithmetic cross to 60/60 and the COMMIT ×
+  Boundary × Stall cross to 2/2 for each SKU. Added 3,425 native
+  AXI-Lite Toggle hits per SKU through directed legal tests.
+  [Final DV report](V18_FINAL_DV_CLOSURE.md#round-1--coverage-disposition)
+- Reached a nonempty FIFO → drained STATUS → accepted RUN Formal
+  witness on both product builds. Proved local Gray pointer
+  stability and synchronization properties. The unbounded
+  end-to-end proof remains open.
+  [Formal evidence](V18_FINAL_DV_CLOSURE.md#round-2--drained-restart-formal)
+- Traced 12 functional requirements to 41 checked testpoints and Formal witnesses.
   EF1 and Pipelined MASH11 each passed 39 base executions, 100 Gate 3
   seeds and 24 multistage lifecycle seeds. The packet tiers of Gate 3
   checked 692,715,520 output bits per SKU with zero mismatches.
@@ -24,4 +33,4 @@
   [Candidate SHA-256 and RTL source binding](PRODUCT_BASELINE.json)
 
 Functional and cross coverage signoff remains open. The product
-release remains Academic/Portfolio. [Open coverage](V18_DV_PORTFOLIO_CANDIDATE.md#coverage-dispositions)
+release remains Academic/Portfolio. [Remaining open issues](v18-dv-final/REMAINING_OPEN_ISSUES.md)

@@ -9,7 +9,23 @@ product-level signoff gates remain open.
 [Evidence and SHA-256 manifest](EVIDENCE_MANIFEST.json)
 [Matched benchmark and verification completeness](V18_SPECIAL_A_B.md)
 
-## DV Portfolio Candidate
+## Final DV portfolio freeze
+
+EF1 and Pipelined MASH11 passed 60/60 directed DPD gap tests each.
+The independent arithmetic cross is 60/60 and the COMMIT × Boundary ×
+Stall cross is 2/2 per AXI-Lite SKU. Each SKU gained 3,425 raw
+Toggle hits in its AXI-Lite population. Raw coverage denominators
+remain intact and approved exclusions are zero.
+
+Both SKU Formal models reached a real nonempty FIFO → STOP →
+drained STATUS → accepted RUN witness at depth 108. The end-to-end
+unbounded proof remains open. The parent common-reset contract
+is specified at the ASIC boundary and the production SoC reset
+tree is outside the delivered RTL.
+[Final DV evidence and independent waiver review](V18_FINAL_DV_CLOSURE.md)
+[Current raw coverage matrix](COVERAGE_FINAL_MATRIX.csv)
+
+## Prior DV Portfolio Candidate
 
 The base VCS regression is 39/39 per SKU. The prior Gate 3 campaign is
 100/100 per SKU, and the new multistage software lifecycle campaign is

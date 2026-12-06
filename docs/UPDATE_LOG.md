@@ -1,3 +1,21 @@
+## 2026-12-07 01:34 SGT — Thermo5 V1.8 final DV evidence closure
+
+- Reviewed all 540 waiver candidates against exact bins, sources and scope.
+  Recorded 536 ready for review, two needing additional evidence and two
+  rejected after native FSM reset scoring. Approved exclusions are zero.
+- Passed 60/60 new directed DPD cases per SKU. The arithmetic cross is
+  60/60 and COMMIT × Boundary × Stall is 2/2. Added 3,425 exact raw
+  AXI-Lite Toggle hits per SKU.
+- Proved additional Restart pointer lemmas and covered real nonempty
+  FIFO drain through public STATUS and accepted RUN in both models.
+  The broader compositions remain inconclusive. Indexed the parent
+  reset scope and inherited independent-reset counterexample.
+- Passed the ASIC RTL smoke on both SKUs, infrastructure tests and
+  frozen GLS input audit. Updated Product Metrics, Coverage Matrix,
+  Traceability, Formal Properties, Waiver Review and résumé evidence.
+  Product RTL and ASIC qualification artifacts retain the frozen baseline.
+- [Final portfolio evidence and open items](evidence/V18_FINAL_DV_CLOSURE.md)
+
 ## 2026-12-07 01:12 SGT — Thermo5 V1.8 DV Portfolio Candidate
 
 - Added a mixed software lifecycle virtual sequence, scoped legal and negative
