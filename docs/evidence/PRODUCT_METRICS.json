@@ -878,5 +878,137 @@
       "path": "docs/evidence/v18-closure/CLOSURE_EVIDENCE.json",
       "sha256": "969291e561fb6548333c9ebca5b6c6038aa5ee685ab45e7c4800bcc97a5f27d3"
     }
+  },
+  "final_dv_checkpoint": {
+    "coverage_closure": "OPEN",
+    "approved_current_product_waivers": 0,
+    "regression_per_sku": {
+      "accepted": 39,
+      "executed": 39,
+      "parallel": 11,
+      "axi_lite": 28
+    },
+    "directed_arithmetic_accepted": 14,
+    "mash11_encoder_assertions_proven": 64,
+    "gate3_per_sku": {
+      "ef1": {
+        "smoke": {
+          "planned": 10,
+          "pass": 10,
+          "fail": 0,
+          "error": 0,
+          "pending": 0,
+          "accepted_source_beats": 10240,
+          "compared_pa_words": 17920,
+          "compared_pa_bits": 4587520,
+          "unexpected_assertions": 0,
+          "mismatches": 0,
+          "pending_expected_transactions": 0
+        },
+        "lifecycle": {
+          "planned": 30,
+          "pass": 30,
+          "fail": 0,
+          "error": 0,
+          "pending": 0,
+          "accepted_source_beats": null,
+          "compared_pa_words": null,
+          "compared_pa_bits": null,
+          "unexpected_assertions": null,
+          "mismatches": null,
+          "pending_expected_transactions": null
+        },
+        "standard": {
+          "planned": 50,
+          "pass": 40,
+          "fail": 0,
+          "error": 0,
+          "pending": 10,
+          "accepted_source_beats": 409600,
+          "compared_pa_words": 716800,
+          "compared_pa_bits": 183500800,
+          "unexpected_assertions": 0,
+          "mismatches": 0,
+          "pending_expected_transactions": 0
+        },
+        "stress": {
+          "planned": 10,
+          "pass": 0,
+          "fail": 0,
+          "error": 0,
+          "pending": 10,
+          "accepted_source_beats": 0,
+          "compared_pa_words": 0,
+          "compared_pa_bits": 0,
+          "unexpected_assertions": 0,
+          "mismatches": 0,
+          "pending_expected_transactions": 0
+        }
+      },
+      "mash11": {
+        "smoke": {
+          "planned": 10,
+          "pass": 10,
+          "fail": 0,
+          "error": 0,
+          "pending": 0,
+          "accepted_source_beats": 10240,
+          "compared_pa_words": 17920,
+          "compared_pa_bits": 4587520,
+          "unexpected_assertions": 0,
+          "mismatches": 0,
+          "pending_expected_transactions": 0
+        },
+        "lifecycle": {
+          "planned": 30,
+          "pass": 30,
+          "fail": 0,
+          "error": 0,
+          "pending": 0,
+          "accepted_source_beats": null,
+          "compared_pa_words": null,
+          "compared_pa_bits": null,
+          "unexpected_assertions": null,
+          "mismatches": null,
+          "pending_expected_transactions": null
+        },
+        "standard": {
+          "planned": 50,
+          "pass": 41,
+          "fail": 0,
+          "error": 0,
+          "pending": 9,
+          "accepted_source_beats": 419840,
+          "compared_pa_words": 734720,
+          "compared_pa_bits": 188088320,
+          "unexpected_assertions": 0,
+          "mismatches": 0,
+          "pending_expected_transactions": 0
+        },
+        "stress": {
+          "planned": 10,
+          "pass": 0,
+          "fail": 0,
+          "error": 0,
+          "pending": 10,
+          "accepted_source_beats": 0,
+          "compared_pa_words": 0,
+          "compared_pa_bits": 0,
+          "unexpected_assertions": 0,
+          "mismatches": 0,
+          "pending_expected_transactions": 0
+        }
+      }
+    },
+    "report": {
+      "path": "docs/evidence/V18_FINAL_DV.md",
+      "sha256": "9e5b3454581790804370c2248645340d97f9cfb2c29d13d3a6a8b1efc5b89e7c",
+      "bytes": 9528
+    },
+    "evidence": {
+      "path": "docs/evidence/v18-final-dv/EVIDENCE.json",
+      "sha256": "7e76620a2b7c9624752cc740775f5b56a8129618c16694ce6ab64234235a5a04",
+      "bytes": 24293
+    }
   }
 }

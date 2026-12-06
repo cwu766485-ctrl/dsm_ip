@@ -125,6 +125,14 @@
         "sha256": "54eedc01dabe4d8a8efe7dcb36a614f61ac1d348744abe7fc5ae0e5df6a10c8f",
         "bytes": 13375
       }
+    },
+    "v18_final_dv_checkpoint": {
+      "result": "78 executed and accepted over the four current SKU and control-mode builds. Raw code and AXI-Lite cross coverage remain OPEN.",
+      "evidence": {
+        "path": "docs/evidence/v18-final-dv/EVIDENCE.json",
+        "sha256": "7e76620a2b7c9624752cc740775f5b56a8129618c16694ce6ab64234235a5a04",
+        "bytes": 24293
+      }
     }
   },
   "original_frozen_report_hashes": [
@@ -187,8 +195,8 @@
     },
     {
       "path": "asic/release/README.md",
-      "sha256": "b3bfb1c7b017412b87363f4d90f308c7d7e0b0aa2a800678760ef55bc5d04bc8",
-      "bytes": 4634
+      "sha256": "4aa96c9f44dcb66779137d63574406c1426e860011902dc1f2eb4d620ea0e127",
+      "bytes": 4622
     },
     {
       "path": "asic/release/manifest/BASELINE_ARTIFACT_MANIFEST.json",
@@ -222,8 +230,8 @@
     },
     {
       "path": "docs/UPDATE_LOG.md",
-      "sha256": "641f8ea11120f2baaf488304ee568acbceb86ab5539f6eff45fdf167e029f183",
-      "bytes": 529068
+      "sha256": "02dad91550ade86b2da026c314f032219e19d1c7bc3791b40c2ac11e77591f99",
+      "bytes": 530026
     },
     {
       "path": "docs/VPLAN.md",
@@ -272,13 +280,13 @@
     },
     {
       "path": "docs/evidence/PRODUCT_METRICS.json",
-      "sha256": "0ee1b6aa9d9f2bf7982376505a1905561c0f4d6e7ea4f82f122f771a2f1c36bc",
-      "bytes": 43354
+      "sha256": "938e3c611bfec19648b76db0328bd168ca87da04df9bb6515b005768b656888c",
+      "bytes": 47095
     },
     {
       "path": "docs/evidence/PRODUCT_METRICS.md",
-      "sha256": "31e35a26283c8b2e9c4794c186004d8936dca91cb8b81ae741282d01e87eac64",
-      "bytes": 7730
+      "sha256": "f6b555b47f5d2310d9a05123941a509a5100105ba0d44e1ca0c605b9db193c75",
+      "bytes": 8246
     },
     {
       "path": "docs/evidence/RESUME_DESIGN.md",
@@ -294,6 +302,11 @@
       "path": "docs/evidence/V18_COVERAGE_FOLLOWUP.md",
       "sha256": "61c9f7d68cd88858b3e0024ff8b6508fd6f9ced3c89503cc4107e37c420823b1",
       "bytes": 3766
+    },
+    {
+      "path": "docs/evidence/V18_FINAL_DV.md",
+      "sha256": "9e5b3454581790804370c2248645340d97f9cfb2c29d13d3a6a8b1efc5b89e7c",
+      "bytes": 9528
     },
     {
       "path": "docs/evidence/V18_SPECIAL_A_B.md",
@@ -496,6 +509,36 @@
       "bytes": 16382
     },
     {
+      "path": "docs/evidence/v18-final-dv/CASE_RESULTS.csv",
+      "sha256": "3d16f452dd93b368e113d377c71f231c03d9675d162f982e79e9d627bda67485",
+      "bytes": 46550
+    },
+    {
+      "path": "docs/evidence/v18-final-dv/CODE_COVERAGE.csv",
+      "sha256": "92c4307694a16b62acf2183cf1fb769989044c1ef0974b1ef179a701f1e6658c",
+      "bytes": 963
+    },
+    {
+      "path": "docs/evidence/v18-final-dv/CODE_GAPS_BY_SOURCE.csv",
+      "sha256": "63ca03466062fee6f5932a505b15e1b3814808542aaf532edce48b8e05ecff09",
+      "bytes": 10984
+    },
+    {
+      "path": "docs/evidence/v18-final-dv/EVIDENCE.json",
+      "sha256": "7e76620a2b7c9624752cc740775f5b56a8129618c16694ce6ab64234235a5a04",
+      "bytes": 24293
+    },
+    {
+      "path": "docs/evidence/v18-final-dv/FORMAL_PROPERTIES.csv",
+      "sha256": "6fe355aa0473dfd56c05d7654da9188eee8661d4f67c3e7617ebdb187c20357c",
+      "bytes": 2710
+    },
+    {
+      "path": "docs/evidence/v18-final-dv/FUNCTIONAL_DISPOSITION.csv",
+      "sha256": "9a30c05db16b1f4685d86254cb23cff6c1bb5433e32f6f6b4cfbc9f17bea50e5",
+      "bytes": 28285
+    },
+    {
       "path": "docs/evidence/v18-refresh/ef1_axi_lite_cases.json",
       "sha256": "8f2defdbe97a7ea0513ca957dc95dd9a024160c90cbe66c196329c7f955f90c6",
       "bytes": 27612
@@ -597,8 +640,8 @@
     },
     {
       "path": "docs/exec-plans/active/execution-frontier.md",
-      "sha256": "ec688abaebf999050fa7e4cabfbad787fe6c8e9a450884683ce2d7d91f652b7f",
-      "bytes": 121766
+      "sha256": "3f2791e11d467b78f3270969e484b4810f6218017fdaf4b32d76ca1de5f23acd",
+      "bytes": 122533
     },
     {
       "path": "docs/exec-plans/active/thermo5-gap-closure.md",
@@ -652,13 +695,28 @@
     },
     {
       "path": "verification/uvm/agent/interfaces/thermo5_sku_if.sv",
-      "sha256": "2903aed9455425cbd6b71c31787c119625b4b8ab8147b95674d6b2a8b2779a56",
-      "bytes": 3335
+      "sha256": "08f50f39367f19afc336a4900fa07a88370d8f9a81e9d92ae3ff543b2c965a0e",
+      "bytes": 3465
+    },
+    {
+      "path": "verification/uvm/agent/rf/thermo5_pa_monitor.svh",
+      "sha256": "e1002e117c3092b223be5b2f6141540d3543a98369f5105070c9b1d749ec3c96",
+      "bytes": 3713
+    },
+    {
+      "path": "verification/uvm/env/thermo5/thermo5_axil_regmodel.svh",
+      "sha256": "e27fca108d625e7d044cc400b3d469fd777154d6d8ac0e9518437a624c92c0ab",
+      "bytes": 4622
     },
     {
       "path": "verification/uvm/env/thermo5/thermo5_sku_coverage.svh",
       "sha256": "6e47e2490aab21a6faf7b2a3a3dba43b233a3f3f86e4feb4b267229bcc7336b6",
       "bytes": 46564
+    },
+    {
+      "path": "verification/uvm/env/thermo5/thermo5_sku_uvm_pkg.sv",
+      "sha256": "8e6e604d032e300349cccbd26fd7678cecdb27c27c7d8110561dd7330a5dd568",
+      "bytes": 4085
     },
     {
       "path": "verification/uvm/formal/README.md",
@@ -671,6 +729,11 @@
       "bytes": 1070
     },
     {
+      "path": "verification/uvm/formal/run_thermo5_v18_mailbox_reset_fpv.tcl",
+      "sha256": "eeafa4e7d33958f81c8a143e228a0ddfbb78f66c5846fb88241160e444879186",
+      "bytes": 1016
+    },
+    {
       "path": "verification/uvm/formal/run_thermo5_v18_mash11_encoder_fpv.tcl",
       "sha256": "6b018c3b4f1891273ef82cf4922824847bc3ab26c43680981641c5c3837e3375",
       "bytes": 530
@@ -681,9 +744,24 @@
       "bytes": 1574
     },
     {
+      "path": "verification/uvm/formal/run_thermo5_v18_restart_fpv.tcl",
+      "sha256": "45e81b4c0d35b26e0095c25d311b363fb586d4e9cc869246c700385b1ff95e7f",
+      "bytes": 1443
+    },
+    {
       "path": "verification/uvm/formal/thermo5_v18_mailbox_bins.sv",
       "sha256": "fe4983ab2105fddf309c63fa8cdfec370ced9e108e65bec70435f7ec8064ecbf",
       "bytes": 1015
+    },
+    {
+      "path": "verification/uvm/formal/thermo5_v18_mailbox_reset_harness.sv",
+      "sha256": "684a60383f3f89a98109b7578670ec28658ed49004c4671c8290795bf9a8a679",
+      "bytes": 2615
+    },
+    {
+      "path": "verification/uvm/formal/thermo5_v18_mailbox_reset_replay.sv",
+      "sha256": "0746a28e7c44a8fcd6bbb395b81ea382336c1444140cb18d056846bc923b0919",
+      "bytes": 2201
     },
     {
       "path": "verification/uvm/formal/thermo5_v18_mash11_encoder_harness.sv",
@@ -696,6 +774,11 @@
       "bytes": 2618
     },
     {
+      "path": "verification/uvm/formal/thermo5_v18_restart_harness.sv",
+      "sha256": "a290f51fe965ae1f11c98d97439ce1e07a83d35d9f0783a97bc06e136bbfceb4",
+      "bytes": 5075
+    },
+    {
       "path": "verification/uvm/refmodel/python/benchmark_thermo5_product_qam.py",
       "sha256": "8fa2a14057392881365a51fc9db43484a0f986596698f7890fdd2d594ed569f9",
       "bytes": 7496
@@ -706,9 +789,19 @@
       "bytes": 3953
     },
     {
+      "path": "verification/uvm/sim/run_dsm_v13_round5_arithmetic.py",
+      "sha256": "ad225fd7b6f178c437fa6e8f08c331b8ff3264754d428b3b2347e9f07f29d1c9",
+      "bytes": 5059
+    },
+    {
       "path": "verification/uvm/sim/run_thermo5_spyglass.tcl",
       "sha256": "29454c752b60a6e763d2e2706ddfbbcce9bb9bbf876120fb382817399ae47d14",
       "bytes": 2094
+    },
+    {
+      "path": "verification/uvm/sim/run_v18_gate3.py",
+      "sha256": "dc00eb37e7e3b97418f0de85632e8592e36c046daa6a63c0be86cea6a2e9d448",
+      "bytes": 11219
     },
     {
       "path": "verification/uvm/sim/run_v18_legacy_commit_evidence.py",
@@ -716,19 +809,29 @@
       "bytes": 2906
     },
     {
+      "path": "verification/uvm/sim/run_v18_pa_sample_qualification.py",
+      "sha256": "51fb15204a9bf393ee2f7c068bf2f2e701dfd1acf1c9955d4c5f063ac070e241",
+      "bytes": 4628
+    },
+    {
       "path": "verification/uvm/sim/run_v18_product_refresh.py",
-      "sha256": "535f18d29795e07189ccbc28f1155043ed273db71a1e725317176d67b34f30d6",
-      "bytes": 10445
+      "sha256": "268c71f9b807d74b065570d7d62af18ec486422b3ff866ba68d7ab0b24626a9b",
+      "bytes": 10584
     },
     {
       "path": "verification/uvm/tb/thermo5_sku_uvm_tb.sv",
-      "sha256": "072620c76a89efd1bf44181f8846cba4b04c1a657519dfa997e99e2b4d2b59e3",
-      "bytes": 23789
+      "sha256": "a6534af8f8e576cb2f00b36cb2d5a408811c957b270257f3b81363c37f4db78c",
+      "bytes": 24316
     },
     {
       "path": "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_graceful_stop_test.svh",
       "sha256": "35d5ca0340ef4474e479684c9f74b3ceb65f4a9e1196cfc81e6e2aee7df94f75",
       "bytes": 7335
+    },
+    {
+      "path": "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_register_access_test.svh",
+      "sha256": "9dc2db094f031af3e900d134bd8f0c5c59220501bf81a5b38441ba31b3031f15",
+      "bytes": 3266
     },
     {
       "path": "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_reset_pending_commit_test.svh",
@@ -742,8 +845,13 @@
     },
     {
       "path": "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_stop_restart_test.svh",
-      "sha256": "46c2a3709d134dcd6e638122ecea876c3993301421b55e8fc2955992ceebc9f6",
-      "bytes": 9983
+      "sha256": "cfca9f0e6591603dae8017aa2cf7fb33f85025c642ab1f2ae81c2f5e2c94abd7",
+      "bytes": 10760
+    },
+    {
+      "path": "verification/uvm/tests/thermo5/full_ip/thermo5_sku_fifo_full_reset_test.svh",
+      "sha256": "6811e8e9ffca78d50ad55d77449e83eedf8a184b461f23e435fc37d92c32f976",
+      "bytes": 2751
     },
     {
       "path": "verification/uvm/tests/thermo5/full_ip/thermo5_sku_illegal_frame_test.svh",

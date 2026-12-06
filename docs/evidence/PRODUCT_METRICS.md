@@ -9,7 +9,17 @@ product-level signoff gates remain open.
 [Evidence and SHA-256 manifest](EVIDENCE_MANIFEST.json)
 [Matched benchmark and verification completeness](V18_SPECIAL_A_B.md)
 
-## Latest verification closure
+## Latest DV closure checkpoint
+
+Raw Parallel coverage is 52/52 functional and 26/26 cross bins for EF1,
+and 60/66 functional and 30/31 cross bins for Pipelined MASH11. The
+remaining Parallel MASH11 bins map to the old even levels and +2 startup
+code. Both AXI-Lite populations still have open restart/mailbox bins,
+and their raw code totals are in the final DV report. The scoped
+independent-reset witness is reproduced at the mailbox block.
+[Final DV report and campaign checkpoint](V18_FINAL_DV.md)
+
+## Previous verification closure checkpoint
 
 Both SKUs passed the 23 original executions and all 37 executions
 in the current regression, with 32/32 checker-linked testpoints.

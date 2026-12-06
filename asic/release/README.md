@@ -3,7 +3,7 @@
 The current engineering release is **V1.8 Academic/Portfolio** for
 EF1 and MASH11. The DFT status is `DFT_QUALIFICATION_COMPLETE_OPEN`.
 
-- [Current V1.8 lifecycle coverage and remaining gates](../../docs/evidence/V18_COVERAGE_FOLLOWUP.md)
+- [Current V1.8 DV verification and remaining gates](../../docs/evidence/V18_FINAL_DV.md)
 - [Current RTL Product Metrics](../../docs/evidence/PRODUCT_METRICS.md)
 - [Release manifest](manifest/thermo5-v18-release-manifest.json)
 - [Signoff summaries and reproducibility guide](signoff_summary/)

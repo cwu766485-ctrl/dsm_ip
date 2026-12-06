@@ -1,3 +1,19 @@
+## 2026-12-06 22:32 SGT — Thermo5 V1.8 final DV checkpoint
+
+- Added independent-reset mailbox Formal analysis and a VCS replay,
+  drained-STATUS restart Formal and simulation checks, both parallel
+  full-FIFO reset phases, the AXI-Lite UVM register model, and the PA
+  sample-boundary bit-flip qualification.
+- Accepted all 39 current regression cases per SKU and all 14 directed
+  arithmetic replays. Parallel Reset × FIFO occupancy × phase closed
+  at 6/6 raw for both SKUs. The 64 MASH11 encoder assertions proved again.
+- Captured the Gate 3 restartable seed checkpoint and the four raw URG
+  populations. Code bins, the common-reset mailbox invariant, and the
+  unbounded drained-restart proof remain open. Approved waivers are zero.
+- Ran 48 infrastructure tests and the selected Post-DFT GLS input audit.
+  Published metrics and release navigation link to the scoped DV results.
+- [Final DV checkpoint and reproduction](evidence/V18_FINAL_DV.md)
+
 ## 2026-12-06 20:18 SGT — Thermo5 V1.8 lifecycle coverage publication
 
 - Expanded the legal product suite to 37/37 accepted executions and 32

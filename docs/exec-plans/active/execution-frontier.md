@@ -1,6 +1,21 @@
 # Execution frontier
 
-## Current execution state — V1.8 lifecycle coverage publication (2026-12-06)
+## Current execution state — V1.8 final DV closure (2026-12-06)
+
+Both Parallel builds hit all six reset/FIFO phase crosses. A legal
+block-level COMMIT plus independent AXI-Lite reset now has a Formal
+counterexample and VCS replay for pending without synchronized request.
+Common-reset applicability and unbounded drained-restart closure remain
+open. The VCS restart checker samples the actual accepted RUN write and
+observes the FIFO pointers and gearbox. Coverage waivers remain at zero.
+
+The Gate 3 seed checkpoint, RAL and checker qualification, directed
+arithmetic, and raw URG details are indexed in the final DV report.
+The academic freeze and engineering signoff status still apply.
+
+[Verification results and reproduction](../../evidence/V18_FINAL_DV.md)
+
+## Previous execution state — V1.8 lifecycle coverage publication (2026-12-06)
 
 Each SKU passed 37/37 VCS/UVM cases and 32/32 mapped testpoints. New legal
 sequences hit all COMMIT/RUN/frame, FIFO/backpressure/reset and STOP/TLAST/
