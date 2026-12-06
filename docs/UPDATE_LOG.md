@@ -1,3 +1,16 @@
+## 2026-12-06 11:37 SGT — Thermo5 GitHub branch consolidation
+
+- Backed up the 19 remote branch tips and remote tags alongside local
+  refs in a Git bundle. Verified the bundle checksum and restored all
+  19 branch tips into an empty test repository.
+- Fast-forwarded V1.2 to the Round 12b review. Published four archive
+  tags and seven version milestone tags. Removed the confirmed review,
+  duplicate, six UVM work, and four archived remote branch refs.
+- Verified that the six retained branches and archive tags preserve
+  reachability of every original remote branch tip. Updated the ASIC
+  release index and execution frontier. The V1.8 academic freeze remains
+  618b763. This was a ref and documentation change.
+
 ## 2026-12-06 11:12 SGT — Thermo5 V1.8 publication preparation
 
 - Recorded the directory migration and the R0 audit as separate commits.

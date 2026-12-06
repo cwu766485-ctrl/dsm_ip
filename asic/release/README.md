@@ -17,38 +17,50 @@ Pre-layout SDF candidates and remaining engineering gates.
 
 The manifest holds the evidence paths and hashes for the frozen
 `thermo5-v1.8-academic` Git tag. Its paths and hashes describe the
-files as released at that revision. The V1.8 branch carries the ASIC layout and R0 audit. Generated release archives live in the
-repository-root `release/` directory.
+files as released at that revision. The V1.8 branch carries the ASIC
+layout and R0 audit. Generated release archives live in the repository-root
+`release/` directory.
 
-## GitHub publication snapshot
+## GitHub branches and release milestones
 
-The V1.8 publication review checked 18 existing GitHub branch tips on
-2026-12-06 SGT.
+The repository retains six branches. The version rows below identify
+engineering milestones. Refer to Git ancestry for dependencies.
 
-| Ref | Commit | Scope |
+| Branch | Scope | Frozen reference |
 | --- | --- | --- |
-| GitHub default main | 8d260dac | Full DSM repository |
-| GitHub dsm_v1.5_asic_syn_pt_sta and integration/thermo5-v1.5_asic_syn_pt_sta | a457be10 | Same V1.5 ASIC baseline and newest tip before V1.8 publication |
-| V1.8 branch dsm_v1.8_asic_gls_final_release | Branch tip | Directory migration and R0 follow-up |
-| Academic freeze tag thermo5-v1.8-academic | 618b763 | Original V1.8 release source and package identity |
+| [main](https://github.com/cwu766485-ctrl/dsm_ip/tree/main) | Default repository entry | — |
+| [dsm_v1.2_cdc_rdc](https://github.com/cwu766485-ctrl/dsm_ip/tree/dsm_v1.2_cdc_rdc) | V1.2 CDC/RDC | [thermo5-v1.2-cdc-rdc](https://github.com/cwu766485-ctrl/dsm_ip/tree/thermo5-v1.2-cdc-rdc) at e6c3222 |
+| [dsm_v1.3_uvm_platform](https://github.com/cwu766485-ctrl/dsm_ip/tree/dsm_v1.3_uvm_platform) | V1.3 UVM platform | [thermo5-v1.3-uvm-platform](https://github.com/cwu766485-ctrl/dsm_ip/tree/thermo5-v1.3-uvm-platform) at 2d2364f |
+| [dsm_v1.4_coverage_closure](https://github.com/cwu766485-ctrl/dsm_ip/tree/dsm_v1.4_coverage_closure) | V1.4 coverage closure | [thermo5-v1.4-coverage-closure](https://github.com/cwu766485-ctrl/dsm_ip/tree/thermo5-v1.4-coverage-closure) at 7f65486 |
+| [dsm_v1.5_asic_syn_pt_sta](https://github.com/cwu766485-ctrl/dsm_ip/tree/dsm_v1.5_asic_syn_pt_sta) | V1.5 ASIC synthesis and STA | [thermo5-v1.5-asic-syn-pt-sta](https://github.com/cwu766485-ctrl/dsm_ip/tree/thermo5-v1.5-asic-syn-pt-sta) at a457be1 |
+| [dsm_v1.8_asic_gls_final_release](https://github.com/cwu766485-ctrl/dsm_ip/tree/dsm_v1.8_asic_gls_final_release) | V1.8 ASIC GLS and R0 follow-up | [thermo5-v1.8-academic](https://github.com/cwu766485-ctrl/dsm_ip/tree/thermo5-v1.8-academic) at 618b763 |
 
-[V1.8 branch](https://github.com/cwu766485-ctrl/dsm_ip/tree/dsm_v1.8_asic_gls_final_release)
-[Academic freeze tag](https://github.com/cwu766485-ctrl/dsm_ip/tree/thermo5-v1.8-academic)
-[GitHub branch list](https://github.com/cwu766485-ctrl/dsm_ip/branches)
-[V1.5 published baseline](https://github.com/cwu766485-ctrl/dsm_ip/commit/a457be10e415147944eb99ad0bf80949c9614834)
+V1.6, V1.6.1 and V1.7 are available as historical tags.
 
-The GitHub V1.3 MASH11 UVM round branches and the published V1.4 coverage
-tip are ancestors of the V1.5 ASIC baseline. The CDC/RDC line at 0c871909
-and its Round 12b review at e6c32225 diverged before V1.5. Their branch
-history contains different AFIFO, gearbox and AXI-Lite crossing RTL,
-plus verification helpers such as tools/hw/thermo5_final_cdc_urg.py.
-The Round 12b tip adds a review of reported results and carries no
-Round 12b implementation. Use the differing paths as review inputs for
-R1 against the V1.8 product configuration.
-[CDC/RDC review](https://github.com/cwu766485-ctrl/dsm_ip/commit/e6c32225)
+| Milestone | Tag | Commit |
+| --- | --- | --- |
+| V1.6 original LEC and power | [thermo5-v1.6-original-baseline](https://github.com/cwu766485-ctrl/dsm_ip/tree/thermo5-v1.6-original-baseline) | be56b5a |
+| V1.6.1 clock gating audit | [thermo5-v1.6.1-cg-audit](https://github.com/cwu766485-ctrl/dsm_ip/tree/thermo5-v1.6.1-cg-audit) | eaaf129 |
+| V1.7 DFT and ATPG | [thermo5-v1.7-dft-atpg](https://github.com/cwu766485-ctrl/dsm_ip/tree/thermo5-v1.7-dft-atpg) | 19deda4 |
 
-The published thermo5 and individual EF1, EF2 and MASH11 branches
-also diverge. They retain runtime product, variant FPGA/OOC and
-verification work. Keep qualification tied to each exact configuration.
-The local Round 23 EF2 proof and exclusions have their own evidence
-scope and are outside the EF1/MASH11 academic ASIC release.
+### Historical architectures
+
+| Archive tag | Scope | Original branch tip |
+| --- | --- | --- |
+| [archive/thermo5](https://github.com/cwu766485-ctrl/dsm_ip/tree/archive/thermo5) | Original architecture | 67d68ab |
+| [archive/thermo5-ef1](https://github.com/cwu766485-ctrl/dsm_ip/tree/archive/thermo5-ef1) | EF1 FPGA implementation | 299010b |
+| [archive/thermo5-ef2](https://github.com/cwu766485-ctrl/dsm_ip/tree/archive/thermo5-ef2) | Second-order DSM experiment | 37150ea |
+| [archive/thermo5-mash11](https://github.com/cwu766485-ctrl/dsm_ip/tree/archive/thermo5-mash11) | MASH11 FPGA implementation | 964ed98 |
+
+The V1.2 branch fast-forwarded from 0c87190 to e6c3222 for the Round 12b
+review document. The GitHub cleanup removed the review alias, duplicate
+CDC and V1.5 refs, and six MASH11 UVM work refs after verifying ancestry.
+The four former architecture branches retain their exact history at the
+archive tags above. All 19 starting branch tips are reachable through
+the retained branches or these tags.
+[Round 12b review](https://github.com/cwu766485-ctrl/dsm_ip/commit/e6c3222593a07b7cc9f8434521759064ba039b3e)
+
+The CDC/RDC and architecture variants remain revision-specific inputs
+for R1. Their qualification results apply to their recorded
+configurations. The Round 23 EF2 proof and exclusions retain their
+separate scope.

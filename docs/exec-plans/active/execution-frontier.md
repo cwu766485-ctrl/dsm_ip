@@ -16,6 +16,11 @@ preserved.
 and [artifact manifest](../../../asic/release/manifest/BASELINE_ARTIFACT_MANIFEST.json).
 Local raw evidence is under `runs/v18_r0_baseline.1TnnZu/`.
 
+The GitHub cleanup retained six branches and archived four historical
+architectures at their original tips. The V1.2 branch now includes the
+Round 12b review document. The V1.8 release index records the milestone
+and archive tags. R1 continues on the existing V1.8 product baseline.
+
 **Next:** R1 P0 trace the Generic AFIFO Gray-pointer and common-reset
 crossings on exact product inputs, then close applicable findings. R2 P0
 audit the shared functional FIFO reset driver and full constraint
