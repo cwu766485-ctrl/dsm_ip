@@ -15,6 +15,17 @@ described in the [reproducibility guide](asic/release/signoff_summary/THERMO5_V1
 - [ASIC implementation report](asic/release/signoff_summary/THERMO5_V18_ASIC_FLOW_SUMMARY.md)
 - [Open issue register](asic/release/known_issues/THERMO5_V18_OPEN_ISSUE_REGISTER.md)
 
+### R0 engineering follow-up
+
+The R0 audit binds EF1 and MASH11 evidence to their exact Post-DFT
+netlists. PrimeTime exported a slow- and fast-corner pre-layout SDF per
+SKU. VCS SDF annotation, Min/Max timing GLS, and direct Golden RTL to
+Post-DFT LEC remain open. The issue register tracks the Generic AFIFO
+CDC/RDC review and FIFO electrical closure.
+[R0 signoff matrix](asic/release/signoff_summary/FRONTEND_SIGNOFF_MATRIX.md)
+[R0 open issues](asic/release/known_issues/OPEN_ISSUES_REGISTER.csv)
+[Release and GitHub status](asic/release/README.md#github-publication-snapshot)
+
 ## V1.6.1 ASIC handoff
 
 EF1 and MASH11 use the audited clock-gated Verilog, DDC, SDC and SVF

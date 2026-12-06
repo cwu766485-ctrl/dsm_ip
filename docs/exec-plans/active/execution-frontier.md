@@ -1,6 +1,28 @@
 # Execution frontier
 
-## Current working tree — V1.8 ASIC repository layout (2026-12-05)
+## Current execution state — V1.8 R0 baseline audit (2026-12-05)
+
+R0 is complete with open downstream gates. Reviewed the exact EF1 Round 1
+and sized MASH11 Post-DFT netlists. The baseline audit matched 604 path/hash
+references and 23 handoff files. V1.7 functional LEC is chained through
+the promoted clock-gated mapping. A direct RTL-to-final proof remains
+R4 work. PrimeTime exported four Pre-layout SDF candidates from the
+selected netlists and corner SDCs. VCS annotation and Min/Max timing GLS
+remain open. The academic release and DFT qualification status are
+preserved.
+
+[Frontend signoff matrix](../../../asic/release/signoff_summary/FRONTEND_SIGNOFF_MATRIX.md),
+[open issue register](../../../asic/release/known_issues/OPEN_ISSUES_REGISTER.csv),
+and [artifact manifest](../../../asic/release/manifest/BASELINE_ARTIFACT_MANIFEST.json).
+Local raw evidence is under `runs/v18_r0_baseline.1TnnZu/`.
+
+**Next:** R1 P0 trace the Generic AFIFO Gray-pointer and common-reset
+crossings on exact product inputs, then close applicable findings. R2 P0
+audit the shared functional FIFO reset driver and full constraint
+coverage. Preserve the frozen pair until a revised implementation has
+its own bound evidence.
+
+## Previous milestone — V1.8 ASIC repository layout (2026-12-05)
 
 The working branch organizes ASIC flows under `asic/synthesis/`,
 `asic/sta/`, `asic/lec/`, `asic/power/`, `asic/dft/` and `asic/gls/`.
@@ -544,7 +566,7 @@ review of the 228 exclusion candidates, then strict `.el` + Adjusted URG;
 
 ## Earlier execution state: Thermo5 TX code-coverage closure Round 15 (2026-11-26)
 
-Working checkout: `/home/ray/workspace/dsm_ip`, branch
+Working checkout: `workspace/dsm_ip`, branch
 `codex/thermo5-round13-closure`, base HEAD
 `c8fe4299e4d87ead3daca41800ce6c331e6c0ea6` plus the uncommitted Round 14
 testbench changes. **Product RTL changed (structural, behavior-preserving);**
@@ -581,7 +603,7 @@ Vivado OOC rerun on the changed RTL before any commit.
 
 ## Previous execution state: Thermo5 UVM new-hardware addendum (2026-11-24)
 
-Working checkout: `/home/ray/workspace/dsm_ip`, branch
+Working checkout: `workspace/dsm_ip`, branch
 `codex/thermo5-round13-closure`, base HEAD
 `c8fe4299e4d87ead3daca41800ce6c331e6c0ea6`. This task made verification-only
 changes; product RTL, algorithm parameters, waivers, and exclusions are
@@ -726,7 +748,7 @@ checkers and reviewed exclusions. Do not claim 100% from aggregate percentages.
 
 ## Previous execution state: DSM V1.3 Round 4 module/formal coverage closure (2026-11-26)
 
-Working checkout: `/home/ray/workspace/dsm-v13-mash-uvm-round4`, branch
+Working checkout: `workspace/dsm-v13-mash-uvm-round4`, branch
 `work/dsm-v13-mash-uvm-round4`, based on Round 3 commit
 `9ae4e3fc574c34149930dca055d83528458be553`. Round 3 and CDC/RDC worktrees
 remain untouched. Seven dirty Thermo5 Round 12 CSVs were preserved and excluded
@@ -785,7 +807,7 @@ and board/RF sign-off remain NOT RUN or OPEN.
 
 ## Previous execution state: DSM V1.3 Round 3 coverage-driven closure (2026-11-25)
 
-Working tree: `/home/ray/workspace/dsm-v13-mash-uvm-round3`, branch
+Working tree: `workspace/dsm-v13-mash-uvm-round3`, branch
 `work/dsm-v13-mash-uvm-round3`, based on Round 2 HEAD
 `83bbb608fafa6406a1406c19669dd050c7a0e03d`. Round 2 and the active CDC/RDC
 worktrees remain untouched. Seven pre-existing dirty Thermo5 Round 12 CSVs in
@@ -826,7 +848,7 @@ and physical integration evidence.
 
 ## Previous execution state: DSM V1.3 Multi-SKU UVM Round 2 (2026-11-25)
 
-Working tree: `/home/ray/workspace/dsm-v13-mash-uvm-round2`, branch
+Working tree: `workspace/dsm-v13-mash-uvm-round2`, branch
 `work/dsm-v13-mash-uvm-round2`, based on Round 1 HEAD
 `522eb372436e68b17cdfa87bc38aaecdcc4831eb`. Round 1 and the active CDC/RDC
 worktrees were left untouched. Round 1 evidence integrity was verified at
@@ -871,7 +893,7 @@ DV/evidence commit `341cfef` were pushed to
 
 ## Previous execution state: DSM V1.3 Multi-SKU UVM Round 1 (2026-11-25)
 
-Working tree: `/home/ray/workspace/dsm-v13-mash-uvm-round1`, branch
+Working tree: `workspace/dsm-v13-mash-uvm-round1`, branch
 `work/dsm-v13-mash-uvm-round1`, based on `c8fe4299e4d87ead3daca41800ce6c331e6c0ea6`.
 This is an isolated DV worktree; the active CDC/RDC worktree was not touched.
 Product RTL remains unchanged.

@@ -1,3 +1,40 @@
+## 2026-12-06 11:12 SGT — Thermo5 V1.8 publication preparation
+
+- Recorded the directory migration and the R0 audit as separate commits.
+  Updated the release index with the V1.8 branch and academic freeze tag
+  and removed historical host-specific checkout and license details from
+  the publication documentation.
+- Ran make v15-infrastructure (49/49) and verified both selected
+  Post-DFT inputs with make v18-gls-inputs. Rechecked the frozen archive
+  checksum. R0 timing and signoff limitations are unchanged.
+
+## 2026-12-06 11:01 SGT — Thermo5 GitHub publication review
+
+- Updated the README and ASIC release index with R0 scope, live GitHub
+  branch tips and the local release and working-tree status.
+- Checked 18 GitHub branch tips, local ancestry, and selected divergent
+  RTL and verification paths. The published V1.5 aliases resolve to
+  a457be10 and the default main resolves to 8d260dac.
+- The local V1.8 freeze, directory migration and R0 are awaiting
+  publication. CDC/RDC branch differences remain R1 review inputs.
+
+## 2026-12-05 23:20 SGT — Thermo5 R0 baseline and signoff audit
+
+- Added FRONTEND_SIGNOFF_MATRIX.md, OPEN_ISSUES_REGISTER.csv and
+  BASELINE_ARTIFACT_MANIFEST.json under `asic/release/`. Annotated the
+  release and timing report indexes. Product RTL, SDC and frozen release
+  artifacts retain their original content.
+- Rechecked 604 inherited references, 23 handoff files, both final
+  netlist hashes and the licensed model. Reviewed twelve archived STA
+  mode/corner reports and the scope of LEC, ATPG, VCS and PrimePower.
+  Ran PrimeTime export on both final candidates at representative slow
+  and fast corners. All four exports completed with populated cell
+  delays, interconnect and setup/hold records.
+- Recorded 15 open issues. Direct final LEC, final Lint/CDC/RDC,
+  functional FIFO electrical closure, timing annotation/GLS and final
+  power remain open. The generated SDF files describe pre-layout timing.
+  Local audit evidence is under `runs/v18_r0_baseline.1TnnZu/`.
+
 ## 2026-12-05 22:54 SGT — Thermo5 ASIC directory migration
 
 - Moved DC, PrimeTime and Formality sources to `asic/synthesis/`,
@@ -5942,10 +5979,10 @@ distinguishes last successful commit from later untested protocol-reset fix.
   `DCSH-1 Design Compiler is not enabled`. The Rocky FlexNet log reports a
   license TCP-port open failure. No synthesis result is claimed until the
   license service is restored and the run is restarted.
-- Rechecked the Rocky FlexNet service: `lmutil lmstat -a -c 27000@localhost`
+- Rechecked the Rocky FlexNet service: `lmutil lmstat -a -c <configured-license-endpoint>`
   reports the server and `snpslmd` UP with the SSS feature available. Started
   a new thermo3 bounded run with an explicit `.db` and
-  `27000@127.0.0.1`; it loaded all 17 source designs including the previously
+  `<configured-license-endpoint>`; it loaded all 17 source designs including the previously
   missing GT boundary and is still processing pre-compile checks. No ASIC
   result is claimed yet.
 - Thermo3 bounded DC completed successfully in
