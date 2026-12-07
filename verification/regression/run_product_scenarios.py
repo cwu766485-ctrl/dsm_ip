@@ -37,18 +37,24 @@ def get_scenario(family, sku, seed, case):
             "+PACKET_BEATS=32", "+THERMO5_SOURCE_GAP_BEAT=32",
             f"+THERMO5_SOURCE_GAP_CYCLES={gap}",
         )
-    if family == "interpolator":
+    if family in {"interpolator", "signed_gain"}:
         offsets = ((1, 8, 15), (1, 43, 50), (1, 8, 50), (1, 22, 29))
         layout = offsets[seed % len(offsets)]
         words = 224
         starts = ",".join(str(packet * 56 + offset) for packet in range(4) for offset in layout)
-        gains = ",".join(str(rng.choice((4096, 8192, 16384, 24576, 32767))) for _ in range(12))
+        if family == "signed_gain":
+            positive = (1, 8192, 16384, 32767)
+            negative = (-32768, -16385, -8192, -1)
+            gain_values = [rng.choice(positive if i % 2 else negative) for i in range(12)]
+        else:
+            gain_values = [rng.choice((4096, 8192, 16384, 24576, 32767)) for _ in range(12)]
+        gains = ",".join(map(str, gain_values))
         data = case / "vectors"
         status = run([sys.executable, MODEL / "generate_thermo5_frontend_vectors.py",
                       "--output-dir", data, "--words", str(words), "--seed", str(seed),
                       "--step", str(step), "--tidsm-order", str(order), "--dsm-mode", model,
                       "--profile", rng.choice(("extreme", "range_stress")),
-                      "--frame-start-words", starts, "--frame-gains", gains], case / "vectors.log")
+                      "--frame-start-words", starts, f"--frame-gains={gains}"], case / "vectors.log")
         if status:
             raise RuntimeError(f"Vector generation failed in {case}")
         return "random_packet", data, words, (
@@ -98,7 +104,7 @@ def execute(sku, family, seed, builds, output, *, axil=None):
     axil = family != "boundary" if axil is None else axil
     mode = "axi_lite" if axil else "parallel"
     directory = output / family
-    if family in {"interpolator", "mash11_fsm_reset"}:
+    if family in {"interpolator", "signed_gain", "mash11_fsm_reset"}:
         directory /= mode
     build = builds[sku, axil]
     if family == "dsp_bittrue":
@@ -106,7 +112,7 @@ def execute(sku, family, seed, builds, output, *, axil=None):
     case = directory / sku / str(seed)
     case.mkdir(parents=True)
     name, data, words, args = get_scenario(family, sku, seed, case)
-    if family == "interpolator" and not axil:
+    if family in {"interpolator", "signed_gain"} and not axil:
         name = "product_random"
     if family == "mash11_fsm_reset" and not axil:
         name = "fifo_reset_phase"
@@ -166,6 +172,8 @@ def main():
                         help="sweep a directed inter-packet gap around the 11-cycle witness")
     interp.add_argument("--mash11-fsm-reset", action="store_true",
                         help="assert common reset with one entry in the observed MASH11 output FIFO")
+    interp.add_argument("--signed-gain-seeds", type=int, choices=range(1, 101), metavar="1..100",
+                        help="alternate positive and negative frame gain in all four product scopes")
     parser.add_argument("--jobs", type=int, default=8)
     parser.add_argument("--urg", default=str(Path(os.environ["VCS_HOME"])/"bin/urg") if "VCS_HOME" in os.environ else "urg")
     args = parser.parse_args()
@@ -179,12 +187,15 @@ def main():
         if not binary.is_file() or not (binary.parent / "simv.vdb").is_dir():
             parser.error(f"Missing coverage-enabled build at {binary}")
     args.output.mkdir(parents=True, exist_ok=False)
-    if args.interpolator_seeds or args.interpolator_gap or args.mash11_fsm_reset:
+    if args.interpolator_seeds or args.interpolator_gap or args.mash11_fsm_reset or args.signed_gain_seeds:
         if args.mash11_fsm_reset:
             plans = [("mash11", "mash11_fsm_reset", 199300, axil) for _, axil in builds]
         elif args.interpolator_gap:
             plans = [(sku, "interpolator_gap", seed, True)
                      for sku in CONFIG for seed in range(199200, 199209)]
+        elif args.signed_gain_seeds:
+            plans = [(sku, "signed_gain", 199400 + index, axil)
+                     for sku, axil in builds for index in range(args.signed_gain_seeds)]
         else:
             plans = [(sku, "interpolator", 199000 + index, axil)
                      for sku, axil in builds for index in range(args.interpolator_seeds)]

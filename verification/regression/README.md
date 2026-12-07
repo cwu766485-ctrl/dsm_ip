@@ -57,3 +57,6 @@ reproduces the merged raw report, exact bin inventory and zero-error audit.
 records the rail-biased DPD, interpolator and MASH11 FIFO-reset cases.
 The code ledger retains native raw results and instance-scoped waiver
 recommendations.
+
+[Signed-gain and final proof attempt](../../docs/evidence/v18-last-mile/REPORT.md)
+records the additional Toggle hits and scoped Formal evidence.

@@ -1,6 +1,18 @@
 # Execution frontier
 
-## Current execution state — V1.8 targeted coverage closure (2026-12-07)
+## Current execution state — V1.8 100% coverage attempt (2026-12-07)
+
+The signed-gain campaign passed 48 cases and added 144 native Toggle
+hits. The code ledger has 10,840 raw misses, of which 10,340 have
+scoped technical recommendations and 500 require further evidence.
+No exclusions are approved. Functional/Cross are 400/420 and 192/210.
+The new Restart bridge proved four helpers in each SKU. The drain-
+to-STATUS pointer age and the accepted RUN endpoint remain open.
+Parent common reset still needs the actual SoC implementation.
+
+[Latest closure attempt and native evidence](../../evidence/v18-last-mile/REPORT.md)
+
+## Previous execution state — V1.8 targeted coverage closure (2026-12-07)
 
 The new legal coverage union adds 2,508 code hits and native FSM
 state and transition coverage is complete in all four scopes. The code

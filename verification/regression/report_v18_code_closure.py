@@ -27,6 +27,24 @@ DPD_LANE = "rtl/datapath/dpd/dpd_memory_poly_core.v"
 TB = "verification/uvm/tb/thermo5_sku_uvm_tb.sv"
 COEFFICIENTS = ("c1_re", "c1_im", "c3_re", "c3_im", "c5_re", "c5_im")
 VECTOR_SCOPE = DUT + ".u_frontend.g_memory_dpd.u_memory_dpd"
+AXIL = "rtl/core/tid32_thermo5_axi_lite_axis_frontend_tx.sv"
+MASH_STAGE = "rtl/datapath/dsm/mash11/thermo5_mash_cartesian_stage.sv"
+MASH_CORE = "rtl/datapath/dsm/mash11/thermo5_mash11_core.sv"
+MASH_STAGE1_SCOPE = DUT + ".u_frontend.g_mash11_product.u_mash11.u_mash_core.u_stage1"
+INTERP = "rtl/datapath/interpolation/dsm_interp_x2_centered_cubic_vector.sv"
+INTERP_STAGE = {
+    1: (
+        {"in_tail", "q0_tail", "q1_tail", "drop_head_tail"},
+        {"67:1/0", "70:1/0", "286:1/0", "290:0/1", "290:1/1", "334:1/0", "342:1/0"},
+        ("interp1", ("a_no_incoming_tail",), "Stage 1 has no incoming tail or queued tail."),
+    ),
+    2: (
+        {"out_tail", "tail_pending_q", "tail_output", "tail_fire"},
+        {"70:1/0/1/1", "73:1/0/1", "73:1/1/0", "73:1/1/1", "82:1/0", "83:0/1",
+         "83:1/1", "84:1/0/1", "85:1/0"},
+        ("interp2", ("a_no_appended_tail",), "Stage 2 consumes tail metadata and never appends an output tail."),
+    ),
+}
 CFG_RULES = {
     ("line", "142:0"): ("a_coeff_read_default_unreachable", "Coefficient reads pass the masked-address decoder."),
     ("branch", "135:default"): ("a_coeff_read_default_unreachable", "Coefficient reads pass the masked-address decoder."),
@@ -85,6 +103,50 @@ def fixed_parallel_input(row):
                            (match[1] in COEFFICIENTS and int(match[2]) < width)))
 
 
+def exact_qualification(row, mode):
+    if row["source_files"] == INTERP:
+        for stage, (signals, conditions, qualification) in INTERP_STAGE.items():
+            instance = DUT + f".u_frontend.g_interp{stage}_centered.u_interp_{stage}"
+            if row["instance"] != instance:
+                continue
+            metric, target = row["metric"], row["bin"]
+            if metric == "toggle" and target.split(":")[0] in signals:
+                return qualification
+            if metric == "cond" and target in conditions:
+                return qualification
+            if stage == 1 and (metric, target) in {("line", "291:0"), ("line", "292:0"), ("branch", "290:1")}:
+                return qualification
+    if row["metric"] != "toggle":
+        return None
+    value = re.fullmatch(r"(\w+)(?:\[(\d+)\])?:(?:0_to_1|1_to_0)", row["bin"])
+    if not value:
+        return None
+    signal, bit = value.groups()
+    instance, source = row["instance"], row["source_files"]
+    lane = source == DPD_LANE and re.fullmatch(re.escape(VECTOR_SCOPE) + r"\.g_lane\[(?:[0-9]|1[0-5])\]\.u_dpd", instance)
+    if mode == "parallel" and lane and bit is None and signal in {"sat_i", "sat_q", "sat_out"}:
+        return ("identity", ("a_i_clamp_unreachable", "a_q_clamp_unreachable"),
+                "The scoped identity proof holds both clamp flags low. The output is their OR.")
+    if source == MASH_STAGE and instance == MASH_STAGE1_SCOPE and signal in {
+            "in_companion_data", "gt_companion_data"} and bit is not None and int(bit) < 64:
+        return ("companion", ("a_unused_companion_zero",),
+                "The Stage 1 companion input and output are both zero in the product core.")
+    if mode != "axi_lite" or bit is None:
+        return None
+    if instance == DUT + ".u_cfg" and source == CFG:
+        images = {"cfg_mailbox_q", "cfg_pending_core", "cfg_active_core", "cfg_for_dpd"}
+        if (signal in images and 384 <= int(bit) <= 386) or (signal == "dpd_active_taps" and int(bit) < 3):
+            return ("one_tap", ("a_mailbox_one_tap", "a_product_image_one_tap"),
+                    "The admitted COMMIT image and reset images select one tap in this elaboration.")
+    selector = ((instance == DUT and source == AXIL) or
+                (instance == DUT + ".u_frontend" and source == FRONTEND)) and signal == "dpd_active_taps"
+    selector |= bool(((instance == VECTOR_SCOPE and source == DPD_VECTOR) or lane) and signal == "active_taps")
+    if selector and int(bit) < 3:
+        return ("one_tap", ("a_mailbox_one_tap", "a_product_image_one_tap"),
+                "The product one-tap selector feeds these port bits through the mapped DPD hierarchy.")
+    return None
+
+
 def native(report):
     rows, totals = collect(report, DUT)
     by_key = {(row["instance"], row["metric"], row["bin"], row["condition_expression"]): row for row in rows}
@@ -101,7 +163,7 @@ def native(report):
     return by_key, native_totals
 
 
-def qualify(row, sku, mode, candidates, proof):
+def qualify(row, sku, mode, candidates, proof, supplemental):
     instance = row["instance"]
     identity = f'{row["metric"]}:{row["bin"]}'
     candidate = candidates.get((sku, mode, instance, identity))
@@ -112,6 +174,13 @@ def qualify(row, sku, mode, candidates, proof):
     if mode == "parallel" and row["metric"] == "toggle" and fixed_parallel_input(row):
         return ("READY_FOR_REVIEW", "PARALLEL_DPD_STATIC_INPUT",
                 "One-tap Parallel identity coefficients and tap-selector bits are fixed through the mapped port chain.")
+    extra = exact_qualification(row, mode)
+    if extra:
+        name, properties, reason = extra
+        if name in supplemental:
+            path, proved = supplemental[name]
+            if set(properties) <= proved:
+                return "READY_FOR_REVIEW", f"{display(path)}#{'+'.join(properties)}", reason
     if proof and mode == "axi_lite" and instance == DUT + ".u_cfg" and row["source_files"] == CFG:
         rule = CFG_RULES.get((row["metric"], row["bin"]))
         if rule and rule[0] == "a_line88_tuple_unreachable":
@@ -132,10 +201,19 @@ def main():
     parser.add_argument("after", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--cfg-proof", type=Path, action="append", default=[])
+    names = ("one-tap", "companion", "identity", "interp1", "interp2")
+    for name in names:
+        parser.add_argument(f"--{name}-proof", type=Path)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
     binding = parallel_binding()
     proofs = {report.resolve(): report.read_text() for report in args.cfg_proof}
+    supplemental = {}
+    for name in (name.replace("-", "_") for name in names):
+        if path := getattr(args, f"{name}_proof"):
+            proved = set(re.findall(r"^\s*\[\s*\d+\][ \t]+proven[ \t]+(?:\(non_vacuous\)[ \t]+)?-[ \t]+\S+\.(\w+)$",
+                                    path.read_text(), re.M))
+            supplemental[name] = (path.resolve(), proved)
     reference = ROOT / "docs/evidence/v18-dv-final/WAIVER_REVIEW.csv"
     with reference.open(newline="") as handle:
         candidates = {(r["sku"], r["mode"], r["native_instance"], r["bin"]): r
@@ -157,7 +235,7 @@ def main():
                 if key not in updated:
                     state, evidence, reason = "HIT", display((args.after / suffix).resolve()), "Hit in the native URG union."
                 else:
-                    state, evidence, reason = qualify(row, sku, mode, candidates, proofs)
+                    state, evidence, reason = qualify(row, sku, mode, candidates, proofs, supplemental)
                 scope_rows.append(dict(sku=sku, mode=mode, **row, disposition=state, evidence=evidence,
                                        reason=reason, approved=False))
             summary[f"{sku}/{mode}"] = dict(

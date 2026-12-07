@@ -1,3 +1,13 @@
+## 2026-12-07 18:35 SGT — Thermo5 V1.8 100% coverage attempt
+
+- Added signed frame-gain scenarios, source-bound code qualifications
+  and the Restart clock-domain bridge proofs.
+- Passed 48 signed-gain cases, added 144 native Toggle hits and
+  qualified 1,132 additional code bins for independent review.
+- Restart covers reached in both SKUs. The unbounded endpoint and
+  parent common reset remain open with zero approved exclusions.
+- [Closure attempt and evidence](evidence/v18-last-mile/REPORT.md)
+
 ## 2026-12-07 17:46 SGT — Thermo5 V1.8 targeted coverage closure
 
 - Ran rail-biased DPD, interpolator scheduling, directed inter-packet
