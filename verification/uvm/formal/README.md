@@ -2,6 +2,9 @@
 
 The current V1.8 formal results and reproduction commands are in the
 [product evidence audit](../../../docs/evidence/PRODUCT_EVIDENCE_AUDIT.md).
+The accepted-RUN endpoint, conservative frontend cut, boundary reset
+checks and replay evidence are indexed in the
+[final formal coverage review](../../../docs/evidence/v18-final-formal/FINAL_DUAL_SKU_COVERAGE_REPORT.md).
 The archived unrolled MASH11 harness applies to its historical RTL.
 
 ## Thermo5 scoped coverage proofs

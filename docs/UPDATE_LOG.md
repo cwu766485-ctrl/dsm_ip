@@ -1,3 +1,16 @@
+## 2026-12-07 11:43 SGT — Thermo5 V1.8 Restart and parent reset review
+
+- Added Restart and FIFO FPV binds, the conservative feedback cut
+  generator, the independent ASIC reset boundary checks and a UVM
+  option that requires real FIFO nonempty state at STOP.
+- Replayed both concrete depth-108 witnesses, rechecked 12 existing
+  targeted cases and ran dual-SKU ASIC smoke, infrastructure tests
+  and final GLS input integrity checks.
+- Indexed proof logs, bin dispositions and waiver recommendations.
+  The dual-SKU endpoint, parent replay and signed approval remain
+  open. Raw coverage and its denominators retain their audited values.
+- [Formal coverage evidence](evidence/v18-final-formal/FINAL_DUAL_SKU_COVERAGE_REPORT.md)
+
 ## 2026-12-07 10:13 SGT — Thermo5 V1.8 functional-bin review
 
 - Added native URG merge and exact bin disposition tooling under

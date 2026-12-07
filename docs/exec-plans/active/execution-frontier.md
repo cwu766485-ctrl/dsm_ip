@@ -1,6 +1,22 @@
 # Execution frontier
 
-## Current execution state — V1.8 product functional-bin review (2026-12-07)
+## Current execution state — V1.8 final formal coverage review (2026-12-07)
+
+The read-empty endpoint at accepted RUN is inconclusive at depth 164
+for EF1 and 156 for MASH11 after four independently proved helpers
+were promoted in each conservative free-feedback job. Both concrete
+depth-108 nonempty STOP-to-RUN witnesses passed the UVM replay. The
+next proof obligations are write pointer convergence at drain,
+freshness of synchronized idle STATUS and preservation to RUN.
+
+Actual parent reset implementation and signed waiver decisions
+remain open. Raw coverage is 400/420 functional and 192/210 cross
+with 12 Restart bins, two parent-dependent bins and 24 technical
+recommendations awaiting disposition. Actual approvals are zero.
+
+[Formal coverage status and evidence](../../evidence/v18-final-formal/FINAL_DUAL_SKU_COVERAGE_REPORT.md)
+
+## Previous execution state — V1.8 product functional-bin review (2026-12-07)
 
 The refreshed four-scope URG evidence has 400/420 functional and 192/210
 cross bins. The bin ledger records 24 ready for independent review, 12

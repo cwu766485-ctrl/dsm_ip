@@ -208,6 +208,13 @@ class thermo5_sku_axil_stop_restart_test extends thermo5_axil_lifecycle_base_tes
             wait(env.source.monitor.accepted_beats>=20);
             axil_write(8'h00,32'd0,0,1,resp);
             if (resp!=2'b00) `uvm_fatal("AXIL_STOP1","First STOP request failed")
+            if ($test$plusargs("THERMO5_RESTART_NONEMPTY_WITNESS")) begin
+              if (!vif.fifo_generic_pointers_available ||
+                  vif.fifo_generic_pointers_equal !== 1'b0)
+                `uvm_fatal("RESTART_WITNESS_FIFO",
+                  "Expected unequal real Generic FIFO pointers at the first STOP response")
+              `uvm_info("RESTART_WITNESS_FIFO","Observed nonempty FIFO at STOP response",UVM_NONE)
+            end
             axil_read(8'h04,rdata,resp);
             if (resp!=2'b00 || rdata[4:3]!=2'b11)
               `uvm_fatal("AXIL_DRAIN1_STATUS",
