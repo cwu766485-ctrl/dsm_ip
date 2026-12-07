@@ -1,0 +1,617 @@
+{
+  "frozen_baseline": "7e8f53808da396c6e258a9bbf9a730206f073a4c",
+  "implementation_commit": "850cff5734095da9db219df8728bd550dcf74663",
+  "tool_versions": {
+    "vcs_urg": "V-2023.12-SP1",
+    "vc_formal": "V-2023.12-SP2"
+  },
+  "frozen_engineering_status": "OPEN",
+  "baseline_equivalence": {
+    "ef1": {
+      "parallel": {
+        "cases": 11,
+        "phase_status": {
+          "standard_acceptance": 10,
+          "expected_malformed_frame": 1
+        },
+        "normalized_urg_sha256": {
+          "hierarchy.txt": "21db0cb6b5815f0870c88941c5e5dcb060d5e6b721a1bb87f4a4dc4abdaa3a4b",
+          "modlist.txt": "d82f385446e21383ce647690765a0b730b25964bc02dc03988f8dac821255ca8",
+          "modinfo.txt": "8b97c0613dc363f58d4f31f3a7963a7acbb4137d2c9e65f45853ee3b494e9adc",
+          "groups.txt": "33085a7758b1aa34fc3a20a9a408d32c59db9abe4b0f1b9a314d9c47b53c01d8",
+          "grpinfo.txt": "ef41477b632968818714a14a271a47dd6cfd4e1813edfef39f485da89e995a8a",
+          "asserts.txt": "d4a7737305e64b80dd0e325cf5b7ea59995f2c7905b0c95840355c333d10ddde"
+        }
+      },
+      "axi_lite": {
+        "cases": 28,
+        "phase_status": {
+          "standard_acceptance": 27,
+          "expected_malformed_frame": 1
+        },
+        "normalized_urg_sha256": {
+          "hierarchy.txt": "ac0cdac9cc9cca240a09fdd3fc22736d3d6bb239f0329b30bd53abcdd6956867",
+          "modlist.txt": "1a41e52e44cea34e4cd93b71614e4710297524b314d21fceb487c2b86f1fc14b",
+          "modinfo.txt": "9ee3cc298a0eadf3d76f22b646a43043bbdae865c1be2284ab6096c3e575d480",
+          "groups.txt": "431a47564e65a6143e9e7c9c2164c05501d628ffe4d1ef90b63de6dc18f31c5d",
+          "grpinfo.txt": "2d847a2b87fd4beecda8d5ffc434a6a39b5b81261cf3f4aef9a52e9d2c38c0e0",
+          "asserts.txt": "aac2ccde5698df3e023504e4b810501ba5303e5401fd8d227a7d11050172eac5"
+        }
+      }
+    },
+    "mash11": {
+      "parallel": {
+        "cases": 11,
+        "phase_status": {
+          "standard_acceptance": 10,
+          "expected_malformed_frame": 1
+        },
+        "normalized_urg_sha256": {
+          "hierarchy.txt": "cdad64b7cb9f0f5df532897e81e57393736f209a55551e2183c7a2aa6887fec2",
+          "modlist.txt": "3b1307d1a1e4c2278df38ffc80179a6d01577164885b507043e025ec1fce6123",
+          "modinfo.txt": "5671097d0c62c5618361a2f67ec445a689372abb3fad85d1d8032c81822a85d8",
+          "groups.txt": "128bcae8fdf5ed114c05db6488f8c52b84e48b70c3d22432c9779c9f8d47fe7b",
+          "grpinfo.txt": "8177a2f18175ac7945f34d07f23f677e5ef5b33c816be1351a6b1a74f20bc439",
+          "asserts.txt": "26b88a46066a2ffe274ad8c0dc32a3d2e3a50f5dda366b54ba16cfe93f41d6ae"
+        }
+      },
+      "axi_lite": {
+        "cases": 28,
+        "phase_status": {
+          "standard_acceptance": 27,
+          "expected_malformed_frame": 1
+        },
+        "normalized_urg_sha256": {
+          "hierarchy.txt": "f2c28b28a998d2075f209b1f0a556e04b45928468a8c71254a76e179a89d137e",
+          "modlist.txt": "61353be21c9894877d0b636e659e36052a0344efc750e14a0a75f28575e3aa96",
+          "modinfo.txt": "ffe7dc8a78c13a0ad378bc57686721859bba567235a75bb4d05db9f36fabba45",
+          "groups.txt": "8321158674b60bdd77516188cf1ae8787092a650dc260a94b922ba03b2c941d1",
+          "grpinfo.txt": "9e16c7bfad71cf825797dd09de4f1c003c1e3cbdbfd64458890586d8d7783179",
+          "asserts.txt": "25244db6893d2206ab4cee8f68176ee1b60b622dd4841f3649ddb4a7dc1a4c33"
+        }
+      }
+    }
+  },
+  "campaign": {
+    "planned": 1000,
+    "accepted_legal": 936,
+    "accepted_expected_underflow": 64,
+    "scopes": [
+      {
+        "sku": "ef1",
+        "family": "boundary",
+        "expected_underflow": false,
+        "cases": 68
+      },
+      {
+        "sku": "ef1",
+        "family": "boundary",
+        "expected_underflow": true,
+        "cases": 32
+      },
+      {
+        "sku": "ef1",
+        "family": "control",
+        "expected_underflow": false,
+        "cases": 100
+      },
+      {
+        "sku": "ef1",
+        "family": "dataflow",
+        "expected_underflow": false,
+        "cases": 100
+      },
+      {
+        "sku": "ef1",
+        "family": "dsp_bittrue",
+        "expected_underflow": false,
+        "cases": 100
+      },
+      {
+        "sku": "ef1",
+        "family": "reset",
+        "expected_underflow": false,
+        "cases": 100
+      },
+      {
+        "sku": "mash11",
+        "family": "boundary",
+        "expected_underflow": false,
+        "cases": 68
+      },
+      {
+        "sku": "mash11",
+        "family": "boundary",
+        "expected_underflow": true,
+        "cases": 32
+      },
+      {
+        "sku": "mash11",
+        "family": "control",
+        "expected_underflow": false,
+        "cases": 100
+      },
+      {
+        "sku": "mash11",
+        "family": "dataflow",
+        "expected_underflow": false,
+        "cases": 100
+      },
+      {
+        "sku": "mash11",
+        "family": "dsp_bittrue",
+        "expected_underflow": false,
+        "cases": 100
+      },
+      {
+        "sku": "mash11",
+        "family": "reset",
+        "expected_underflow": false,
+        "cases": 100
+      }
+    ],
+    "reports": [
+      {
+        "sku": "ef1",
+        "family": "dataflow",
+        "accepted_vdb": 100,
+        "urg_exit": 0
+      },
+      {
+        "sku": "mash11",
+        "family": "dataflow",
+        "accepted_vdb": 100,
+        "urg_exit": 0
+      },
+      {
+        "sku": "ef1",
+        "family": "control",
+        "accepted_vdb": 100,
+        "urg_exit": 0
+      },
+      {
+        "sku": "mash11",
+        "family": "control",
+        "accepted_vdb": 100,
+        "urg_exit": 0
+      },
+      {
+        "sku": "ef1",
+        "family": "reset",
+        "accepted_vdb": 100,
+        "urg_exit": 0
+      },
+      {
+        "sku": "mash11",
+        "family": "reset",
+        "accepted_vdb": 100,
+        "urg_exit": 0
+      },
+      {
+        "sku": "ef1",
+        "family": "dsp_bittrue",
+        "accepted_vdb": 100,
+        "urg_exit": 0
+      },
+      {
+        "sku": "mash11",
+        "family": "dsp_bittrue",
+        "accepted_vdb": 100,
+        "urg_exit": 0
+      },
+      {
+        "sku": "ef1",
+        "family": "boundary",
+        "accepted_vdb": 100,
+        "urg_exit": 0
+      },
+      {
+        "sku": "mash11",
+        "family": "boundary",
+        "accepted_vdb": 100,
+        "urg_exit": 0
+      }
+    ],
+    "case_index": {
+      "path": "docs/verification/data/thermo5-v18-dv-consolidation/CAMPAIGN_CASES.csv",
+      "bytes": 139061,
+      "sha256": "77fdcdac3795551c14cfd19078e1167caa3bdca4f8f0a3a52a3fa9a62689b257"
+    },
+    "run_manifest": {
+      "path": "runs/v18-dv-consolidation.MAZpJD/campaign/results.json",
+      "bytes": 2324045,
+      "sha256": "3fc61fa17ef99f01913dd2c94f584a8a33f05e2f8c43a343849b67dd3b8889a1"
+    }
+  },
+  "expanded_coverage": {
+    "base_cases": 78,
+    "accepted_positive_campaign_cases": 936,
+    "directed_dpd_cases": 128,
+    "scopes": {
+      "ef1": {
+        "parallel": {
+          "raw_code": {
+            "line": {
+              "total": 2651,
+              "covered": 2497,
+              "missing": 154
+            },
+            "cond": {
+              "total": 540,
+              "covered": 441,
+              "missing": 99
+            },
+            "toggle": {
+              "total": 90334,
+              "covered": 84682,
+              "missing": 5652
+            },
+            "branch": {
+              "total": 432,
+              "covered": 356,
+              "missing": 76
+            }
+          },
+          "remaining_code_bins": 5981,
+          "artifacts": [
+            {
+              "path": "runs/v18-dv-consolidation.MAZpJD/complete_merge/ef1/parallel/inputs.json",
+              "bytes": 8419,
+              "sha256": "2da235a7988c501f081e24942cb9061660f863622f8096ecd9fa89037d88a9cb"
+            },
+            {
+              "path": "runs/v18-dv-consolidation.MAZpJD/complete_merge/ef1/parallel/code_gaps.csv",
+              "bytes": 1023914,
+              "sha256": "ca0434f19801a77856ede8770c1679117fe68a0cf4f02f4f53315a635bd2187a"
+            },
+            {
+              "path": "runs/v18-dv-consolidation.MAZpJD/complete_merge/ef1/parallel/code_gaps.json",
+              "bytes": 2149,
+              "sha256": "e8eda7962ac56854ebeb63df7957fa2c38d807b2656e139690ce1d7a63973a6f"
+            },
+            {
+              "path": "runs/v18-dv-consolidation.MAZpJD/complete_merge/ef1/parallel/urg_raw/modinfo.txt",
+              "bytes": 987313,
+              "sha256": "39c05196442a681c5cfa787e2a19c0794ee16a4248b5ff2ed8266c8be1a79fab"
+            },
+            {
+              "path": "runs/v18-dv-consolidation.MAZpJD/complete_merge/ef1/parallel/urg_raw/grpinfo.txt",
+              "bytes": 51989,
+              "sha256": "37d749ec008108219b7ef82784a92e0a98c3ff606831c3a8792e99c3ab1faceb"
+            }
+          ]
+        },
+        "axi_lite": {
+          "raw_code": {
+            "line": {
+              "total": 2886,
+              "covered": 2862,
+              "missing": 24
+            },
+            "cond": {
+              "total": 677,
+              "covered": 617,
+              "missing": 60
+            },
+            "toggle": {
+              "total": 96554,
+              "covered": 95092,
+              "missing": 1462
+            },
+            "branch": {
+              "total": 536,
+              "covered": 523,
+              "missing": 13
+            }
+          },
+          "remaining_code_bins": 1559,
+          "artifacts": [
+            {
+              "path": "runs/v18-dv-consolidation.MAZpJD/complete_merge/ef1/axi_lite/inputs.json",
+              "bytes": 50600,
+              "sha256": "b24a74f17058da07c45ac8002d8d26ab65708ba044f9d1503a6e1f7839a42b13"
+            },
+            {
+              "path": "runs/v18-dv-consolidation.MAZpJD/complete_merge/ef1/axi_lite/code_gaps.csv",
+              "bytes": 258345,
+              "sha256": "02eeb320255c565500161e4d608242701664668ecb4bb71921838ef03a5c1576"
+            },
+            {
+              "path": "runs/v18-dv-consolidation.MAZpJD/complete_merge/ef1/axi_lite/code_gaps.json",
+              "bytes": 2166,
+              "sha256": "beb0312f47daa77fa781a81255b0ab62b42ba5f281c4f3524aab9def1ac8bdc6"
+            },
+            {
+              "path": "runs/v18-dv-consolidation.MAZpJD/complete_merge/ef1/axi_lite/urg_raw/modinfo.txt",
+              "bytes": 1076017,
+              "sha256": "48089dd00646340fda9b926843168ad7b60811e687fe3271e34fab39ad573d6f"
+            },
+            {
+              "path": "runs/v18-dv-consolidation.MAZpJD/complete_merge/ef1/axi_lite/urg_raw/grpinfo.txt",
+              "bytes": 159784,
+              "sha256": "2cd0facd67ec18f311464e6b16db7504aa281389f1ea11d01bcffd5fbfef1532"
+            }
+          ],
+          "isolated_dpd_crosses": {
+            "x_dpd_gain_profile": [
+              60,
+              60
+            ],
+            "x_commit_boundary_stall": [
+              2,
+              2
+            ]
+          }
+        }
+      },
+      "mash11": {
+        "parallel": {
+          "raw_code": {
+            "line": {
+              "total": 2627,
+              "covered": 2470,
+              "missing": 157
+            },
+            "cond": {
+              "total": 575,
+              "covered": 481,
+              "missing": 94
+            },
+            "toggle": {
+              "total": 90932,
+              "covered": 85298,
+              "missing": 5634
+            },
+            "branch": {
+              "total": 461,
+              "covered": 381,
+              "missing": 80
+            }
+          },
+          "remaining_code_bins": 5966,
+          "artifacts": [
+            {
+              "path": "runs/v18-dv-consolidation.MAZpJD/complete_merge/mash11/parallel/inputs.json",
+              "bytes": 8659,
+              "sha256": "ca147774ecfb3283e9fc06fdc8b7f8be13780d44445ef574e9ba4d9a6d25ee9b"
+            },
+            {
+              "path": "runs/v18-dv-consolidation.MAZpJD/complete_merge/mash11/parallel/code_gaps.csv",
+              "bytes": 1021801,
+              "sha256": "9d4a70b45365f04c336f346ec2fc98583f03c78dfef393b8c739ad30711b4d22"
+            },
+            {
+              "path": "runs/v18-dv-consolidation.MAZpJD/complete_merge/mash11/parallel/code_gaps.json",
+              "bytes": 2858,
+              "sha256": "d97af748c1dcbfec13bd9178501377c56c1119a45e83841558521234c44065d0"
+            },
+            {
+              "path": "runs/v18-dv-consolidation.MAZpJD/complete_merge/mash11/parallel/urg_raw/modinfo.txt",
+              "bytes": 949674,
+              "sha256": "afeadb3196160a95405472bc69d4cd24cf6dd9e7c42935ac68f705e0a4e3ba2a"
+            },
+            {
+              "path": "runs/v18-dv-consolidation.MAZpJD/complete_merge/mash11/parallel/urg_raw/grpinfo.txt",
+              "bytes": 59334,
+              "sha256": "b6b0be3bee7f74155215c1cfa13adb5b213d85cb65628e87f7171b3382781a9a"
+            }
+          ]
+        },
+        "axi_lite": {
+          "raw_code": {
+            "line": {
+              "total": 2862,
+              "covered": 2835,
+              "missing": 27
+            },
+            "cond": {
+              "total": 712,
+              "covered": 643,
+              "missing": 69
+            },
+            "toggle": {
+              "total": 97152,
+              "covered": 95398,
+              "missing": 1754
+            },
+            "branch": {
+              "total": 565,
+              "covered": 548,
+              "missing": 17
+            }
+          },
+          "remaining_code_bins": 1868,
+          "artifacts": [
+            {
+              "path": "runs/v18-dv-consolidation.MAZpJD/complete_merge/mash11/axi_lite/inputs.json",
+              "bytes": 52079,
+              "sha256": "a99907e9153c92d0df79e67124f70182ae000985460ec50fa575554da24bddac"
+            },
+            {
+              "path": "runs/v18-dv-consolidation.MAZpJD/complete_merge/mash11/axi_lite/code_gaps.csv",
+              "bytes": 323732,
+              "sha256": "12b7a199950e7ca1b6937df0b2d763ba7b709ac7a340775260194e3332403434"
+            },
+            {
+              "path": "runs/v18-dv-consolidation.MAZpJD/complete_merge/mash11/axi_lite/code_gaps.json",
+              "bytes": 2944,
+              "sha256": "820cd037e6db4607c378952f5d8d376b296fd143c3af2c91d886b8c0f2a05f26"
+            },
+            {
+              "path": "runs/v18-dv-consolidation.MAZpJD/complete_merge/mash11/axi_lite/urg_raw/modinfo.txt",
+              "bytes": 1057168,
+              "sha256": "25a6e01021e49348901a2005dc7eaf353acd750113a134625804adc2f1434fe4"
+            },
+            {
+              "path": "runs/v18-dv-consolidation.MAZpJD/complete_merge/mash11/axi_lite/urg_raw/grpinfo.txt",
+              "bytes": 167159,
+              "sha256": "38aca4245ff6aebcd9d32d911655c6b7149feba96bcdf4d6e927479fce724191"
+            }
+          ],
+          "isolated_dpd_crosses": {
+            "x_dpd_gain_profile": [
+              60,
+              60
+            ],
+            "x_commit_boundary_stall": [
+              2,
+              2
+            ]
+          }
+        }
+      }
+    }
+  },
+  "scoped_replays": {
+    "directed_dpd": 128,
+    "stateful": 48,
+    "targeted_legal": 10,
+    "targeted_negative": 2,
+    "compatibility": 8,
+    "legacy_non_linear_ef2": 2,
+    "legacy_tap4_ef2": 2,
+    "manifests": [
+      {
+        "path": "runs/v18-dv-consolidation.MAZpJD/dpd_all/results.json",
+        "bytes": 203389,
+        "sha256": "2a1853981e733dcc69d19521fff58e7fe3de9fd56dd2c8ab408c9ecbc093f54c"
+      },
+      {
+        "path": "runs/v18-dv-consolidation.MAZpJD/targeted_replay/results.json",
+        "bytes": 16293,
+        "sha256": "55000de113b18f5381f30e458951ca02bc3f5b9f0fc3897e15db8c3f6cb67a2f"
+      },
+      {
+        "path": "runs/v18-dv-consolidation.MAZpJD/stateful_replay/results.json",
+        "bytes": 137219,
+        "sha256": "e94aa7395938372a6bfd67535f44f24ff55349039e82c6a2207489f5c6398992"
+      },
+      {
+        "path": "runs/v18-dv-consolidation.MAZpJD/compatibility_exact/results.json",
+        "bytes": 1813,
+        "sha256": "865eff56efa250012e152cbdaa6686b9be0d48287816e153d9f6f2034c595455"
+      },
+      {
+        "path": "runs/v18-dv-consolidation.MAZpJD/legacy_tap4.log",
+        "bytes": 57668,
+        "sha256": "04197b249e5009c6c3e88282aaf4af39fb2f8e5a85eb1c3f0ae7603006a75638"
+      },
+      {
+        "path": "runs/v18-dv-consolidation.MAZpJD/legacy_nonlinear.log",
+        "bytes": 57650,
+        "sha256": "3b6b7119181017a3cd6aecb25f2f765cebb15e6d06f2621ccf60fcd41ee8da0d"
+      }
+    ]
+  },
+  "waivers": {
+    "candidates": 540,
+    "statuses": {
+      "READY_FOR_REVIEW": 536,
+      "NEED_MORE_EVIDENCE": 2,
+      "REJECTED": 2
+    },
+    "approved": 0,
+    "published_ledger_match": {
+      "path": "docs/evidence/v18-dv-final/WAIVER_REVIEW.csv",
+      "bytes": 383770,
+      "sha256": "8fb26027e5bbc29a5f0b9fb18bfbb6369338271d5a0f85ad5472727579878e5e"
+    },
+    "rerun_ledger": {
+      "path": "runs/v18-dv-consolidation.MAZpJD/complete_review/WAIVER_REVIEW.csv",
+      "bytes": 383770,
+      "sha256": "8fb26027e5bbc29a5f0b9fb18bfbb6369338271d5a0f85ad5472727579878e5e"
+    }
+  },
+  "formal": {
+    "encoder": {
+      "path": "runs/v18-dv-consolidation.MAZpJD/formal_encoder/properties.txt",
+      "bytes": 8512,
+      "sha256": "82fbab3f7059688882d2b3abe05b52a4cdf5a009d2e2365a4e3ac2a2088a6654"
+    },
+    "independent_axi_lite_reset": {
+      "path": "runs/v18-dv-consolidation.MAZpJD/formal_independent/properties.txt",
+      "bytes": 3277,
+      "sha256": "361b03a1b0c4b73ec7325b6572bf430e3138a3b09d8cf84026d45afea0be0c7b"
+    },
+    "common_synchronized_release": {
+      "path": "runs/v18-dv-consolidation.MAZpJD/formal_common_sync/properties.txt",
+      "bytes": 3303,
+      "sha256": "11f198db5675d5097cff12c39b6fe28238d1e4deb9a875315f7af559abe02ac3"
+    },
+    "common_reset_direct_release_diagnostic": {
+      "path": "runs/v18-dv-consolidation.MAZpJD/formal_common_reset/properties.txt",
+      "bytes": 2502,
+      "sha256": "3e0768e05ec79bb511c1301c8f935ad5277f452a7af930ab487fe8ffcad9e26f"
+    }
+  },
+  "checker_qualification": {
+    "mutation_types_detected_per_sku": 6,
+    "mutation_logs": {
+      "ef1": {
+        "path": "runs/v18-dv-consolidation.MAZpJD/checker_mutation/ef1/sim.log",
+        "bytes": 4199,
+        "sha256": "57dca95ba0abee60f42b9ce35344391090535f133cd8ea565d9f7dab90a93973"
+      },
+      "mash11": {
+        "path": "runs/v18-dv-consolidation.MAZpJD/checker_mutation/mash11/sim.log",
+        "bytes": 4202,
+        "sha256": "57b5050b3403d3b3ceac225b92c67ed781251b6d625c58a507e67392f0e39438"
+      }
+    },
+    "pa_sample_cases_accepted": 4,
+    "pa_sample_results": {
+      "path": "runs/v18-dv-consolidation.MAZpJD/pa_qualification/results.json",
+      "bytes": 6359,
+      "sha256": "e70b5b0dad9f1ae94467c4602df999f7364ba16fa94124512b6d93ce3e958af3"
+    }
+  },
+  "gls": {
+    "ef1": {
+      "mode": "zero-delay",
+      "cases": {
+        "config": "PASS",
+        "starvation": "PASS",
+        "reset_stream": "PASS",
+        "scan_switch": "PASS"
+      },
+      "mismatches": 0,
+      "report": {
+        "path": "runs/v18-dv-consolidation.MAZpJD/gls/ef1/summary.json",
+        "bytes": 2986,
+        "sha256": "5e3a2f320d5a844f9ab38c2c648ef092b4ec9b39d14d8b5d795e399e88c6729d"
+      }
+    },
+    "mash11": {
+      "mode": "zero-delay",
+      "cases": {
+        "config": "PASS",
+        "starvation": "PASS",
+        "reset_stream": "PASS",
+        "scan_switch": "PASS"
+      },
+      "mismatches": 0,
+      "report": {
+        "path": "runs/v18-dv-consolidation.MAZpJD/gls/mash11/summary.json",
+        "bytes": 2986,
+        "sha256": "90964bab1091f5a856cc89c9dc7eea25d091ada1aace29c69e421e4a3a12ac4a"
+      }
+    }
+  },
+  "static_checks": [
+    {
+      "path": "runs/v18-dv-consolidation.MAZpJD/infrastructure.log",
+      "bytes": 353,
+      "sha256": "b10cff2591355886903e478d10ca3e4b67d2e40c1e685ae9cf4e1797d4c875ba"
+    },
+    {
+      "path": "runs/v18-dv-consolidation.MAZpJD/gls_inputs.log",
+      "bytes": 2087,
+      "sha256": "b5b49b9c0b067d2846d7d0354cd378c5851b3bf6fbdee5555e68bd1df16b3586"
+    }
+  ],
+  "inventory": {
+    "path": "verification/regression/TEST_INVENTORY.csv",
+    "bytes": 19429,
+    "sha256": "5bb7437142bf08d0268706000fd15c4fbe8c2c36e2af3273b7982f9f5784bd3f"
+  }
+}

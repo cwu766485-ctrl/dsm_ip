@@ -1,6 +1,18 @@
 # Execution frontier
 
-## Current execution state — V1.8 final DV portfolio freeze (2026-12-07)
+## Current execution state — V1.8 DV consolidation (2026-12-07)
+
+The independent consolidation branch is based on the frozen DV tag.
+The layout and shared test implementation preserve 53 registered UVM
+test names. The 78-case base compares equal at the native bin level.
+The new five-family campaign accepted 936 legal cases and 64 expected
+underflow controls. The expanded raw coverage and waiver review have
+their own evidence index. The published DV/ASIC tags and engineering
+open items still apply.
+
+[Consolidation audit](../../verification/THERMO5_V18_DV_CONSOLIDATION.md)
+
+## Previous execution state — V1.8 final DV portfolio freeze (2026-12-07)
 
 The independent review pack classifies all 540 candidate rows. The
 DPD arithmetic and COMMIT/stall crosses reached 60/60 and 2/2 for both

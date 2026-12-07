@@ -1,3 +1,20 @@
+## 2026-12-07 09:38 SGT — Thermo5 V1.8 DV consolidation
+
+- Grouped UVM components, sequences, assertions and tests by role. Archived
+  V1.3/V1.4 runners, indexed the active product flow and kept all 53 factory
+  test classes. Shared lifecycle, DPD, FIFO and reset operations across
+  their scenario families.
+- Updated verification navigation, source migration map, test inventory,
+  native coverage comparison and case manifests.
+- Ran 78/78 original cases with equal raw URG reports across four
+  elaborations. Ran 936/936 new legal cases and 64/64 expected underflow
+  controls. Scoped simulation, checker, Formal and zero-delay GLS replays
+  are indexed in the consolidation report.
+- Preserved the published ASIC/DV tags and evidence. Remaining limitations
+  include unapproved waivers, parent reset integration and the unbounded
+  Drained Restart endpoint.
+- [Consolidation report](verification/THERMO5_V18_DV_CONSOLIDATION.md)
+
 ## 2026-12-07 01:34 SGT — Thermo5 V1.8 final DV evidence closure
 
 - Reviewed all 540 waiver candidates against exact bins, sources and scope.
