@@ -16,13 +16,24 @@ foreach list_name {common.f ef1_backend.f mash11_backend.f} {
 lappend files $repo/rtl/datapath/dsm/experimental/ef2/tid32_cartesian_ef2_fs4_gt_tx.sv
 lappend files $formal/${top}.sv $formal/thermo5_v18_restart_invariants.sv
 if {$mode eq "fifo_unit"} {set top thermo5_v18_fifo_epoch_harness}
-if {$mode in {free_feedback restart_bridge}} {
-  exec python3 $formal/prepare_v18_restart_feedback_cut.py [pwd]
+set epoch_modes {restart_epoch restart_epoch_fresh restart_epoch_stop restart_epoch_step
+                 restart_epoch_ingress restart_epoch_fifo restart_epoch_base restart_epoch_reset
+                 restart_epoch_domains}
+if {$mode in {free_feedback restart_bridge} || $mode in $epoch_modes} {
+  set options {}
+  if {$mode in {restart_epoch_fresh restart_epoch_stop}} {lappend options --free-drain}
+  if {$mode eq "restart_epoch_ingress"} {lappend options --guarded-drain --free-source-ready}
+  if {$mode eq "restart_epoch_fifo"} {lappend options --fifo-drain}
+  if {$mode in {restart_epoch restart_epoch_step restart_epoch_base restart_epoch_reset restart_epoch_domains}} {lappend options --free-source}
+  exec python3 $formal/prepare_v18_restart_feedback_cut.py [pwd] {*}$options
   set files [lsearch -all -inline -not -exact $files $formal/${top}.sv]
   set files [lsearch -all -inline -not -exact $files $repo/rtl/core/tid32_thermo5_axi_lite_axis_frontend_tx.sv]
   lappend files [pwd]/cut_wrapper.sv [pwd]/cut_harness.sv
 }
 if {$mode eq "restart_bridge"} {lappend files $formal/thermo5_v18_restart_bridge.sv}
+if {$mode eq "restart_epoch_concrete" || $mode in $epoch_modes} {
+  lappend files $formal/thermo5_v18_restart_epoch.sv
+}
 set directed [expr {$mode eq "witness"}]
 if {$mode eq "fifo_unit"} {
   read_file -top $top -format sverilog -sva -vcs [list $repo/rtl/common/reset/dsm_reset_sync.sv \
@@ -60,6 +71,57 @@ if {$mode eq "witness"} {
   check_fv -property [list $top.final_control.a_* $top.dut.u_cdc.g_generic_fifo.u_async_fifo.fifo_invariants.*] -block
 } elseif {$mode eq "fifo_unit"} {
   check_fv -property $top.dut.fifo_invariants.* -block
+} elseif {$mode eq "restart_epoch_fresh"} {
+  set scope $top.restart_epoch
+  check_fv -property [list $scope.a_idle_status_is_current_drain $scope.c_current_stamp_at_idle] -block
+} elseif {$mode eq "restart_epoch_stop"} {
+  set scope $top.restart_epoch
+  check_fv -property [list $scope.a_waiting_keeps_run_low $scope.c_current_stamp_at_idle] -block
+} elseif {$mode eq "restart_epoch_ingress"} {
+  set scope $top.restart_epoch
+  check_fv -property [list $scope.a_idle_has_stopped_ingress $scope.c_current_stamp_at_idle] -block
+} elseif {$mode eq "restart_epoch_fifo"} {
+  set scope $top.restart_epoch
+  check_fv -property [list $scope.a_idle_has_aligned_fifo $scope.c_current_stamp_at_idle] -block
+} elseif {$mode eq "restart_epoch_base"} {
+  set scope $top.restart_epoch
+  check_fv -property [list $scope.a_idle_reaches_quiescence $scope.c_tagged_wait_and_restart] -block
+} elseif {$mode eq "restart_epoch_reset"} {
+  set scope $top.restart_epoch
+  check_fv_setup -check reset -block
+  report_fv_setup -list > reset_setup.txt
+  check_fv -property [list $scope.a_fifo_write_reset_releases $scope.a_fifo_read_reset_releases \
+    $scope.a_fifo_resets_released_at_idle $scope.c_tagged_wait_and_restart] -block
+} elseif {$mode eq "restart_epoch_step"} {
+  set scope $top.restart_epoch
+  check_fv -property [list $scope.a_quiescent_step_without_run $scope.c_quiescent_step_then_run] -block
+} elseif {$mode eq "restart_epoch_domains"} {
+  set scope $top.restart_epoch
+  check_fv -property [list $scope.a_quiescent_core_step_without_run \
+    $scope.a_quiescent_source_step_without_run $scope.c_quiescent_step_then_run] -block
+} elseif {$mode in {restart_epoch restart_epoch_concrete}} {
+  set scope $top.restart_epoch
+  set names {a_inactive_fall_follows_drain a_closed_ingress_preserves_write
+             a_run_low_holds_closed a_waiting_keeps_run_low a_quiescent_core_stays_empty}
+  set targets [lmap name $names {set property $scope.$name}]
+  check_fv -property $targets -block
+  report_fv -list > epoch_helpers.txt
+  report_fml_engines -list -no_summary > epoch_helper_engines.txt
+  set input [open epoch_helpers.txt]
+  set observed [read $input]
+  close $input
+  set output [open promoted.txt w]
+  foreach row [split $observed "\n"] {
+    if {[regexp {\]\s+proven\s+\(non_vacuous\)\s+-\s+(\S+)\s*$} $row match property] &&
+        $property in $targets} {
+      fvassume $property
+      puts $output $property
+    }
+  }
+  close $output
+  check_fv -property [list $scope.a_idle_status_is_current_drain $scope.a_idle_response_storage_empty \
+    $scope.a_empty_through_run_accept $scope.a_restart_has_current_empty \
+    $scope.c_tagged_wait_and_restart $scope.c_second_tagged_drain] -block
 } elseif {$mode eq "restart_bridge"} {
   set scope $top.restart_bridge
   set names {a_closed_ingress_stops_fifo_write a_idle_status_capture

@@ -97,6 +97,7 @@ module thermo5_sku_uvm_tb #(parameter int DSM_ARCH=2);
     dut.u_cfg.write_addr == 8'h00 && dut.u_cfg.write_resp == 0 &&
     dut.u_cfg.write_strb[0] && dut.u_cfg.write_data[0];
   assign bus.core_draining=dut.core_draining;
+  assign bus.core_drain_complete=dut.drain_complete;
   assign bus.cfg_active_payload=dut.u_cfg.cfg_active_core;
 `else
   tid32_thermo5_axis_frontend_tx #(
@@ -130,6 +131,7 @@ module thermo5_sku_uvm_tb #(parameter int DSM_ARCH=2);
   assign bus.cfg_mailbox_request=1'b0;
   assign bus.axil_outstanding_words='0;
   assign bus.core_draining=1'b0;
+  assign bus.core_drain_complete=1'b0;
   assign bus.core_run_request=1'b0;
   assign bus.axil_run_write_fire=1'b0;
   assign bus.core_tx_active=1'b0;

@@ -38,7 +38,7 @@ def case_run(sku, options, output, build):
                 "--dpd-profile","custom_1tap","--dpd-c1-re-q14","32767"],case/"vectors.log"):
             raise RuntimeError("DPD clamp vector generation failed")
     else:
-        data,words,_=vectors(case,"restart" if name=="frame_replacement" else "multi",
+        data,words,_=vectors(case,"restart" if name in {"frame_replacement", "stop_restart"} else "multi",
                               seed,order,step,model)
     log=case/"sim.log"
     vdb=case/"case.vdb"
@@ -76,13 +76,26 @@ def main():
     parser.add_argument("output",type=Path)
     parser.add_argument("--parallel-root",required=True,type=Path)
     parser.add_argument("--axil-root",required=True,type=Path)
+    parser.add_argument("--restart-epoch", action="store_true",
+                        help="check idle STATUS and empty inventory through accepted RUN")
     args=parser.parse_args()
     output=args.output.resolve()
     output.mkdir(parents=True,exist_ok=False)
     build=[args.parallel_root.resolve(),args.axil_root.resolve()]
+    cases_to_run = CASES
+    if args.restart_epoch:
+        cases_to_run = [
+            (1, "stop_restart", 199500 + index, (
+                "+PACKET_BEATS=32", "+THERMO5_RESTART_NONEMPTY_WITNESS",
+                f"+THERMO5_RESTART_IDLE_HOLD_CYCLES={hold}",
+                f"+AXIL_CLOCK_PHASE_PS={250 * index}",
+                *(("+THERMO5_RESTART_AFTER_IDENTITY_COMMIT",) if index % 2 else ()),
+            ))
+            for index, hold in enumerate((4, 16, 64, 256))
+        ]
     with ThreadPoolExecutor(max_workers=8) as pool:
         futures=[pool.submit(case_run,sku,options,output,build)
-                 for sku in CONFIG for options in CASES]
+                 for sku in CONFIG for options in cases_to_run]
         cases=[future.result() for future in futures]
     (output/"results.json").write_text(json.dumps(cases,indent=2)+"\n")
     return int(any(row["status"]!="PASS" for row in cases))

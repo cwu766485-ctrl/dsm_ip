@@ -191,8 +191,13 @@ class thermo5_sku_axil_stop_restart_test extends thermo5_axil_lifecycle_base_tes
     bit pa_stall_seen;
     bit commit_on_first_run;
     int expected_dpd_words;
+    int unsigned hold_idle_cycles, drain_events;
+    bit watch_empty_storage;
     expected_dpd_words=cfg.core_words+cfg.frame_starts;
     commit_on_first_run=$test$plusargs("THERMO5_RESTART_AFTER_IDENTITY_COMMIT");
+    void'($value$plusargs("THERMO5_RESTART_IDLE_HOLD_CYCLES=%d",hold_idle_cycles));
+    if (hold_idle_cycles > 512)
+      `uvm_fatal("AXIL_IDLE_HOLD_CONFIG", "Idle hold must be at most 512 core cycles")
     phase.raise_objection(this);
     fork
       begin
@@ -248,6 +253,16 @@ class thermo5_sku_axil_stop_restart_test extends thermo5_axil_lifecycle_base_tes
 
             poll_idle_status("AXIL_STATUS1","STATUS read failed after packet 1",
               "AXIL_DRAIN1_TIMEOUT","First packet did not reach drained idle");
+            if (hold_idle_cycles != 0) begin
+              if (drain_events != 1)
+                `uvm_fatal("AXIL_IDLE_DRAIN_EPOCH",
+                  $sformatf("First idle STATUS matched %0d native drain events",drain_events))
+              watch_empty_storage = 1;
+              repeat (hold_idle_cycles) @(negedge vif.core_clk);
+              axil_read(8'h04,rdata,resp);
+              if (resp != 2'b00 || rdata[4:3] != 2'b00 || drain_events != 1)
+                `uvm_fatal("AXIL_IDLE_HOLD_STATUS","STATUS or the drain count changed before RUN")
+            end
             if (commit_on_first_run && (!vif.cfg_done || vif.cfg_error || vif.cfg_busy))
               `uvm_fatal("AXIL_RESTART_COMMIT","Identity COMMIT did not complete before restart")
             env.coverage.sample_stop_restart(3'd2);
@@ -267,6 +282,14 @@ class thermo5_sku_axil_stop_restart_test extends thermo5_axil_lifecycle_base_tes
               axil_write(8'h00,32'h1,2,0,resp);
               begin
                 do @(posedge env.axil.monitor.vif.aclk); while (!vif.axil_run_write_fire);
+                if (hold_idle_cycles != 0) begin
+                  if (vif.axil_outstanding_words != 0 || drain_events != 1)
+                    `uvm_fatal("AXIL_IDLE_HOLD_ACCEPT","Inventory or the drain count changed at RUN acceptance")
+                  watch_empty_storage = 0;
+                  `uvm_info("AXIL_IDLE_HOLD_ACCEPT",
+                    $sformatf("Current drain held for at least %0d core cycles through accepted RUN",hold_idle_cycles),
+                    UVM_NONE)
+                end
                 if (!vif.gearbox_empty ||
                     (vif.fifo_generic_pointers_available && !vif.fifo_generic_pointers_equal))
                   `uvm_fatal("AXIL_RESTART_ACCEPT_FIFO",
@@ -350,6 +373,17 @@ class thermo5_sku_axil_stop_restart_test extends thermo5_axil_lifecycle_base_tes
               UVM_NONE)
           end
         join
+      end
+      begin
+        forever begin
+          @(posedge vif.core_clk);
+          if (vif.core_rst_n && vif.core_draining && vif.core_drain_complete)
+            drain_events++;
+          if (watch_empty_storage &&
+              (!vif.fifo_empty || !vif.gearbox_empty || !vif.fifo_generic_pointers_available ||
+               vif.fifo_generic_pointers_equal !== 1'b1 || vif.axil_outstanding_words != 0))
+            `uvm_fatal("AXIL_IDLE_HOLD_STORAGE","FIFO, gearbox or outstanding words changed while stopped")
+        end
       end
       begin
         repeat(24000) @(posedge vif.core_clk);

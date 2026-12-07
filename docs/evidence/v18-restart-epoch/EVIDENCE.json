@@ -1,0 +1,1449 @@
+{
+  "entry_commit": "54bcba4dcc7373aec4060efda372e36c39fed854",
+  "tool_versions": {
+    "VC Formal": "V-2023.12-SP2",
+    "VCS": "V-2023.12-SP1"
+  },
+  "clock_grid": {
+    "axil": 20,
+    "source": 16,
+    "core": 9
+  },
+  "sources": [
+    {
+      "path": "verification/uvm/formal/thermo5_v18_restart_epoch.sv",
+      "sha256": "0d5934cbe49704b25e8639433288c11635caf90030ffe9b3f54717155949aff4"
+    },
+    {
+      "path": "verification/uvm/formal/thermo5_v18_restart_harness.sv",
+      "sha256": "c74db7e9657ba69f89e39da8ee881c000fe4c1363d551dab1d7bb51f78b93c18"
+    },
+    {
+      "path": "verification/uvm/formal/run_thermo5_v18_final_formal.tcl",
+      "sha256": "a9069ef55842a5b2bbd63ec9cddefc47dba2aa4c40b0af9d545f315a27de709e"
+    },
+    {
+      "path": "verification/uvm/formal/prepare_v18_restart_feedback_cut.py",
+      "sha256": "9c2e9929bf3a5da7464ac9c4e994d109868dd94bbac254bd813796a75a4e46f6"
+    },
+    {
+      "path": "verification/regression/run_v18_candidate_targets.py",
+      "sha256": "48d802e089ba08de34a73fd7f66697dac4ee3b419be609791ac2555f371bd99c"
+    },
+    {
+      "path": "verification/uvm/tests/thermo5/lifecycle/thermo5_lifecycle_test.svh",
+      "sha256": "82c30b60941023a6e7d7ec6bfd92eff1569fd6a040282ddc83c3b57edb2131d2"
+    },
+    {
+      "path": "verification/uvm/agent/interfaces/thermo5_sku_if.sv",
+      "sha256": "e2e10c9839de86e75a27b8996e991fa80b3db8f801b0a66bc5947f424ea6cf36"
+    },
+    {
+      "path": "verification/uvm/tb/thermo5_sku_uvm_tb.sv",
+      "sha256": "c9d6799b150a80ed610b837a635c0219a69971485b90c8526386ad5b724a6403"
+    },
+    {
+      "path": "docs/evidence/PRODUCT_BASELINE.json",
+      "sha256": "c7a7627d38051211b11bbc8d0474b268444b1560bd6bcd5e16fb3108e0de3f14"
+    },
+    {
+      "path": "rtl/core/tid32_thermo5_axi_lite_axis_frontend_tx.sv",
+      "sha256": "a10738afe51c382a662010f659393df8483561e5bc98254a5819fac985ac7b52"
+    },
+    {
+      "path": "rtl/interface/axi_lite/thermo5_dpd_axi_lite_cfg.sv",
+      "sha256": "05ed22d75693a800630a183b1d3e60f4f97f5986df5282070586a4461c478cf3"
+    },
+    {
+      "path": "rtl/datapath/gearbox/dsm_axis14_to_core8_cdc.sv",
+      "sha256": "b87a2a287f6311841131e96751fb6cdb61dcb44e1360c4d3966f91c2674d6a14"
+    },
+    {
+      "path": "rtl/common/fifo/dsm_async_fifo.sv",
+      "sha256": "3bc75fefda23b2661bd3c95a147191a02df7162fc0104c037ede6fca5a08c7fc"
+    }
+  ],
+  "formal": {
+    "ef1": {
+      "storage": {
+        "properties": {
+          "a_empty_through_run_accept": {
+            "status": "INCONCLUSIVE",
+            "depth": 75,
+            "vacuity": "non_vacuous",
+            "engine": "b1",
+            "engine_status": "bounded",
+            "sequential_depth": 75
+          },
+          "a_idle_response_storage_empty": {
+            "status": "INCONCLUSIVE",
+            "depth": 103,
+            "vacuity": "non_vacuous",
+            "engine": "b1",
+            "engine_status": "bounded",
+            "sequential_depth": 103
+          },
+          "a_idle_status_is_current_drain": {
+            "status": "INCONCLUSIVE",
+            "depth": 103,
+            "vacuity": "non_vacuous",
+            "engine": "b1",
+            "engine_status": "bounded",
+            "sequential_depth": 103
+          },
+          "a_restart_has_current_empty": {
+            "status": "INCONCLUSIVE",
+            "depth": 75,
+            "vacuity": "non_vacuous",
+            "engine": "b1",
+            "engine_status": "bounded",
+            "sequential_depth": 75
+          },
+          "c_second_tagged_drain": {
+            "status": "INCONCLUSIVE",
+            "depth": 64,
+            "vacuity": null,
+            "engine": "b1",
+            "engine_status": "bounded",
+            "sequential_depth": 64
+          },
+          "c_tagged_wait_and_restart": {
+            "status": "COVERED",
+            "depth": 46,
+            "vacuity": null,
+            "engine": "b8",
+            "engine_status": "success",
+            "sequential_depth": 46
+          }
+        },
+        "artifacts": [
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/storage_1/run.log",
+            "sha256": "d9b3b4a1691a935e73c3e448fb0c6fbdb52e1d799e92abdc31b8659b336037e2"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/storage_1/engines.txt",
+            "sha256": "39cf7b428070634f1231ef9e487229ba433667a66c3afc0d6235f1c0aacb52c6"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/storage_1/properties.txt",
+            "sha256": "5373531205b5c6de323ca00625ac3a0dd9a9b7936107a7d8e5221f70b674486d"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/storage_1/cut_wrapper.sv",
+            "sha256": "4d3c57cccd8641b42a3905b598813904e30c4ef91f3df992fa97e75809f58f43"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/storage_1/cut_harness.sv",
+            "sha256": "d5b0276b74be4b9f82244b6378b63c8af233ea9da8b3feb75810107d19240091"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/storage_1/epoch_helpers.txt",
+            "sha256": "d83a9d7e450cc30a4754e951a5bc7090a625cbdcc568c1e80e7fc509416a8296"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/storage_1/epoch_helper_engines.txt",
+            "sha256": "81174210ab0b47735041c62fa63ad9bc3c375f52e937d1b7f0462c1a0a7fbee2"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/storage_1/promoted.txt",
+            "sha256": "efbb73e804a73baf3229a35156aaedcb460da201cd50063a6130949304a0f258"
+          }
+        ]
+      },
+      "hold": {
+        "properties": {
+          "a_quiescent_wait_preserves_empty": {
+            "status": "INCONCLUSIVE",
+            "depth": 278,
+            "vacuity": "non_vacuous",
+            "engine": "b6",
+            "engine_status": "bounded",
+            "sequential_depth": 278
+          },
+          "c_quiescent_wait_and_restart": {
+            "status": "COVERED",
+            "depth": 40,
+            "vacuity": null,
+            "engine": "b8",
+            "engine_status": "success",
+            "sequential_depth": 39
+          }
+        },
+        "artifacts": [
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/hold_1/run.log",
+            "sha256": "c8a1cb6d73bdacf3433e1ad293e0c9526bc9d8c9a1c2817f387ff634c47d25e3"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/hold_1/engines.txt",
+            "sha256": "6bb6eff871aec68ccda9ac076695c4df38b1d26d2ba2fddf75e2bf48483e59bf"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/hold_1/properties.txt",
+            "sha256": "b5e717acff23e44084f8415a95011103c0ebf865b10e733694425da196a3d972"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/hold_1/cut_wrapper.sv",
+            "sha256": "4d3c57cccd8641b42a3905b598813904e30c4ef91f3df992fa97e75809f58f43"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/hold_1/cut_harness.sv",
+            "sha256": "d5b0276b74be4b9f82244b6378b63c8af233ea9da8b3feb75810107d19240091"
+          }
+        ],
+        "imported_control_guarantee": {
+          "path": "runs/v18-restart-epoch.vORTm3/halt_1/properties.txt",
+          "sha256": "c0575258497c1f18d5451cbb8a6db24f42628028b96fe483f38a64095d5d3b4c"
+        },
+        "import_source": {
+          "path": "runs/v18-restart-epoch.vORTm3/pause_test.tcl",
+          "sha256": "02a2afde0eecddaa73e2459f1ef97e9f182bb3440e2f7a21487ad1a6b24953a2"
+        }
+      },
+      "ingress2": {
+        "properties": {
+          "a_idle_has_stopped_ingress": {
+            "status": "INCONCLUSIVE",
+            "depth": 400,
+            "vacuity": "non_vacuous",
+            "engine": "b6",
+            "engine_status": "bounded",
+            "sequential_depth": 400
+          },
+          "c_current_stamp_at_idle": {
+            "status": "COVERED",
+            "depth": 35,
+            "vacuity": null,
+            "engine": "b8",
+            "engine_status": "success",
+            "sequential_depth": 35
+          }
+        },
+        "artifacts": [
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/ingress2_1/run.log",
+            "sha256": "ca0df142453e4aeac310f275897fde223b45371589bbdf791fe884f69b6f8764"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/ingress2_1/engines.txt",
+            "sha256": "59b5586e6bd3d732ed8b5e47bd43861405203e73318f853775d246c6f1106a2f"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/ingress2_1/properties.txt",
+            "sha256": "c010ebc23ea8ab32255d5c6e58e67efe254b167ea403fe8daed5b7faf8d1aa6c"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/ingress2_1/cut_wrapper.sv",
+            "sha256": "cbea8fb799594ea21b161712813676aade67470545967a9cbc9861d2e5624678"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/ingress2_1/cut_harness.sv",
+            "sha256": "c3d9321f66a0a5bc03582ca7907357cde2a97177cf0073389cf450aeec25b3b1"
+          }
+        ]
+      },
+      "fifo2": {
+        "properties": {
+          "a_idle_has_aligned_fifo": {
+            "status": "INCONCLUSIVE",
+            "depth": 179,
+            "vacuity": "non_vacuous",
+            "engine": "b6",
+            "engine_status": "bounded",
+            "sequential_depth": 179
+          },
+          "c_current_stamp_at_idle": {
+            "status": "COVERED",
+            "depth": 35,
+            "vacuity": null,
+            "engine": "b6",
+            "engine_status": "success",
+            "sequential_depth": 35
+          }
+        },
+        "artifacts": [
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/fifo2_1/run.log",
+            "sha256": "0970166e8993be9986cda8af58ca50eb3449277e050cba94fa51721c9b6c48ca"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/fifo2_1/engines.txt",
+            "sha256": "bf6a61e3153dc151e9e4788925b1258bb5d9aa9a82cf84e247586f899ee060e2"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/fifo2_1/properties.txt",
+            "sha256": "e6faf7a63683cd6dfa80159365e4d05d70a6603fe50085457e7d468573a674c8"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/fifo2_1/cut_wrapper.sv",
+            "sha256": "93c5efd9950ee85cd06751421b0d2d14019b22d9f6121281ebd99d477d5aa9c6"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/fifo2_1/cut_harness.sv",
+            "sha256": "718fa24f32aea6e66f7480b3dc4c22431a33859c24cb1f1af4caecee70914f81"
+          }
+        ]
+      },
+      "base2": {
+        "properties": {
+          "a_idle_reaches_quiescence": {
+            "status": "INCONCLUSIVE",
+            "depth": 168,
+            "vacuity": "non_vacuous",
+            "engine": "b6",
+            "engine_status": "bounded",
+            "sequential_depth": 168
+          },
+          "c_tagged_wait_and_restart": {
+            "status": "COVERED",
+            "depth": 46,
+            "vacuity": null,
+            "engine": "b8",
+            "engine_status": "success",
+            "sequential_depth": 46
+          }
+        },
+        "artifacts": [
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/base2_1/run.log",
+            "sha256": "3887020c8ee09234a09d5049fc56535fe89aad0eedebe64b6f8e286d503b8719"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/base2_1/engines.txt",
+            "sha256": "a40be54127f1c897b9a66535163c0b86a6f3355aa60a3e93d5adb78e591e9a08"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/base2_1/properties.txt",
+            "sha256": "8713c1baac2c96d66a706b831d846a0225733e3f8379db9a3c572c4117c34504"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/base2_1/cut_wrapper.sv",
+            "sha256": "4d3c57cccd8641b42a3905b598813904e30c4ef91f3df992fa97e75809f58f43"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/base2_1/cut_harness.sv",
+            "sha256": "d5b0276b74be4b9f82244b6378b63c8af233ea9da8b3feb75810107d19240091"
+          }
+        ]
+      },
+      "base_orc": {
+        "properties": {
+          "a_idle_reaches_quiescence": {
+            "status": "INCONCLUSIVE",
+            "depth": 342,
+            "vacuity": "non_vacuous",
+            "engine": "b6",
+            "engine_status": "bounded",
+            "sequential_depth": 342
+          },
+          "c_tagged_wait_and_restart": {
+            "status": "COVERED",
+            "depth": 46,
+            "vacuity": null,
+            "engine": "b8",
+            "engine_status": "success",
+            "sequential_depth": 46
+          }
+        },
+        "artifacts": [
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/base_orc_1/run.log",
+            "sha256": "0296da210cffbd0607f786e177bf314063728e1e01b25608d28df53a7ff19dc5"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/base_orc_1/engines.txt",
+            "sha256": "8e7ab7c72dc0b87291d034f57c10d8e90a7ccd1e53088b18159162cb2afbdbe2"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/base_orc_1/properties.txt",
+            "sha256": "6902ba5d0ff0a348ef619f8d6996105096d4b1fe0f97e75a9ee65f24c9fff4ba"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/base_orc_1/cut_wrapper.sv",
+            "sha256": "4d3c57cccd8641b42a3905b598813904e30c4ef91f3df992fa97e75809f58f43"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/base_orc_1/cut_harness.sv",
+            "sha256": "d5b0276b74be4b9f82244b6378b63c8af233ea9da8b3feb75810107d19240091"
+          }
+        ],
+        "run_source": {
+          "path": "runs/v18-restart-epoch.vORTm3/base_orchestration.tcl",
+          "sha256": "5500bf724a65c0ed9bb4650e549a531ccc8fcb6775b72fc6b5262411bbfe578c"
+        }
+      },
+      "final_fresh": {
+        "properties": {
+          "a_idle_status_is_current_drain": {
+            "status": "PROVEN",
+            "depth": null,
+            "vacuity": "non_vacuous",
+            "engine": "e7",
+            "engine_status": "success",
+            "sequential_depth": 204
+          },
+          "c_current_stamp_at_idle": {
+            "status": "COVERED",
+            "depth": 35,
+            "vacuity": null,
+            "engine": "b8",
+            "engine_status": "success",
+            "sequential_depth": 35
+          }
+        },
+        "artifacts": [
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/final_fresh_1/run.log",
+            "sha256": "3706b233dbc732b0b19514cc43519d9f02b3e6ee14e52c135762bc832a073fc6"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/final_fresh_1/engines.txt",
+            "sha256": "9d6567bd0f2147f68d3ba47d9d9b5b2368af4703e8eee7e96df7568ec7fed0da"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/final_fresh_1/properties.txt",
+            "sha256": "792c44af280c330798e4c8ca4902cb661bc4f7421bbd7e8ed3e67e72d7faa1fc"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/final_fresh_1/cut_wrapper.sv",
+            "sha256": "d028dee79c6221f84b49f8253393b59c7086d6586ebe9da4006d06fe4375ea15"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/final_fresh_1/cut_harness.sv",
+            "sha256": "718fa24f32aea6e66f7480b3dc4c22431a33859c24cb1f1af4caecee70914f81"
+          }
+        ]
+      },
+      "final_stop": {
+        "properties": {
+          "a_waiting_keeps_run_low": {
+            "status": "PROVEN",
+            "depth": null,
+            "vacuity": "non_vacuous",
+            "engine": "e7",
+            "engine_status": "success",
+            "sequential_depth": 195
+          },
+          "c_current_stamp_at_idle": {
+            "status": "COVERED",
+            "depth": 35,
+            "vacuity": null,
+            "engine": "b6",
+            "engine_status": "success",
+            "sequential_depth": 35
+          }
+        },
+        "artifacts": [
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/final_stop_1/run.log",
+            "sha256": "c6077c66d00ccdd2c15f549a1769a6dae75a3b0c9c996046972656e5bb6e6ef6"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/final_stop_1/engines.txt",
+            "sha256": "304551af8596a6bed9a8485ab4e0c82280588e3420a191f29351e1e120652bad"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/final_stop_1/properties.txt",
+            "sha256": "c3aba1f10c54f07302dd7b7a45fd9e3be4ec5952d5a1073e55f6f71645cfd241"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/final_stop_1/cut_wrapper.sv",
+            "sha256": "d028dee79c6221f84b49f8253393b59c7086d6586ebe9da4006d06fe4375ea15"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/final_stop_1/cut_harness.sv",
+            "sha256": "718fa24f32aea6e66f7480b3dc4c22431a33859c24cb1f1af4caecee70914f81"
+          }
+        ]
+      },
+      "final_step": {
+        "properties": {
+          "a_quiescent_step_without_run": {
+            "status": "PROVEN",
+            "depth": null,
+            "vacuity": "non_vacuous",
+            "engine": "e1",
+            "engine_status": "success",
+            "sequential_depth": 200
+          },
+          "c_quiescent_step_then_run": {
+            "status": "COVERED",
+            "depth": 40,
+            "vacuity": null,
+            "engine": "b6",
+            "engine_status": "success",
+            "sequential_depth": 39
+          }
+        },
+        "artifacts": [
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/final_step_1/run.log",
+            "sha256": "d251fdc5692214386f6d212f91d02d4a0c9eacdedcbad828fe6fe43658e899f4"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/final_step_1/engines.txt",
+            "sha256": "d0cc624e454e13faf4929609c4cd40b8d6e47583d8d8846a6b1cbb4b5d3310b6"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/final_step_1/properties.txt",
+            "sha256": "9b964714eae315bb3c4bbfced3eae0065e97ce058414811e800af96fd5aca4f1"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/final_step_1/cut_wrapper.sv",
+            "sha256": "4d3c57cccd8641b42a3905b598813904e30c4ef91f3df992fa97e75809f58f43"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/final_step_1/cut_harness.sv",
+            "sha256": "d5b0276b74be4b9f82244b6378b63c8af233ea9da8b3feb75810107d19240091"
+          }
+        ]
+      },
+      "reset": {
+        "properties": {
+          "a_fifo_read_reset_releases": {
+            "status": "PROVEN",
+            "depth": null,
+            "vacuity": "non_vacuous",
+            "engine": "t1",
+            "engine_status": "success",
+            "sequential_depth": null
+          },
+          "a_fifo_resets_released_at_idle": {
+            "status": "PROVEN",
+            "depth": null,
+            "vacuity": "non_vacuous",
+            "engine": "t1",
+            "engine_status": "success",
+            "sequential_depth": null
+          },
+          "a_fifo_write_reset_releases": {
+            "status": "PROVEN",
+            "depth": null,
+            "vacuity": "non_vacuous",
+            "engine": "t1",
+            "engine_status": "success",
+            "sequential_depth": null
+          },
+          "c_tagged_wait_and_restart": {
+            "status": "COVERED",
+            "depth": 46,
+            "vacuity": null,
+            "engine": "b8",
+            "engine_status": "success",
+            "sequential_depth": 46
+          }
+        },
+        "artifacts": [
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/reset_1/run.log",
+            "sha256": "06b0a484343e01869f99d85aa961e0fdd7f5f773021977accb8c5a5fb71b9661"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/reset_1/engines.txt",
+            "sha256": "179faf6cab74d329eabd42c13b5c4237b49285a2b16928c88137893ff15d8cd5"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/reset_1/properties.txt",
+            "sha256": "0afbd58f5625c2feaeac737e5230c8c0e525c3e90a0b998e4bb3fc6974ec36ff"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/reset_1/cut_wrapper.sv",
+            "sha256": "4d3c57cccd8641b42a3905b598813904e30c4ef91f3df992fa97e75809f58f43"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/reset_1/cut_harness.sv",
+            "sha256": "d5b0276b74be4b9f82244b6378b63c8af233ea9da8b3feb75810107d19240091"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/reset_1/reset_setup.txt",
+            "sha256": "a190ce3c1efa78c887354c2b30958d02e0804f4dbb46fa8d10f3af0bed510731"
+          }
+        ]
+      },
+      "base_comp": {
+        "properties": {
+          "a_idle_reaches_quiescence": {
+            "status": "INCONCLUSIVE",
+            "depth": 277,
+            "vacuity": "non_vacuous",
+            "engine": "b6",
+            "engine_status": "bounded",
+            "sequential_depth": 277
+          },
+          "c_tagged_wait_and_restart": {
+            "status": "COVERED",
+            "depth": 46,
+            "vacuity": null,
+            "engine": "b8",
+            "engine_status": "success",
+            "sequential_depth": 46
+          }
+        },
+        "artifacts": [
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/base_comp_1/run.log",
+            "sha256": "55bd1493d0668918de01e8dd650e098cfe750a86de57143182b3b11ab0fe6502"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/base_comp_1/engines.txt",
+            "sha256": "d4bbc1262062f7dd222c91d9c43a6e8a0c530ce633e41044a079f86b36627e81"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/base_comp_1/properties.txt",
+            "sha256": "efd780fcd7cf019ebaa48d12aab1789d70f6b25d57232eb5cfabf055882475bb"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/base_comp_1/cut_wrapper.sv",
+            "sha256": "4d3c57cccd8641b42a3905b598813904e30c4ef91f3df992fa97e75809f58f43"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/base_comp_1/cut_harness.sv",
+            "sha256": "d5b0276b74be4b9f82244b6378b63c8af233ea9da8b3feb75810107d19240091"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/base_comp_1/promoted.txt",
+            "sha256": "348ee6ffd336d98c11f9f12f89620c829695942a0f67c47a4fd355cf1cb325a7"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/base_comp_1/composed_helpers.txt",
+            "sha256": "7492118cc79c000e8d7cf4b5bc449030f87ae1bf701343311333390e2e1ec02b"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/base_comp_1/composed_helper_engines.txt",
+            "sha256": "cfb2085b63c2d6d8cb854b33d4ef702c323cb4da67b34e1e864f96b368c142fc"
+          }
+        ],
+        "run_source": {
+          "path": "runs/v18-restart-epoch.vORTm3/base_composition.tcl",
+          "sha256": "26a3e92c727b6dd345b6373bca7e8b0450a72dc6762a7db0a3d87fa4ea66599b"
+        }
+      },
+      "domains": {
+        "properties": {
+          "a_quiescent_core_step_without_run": {
+            "status": "INCONCLUSIVE",
+            "depth": 207,
+            "vacuity": "non_vacuous",
+            "engine": "b6",
+            "engine_status": "bounded",
+            "sequential_depth": 207
+          },
+          "a_quiescent_source_step_without_run": {
+            "status": "INCONCLUSIVE",
+            "depth": 207,
+            "vacuity": "non_vacuous",
+            "engine": "b6",
+            "engine_status": "bounded",
+            "sequential_depth": 207
+          },
+          "c_quiescent_step_then_run": {
+            "status": "COVERED",
+            "depth": 40,
+            "vacuity": null,
+            "engine": "b8",
+            "engine_status": "success",
+            "sequential_depth": 39
+          }
+        },
+        "artifacts": [
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/domains_1/run.log",
+            "sha256": "00d81f104c67fdce56e5c1505b6b5346e168fc34ec4c874d5d84326af3b94af2"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/domains_1/engines.txt",
+            "sha256": "8cfec85573b85fd6bfde37cec7a41e1594477c3181c43d3cfe547befd79270d8"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/domains_1/properties.txt",
+            "sha256": "82abdcc4b8f3a4b3e3cf78e836b017a72645f2e6d991a9fbd28ac41fdd741f6e"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/domains_1/cut_wrapper.sv",
+            "sha256": "4d3c57cccd8641b42a3905b598813904e30c4ef91f3df992fa97e75809f58f43"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/domains_1/cut_harness.sv",
+            "sha256": "d5b0276b74be4b9f82244b6378b63c8af233ea9da8b3feb75810107d19240091"
+          }
+        ]
+      },
+      "rtl_sha256": "067444bbae9c7a7b31c95551135fb08185135447d4ceb982b405f2978dd128af",
+      "dsm_arch": 1
+    },
+    "mash11": {
+      "storage": {
+        "properties": {
+          "a_empty_through_run_accept": {
+            "status": "INCONCLUSIVE",
+            "depth": 90,
+            "vacuity": "non_vacuous",
+            "engine": "b1",
+            "engine_status": "bounded",
+            "sequential_depth": 90
+          },
+          "a_idle_response_storage_empty": {
+            "status": "INCONCLUSIVE",
+            "depth": 79,
+            "vacuity": "non_vacuous",
+            "engine": "b1",
+            "engine_status": "bounded",
+            "sequential_depth": 79
+          },
+          "a_idle_status_is_current_drain": {
+            "status": "INCONCLUSIVE",
+            "depth": 79,
+            "vacuity": "non_vacuous",
+            "engine": "b1",
+            "engine_status": "bounded",
+            "sequential_depth": 79
+          },
+          "a_restart_has_current_empty": {
+            "status": "INCONCLUSIVE",
+            "depth": 90,
+            "vacuity": "non_vacuous",
+            "engine": "b1",
+            "engine_status": "bounded",
+            "sequential_depth": 90
+          },
+          "c_second_tagged_drain": {
+            "status": "INCONCLUSIVE",
+            "depth": 58,
+            "vacuity": null,
+            "engine": "b1",
+            "engine_status": "bounded",
+            "sequential_depth": 58
+          },
+          "c_tagged_wait_and_restart": {
+            "status": "COVERED",
+            "depth": 46,
+            "vacuity": null,
+            "engine": "b8",
+            "engine_status": "success",
+            "sequential_depth": 46
+          }
+        },
+        "artifacts": [
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/storage_3/run.log",
+            "sha256": "216a9f088f100868c653017fd149f637b566d6d238d1a53c294c61f96fc74e30"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/storage_3/engines.txt",
+            "sha256": "a209813dc524a2388fa6da00b30eb93e66598e4b736b4dc9c9740692a58a7c6c"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/storage_3/properties.txt",
+            "sha256": "70c5948e09051fc9c95067ba456be74d3ad1d0b5d90fd29ebd4cc97ca15f04ab"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/storage_3/cut_wrapper.sv",
+            "sha256": "4d3c57cccd8641b42a3905b598813904e30c4ef91f3df992fa97e75809f58f43"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/storage_3/cut_harness.sv",
+            "sha256": "d5b0276b74be4b9f82244b6378b63c8af233ea9da8b3feb75810107d19240091"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/storage_3/epoch_helpers.txt",
+            "sha256": "42b62873870a0800da15107fdb25e1b603d70adfb2e7d16104ee44e8a673e269"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/storage_3/epoch_helper_engines.txt",
+            "sha256": "c8853265baa3e5686f7adfdcda66084cececfd9a8eb42a6f4cb64d51bf82ac79"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/storage_3/promoted.txt",
+            "sha256": "efbb73e804a73baf3229a35156aaedcb460da201cd50063a6130949304a0f258"
+          }
+        ]
+      },
+      "hold": {
+        "properties": {
+          "a_quiescent_wait_preserves_empty": {
+            "status": "INCONCLUSIVE",
+            "depth": 243,
+            "vacuity": "non_vacuous",
+            "engine": "b6",
+            "engine_status": "bounded",
+            "sequential_depth": 243
+          },
+          "c_quiescent_wait_and_restart": {
+            "status": "COVERED",
+            "depth": 40,
+            "vacuity": null,
+            "engine": "b8",
+            "engine_status": "success",
+            "sequential_depth": 39
+          }
+        },
+        "artifacts": [
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/hold_3/run.log",
+            "sha256": "d48b1fa1365b43b6b50f6151f792f19c02d0fafba08da66c26e5e5ee941743d1"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/hold_3/engines.txt",
+            "sha256": "8f1871cff1930bed8ca7116ef29d406714629985a59ccc34b3d6327b030bf552"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/hold_3/properties.txt",
+            "sha256": "b6e8ea2a1b2ae8db427714c9d66a657569c115cc94a84d3ac6ec20f8d0bf4b55"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/hold_3/cut_wrapper.sv",
+            "sha256": "4d3c57cccd8641b42a3905b598813904e30c4ef91f3df992fa97e75809f58f43"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/hold_3/cut_harness.sv",
+            "sha256": "d5b0276b74be4b9f82244b6378b63c8af233ea9da8b3feb75810107d19240091"
+          }
+        ],
+        "imported_control_guarantee": {
+          "path": "runs/v18-restart-epoch.vORTm3/halt_3/properties.txt",
+          "sha256": "c0575258497c1f18d5451cbb8a6db24f42628028b96fe483f38a64095d5d3b4c"
+        },
+        "import_source": {
+          "path": "runs/v18-restart-epoch.vORTm3/pause_test.tcl",
+          "sha256": "02a2afde0eecddaa73e2459f1ef97e9f182bb3440e2f7a21487ad1a6b24953a2"
+        }
+      },
+      "ingress2": {
+        "properties": {
+          "a_idle_has_stopped_ingress": {
+            "status": "INCONCLUSIVE",
+            "depth": 427,
+            "vacuity": "non_vacuous",
+            "engine": "b6",
+            "engine_status": "bounded",
+            "sequential_depth": 427
+          },
+          "c_current_stamp_at_idle": {
+            "status": "COVERED",
+            "depth": 35,
+            "vacuity": null,
+            "engine": "b8",
+            "engine_status": "success",
+            "sequential_depth": 35
+          }
+        },
+        "artifacts": [
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/ingress2_3/run.log",
+            "sha256": "a3a1268adcef8f6d3b8758e13375e1cfe87a140c2b09d8534c21f80c2103b1fb"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/ingress2_3/engines.txt",
+            "sha256": "46fa0916b51e9345185b75e612daf86c4188710d9bfff5a092408966eb13445d"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/ingress2_3/properties.txt",
+            "sha256": "dc9c69c6752189b306e44091a37261e1eceb92df1a44205693eb62dc9fcc6fc8"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/ingress2_3/cut_wrapper.sv",
+            "sha256": "cbea8fb799594ea21b161712813676aade67470545967a9cbc9861d2e5624678"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/ingress2_3/cut_harness.sv",
+            "sha256": "c3d9321f66a0a5bc03582ca7907357cde2a97177cf0073389cf450aeec25b3b1"
+          }
+        ]
+      },
+      "fifo2": {
+        "properties": {
+          "a_idle_has_aligned_fifo": {
+            "status": "INCONCLUSIVE",
+            "depth": 194,
+            "vacuity": "non_vacuous",
+            "engine": "b6",
+            "engine_status": "bounded",
+            "sequential_depth": 194
+          },
+          "c_current_stamp_at_idle": {
+            "status": "COVERED",
+            "depth": 35,
+            "vacuity": null,
+            "engine": "b8",
+            "engine_status": "success",
+            "sequential_depth": 35
+          }
+        },
+        "artifacts": [
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/fifo2_3/run.log",
+            "sha256": "dcba7ea7185c6abb75f663d39cf9ceeff6a52d510bdd6098457f2316362994a1"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/fifo2_3/engines.txt",
+            "sha256": "b9bd8dcb1acaedd9f57959297ed47d923674d812d13926dc3c3fb5066be05862"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/fifo2_3/properties.txt",
+            "sha256": "31ac0754ac4f94dc3dab4fc5248a20e1f09dacca79e3dbd65f9c032c2f3e6781"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/fifo2_3/cut_wrapper.sv",
+            "sha256": "93c5efd9950ee85cd06751421b0d2d14019b22d9f6121281ebd99d477d5aa9c6"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/fifo2_3/cut_harness.sv",
+            "sha256": "718fa24f32aea6e66f7480b3dc4c22431a33859c24cb1f1af4caecee70914f81"
+          }
+        ]
+      },
+      "base2": {
+        "properties": {
+          "a_idle_reaches_quiescence": {
+            "status": "INCONCLUSIVE",
+            "depth": 160,
+            "vacuity": "non_vacuous",
+            "engine": "b6",
+            "engine_status": "bounded",
+            "sequential_depth": 160
+          },
+          "c_tagged_wait_and_restart": {
+            "status": "COVERED",
+            "depth": 46,
+            "vacuity": null,
+            "engine": "b8",
+            "engine_status": "success",
+            "sequential_depth": 46
+          }
+        },
+        "artifacts": [
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/base2_3/run.log",
+            "sha256": "a8a8422ec0ffbf2893c7ccabea6d0f4bf59aae61888d98d66b87e887a7049d3a"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/base2_3/engines.txt",
+            "sha256": "af7bd8a976a3a5f9b2d1a4340af6cee5694d67b8283cb147b90906827d8f3a4c"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/base2_3/properties.txt",
+            "sha256": "034329d15c2a5bf89e21f42ca287e7cb818a41eeeb09a2a65dc9a2e915ec7de5"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/base2_3/cut_wrapper.sv",
+            "sha256": "4d3c57cccd8641b42a3905b598813904e30c4ef91f3df992fa97e75809f58f43"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/base2_3/cut_harness.sv",
+            "sha256": "d5b0276b74be4b9f82244b6378b63c8af233ea9da8b3feb75810107d19240091"
+          }
+        ]
+      },
+      "base_orc": {
+        "properties": {
+          "a_idle_reaches_quiescence": {
+            "status": "INCONCLUSIVE",
+            "depth": 347,
+            "vacuity": "non_vacuous",
+            "engine": "b6",
+            "engine_status": "bounded",
+            "sequential_depth": 347
+          },
+          "c_tagged_wait_and_restart": {
+            "status": "COVERED",
+            "depth": 46,
+            "vacuity": null,
+            "engine": "b8",
+            "engine_status": "success",
+            "sequential_depth": 46
+          }
+        },
+        "artifacts": [
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/base_orc_3/run.log",
+            "sha256": "3bd65045bc6016be9b18c3d3801309ea6b7d374ec979fe7e2dde26e479bd110f"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/base_orc_3/engines.txt",
+            "sha256": "849f90d5285cc227083943884c8ba3aa4e219e3cbd00d16e58d755590111169c"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/base_orc_3/properties.txt",
+            "sha256": "d91d37d624632470d1bf2c3764cdc6ddb2d2cf1ade172e42cc7e04cff983c936"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/base_orc_3/cut_wrapper.sv",
+            "sha256": "4d3c57cccd8641b42a3905b598813904e30c4ef91f3df992fa97e75809f58f43"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/base_orc_3/cut_harness.sv",
+            "sha256": "d5b0276b74be4b9f82244b6378b63c8af233ea9da8b3feb75810107d19240091"
+          }
+        ],
+        "run_source": {
+          "path": "runs/v18-restart-epoch.vORTm3/base_orchestration.tcl",
+          "sha256": "5500bf724a65c0ed9bb4650e549a531ccc8fcb6775b72fc6b5262411bbfe578c"
+        }
+      },
+      "final_fresh": {
+        "properties": {
+          "a_idle_status_is_current_drain": {
+            "status": "PROVEN",
+            "depth": null,
+            "vacuity": "non_vacuous",
+            "engine": "e7",
+            "engine_status": "success",
+            "sequential_depth": 206
+          },
+          "c_current_stamp_at_idle": {
+            "status": "COVERED",
+            "depth": 35,
+            "vacuity": null,
+            "engine": "b8",
+            "engine_status": "success",
+            "sequential_depth": 35
+          }
+        },
+        "artifacts": [
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/final_fresh_3/run.log",
+            "sha256": "8677b60d10989c1b63dbaf8d7b4e5ac21c71127851be4bd54ba6c4d7b7631350"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/final_fresh_3/engines.txt",
+            "sha256": "4d585d4e1ef78cc51a5601b22108e08b8ab7a1c0beff618e2389d1b32ce84d1f"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/final_fresh_3/properties.txt",
+            "sha256": "792c44af280c330798e4c8ca4902cb661bc4f7421bbd7e8ed3e67e72d7faa1fc"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/final_fresh_3/cut_wrapper.sv",
+            "sha256": "d028dee79c6221f84b49f8253393b59c7086d6586ebe9da4006d06fe4375ea15"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/final_fresh_3/cut_harness.sv",
+            "sha256": "718fa24f32aea6e66f7480b3dc4c22431a33859c24cb1f1af4caecee70914f81"
+          }
+        ]
+      },
+      "final_stop": {
+        "properties": {
+          "a_waiting_keeps_run_low": {
+            "status": "PROVEN",
+            "depth": null,
+            "vacuity": "non_vacuous",
+            "engine": "e7",
+            "engine_status": "success",
+            "sequential_depth": 322
+          },
+          "c_current_stamp_at_idle": {
+            "status": "COVERED",
+            "depth": 35,
+            "vacuity": null,
+            "engine": "b8",
+            "engine_status": "success",
+            "sequential_depth": 35
+          }
+        },
+        "artifacts": [
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/final_stop_3/run.log",
+            "sha256": "139bc9daeba21674b8b5284d2d15fb955d4cead626bfb01c11e35863c6855d88"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/final_stop_3/engines.txt",
+            "sha256": "071c15de4b7c1114d8b295512d050a3cbce2fbc54752be67731fa02ccb41c64c"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/final_stop_3/properties.txt",
+            "sha256": "c3aba1f10c54f07302dd7b7a45fd9e3be4ec5952d5a1073e55f6f71645cfd241"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/final_stop_3/cut_wrapper.sv",
+            "sha256": "d028dee79c6221f84b49f8253393b59c7086d6586ebe9da4006d06fe4375ea15"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/final_stop_3/cut_harness.sv",
+            "sha256": "718fa24f32aea6e66f7480b3dc4c22431a33859c24cb1f1af4caecee70914f81"
+          }
+        ]
+      },
+      "final_step": {
+        "properties": {
+          "a_quiescent_step_without_run": {
+            "status": "PROVEN",
+            "depth": null,
+            "vacuity": "non_vacuous",
+            "engine": "e1",
+            "engine_status": "success",
+            "sequential_depth": 215
+          },
+          "c_quiescent_step_then_run": {
+            "status": "COVERED",
+            "depth": 40,
+            "vacuity": null,
+            "engine": "b8",
+            "engine_status": "success",
+            "sequential_depth": 39
+          }
+        },
+        "artifacts": [
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/final_step_3/run.log",
+            "sha256": "34c78d0d9f90753a78d5b098d39bce2718924240033c248db03a69d7d907dae8"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/final_step_3/engines.txt",
+            "sha256": "76ae14043f4eedd6e45294a605fdcbc750e90dc06a0ece275ca18bfc8d2b949d"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/final_step_3/properties.txt",
+            "sha256": "9b964714eae315bb3c4bbfced3eae0065e97ce058414811e800af96fd5aca4f1"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/final_step_3/cut_wrapper.sv",
+            "sha256": "4d3c57cccd8641b42a3905b598813904e30c4ef91f3df992fa97e75809f58f43"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/final_step_3/cut_harness.sv",
+            "sha256": "d5b0276b74be4b9f82244b6378b63c8af233ea9da8b3feb75810107d19240091"
+          }
+        ]
+      },
+      "reset": {
+        "properties": {
+          "a_fifo_read_reset_releases": {
+            "status": "PROVEN",
+            "depth": null,
+            "vacuity": "non_vacuous",
+            "engine": "t1",
+            "engine_status": "success",
+            "sequential_depth": null
+          },
+          "a_fifo_resets_released_at_idle": {
+            "status": "PROVEN",
+            "depth": null,
+            "vacuity": "non_vacuous",
+            "engine": "t1",
+            "engine_status": "success",
+            "sequential_depth": null
+          },
+          "a_fifo_write_reset_releases": {
+            "status": "PROVEN",
+            "depth": null,
+            "vacuity": "non_vacuous",
+            "engine": "t1",
+            "engine_status": "success",
+            "sequential_depth": null
+          },
+          "c_tagged_wait_and_restart": {
+            "status": "COVERED",
+            "depth": 46,
+            "vacuity": null,
+            "engine": "b8",
+            "engine_status": "success",
+            "sequential_depth": 46
+          }
+        },
+        "artifacts": [
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/reset_3/run.log",
+            "sha256": "d716056d87345e863675d19c9a80feaa4bda76727bfe0d8e42766c6de7c0d946"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/reset_3/engines.txt",
+            "sha256": "d223e73ea1b244c9eecf28348898dc67500f2ef7e3138f626f2195beb4916dd0"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/reset_3/properties.txt",
+            "sha256": "0afbd58f5625c2feaeac737e5230c8c0e525c3e90a0b998e4bb3fc6974ec36ff"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/reset_3/cut_wrapper.sv",
+            "sha256": "4d3c57cccd8641b42a3905b598813904e30c4ef91f3df992fa97e75809f58f43"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/reset_3/cut_harness.sv",
+            "sha256": "d5b0276b74be4b9f82244b6378b63c8af233ea9da8b3feb75810107d19240091"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/reset_3/reset_setup.txt",
+            "sha256": "a190ce3c1efa78c887354c2b30958d02e0804f4dbb46fa8d10f3af0bed510731"
+          }
+        ]
+      },
+      "base_comp": {
+        "properties": {
+          "a_idle_reaches_quiescence": {
+            "status": "INCONCLUSIVE",
+            "depth": 285,
+            "vacuity": "non_vacuous",
+            "engine": "b6",
+            "engine_status": "bounded",
+            "sequential_depth": 285
+          },
+          "c_tagged_wait_and_restart": {
+            "status": "COVERED",
+            "depth": 46,
+            "vacuity": null,
+            "engine": "b8",
+            "engine_status": "success",
+            "sequential_depth": 46
+          }
+        },
+        "artifacts": [
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/base_comp_3/run.log",
+            "sha256": "33358d19965e5ca3b317aa1ecf03fb4e913da7be7c960ac0f7b5e5d50d8163e0"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/base_comp_3/engines.txt",
+            "sha256": "abb565d71f0b1ff755babdcdfa7c41ae64bbb6c4d8358e26e4e17290839c8f46"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/base_comp_3/properties.txt",
+            "sha256": "11645f59535e0c4060059268838363fbd2efb0be23b6da9231d1b0c9e3e10199"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/base_comp_3/cut_wrapper.sv",
+            "sha256": "4d3c57cccd8641b42a3905b598813904e30c4ef91f3df992fa97e75809f58f43"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/base_comp_3/cut_harness.sv",
+            "sha256": "d5b0276b74be4b9f82244b6378b63c8af233ea9da8b3feb75810107d19240091"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/base_comp_3/promoted.txt",
+            "sha256": "348ee6ffd336d98c11f9f12f89620c829695942a0f67c47a4fd355cf1cb325a7"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/base_comp_3/composed_helpers.txt",
+            "sha256": "7492118cc79c000e8d7cf4b5bc449030f87ae1bf701343311333390e2e1ec02b"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/base_comp_3/composed_helper_engines.txt",
+            "sha256": "3f4dadee3b1f84f2cf918e84c41ec990a85a1bcf9b9078dd0be1ab05575e7955"
+          }
+        ],
+        "run_source": {
+          "path": "runs/v18-restart-epoch.vORTm3/base_composition.tcl",
+          "sha256": "26a3e92c727b6dd345b6373bca7e8b0450a72dc6762a7db0a3d87fa4ea66599b"
+        }
+      },
+      "domains": {
+        "properties": {
+          "a_quiescent_core_step_without_run": {
+            "status": "INCONCLUSIVE",
+            "depth": 193,
+            "vacuity": "non_vacuous",
+            "engine": "b6",
+            "engine_status": "bounded",
+            "sequential_depth": 193
+          },
+          "a_quiescent_source_step_without_run": {
+            "status": "INCONCLUSIVE",
+            "depth": 193,
+            "vacuity": "non_vacuous",
+            "engine": "b6",
+            "engine_status": "bounded",
+            "sequential_depth": 193
+          },
+          "c_quiescent_step_then_run": {
+            "status": "COVERED",
+            "depth": 40,
+            "vacuity": null,
+            "engine": "b8",
+            "engine_status": "success",
+            "sequential_depth": 39
+          }
+        },
+        "artifacts": [
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/domains_3/run.log",
+            "sha256": "71d127bb0b6d7782485d7eea1ba824288b358a91a3bc2d0de1b4f65a94029e17"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/domains_3/engines.txt",
+            "sha256": "82cc003d1b1a9bd4df57f303b87f53f08c813ffc056b7dc0c14a99bb8a1fc217"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/domains_3/properties.txt",
+            "sha256": "627eb6f99123cbb75461a5db7af41e8c9cb47c9dda1969af1d30601e03e63210"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/domains_3/cut_wrapper.sv",
+            "sha256": "4d3c57cccd8641b42a3905b598813904e30c4ef91f3df992fa97e75809f58f43"
+          },
+          {
+            "path": "runs/v18-restart-epoch.vORTm3/domains_3/cut_harness.sv",
+            "sha256": "d5b0276b74be4b9f82244b6378b63c8af233ea9da8b3feb75810107d19240091"
+          }
+        ]
+      },
+      "rtl_sha256": "9a750fa78c7a711c022d63531b05facc6dceb0a793e1abaaad38a445026172b9",
+      "dsm_arch": 3
+    }
+  },
+  "replay_manifest": {
+    "path": "runs/v18-restart-epoch.vORTm3/replay/results.json",
+    "sha256": "303f22d2a3a77f14f01d80b00ea310fe2eebfda24a4c6269fe8f0a0f32ed4cc1"
+  },
+  "compatibility": {
+    "path": "runs/v18-restart-epoch.vORTm3/compatibility/results.json",
+    "sha256": "1bd9285da704f63dfd0ac2c0dd72f852383b2617f16599444711ed09ef0e0c08"
+  },
+  "build_logs": [
+    {
+      "path": "runs/v18-restart-epoch.vORTm3/build/ef1/uvm/axil_1/build.log",
+      "sha256": "2fb3112a4ac579f6cea297fa4118cde6c1b36c930539d1d33c3f2880752f0a01"
+    },
+    {
+      "path": "runs/v18-restart-epoch.vORTm3/build/mash11/uvm/axil_1/build.log",
+      "sha256": "34fc6831740bdebaf2bbe59e3f5988da9a6a94b7c9c5c96b40c6f75975359ab8"
+    }
+  ],
+  "replay_logs": [
+    {
+      "path": "runs/v18-restart-epoch.vORTm3/replay/ef1/199500/sim.log",
+      "sha256": "2b5c58c25941a6fa834f79548e944c66b0b4ceaf14b1c3ebd0c1ff59db651f60"
+    },
+    {
+      "path": "runs/v18-restart-epoch.vORTm3/replay/ef1/199501/sim.log",
+      "sha256": "136e1bc96d730197595f83a59522eeaff51084db0562e52452bcde0bb2062c17"
+    },
+    {
+      "path": "runs/v18-restart-epoch.vORTm3/replay/ef1/199502/sim.log",
+      "sha256": "e2e9c8fc37479cab6d414ac70a1ac7e937cc1b693c5c1c91c8cc3e20cceaae23"
+    },
+    {
+      "path": "runs/v18-restart-epoch.vORTm3/replay/ef1/199503/sim.log",
+      "sha256": "daa7f8be141cd6e66c420bb3ff87dcac4edb21e70cbce35701441b5472a407ab"
+    },
+    {
+      "path": "runs/v18-restart-epoch.vORTm3/replay/mash11/199500/sim.log",
+      "sha256": "6a98ef60b2636d98250b595a2470a9e24284b1300bb4a894f42ce3fcbbca6d6e"
+    },
+    {
+      "path": "runs/v18-restart-epoch.vORTm3/replay/mash11/199501/sim.log",
+      "sha256": "a28b23d8b8488058e0f97c19de3d275d46aab90d983d52b48cde913ba47f0856"
+    },
+    {
+      "path": "runs/v18-restart-epoch.vORTm3/replay/mash11/199502/sim.log",
+      "sha256": "d41053e387dd5644b46210b30a2124b2710a2088f56118b6472b11986aa08ab4"
+    },
+    {
+      "path": "runs/v18-restart-epoch.vORTm3/replay/mash11/199503/sim.log",
+      "sha256": "961d5b4fec75d4b74b423791ef702c061428888cb19d0cd7fbd288e4777ea7f8"
+    }
+  ],
+  "checks": {
+    "path": "runs/v18-restart-epoch.vORTm3/infrastructure.log",
+    "sha256": "f4f05776de77fb04f43491a7ee4b034704e7f70055a726412011e8a6af3cc6a8"
+  },
+  "proof_scope": {
+    "clock_schedule": "Fixed digital clock grid. Common initial reset. No operational reset.",
+    "software": "Serialized CONTROL and STATUS. A successful active read precedes STOP. A successful idle read precedes the next RUN.",
+    "feedback": "Frontend ready, valid and configuration boundary widened. Free and guarded drain projections are labeled separately.",
+    "approved_waivers_changed": false
+  },
+  "coverage_ledger": {
+    "path": "docs/evidence/v18-final-formal/COVERAGE_BIN_CLOSURE_LEDGER.csv",
+    "sha256": "aaf65e3c1a61ad130b70ba35df18a4d6e0e44f08160cfb271f90783d6ba8cd69"
+  },
+  "restart_bins": [
+    {
+      "sku": "ef1",
+      "closure_id": "F005",
+      "group": "thermo5_sku_coverage::restart_fifo_config_cg",
+      "item": "cp_fifo",
+      "bin": "full",
+      "closure_status": "RESTART_OCCUPANCY_PROOF_OPEN"
+    },
+    {
+      "sku": "ef1",
+      "closure_id": "F006",
+      "group": "thermo5_sku_coverage::restart_fifo_config_cg",
+      "item": "cp_fifo",
+      "bin": "partial",
+      "closure_status": "RESTART_OCCUPANCY_PROOF_OPEN"
+    },
+    {
+      "sku": "ef1",
+      "closure_id": "F007",
+      "group": "thermo5_sku_coverage::restart_fifo_config_cg",
+      "item": "x_restart_fifo_config_epoch",
+      "bin": "drained_restart,full,applied_commit",
+      "closure_status": "RESTART_OCCUPANCY_PROOF_OPEN"
+    },
+    {
+      "sku": "ef1",
+      "closure_id": "F008",
+      "group": "thermo5_sku_coverage::restart_fifo_config_cg",
+      "item": "x_restart_fifo_config_epoch",
+      "bin": "drained_restart,full,reset_image",
+      "closure_status": "RESTART_OCCUPANCY_PROOF_OPEN"
+    },
+    {
+      "sku": "ef1",
+      "closure_id": "F009",
+      "group": "thermo5_sku_coverage::restart_fifo_config_cg",
+      "item": "x_restart_fifo_config_epoch",
+      "bin": "drained_restart,partial,applied_commit",
+      "closure_status": "RESTART_OCCUPANCY_PROOF_OPEN"
+    },
+    {
+      "sku": "ef1",
+      "closure_id": "F010",
+      "group": "thermo5_sku_coverage::restart_fifo_config_cg",
+      "item": "x_restart_fifo_config_epoch",
+      "bin": "drained_restart,partial,reset_image",
+      "closure_status": "RESTART_OCCUPANCY_PROOF_OPEN"
+    },
+    {
+      "sku": "mash11",
+      "closure_id": "F024",
+      "group": "thermo5_sku_coverage::restart_fifo_config_cg",
+      "item": "cp_fifo",
+      "bin": "full",
+      "closure_status": "RESTART_OCCUPANCY_PROOF_OPEN"
+    },
+    {
+      "sku": "mash11",
+      "closure_id": "F025",
+      "group": "thermo5_sku_coverage::restart_fifo_config_cg",
+      "item": "cp_fifo",
+      "bin": "partial",
+      "closure_status": "RESTART_OCCUPANCY_PROOF_OPEN"
+    },
+    {
+      "sku": "mash11",
+      "closure_id": "F026",
+      "group": "thermo5_sku_coverage::restart_fifo_config_cg",
+      "item": "x_restart_fifo_config_epoch",
+      "bin": "drained_restart,full,applied_commit",
+      "closure_status": "RESTART_OCCUPANCY_PROOF_OPEN"
+    },
+    {
+      "sku": "mash11",
+      "closure_id": "F027",
+      "group": "thermo5_sku_coverage::restart_fifo_config_cg",
+      "item": "x_restart_fifo_config_epoch",
+      "bin": "drained_restart,full,reset_image",
+      "closure_status": "RESTART_OCCUPANCY_PROOF_OPEN"
+    },
+    {
+      "sku": "mash11",
+      "closure_id": "F028",
+      "group": "thermo5_sku_coverage::restart_fifo_config_cg",
+      "item": "x_restart_fifo_config_epoch",
+      "bin": "drained_restart,partial,applied_commit",
+      "closure_status": "RESTART_OCCUPANCY_PROOF_OPEN"
+    },
+    {
+      "sku": "mash11",
+      "closure_id": "F029",
+      "group": "thermo5_sku_coverage::restart_fifo_config_cg",
+      "item": "x_restart_fifo_config_epoch",
+      "bin": "drained_restart,partial,reset_image",
+      "closure_status": "RESTART_OCCUPANCY_PROOF_OPEN"
+    }
+  ],
+  "approved_waivers": 0
+}

@@ -1,3 +1,18 @@
+## 2026-12-07 22:56 SGT — Thermo5 V1.8 Restart STATUS freshness
+
+- Added the STOP-to-STATUS epoch observer and interval assertions.
+  Both SKUs obtained an unbounded proof of current-STOP STATUS
+  freshness, RUN-request hold and a conditional quiescent-storage
+  induction step.
+- Replayed tagged drain, idle hold and actual RUN acceptance in eight
+  fresh VCS cases. All matched the four-plane oracle with zero UVM
+  errors or fatals.
+- Actual FIFO/gearbox emptiness at idle and the unconditional
+  idle-to-RUN storage guarantee remain open.
+- Ran 50 infrastructure unit tests and checked the Python runner
+  syntax and the frozen RTL, model, configuration and ASIC paths.
+- [Restart proof evidence](evidence/v18-restart-epoch/REPORT.md)
+
 ## 2026-12-07 18:35 SGT — Thermo5 V1.8 100% coverage attempt
 
 - Added signed frame-gain scenarios, source-bound code qualifications

@@ -1,6 +1,20 @@
 # Execution frontier
 
-## Current execution state — V1.8 100% coverage attempt (2026-12-07)
+## Current execution state — V1.8 Restart STATUS freshness (2026-12-07)
+
+Both SKUs prove that idle STATUS captures the current STOP's drain
+stamp and that the software-controlled RUN request remains low through
+the stopped interval. The conservative proof keeps the live CSR path
+and allows any native drain timing on the pinned digital clock grid.
+The quiescent-storage induction step is proven for both SKUs at
+AXI-Lite sampling edges. The base case at the idle response and the
+unconditional idle-to-accepted-RUN guarantee remain open. Eight
+concrete dual-SKU replays exercised the empty hold window and passed
+bit-true recovery.
+
+[Epoch proof and replay evidence](../../evidence/v18-restart-epoch/REPORT.md)
+
+## Previous execution state — V1.8 100% coverage attempt (2026-12-07)
 
 The signed-gain campaign passed 48 cases and added 144 native Toggle
 hits. The code ledger has 10,840 raw misses, of which 10,340 have

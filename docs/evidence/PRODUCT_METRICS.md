@@ -16,7 +16,8 @@ The post-consolidation review reports 400/420 raw functional bins and
 remaining entries retain individual dispositions. Actual approvals
 are zero. The frozen metrics below retain their original scope.
 [Functional coverage review](V18_FUNCTIONAL_COVERAGE_CLOSURE.md)
-[Current Restart proof, parent-reset boundary and review status](v18-final-formal/FINAL_DUAL_SKU_COVERAGE_REPORT.md)
+[Current Restart STATUS and empty-storage proof](v18-restart-epoch/REPORT.md)
+[Parent-reset boundary and waiver review](v18-final-formal/FINAL_DUAL_SKU_COVERAGE_REPORT.md)
 [Latest native code coverage and 100% closure attempt](v18-last-mile/REPORT.md)
 
 ## Final DV portfolio freeze

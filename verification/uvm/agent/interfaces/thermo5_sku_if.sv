@@ -22,6 +22,7 @@ interface thermo5_sku_if(input logic src_clk, core_clk);
   logic cfg_busy, cfg_done, cfg_error;
   logic cfg_pending_valid;
   logic core_run_request, core_tx_active, core_draining;
+  logic core_drain_complete;
   logic cfg_ack_core;
   logic cfg_mailbox_request;
   logic [7:0] axil_outstanding_words;
