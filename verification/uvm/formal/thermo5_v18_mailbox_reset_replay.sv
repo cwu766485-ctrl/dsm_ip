@@ -9,6 +9,13 @@ module thermo5_v18_mailbox_reset_replay;
   logic boundary = 0;
   logic [7:0] address;
   logic [31:0] data;
+  logic [2:0] reset_sample;
+
+  // Match the UVM covergroup's negedge and capture the pre-NBA mailbox
+  // fields in request/pending/ACK order.
+  always @(negedge core_rst_n)
+    reset_sample = {cfg.dut.cfg_req_sync2, cfg.dut.cfg_pending_valid,
+                    cfg.dut.cfg_ack_core};
   always #5 axil_clk = !axil_clk;
   always #2.286 core_clk = !core_clk;
 
@@ -83,6 +90,28 @@ module thermo5_v18_mailbox_reset_replay;
     @(negedge core_clk);
     check_mailbox(0, 0, 0);
     $display("MAILBOX_COMMON_RESET_REPLAY_PASS");
+
+    if ($test$plusargs("CHECK_RESET_EDGE_BINS")) begin
+      if (reset_sample !== 3'b110)
+        $fatal(1, "Expected pending plus request at common reset assertion");
+      $display("MAILBOX_COMMON_RESET_EDGE_PASS sample=%b",reset_sample);
+
+      // Assert core reset only after the independent AXI-Lite reset has
+      // propagated to request_sync2. This is an out-of-contract diagnostic.
+      axil_rst_n = 1;
+      core_rst_n = 1;
+      issue_commit();
+      @(negedge core_clk);
+      axil_rst_n = 0;
+      repeat (2) @(negedge core_clk);
+      check_mailbox(0,1,0);
+      core_rst_n = 0;
+      #1ps;
+      if (reset_sample !== 3'b010)
+        $fatal(1, "Expected pending plus idle at skewed reset assertion");
+      check_mailbox(0,0,0);
+      $display("MAILBOX_INDEPENDENT_RESET_EDGE_DIAGNOSTIC_PASS sample=%b",reset_sample);
+    end
     $finish;
   end
 

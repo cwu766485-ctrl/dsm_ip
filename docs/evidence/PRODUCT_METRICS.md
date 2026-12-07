@@ -9,6 +9,14 @@ product-level signoff gates remain open.
 [Evidence and SHA-256 manifest](EVIDENCE_MANIFEST.json)
 [Matched benchmark and verification completeness](V18_SPECIAL_A_B.md)
 
+## Product functional coverage review
+
+The post-consolidation review reports 400/420 raw functional bins and
+192/210 raw cross bins across the four product configurations. The 38
+remaining entries retain individual dispositions. Actual approvals
+are zero. The frozen metrics below retain their original scope.
+[Functional coverage review](V18_FUNCTIONAL_COVERAGE_CLOSURE.md)
+
 ## Final DV portfolio freeze
 
 EF1 and Pipelined MASH11 passed 60/60 directed DPD gap tests each.

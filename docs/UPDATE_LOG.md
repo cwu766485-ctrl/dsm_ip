@@ -1,3 +1,18 @@
+## 2026-12-07 10:13 SGT — Thermo5 V1.8 functional-bin review
+
+- Added native URG merge and exact bin disposition tooling under
+  verification/regression. Refreshed product coverage across the four
+  elaborations and kept raw denominators.
+- Added accepted MASH11 codebook FPV, Mailbox reset-edge FPV/VCS replay
+  and the focused Restart occupancy property. Product RTL and UVM
+  coverage sampling remain on their original source identities.
+- Rechecked 540 waiver records against native evidence. Actual approvals
+  remain zero. Restart and the SoC parent reset contract remain open.
+- Audited 1,412 legal RTL logs with zero unexpected diagnostics and
+  independently checked 76 accepted negative cases. Infrastructure,
+  GLS input integrity and run manifests are indexed in the review.
+- [Functional coverage review](evidence/V18_FUNCTIONAL_COVERAGE_CLOSURE.md)
+
 ## 2026-12-07 09:38 SGT — Thermo5 V1.8 DV consolidation
 
 - Grouped UVM components, sequences, assertions and tests by role. Archived

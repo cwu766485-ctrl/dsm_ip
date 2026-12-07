@@ -49,3 +49,6 @@ normalizes mapped source paths and checkout roots. Waveforms, VDBs and
 simulator logs are kept under the ignored run directory.
 
 [Consolidation audit](../../docs/verification/THERMO5_V18_DV_CONSOLIDATION.md)
+
+[Final product functional-bin review](../../docs/evidence/V18_FUNCTIONAL_COVERAGE_CLOSURE.md)
+reproduces the merged raw report, exact bin inventory and zero-error audit.

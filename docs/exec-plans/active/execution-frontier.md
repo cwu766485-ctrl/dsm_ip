@@ -1,6 +1,17 @@
 # Execution frontier
 
-## Current execution state — V1.8 DV consolidation (2026-12-07)
+## Current execution state — V1.8 product functional-bin review (2026-12-07)
+
+The refreshed four-scope URG evidence has 400/420 functional and 192/210
+cross bins. The bin ledger records 24 ready for independent review, 12
+awaiting the Restart occupancy proof and two awaiting the parent reset
+implementation. Actual approvals are zero. The legality-aware log audit
+found zero unexpected diagnostics in 1,412 legal RTL executions and
+separately accepted 76 expected diagnostic cases.
+
+[Final functional coverage review](../../evidence/V18_FUNCTIONAL_COVERAGE_CLOSURE.md)
+
+## Previous execution state — V1.8 DV consolidation (2026-12-07)
 
 The independent consolidation branch is based on the frozen DV tag.
 The layout and shared test implementation preserve 53 registered UVM

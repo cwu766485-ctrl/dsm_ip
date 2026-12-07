@@ -20,6 +20,10 @@ if {[info exists ::env(THERMO5_RESTART_WITNESS)]} {set witness $::env(THERMO5_RE
 if {[info exists ::env(THERMO5_RESTART_COHERENCE)]} {
   lappend files $repo/verification/uvm/formal/thermo5_v18_restart_coherence.sv
 }
+set coverage_endpoint [info exists ::env(THERMO5_RESTART_OCCUPANCY)]
+if {$coverage_endpoint} {
+  lappend files $repo/verification/uvm/formal/thermo5_v18_restart_bin_checks.sv
+}
 read_file -top $top -format sverilog -sva -vcs [concat [lsort -unique $files] [list \
   -pvalue+${top}.DSM_ARCH=$::env(THERMO5_RESTART_DSM_ARCH) -pvalue+${top}.NONEMPTY_WITNESS=$witness]]
 # Use a short periodic grid to exercise interleaved edges in FPV. The
@@ -36,6 +40,13 @@ set_fml_var fml_property_time_limit 150s
 set_fml_var fml_max_mem 4GB
 check_fv_setup -check {clock reset comb_loop glitch multi_driver osc_loop osc_seq} -block
 report_fv_setup -list > [file join [pwd] setup.txt]
+if {$coverage_endpoint} {
+  foreach property {a_restart_write_samples_empty_fifo c_restart_write_samples_empty_fifo} {
+    check_fv -property $top.occupancy_bins.$property -subtype property -block
+  }
+  report_fv -list > occupancy_properties.txt
+  return
+}
 if {$witness} {
   check_fv -property ${top}.c_actual_nonempty_stop_status_restart -subtype property -block
   report_fv -list > properties.txt
