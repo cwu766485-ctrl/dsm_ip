@@ -6,6 +6,14 @@ For the current EF1 and Pipelined MASH11 evidence refresh, use the
 [reproduction commands](../evidence/PRODUCT_EVIDENCE_AUDIT.md#reproduction).
 The recipes below retain their original stage and configuration scopes.
 
+## Thermo5 DV consolidation
+
+The active dual-SKU entry points and test inventory are under
+[verification/regression](../../verification/regression/README.md).
+The [verification overview](../../verification/README.md) locates the
+UVM roles, Formal proof sources and historical campaign launchers.
+
+
 ## V1.8 ASIC release entry
 
 Use `make v18-gls` for both final Post-DFT candidates. The

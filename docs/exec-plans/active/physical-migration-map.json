@@ -10941,5 +10941,719 @@
       }
     ],
     "evidence_root": "runs/v18_layout.LzaxEv"
+  },
+  "v18_dv_consolidation": {
+    "baseline": "7e8f53808da396c6e258a9bbf9a730206f073a4c",
+    "protected": {
+      "verification/uvm/formal": "Frozen proof and source paths. Top-level formal link points to this checkout.",
+      "docs/evidence": "Exact historic path/hash identities. Reproduce on the associated frozen ref."
+    },
+    "moves": [
+      {
+        "from": "verification/uvm/env/thermo5/thermo5_cdc_core_monitor.svh",
+        "to": "verification/uvm/env/thermo5/monitors/thermo5_cdc_core_monitor.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/env/thermo5/thermo5_dsp_boundary_monitor.svh",
+        "to": "verification/uvm/env/thermo5/monitors/thermo5_dsp_boundary_monitor.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/env/thermo5/thermo5_ef2_input_monitor.svh",
+        "to": "verification/uvm/env/thermo5/monitors/thermo5_ef2_input_monitor.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/env/thermo5/thermo5_pa_scoreboard.svh",
+        "to": "verification/uvm/env/thermo5/scoreboard/thermo5_pa_scoreboard.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/env/thermo5/thermo5_unified_scoreboard.svh",
+        "to": "verification/uvm/env/thermo5/scoreboard/thermo5_unified_scoreboard.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/env/thermo5/thermo5_axil_register_predictor.svh",
+        "to": "verification/uvm/env/thermo5/predictor/thermo5_axil_register_predictor.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/env/thermo5/thermo5_axil_regmodel.svh",
+        "to": "verification/uvm/env/thermo5/ral/thermo5_axil_regmodel.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/env/thermo5/thermo5_sku_coverage.svh",
+        "to": "verification/uvm/env/thermo5/coverage/thermo5_sku_coverage.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/env/thermo5/thermo5_transaction_event.svh",
+        "to": "verification/uvm/env/thermo5/event_bus/thermo5_transaction_event.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/env/thermo5/thermo5_transaction_event_bus.svh",
+        "to": "verification/uvm/env/thermo5/event_bus/thermo5_transaction_event_bus.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/env/thermo5/thermo5_trace_recorder.svh",
+        "to": "verification/uvm/env/thermo5/trace/thermo5_trace_recorder.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/env/thermo5/thermo5_unified_scoreboard_mutation_test.svh",
+        "to": "verification/uvm/tests/checker_unit/thermo5_unified_scoreboard_mutation_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/env/thermo5/thermo5_control_agent.svh",
+        "to": "verification/uvm/agent/control/thermo5_control_agent.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/axil/thermo5_sku_outstanding_guard_sva.sv",
+        "to": "verification/uvm/assertions/thermo5_sku_outstanding_guard_sva.sv",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/sequences/thermo5/thermo5_axil_access_sequence.svh",
+        "to": "verification/uvm/sequences/thermo5/common/thermo5_axil_access_sequence.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/sequences/thermo5/thermo5_source_sequence.svh",
+        "to": "verification/uvm/sequences/thermo5/common/thermo5_source_sequence.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/sequences/thermo5/thermo5_sku_virtual_sequence.svh",
+        "to": "verification/uvm/sequences/thermo5/virtual/thermo5_sku_virtual_sequence.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_boundary_phase_test.svh",
+        "to": "verification/uvm/tests/thermo5/protocol/thermo5_sku_axil_boundary_phase_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_coeff_transport_test.svh",
+        "to": "verification/uvm/tests/thermo5/protocol/thermo5_sku_axil_coeff_transport_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_config_test.svh",
+        "to": "verification/uvm/tests/thermo5/base/thermo5_sku_axil_config_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_counter_soak_test.svh",
+        "to": "verification/uvm/tests/thermo5/datapath/thermo5_sku_axil_counter_soak_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_dpd_saturation_bittrue_test.svh",
+        "to": "verification/uvm/tests/thermo5/datapath/thermo5_dpd_bittrue_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "consolidated existing UVM class"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_early_restart_reproducer_test.svh",
+        "to": "verification/uvm/tests/thermo5/negative/thermo5_sku_axil_early_restart_reproducer_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_early_tlast_test.svh",
+        "to": "verification/uvm/tests/thermo5/negative/thermo5_sku_axil_early_tlast_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_ef2_corner_test.svh",
+        "to": "verification/uvm/tests/thermo5/datapath/thermo5_sku_axil_ef2_corner_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_frame_replacement_test.svh",
+        "to": "verification/uvm/tests/thermo5/lifecycle/thermo5_sku_axil_frame_replacement_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_graceful_stop_test.svh",
+        "to": "verification/uvm/tests/thermo5/lifecycle/thermo5_lifecycle_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "consolidated existing UVM class"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_illegal_frame_test.svh",
+        "to": "verification/uvm/tests/thermo5/negative/thermo5_sku_axil_illegal_frame_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_mailbox_fault_test.svh",
+        "to": "verification/uvm/tests/thermo5/negative/thermo5_sku_axil_mailbox_fault_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_mash11_rail_history_test.svh",
+        "to": "verification/uvm/tests/thermo5/datapath/thermo5_sku_axil_mash11_rail_history_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_nonlinear_bittrue_test.svh",
+        "to": "verification/uvm/tests/thermo5/datapath/thermo5_dpd_bittrue_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "consolidated existing UVM class"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_nonlinear_dpd_test.svh",
+        "to": "verification/uvm/tests/thermo5/datapath/thermo5_sku_axil_nonlinear_dpd_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_nonlinear_tap4_bittrue_test.svh",
+        "to": "verification/uvm/tests/thermo5/datapath/thermo5_dpd_bittrue_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "consolidated existing UVM class"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_outstanding_bounds_test.svh",
+        "to": "verification/uvm/tests/thermo5/protocol/thermo5_sku_axil_outstanding_bounds_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_random_dpd_bittrue_test.svh",
+        "to": "verification/uvm/tests/thermo5/datapath/thermo5_sku_axil_random_dpd_bittrue_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_random_packet_test.svh",
+        "to": "verification/uvm/tests/thermo5/random/thermo5_sku_axil_random_packet_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_register_access_test.svh",
+        "to": "verification/uvm/tests/thermo5/protocol/thermo5_sku_axil_register_access_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_reset_pending_commit_test.svh",
+        "to": "verification/uvm/tests/thermo5/reset/thermo5_sku_axil_reset_pending_commit_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_reset_sweep_test.svh",
+        "to": "verification/uvm/tests/thermo5/reset/thermo5_sku_axil_reset_sweep_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_round22_restarts_test.svh",
+        "to": "verification/uvm/tests/thermo5/lifecycle/thermo5_lifecycle_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "consolidated existing UVM class"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_starvation_test.svh",
+        "to": "verification/uvm/tests/thermo5/negative/thermo5_sku_axil_starvation_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_stateful_lifecycle_test.svh",
+        "to": "verification/uvm/tests/thermo5/lifecycle/thermo5_sku_axil_stateful_lifecycle_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_stop_restart_test.svh",
+        "to": "verification/uvm/tests/thermo5/lifecycle/thermo5_lifecycle_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "consolidated existing UVM class"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_tap4_identity_test.svh",
+        "to": "verification/uvm/tests/thermo5/datapath/thermo5_sku_axil_tap4_identity_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_virtual_sequence_smoke_test.svh",
+        "to": "verification/uvm/tests/thermo5/smoke/thermo5_sku_axil_virtual_sequence_smoke_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/full_ip/thermo5_sku_bubble_backpressure_test.svh",
+        "to": "verification/uvm/tests/thermo5/flow_control/thermo5_flow_control_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "consolidated existing UVM class"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/full_ip/thermo5_sku_ef2_corner_test.svh",
+        "to": "verification/uvm/tests/thermo5/datapath/thermo5_sku_ef2_corner_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/full_ip/thermo5_sku_fifo_boundary_test.svh",
+        "to": "verification/uvm/tests/thermo5/flow_control/thermo5_flow_control_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "consolidated existing UVM class"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/full_ip/thermo5_sku_fifo_empty_test.svh",
+        "to": "verification/uvm/tests/thermo5/flow_control/thermo5_flow_control_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "consolidated existing UVM class"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/full_ip/thermo5_sku_fifo_full_reset_test.svh",
+        "to": "verification/uvm/tests/thermo5/reset/thermo5_sku_fifo_full_reset_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/full_ip/thermo5_sku_fifo_reset_phase_test.svh",
+        "to": "verification/uvm/tests/thermo5/reset/thermo5_sku_fifo_reset_phase_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/full_ip/thermo5_sku_illegal_frame_test.svh",
+        "to": "verification/uvm/tests/thermo5/negative/thermo5_sku_illegal_frame_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/full_ip/thermo5_sku_interp1_empty_blocked_test.svh",
+        "to": "verification/uvm/tests/thermo5/flow_control/thermo5_sku_interp1_empty_blocked_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/full_ip/thermo5_sku_long_counter_test.svh",
+        "to": "verification/uvm/tests/thermo5/datapath/thermo5_sku_long_counter_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/full_ip/thermo5_sku_prestart_empty_test.svh",
+        "to": "verification/uvm/tests/thermo5/flow_control/thermo5_flow_control_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "consolidated existing UVM class"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/full_ip/thermo5_sku_reset_sweep_test.svh",
+        "to": "verification/uvm/tests/thermo5/reset/thermo5_sku_reset_sweep_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/full_ip/thermo5_sku_reset_test.svh",
+        "to": "verification/uvm/tests/thermo5/reset/thermo5_sku_reset_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/full_ip/thermo5_sku_sustained_test.svh",
+        "to": "verification/uvm/tests/thermo5/datapath/thermo5_sku_sustained_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/thermo5_sku_base_test.svh",
+        "to": "verification/uvm/tests/thermo5/base/thermo5_sku_base_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/thermo5_sku_bittrue_test.svh",
+        "to": "verification/uvm/tests/thermo5/datapath/thermo5_sku_bittrue_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/thermo5_sku_low_power_drain_test.svh",
+        "to": "verification/uvm/tests/thermo5/lifecycle/thermo5_sku_low_power_drain_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/tests/thermo5/thermo5_sku_product_random_test.svh",
+        "to": "verification/uvm/tests/thermo5/random/thermo5_sku_product_random_test.svh",
+        "role": "UVM source",
+        "validation": "VCS filelist and dual-SKU regression",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/sim/audit_dsm_v13_round2.py",
+        "to": "verification/legacy/sim/audit_dsm_v13_round2.py",
+        "role": "simulation runner",
+        "validation": "Python CLI and caller checks",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/sim/audit_dsm_v13_round3_baseline.py",
+        "to": "verification/legacy/sim/audit_dsm_v13_round3_baseline.py",
+        "role": "simulation runner",
+        "validation": "Python CLI and caller checks",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/sim/audit_dsm_v13_round5_baseline.py",
+        "to": "verification/legacy/sim/audit_dsm_v13_round5_baseline.py",
+        "role": "simulation runner",
+        "validation": "Python CLI and caller checks",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/sim/audit_dsm_v13_round5_instances.py",
+        "to": "verification/legacy/sim/audit_dsm_v13_round5_instances.py",
+        "role": "simulation runner",
+        "validation": "Python CLI and caller checks",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/sim/audit_dsm_v13_round6_condition.py",
+        "to": "verification/legacy/sim/audit_dsm_v13_round6_condition.py",
+        "role": "simulation runner",
+        "validation": "Python CLI and caller checks",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/sim/audit_dsm_v13_round6_missing_sets.py",
+        "to": "verification/legacy/sim/audit_dsm_v13_round6_missing_sets.py",
+        "role": "simulation runner",
+        "validation": "Python CLI and caller checks",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/sim/audit_dsm_v13_round6_statements.py",
+        "to": "verification/legacy/sim/audit_dsm_v13_round6_statements.py",
+        "role": "simulation runner",
+        "validation": "Python CLI and caller checks",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/sim/generate_dsm_v13_mash11_rail_history.py",
+        "to": "verification/legacy/sim/generate_dsm_v13_mash11_rail_history.py",
+        "role": "simulation runner",
+        "validation": "Python CLI and caller checks",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/sim/generate_dsm_v13_round2_evidence.py",
+        "to": "verification/legacy/sim/generate_dsm_v13_round2_evidence.py",
+        "role": "simulation runner",
+        "validation": "Python CLI and caller checks",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/sim/generate_dsm_v13_round3_evidence.py",
+        "to": "verification/legacy/sim/generate_dsm_v13_round3_evidence.py",
+        "role": "simulation runner",
+        "validation": "Python CLI and caller checks",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/sim/generate_dsm_v13_round4_evidence.py",
+        "to": "verification/legacy/sim/generate_dsm_v13_round4_evidence.py",
+        "role": "simulation runner",
+        "validation": "Python CLI and caller checks",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/sim/merge_dsm_v13_round5_history.py",
+        "to": "verification/legacy/sim/merge_dsm_v13_round5_history.py",
+        "role": "simulation runner",
+        "validation": "Python CLI and caller checks",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/sim/merge_v18_candidate_coverage.py",
+        "to": "verification/regression/merge_v18_candidate_coverage.py",
+        "role": "simulation runner",
+        "validation": "Python CLI and caller checks",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/sim/package_dsm_v14_waiver_review.py",
+        "to": "verification/legacy/sim/package_dsm_v14_waiver_review.py",
+        "role": "simulation runner",
+        "validation": "Python CLI and caller checks",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/sim/replay_dsm_v13_round3_directed.py",
+        "to": "verification/legacy/sim/replay_dsm_v13_round3_directed.py",
+        "role": "simulation runner",
+        "validation": "Python CLI and caller checks",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/sim/replay_dsm_v13_round3_random.py",
+        "to": "verification/legacy/sim/replay_dsm_v13_round3_random.py",
+        "role": "simulation runner",
+        "validation": "Python CLI and caller checks",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/sim/report_dsm_v13_round5_progress.py",
+        "to": "verification/legacy/sim/report_dsm_v13_round5_progress.py",
+        "role": "simulation runner",
+        "validation": "Python CLI and caller checks",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/sim/run_dsm_v13_multi_sku_random.py",
+        "to": "verification/legacy/sim/run_dsm_v13_multi_sku_random.py",
+        "role": "simulation runner",
+        "validation": "Python CLI and caller checks",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/sim/run_dsm_v13_round2_urg.py",
+        "to": "verification/legacy/sim/run_dsm_v13_round2_urg.py",
+        "role": "simulation runner",
+        "validation": "Python CLI and caller checks",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/sim/run_dsm_v13_round3_product_random.py",
+        "to": "verification/legacy/sim/run_dsm_v13_round3_product_random.py",
+        "role": "simulation runner",
+        "validation": "Python CLI and caller checks",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/sim/run_dsm_v13_round3_urg.py",
+        "to": "verification/legacy/sim/run_dsm_v13_round3_urg.py",
+        "role": "simulation runner",
+        "validation": "Python CLI and caller checks",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/sim/run_dsm_v13_round4_current_source.py",
+        "to": "verification/legacy/sim/run_dsm_v13_round4_current_source.py",
+        "role": "simulation runner",
+        "validation": "Python CLI and caller checks",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/sim/run_dsm_v13_round4_urg.py",
+        "to": "verification/legacy/sim/run_dsm_v13_round4_urg.py",
+        "role": "simulation runner",
+        "validation": "Python CLI and caller checks",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/sim/run_dsm_v13_round5_arithmetic.py",
+        "to": "verification/legacy/sim/run_dsm_v13_round5_arithmetic.py",
+        "role": "simulation runner",
+        "validation": "Python CLI and caller checks",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/sim/run_dsm_v13_round5_axil_focus.py",
+        "to": "verification/legacy/sim/run_dsm_v13_round5_axil_focus.py",
+        "role": "simulation runner",
+        "validation": "Python CLI and caller checks",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/sim/run_dsm_v13_round6_product.py",
+        "to": "verification/legacy/sim/run_dsm_v13_round6_product.py",
+        "role": "simulation runner",
+        "validation": "Python CLI and caller checks",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/sim/run_dsm_v14_commit_counter.py",
+        "to": "verification/legacy/sim/run_dsm_v14_commit_counter.py",
+        "role": "simulation runner",
+        "validation": "Python CLI and caller checks",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/sim/run_dsm_v14_counter_soak.py",
+        "to": "verification/legacy/sim/run_dsm_v14_counter_soak.py",
+        "role": "simulation runner",
+        "validation": "Python CLI and caller checks",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/sim/run_dsm_v14_frame_replacement.py",
+        "to": "verification/legacy/sim/run_dsm_v14_frame_replacement.py",
+        "role": "simulation runner",
+        "validation": "Python CLI and caller checks",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/sim/run_v18_candidate_targets.py",
+        "to": "verification/regression/run_v18_candidate_targets.py",
+        "role": "simulation runner",
+        "validation": "Python CLI and caller checks",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/sim/run_v18_dpd_gap_targets.py",
+        "to": "verification/regression/run_v18_dpd_gap_targets.py",
+        "role": "simulation runner",
+        "validation": "Python CLI and caller checks",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/sim/run_v18_gate3.py",
+        "to": "verification/regression/run_v18_gate3.py",
+        "role": "simulation runner",
+        "validation": "Python CLI and caller checks",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/sim/run_v18_legacy_commit_evidence.py",
+        "to": "verification/legacy/sim/run_v18_legacy_commit_evidence.py",
+        "role": "simulation runner",
+        "validation": "Python CLI and caller checks",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/sim/run_v18_pa_sample_qualification.py",
+        "to": "verification/regression/run_v18_pa_sample_qualification.py",
+        "role": "simulation runner",
+        "validation": "Python CLI and caller checks",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/sim/run_v18_product_refresh.py",
+        "to": "verification/regression/run_v18_product_refresh.py",
+        "role": "simulation runner",
+        "validation": "Python CLI and caller checks",
+        "action": "move"
+      },
+      {
+        "from": "verification/uvm/sim/run_v18_stateful_lifecycle.py",
+        "to": "verification/regression/run_v18_stateful_lifecycle.py",
+        "role": "simulation runner",
+        "validation": "Python CLI and caller checks",
+        "action": "move"
+      },
+      {
+        "action": "archive",
+        "role": "historical scenario notes",
+        "from": "verification/uvm/tests/thermo5/axil/README.md",
+        "to": "verification/legacy/test-notes/axil.md",
+        "validation": "byte-identical historical Markdown"
+      },
+      {
+        "action": "archive",
+        "role": "historical scenario notes",
+        "from": "verification/uvm/tests/thermo5/full_ip/README.md",
+        "to": "verification/legacy/test-notes/parallel.md",
+        "validation": "byte-identical historical Markdown"
+      }
+    ],
+    "sequence_extraction": {
+      "class": "thermo5_sku_stateful_lifecycle_vseq",
+      "to": "verification/uvm/sequences/thermo5/virtual/thermo5_sku_stateful_lifecycle_vseq.svh",
+      "validation": "byte-identical virtual sequence body and same factory class"
+    }
   }
 }

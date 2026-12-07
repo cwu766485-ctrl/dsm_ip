@@ -1,21 +1,14 @@
-# UVM Environment
+# Thermo5 Environment
 
-`axi_ip/dsm_uvm_pkg.sv` assembles the original AXI-IP verification package.
-The main components are:
+The thermo5_sku_uvm_pkg.sv package assembles the shared environment for
+EF1, Pipelined MASH11 and experimental EF2. The environment wires the
+source and AXI-Lite agents, PA sink, control BFM and analysis subscribers.
 
-- `dsm_uvm_reg_map.svh`: frozen AXI4-Lite byte-address register map.
-- `dsm_uvm_config.svh`: SKU parameters and latency contract.
-- `dsm_virtual_sequencer.svh`: handles for the active sequencers.
-- `../sequences/`: scenarios spanning control, TX, and observation.
-- `dsm_uvm_scoreboard.svh`: transaction-order and RF-reference checks.
-- `dsm_uvm_env.svh`: agent, monitor, scoreboard, and sequencer connections.
+- Monitors sample CDC, DSP and model-boundary events.
+- Scoreboards check ordered accepted source and four-plane data.
+- Predictor and RAL track accepted register accesses.
+- Coverage, event bus and trace collect observed lifecycle, flow, reset
+  and coefficient events.
 
-The memory-DPD pipeline has a fixed internal latency. The x32 interpolation
-frontend is elastic, so end-to-end checks align transactions by valid/ready
-order rather than a fixed cycle offset.
-
-The separate `thermo5/thermo5_sku_uvm_pkg.sv` package has its own SKU
-configuration, control BFM, environment, PA/source scoreboard, and coverage
-component. It does not
-instantiate the AXI-IP agents above. The thermo5 source agent and passive
-four-plane monitor are under `../agent/`; tests do not drive their pins.
+Transaction order follows valid/ready handshakes across the elastic
+datapath. The separate mash11 package serves the scoped MASH11 backend bench.

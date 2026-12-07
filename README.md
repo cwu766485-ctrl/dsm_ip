@@ -90,8 +90,10 @@ verification scopes. [Product binding](docs/evidence/PRODUCT_BASELINE.json)
 Run the current SKU regression with VCS and URG available.
 
 ```sh
-python3 verification/uvm/sim/run_v18_product_refresh.py "$(mktemp -d "$PWD/runs/v18-refresh.XXXXXX")"
+python3 verification/regression/run_v18_product_refresh.py "$(mktemp -d "$PWD/runs/v18-refresh.XXXXXX")"
 ```
+
+[Verification layout and campaign commands](verification/README.md)
 
 ## Timing evidence boundary
 

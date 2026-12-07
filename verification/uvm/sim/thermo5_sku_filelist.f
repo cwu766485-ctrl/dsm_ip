@@ -4,7 +4,8 @@
 +incdir+verification/uvm/env/thermo5
 +incdir+verification/uvm/sequences/thermo5
 +incdir+verification/uvm/tests/thermo5
-+incdir+verification/uvm/tests/thermo5/axil
++incdir+verification/uvm/tests
++incdir+verification/uvm/agent
 verification/uvm/agent/interfaces/thermo5_sku_if.sv
 verification/uvm/agent/interfaces/thermo5_axil_if.sv
 rtl/common/reset/dsm_reset_sync.sv
@@ -33,7 +34,7 @@ rtl/core/tid32_thermo5_frontend_tx.sv
 rtl/interface/axis/tid32_thermo5_axis_frontend_tx.sv
 rtl/interface/axi_lite/thermo5_dpd_axi_lite_cfg.sv
 rtl/core/tid32_thermo5_axi_lite_axis_frontend_tx.sv
-verification/uvm/tests/thermo5/axil/thermo5_sku_outstanding_guard_sva.sv
+verification/uvm/assertions/thermo5_sku_outstanding_guard_sva.sv
 verification/uvm/env/thermo5/thermo5_sku_uvm_pkg.sv
 verification/uvm/tb/thermo5_sku_uvm_tb.sv
 verification/uvm/tb/dsm_v13_multi_sku_uvm_tb.sv

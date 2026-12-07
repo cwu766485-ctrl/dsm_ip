@@ -12,7 +12,7 @@ import re
 ROOT = Path(__file__).resolve().parents[2]
 EVIDENCE = ROOT / "docs/evidence"
 CANDIDATE = EVIDENCE / "v18-dv-candidate"
-MONITOR = "verification/uvm/env/thermo5/thermo5_sku_coverage.svh"
+MONITOR = "verification/uvm/env/thermo5/coverage/thermo5_sku_coverage.svh"
 DPD = "rtl/datapath/dpd/dpd_poly.v"
 CORE = "rtl/datapath/dsm/mash11/thermo5_mash11_core.sv"
 ENCODER = "rtl/datapath/dsm/mash11/thermo5_mash_fourplane_encoder.sv"

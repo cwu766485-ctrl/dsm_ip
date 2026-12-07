@@ -1,83 +1,36 @@
-# UVM Verification Environment
+# Thermo5 UVM Verification
 
-Graduate-DV review entry: `sim/run_thermo5_dv_package_wsl.ps1` on Windows,
-or `sim/run_thermo5_dv_package.py` in a licensed Linux login shell. The
-coverage and bug tables, prerequisites and limitations are in
-`docs/verification/thermo5-dv-portfolio.md`.
+[Product regression](../regression/README.md) ·
+[Historical campaigns](../legacy/README.md) ·
+[Digital/RF contract](../../docs/interface/THERMO5_DIGITAL_RF_INTERFACE_SPEC.md)
 
-This tree contains two DUT targets: the original `rtl/axi/dsm_ip_axi_top.v`
-IP-system regression and the frozen two-clock thermo5 transmitter subsystem.
-They share the verification directory and Makefile, but require distinct
-testbench tops and filelists because their interfaces and clocks differ.
-Neither testbench duplicates DUT RTL.
+EF1 and Pipelined MASH11 use the same UVM package and four-plane bit-true
+scoreboards. Each SKU has separate Parallel and AXI-Lite VCS elaborations.
+EF2 is an experimental and historical verification target.
 
-## Structure
+| Directory | Responsibility |
+| --- | --- |
+| agent | AXIS source, AXI-Lite bus, RF plane handshake, reset/control BFM and interfaces |
+| env/thermo5 | Configuration, package, monitors, coverage, event bus, predictors, RAL, scoreboards and trace |
+| sequences/thermo5/common | Source and AXI-Lite sequences, scenario inputs and monitored-state helpers |
+| sequences/thermo5/virtual | Packet RUN/STOP orchestration and multi-epoch software lifecycle |
+| tests/thermo5 | Base, smoke, protocol, datapath, flow control, lifecycle, reset, negative and random families |
+| tests/checker_unit | Scoreboard mutation qualification |
+| assertions | Product UVM assertions |
+| refmodel/python | Fixed-point reference and per-seed oracle generation |
+| sim | VCS Makefile, filelist and integration helpers |
+| formal | Source-path-bound Formal evidence and entry points |
 
-- `agent/`: AXI4-Lite, AXI4-Stream, and passive RF agents.
-- `env/axi_ip/` and `env/thermo5/`: target-specific configuration,
-  scoreboards, coverage, control, package, and environment wiring.
-- `sequences/axi_ip/`: AXI-IP cross-interface virtual scenarios.
-- `sequences/thermo5/`: MATLAB- or Python-vector source scenario for the frozen
-  SKU. Protocol-local sequences stay with their respective agents.
-- `formal/`: SystemVerilog assertions and optional formal-tool checks.
-- `refmodel/python/`: integer reference-vector generation for Linux/VCS runs.
-- `sim/`: Makefile, regression scripts, coverage configuration, and generated
-  output locations.
-- `tb/`: UVM top-level testbench.
-- `tests/axi_ip/` and `tests/thermo5/`: target-specific test classes;
-  thermo5 AXI-Lite wrapper tests are isolated under `tests/thermo5/axil/`.
+The product filelist is sim/thermo5_sku_filelist.f. The package owns the
+include order. RTL UVM and ASIC GLS share the package. Existing UVM test
+factory names remain stable. Scenario inputs describe stimulus. Monitors
+and scoreboards check accepted requests, handshake ordering, FIFO state
+and bit-true outputs.
 
-The active agents are AXI4-Lite, TX AXI4-Stream, and observation AXI4-Stream.
-The RF agent is passive. TX and observation use separate instances of the same
-AXI4-Stream agent type.
+## Historical Make recipes
 
-These are agents of the original AXI-IP environment, not of the thermo5
-subsystem. Thermo5 has its own active AXI source agent (item, sequencer,
-driver, and accepted-beat monitor), passive four-plane output monitor, and
-control BFM. The source sequence owns the `.mem` stimulus; MATLAB and the pure
-Python frozen-SKU reference can generate those vectors. The scoreboard
-consumes both monitor analysis ports and resets its comparison index on each
-reset epoch. The four-plane output is still a passive monitor, not a physical
-PA or GT agent.
-An agent normally owns one protocol endpoint/role; multiple endpoints may
-instantiate the same agent class, and a single physical interface may expose
-several monitored channels.
-
-## Frozen thermo5 transmitter subsystem
-
-The `thermo5 / INTERP_TAPS=2 / DPD_MAX_TAPS=1` testbench is
-`tb/thermo5_sku_uvm_tb.sv`; its source manifest is
-`sim/thermo5_sku_filelist.f`. Its interface and source/PA agents live under
-`agent/`, its scenario under `sequences/thermo5/`, package, scoreboard,
-configuration, coverage, and control BFM under `env/thermo5/`, and tests under
-`tests/thermo5/`. Common setup/checks are in
-`tests/thermo5/thermo5_sku_base_test.svh`; the nominal bit-true test and each
-corner scenario are separate classes/files. The optional AXI-Lite wrapper test is under
-`tests/thermo5/axil/`; it reuses the same thermo5 environment and bit-true
-scoreboard. It drives
-14 complex samples per 125 MHz AXI beat through the asynchronous FIFO/14:8
-gearbox, two x2 interpolation stages, identity-configured memory-DPD, temporal
-DSM, and four 64-bit output planes at 218.75 MHz. The scoreboard compares 32
-accepted source beats and 56 ordered four-plane output words with MATLAB- or
-Python-generated bit-true vectors.
-Random common-plane ready stalls also check output stability and ordering.
-The corner regression adds FIFO-full source backpressure, deliberate FIFO
-starvation and sticky underflow, midstream reset followed by a fresh bit-true
-replay, a five-residual-state reset sweep, and a misaligned-frame negative
-assertion. A functional covergroup
-samples those events and each test gates its required event counters. VCS
-code coverage is compiled separately and can be merged with URG. See
-`docs/verification/thermo5-uvm-coverage.md` for the test/check/bin map and
-open coverage holes.
-The full-IP test classes are now split one scenario per file under
-`tests/thermo5/full_ip/`; `thermo5_sku_corner_tests.svh` remains as a
-compatibility include hub, so existing `+UVM_TESTNAME` values and Makefile
-targets do not change. `tests/thermo5/full_ip/README.md` maps each class to its
-stimulus/check purpose. AXI-Lite wrapper, serializer-loopback, and GT-parent
-tests remain separate configurations/verification levels rather than being
-implicitly included in this frozen-SKU corner suite.
-The interface/RTL/reference-model ownership map is in
-`docs/verification/thermo5-uvm-architecture.md`.
+Use the listed SKU parameters and evidence scope when reproducing these
+recipes. The current dual-SKU flow is in [Product regression](../regression/README.md).
 
 Generate vectors on Windows, then run in a licensed Linux VCS environment:
 

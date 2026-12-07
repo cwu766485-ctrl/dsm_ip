@@ -5,6 +5,14 @@
 The current two-SKU source/configuration and evidence binding is in
 [Product Metrics](../evidence/PRODUCT_METRICS.md).
 
+## Thermo5 DV consolidation
+
+The active dual-SKU entry points and test inventory are under
+[verification/regression](../../verification/regression/README.md).
+The [verification overview](../../verification/README.md) locates the
+UVM roles, Formal proof sources and historical campaign launchers.
+
+
 ## V1.8 ASIC map
 
 - Product config and source selection: `configs/sku/` and `filelists/`.

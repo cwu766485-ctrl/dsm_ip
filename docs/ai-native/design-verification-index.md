@@ -6,6 +6,14 @@ The current two-SKU UVM, coverage and formal record is in
 [Product Metrics](../evidence/PRODUCT_METRICS.md). The historical campaigns
 below apply to their reported configurations.
 
+## Thermo5 DV consolidation
+
+The active dual-SKU entry points and test inventory are under
+[verification/regression](../../verification/regression/README.md).
+The [verification overview](../../verification/README.md) locates the
+UVM roles, Formal proof sources and historical campaign launchers.
+
+
 ## V1.8 ASIC verification
 
 - Product config and source selection: `configs/sku/` and `filelists/`.

@@ -1,0 +1,51 @@
+# Thermo5 Product Regression
+
+Run the licensed VCS/URG flow from the repository root. The base runner
+compiles EF1 and Pipelined MASH11 separately in Parallel and AXI-Lite mode.
+It saves tool logs, per-case VDBs, vector hashes, seeds and one native URG
+report per build. The existing V1.8 launch paths in uvm/sim delegate here.
+
+```bash
+out=$(mktemp -d "$PWD/runs/thermo5-product.XXXXXX")
+python3 verification/regression/run_v18_product_refresh.py "$out/base"
+python3 verification/regression/run_product_scenarios.py "$out/campaign" \
+  --build-root "$out/base" --jobs 8
+python3 verification/regression/run_v18_dpd_gap_targets.py "$out/dpd" \
+  --build-root "$out/base" --all-arithmetic-bins
+python3 verification/regression/merge_product_scenarios.py "$out/expanded" \
+  --base "$out/base" --campaign "$out/campaign" --directed-dpd "$out/dpd"
+```
+
+[Base case inventory](TEST_INVENTORY.csv) records 39 cases per SKU across
+the two modes. Each test name continues to work with the existing VCS
+Make target and plusargs.
+
+| Random family | Mode | Seeds per SKU | Stimulus |
+| --- | --- | ---: | --- |
+| Dataflow | AXI-Lite | 100 | Seeded IQ, 64–256 source beats, source gap and four-plane PA stall |
+| Control | AXI-Lite | 100 | RUN, STOP, COMMIT, early/late frame boundary and AW/W timing |
+| Reset | AXI-Lite | 100 | Clock phases, observed FIFO occupancy or a pending coefficient image |
+| DSP bit-true | AXI-Lite | 100 | Signed Q2.14 coefficients, gain and input profile with a fresh Python oracle |
+| Boundary | Parallel | 100 | Real FIFO full, reset from full or expected sticky underflow |
+
+Use --seeds-per-family 5 for a short pilot. The base includes its existing
+negative scenarios. The campaign results mark expected underflow separately.
+Each family has an independent native report. The expanded product merge
+adds positive campaign VDBs and directed arithmetic VDBs to the matching
+base elaboration. Historical VDBs remain bound to their source revision.
+
+For path equivalence, run the base regression on the published tag and
+this branch in separate Git worktrees. Then run the comparison from this
+branch.
+
+```bash
+python3 verification/regression/compare_product_runs.py \
+  /path/to/tag-base /path/to/refactor-base "$out/comparison.json"
+```
+
+The comparison checks per-case options, vector hashes, expected diagnostics
+and native RTL code, assertion, functional and cross-bin report text. It
+normalizes mapped source paths and checkout roots. Waveforms, VDBs and
+simulator logs are kept under the ignored run directory.
+
+[Consolidation audit](../../docs/verification/THERMO5_V18_DV_CONSOLIDATION.md)

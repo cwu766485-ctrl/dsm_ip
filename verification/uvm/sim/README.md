@@ -1,5 +1,8 @@
 # UVM Simulation Flow
 
+Start dual-SKU workloads from [Product regression](../../regression/README.md).
+Historical campaign launchers are indexed in [Legacy](../../legacy/README.md).
+
 ## One-command graduate-DV package
 
 Current 2026-10-08 frozen-SKU status and exact remaining bins are maintained
@@ -203,7 +206,7 @@ make -C dv/uvm/sim thermo5-axil-vcs-regression \
   is a targeted three-test view, not the full thermo5 SKU regression, and the
   XPM view includes vendor hierarchy. Keep functional, code, assertion/fault
   injection, and system-signoff claims distinct. Test classes are in
-  `dv/uvm/tests/thermo5/axil/thermo5_sku_axil_config_test.svh`; exact evidence
+  `verification/uvm/tests/thermo5/base/thermo5_sku_axil_config_test.svh`; exact evidence
   and remaining bins are in
   `docs/verification/thermo5-axil-code-coverage-closure-20261012.md`.
 

@@ -88,7 +88,11 @@ def validate_diagnostic_instrumentation(path: Path, product_sha: str) -> dict:
         raise ValueError("diagnostic frame test uses a different product RTL SHA")
     if evidence.get("review") != "Centered-Cubic product frame-boundary pop/push Branch stimulus review":
         raise ValueError("unexpected diagnostic instrumentation evidence type")
-    if evidence.get("directed_phase_runs", {}).get("test_source") != "dv/uvm/tests/thermo5/axil/thermo5_sku_axil_frame_replacement_test.svh":
+    if evidence.get("directed_phase_runs", {}).get("test_source") not in {
+        "dv/uvm/tests/thermo5/axil/thermo5_sku_axil_frame_replacement_test.svh",
+        "verification/uvm/tests/thermo5/axil/thermo5_sku_axil_frame_replacement_test.svh",
+        "verification/uvm/tests/thermo5/lifecycle/thermo5_sku_axil_frame_replacement_test.svh",
+    }:
         raise ValueError("diagnostic evidence does not identify the expected directed test")
     observed = evidence.get("source_sha256", {})
     missing = DIAGNOSTIC_TESTBENCH_FILES - observed.keys()

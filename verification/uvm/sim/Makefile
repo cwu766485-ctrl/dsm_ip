@@ -726,18 +726,18 @@ dsm-v13-multi-sku-regression: dsm-v13-ef1-regression dsm-v13-ef2-regression \
 	dsm-v13-multi-sku-urg
 
 dsm-v13-multi-sku-random-regression:
-	@$(PYTHON) $(ROOT)/verification/uvm/sim/run_dsm_v13_multi_sku_random.py \
+	@$(PYTHON) $(ROOT)/verification/legacy/sim/run_dsm_v13_multi_sku_random.py \
 	  --out $(DSM_V13_RANDOM_OUT) \
 	  --smoke-seeds $(DSM_V13_SMOKE_SEEDS) \
 	  --standard-seeds $(DSM_V13_STANDARD_SEEDS) \
 	  --stress-seeds $(DSM_V13_STRESS_SEEDS)
 
 dsm-v13-multi-sku-urg:
-	@$(PYTHON) $(ROOT)/verification/uvm/sim/run_dsm_v13_round2_urg.py \
+	@$(PYTHON) $(ROOT)/verification/legacy/sim/run_dsm_v13_round2_urg.py \
 	  --out $(DSM_V13_OUT) --random-out $(DSM_V13_RANDOM_OUT) --urg "$(URG)"
 
 dsm-v13-product-random-regression:
-	@$(PYTHON) $(ROOT)/verification/uvm/sim/run_dsm_v13_round3_product_random.py \
+	@$(PYTHON) $(ROOT)/verification/legacy/sim/run_dsm_v13_round3_product_random.py \
 	  --out $(DSM_V13_PRODUCT_RANDOM_OUT) \
 	  --smoke-seeds $(DSM_V13_PRODUCT_SMOKE_SEEDS) \
 	  --scenario-seeds $(DSM_V13_PRODUCT_SCENARIO_SEEDS) \
@@ -763,10 +763,10 @@ dsm-v13-round3-axil-register-access:
 	  THERMO5_VECTORS=$(DSM_V13_OUT)/mash11_axil_vectors
 
 dsm-v13-round3-baseline-audit:
-	@$(PYTHON) $(ROOT)/verification/uvm/sim/audit_dsm_v13_round3_baseline.py
+	@$(PYTHON) $(ROOT)/verification/legacy/sim/audit_dsm_v13_round3_baseline.py
 
 dsm-v13-round3-urg:
-	@$(PYTHON) $(ROOT)/verification/uvm/sim/run_dsm_v13_round3_urg.py \
+	@$(PYTHON) $(ROOT)/verification/legacy/sim/run_dsm_v13_round3_urg.py \
 	  --directed-out $(DSM_V13_OUT) --axil-random-out $(DSM_V13_RANDOM_OUT) \
 	  --product-random-out $(DSM_V13_PRODUCT_RANDOM_OUT) --urg "$(URG)" \
 	  $(if $(strip $(DSM_V13_R2_RANDOM_OUT)),--round2-axil-random-out "$(DSM_V13_R2_RANDOM_OUT)",)
@@ -778,21 +778,21 @@ dsm-v13-round3-formal:
 dsm-v13-round3-evidence: dsm-v13-multi-sku-regression \
 	dsm-v13-product-random-regression dsm-v13-round3-axil-register-access \
 	dsm-v13-round3-formal dsm-v13-round3-urg
-	@$(PYTHON) $(ROOT)/verification/uvm/sim/generate_dsm_v13_round3_evidence.py \
+	@$(PYTHON) $(ROOT)/verification/legacy/sim/generate_dsm_v13_round3_evidence.py \
 	  --run-dir $(DSM_V13_OUT) --product-random $(DSM_V13_PRODUCT_RANDOM_OUT) \
 	  --axil-random $(DSM_V13_RANDOM_OUT) --formal-dir $(DSM_V13_OUT)/formal_mash_reachability
 
 # Round 4 focused functional matrix is merged from its explicitly enumerated,
 # passing test VDBs only. Product, AXI-Lite, and SKU elaborations stay separate.
 dsm-v13-round4-urg:
-	@$(PYTHON) $(ROOT)/verification/uvm/sim/run_dsm_v13_round4_urg.py \
+	@$(PYTHON) $(ROOT)/verification/legacy/sim/run_dsm_v13_round4_urg.py \
 	  --run-dir $(DSM_V13_R4_OUT) --urg "$(URG)"
 
 dsm-v13-coverage-audit:
-	@$(PYTHON) $(ROOT)/verification/uvm/sim/audit_dsm_v13_round2.py --mode coverage
+	@$(PYTHON) $(ROOT)/verification/legacy/sim/audit_dsm_v13_round2.py --mode coverage
 
 dsm-v13-closure-check:
-	@$(PYTHON) $(ROOT)/verification/uvm/sim/audit_dsm_v13_round2.py --mode closure
+	@$(PYTHON) $(ROOT)/verification/legacy/sim/audit_dsm_v13_round2.py --mode closure
 
 thermo5-vcs-negative:
 	@test -x $(THERMO5_OUT)/simv || { echo "ERROR: run thermo5-vcs first"; exit 2; }
