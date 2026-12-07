@@ -75,6 +75,20 @@ class thermo5_sku_base_test extends uvm_test;
     seq.start(env.source.sequencer);
   endtask
 
+  task reset_mash11_output_fifo_single();
+    bit observed;
+    for (int cycles=0; cycles<2000 && !observed; cycles++) begin
+      @(negedge vif.core_clk);
+      observed = vif.mash11_output_fifo_count === 2'd1;
+    end
+    if (!observed)
+      `uvm_fatal("MASH11_FIFO_RESET_SETUP", "Did not observe MASH11 output FIFO occupancy one")
+    env.control.reset_both();
+    if (vif.mash11_output_fifo_count !== 2'd0)
+      `uvm_fatal("MASH11_FIFO_RESET_CLEAR", "Common reset did not clear the MASH11 output FIFO")
+    `uvm_info("MASH11_FIFO_RESET", "Observed real MASH11 output FIFO transition 1 to 0 on common reset", UVM_NONE)
+  endtask
+
   task check_full(bit check_event_totals=1);
     int expected_dpd_words;
 `ifdef THERMO5_CENTERED_CUBIC

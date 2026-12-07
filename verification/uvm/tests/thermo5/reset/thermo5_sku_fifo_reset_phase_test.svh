@@ -9,12 +9,18 @@ class thermo5_sku_fifo_reset_phase_test extends thermo5_sku_base_test;
     int fwft_stage1_edges=0;
     int fwft_stage1_reset_edges=0;
     int fwft_stage1_to_invalid=0;
-    bit prefetch_only, core_first_release, wait_fwft_stage1;
+    bit prefetch_only, core_first_release, wait_fwft_stage1, mash11_output_reset;
     void'($value$plusargs("FIFO_RESET_DELAY=%d",delay_cycles));
     prefetch_only=$test$plusargs("FIFO_RESET_PREFETCH_ONLY");
     core_first_release=$test$plusargs("FIFO_RESET_CORE_FIRST");
     wait_fwft_stage1=$test$plusargs("FIFO_RESET_WAIT_FWFT_STAGE1");
+    mash11_output_reset=$test$plusargs("THERMO5_RESET_MASH11_FIFO_SINGLE");
     if(prefetch_only) prefix_beats=1;
+    if (mash11_output_reset) begin
+      if (prefetch_only || wait_fwft_stage1)
+        `uvm_fatal("MASH11_FIFO_RESET_CONFIG", "Output FIFO reset requires an active product stream")
+      prefix_beats=16;
+    end
     // Longer delays drain the deliberately truncated prefix and starve it;
     // that is a separate underflow test, not this pre-empty reset test.
     if(delay_cycles<0 || delay_cycles>(prefetch_only ? 24 : 11))
@@ -38,7 +44,11 @@ class thermo5_sku_fifo_reset_phase_test extends thermo5_sku_base_test;
         // A single accepted beat prefetches into vendor FWFT while the
         // public core remains stopped. Reset can target the first stage
         // without starving a running frontend or touching internal state.
-        if(!wait_fwft_stage1) begin
+        if (mash11_output_reset) begin
+          repeat(4) @(negedge vif.core_clk);
+          env.control.core_on();
+          reset_mash11_output_fifo_single();
+        end else if(!wait_fwft_stage1) begin
           if(!prefetch_only) env.control.core_on();
           repeat(delay_cycles) @(negedge vif.core_clk);
           @(negedge vif.core_clk);
@@ -49,7 +59,7 @@ class thermo5_sku_fifo_reset_phase_test extends thermo5_sku_base_test;
         fork
           send_source(cfg.source_beats);
           begin
-            wait(env.source.monitor.accepted_beats>=4);
+            wait(env.source.monitor.accepted_beats >= (mash11_output_reset ? 16 : 4));
             env.control.core_on();
             wait(env.scoreboard.checked==cfg.core_words);
             env.control.core_off();

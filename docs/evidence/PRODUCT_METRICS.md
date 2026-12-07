@@ -17,6 +17,7 @@ remaining entries retain individual dispositions. Actual approvals
 are zero. The frozen metrics below retain their original scope.
 [Functional coverage review](V18_FUNCTIONAL_COVERAGE_CLOSURE.md)
 [Current Restart proof, parent-reset boundary and review status](v18-final-formal/FINAL_DUAL_SKU_COVERAGE_REPORT.md)
+[Latest native code coverage and targeted regression results](v18-targeted-closure/REPORT.md)
 
 ## Final DV portfolio freeze
 

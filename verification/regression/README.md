@@ -52,3 +52,8 @@ simulator logs are kept under the ignored run directory.
 
 [Final product functional-bin review](../../docs/evidence/V18_FUNCTIONAL_COVERAGE_CLOSURE.md)
 reproduces the merged raw report, exact bin inventory and zero-error audit.
+
+[Targeted product coverage closure](../../docs/evidence/v18-targeted-closure/REPORT.md)
+records the rail-biased DPD, interpolator and MASH11 FIFO-reset cases.
+The code ledger retains native raw results and instance-scoped waiver
+recommendations.

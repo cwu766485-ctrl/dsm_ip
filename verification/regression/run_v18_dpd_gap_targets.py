@@ -6,6 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 import itertools
 import json
 from pathlib import Path
+import random
 import re
 import subprocess
 import sys
@@ -20,6 +21,7 @@ PROFILES = ("random", "extreme", "range_stress", "ef2_saturation")
 BASELINE_HITS = {(2, 2, 1), (3, 2, 2), (4, 2, 1), (4, 2, 2)}
 COEFFICIENTS = ((13312, 0, 0), (16384, 0, 0), (18944, 0, 0),
                 (16384, 1536, 0), (16384, 0, -4096))
+RAIL_COEFFICIENTS = (-32768, -32767, -24577, -16385, -1, 1, 16385, 24577, 32766, 32767)
 PASS = "THERMO5_AXIL_RANDOM_DPD_BITTRUE_UVM_PASS"
 KEYS = ("C1_RE", "C1_IM", "C3_RE", "C3_IM", "C5_RE", "C5_IM")
 
@@ -51,8 +53,9 @@ def execute(sku, output, build, index, kind, coefficient_class, gain_index, prof
         if kind == "after_first_boundary":
             extra += ("+THERMO5_COMMIT_AFTER_FIRST_BOUNDARY",)
     elif kind == "complex":
-        coeffs = ((15421,-4093,721,2611,-1813,-733) if profile_index == 0
-                  else (-18543,7135,-2305,-1059,3379,9121))
+        if coefficient_override is None:
+            coeffs = ((15421,-4093,721,2611,-1813,-733) if profile_index == 0
+                      else (-18543,7135,-2305,-1059,3379,9121))
         extra = ("+THERMO5_COMPLEX_DPD_COVERAGE",)
     generator = [sys.executable, MODEL / "generate_thermo5_frontend_vectors.py",
                  "--output-dir", vector_dir, "--words", "56", "--seed", str(seed),
@@ -93,6 +96,8 @@ def main():
     parser.add_argument("--jobs",type=int,default=8)
     parser.add_argument("--all-arithmetic-bins", action="store_true",
                         help="also run four bins from the frozen baseline for a fresh VDB")
+    parser.add_argument("--boundary-seeds", type=int, choices=range(1, 101), metavar="1..100",
+                        help="run only signed rail-biased complex DPD cases per SKU")
     args=parser.parse_args()
     output=args.output.resolve()
     output.mkdir(parents=True,exist_ok=False)
@@ -103,9 +108,22 @@ def main():
     if args.all_arithmetic_bins:
         cases.extend(("arithmetic", *point) for point in sorted(BASELINE_HITS))
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-        futures=[pool.submit(execute,sku,output,
-                             args.build_root.resolve()/sku/"uvm/axil_1/simv",index,*case)
-                 for index,case in enumerate(cases) for sku in CONFIG]
+        builds = {sku: args.build_root.resolve()/sku/"uvm/axil_1/simv" for sku in CONFIG}
+        if args.boundary_seeds:
+            futures = []
+            for index in range(args.boundary_seeds):
+                seed = 198000 + index
+                rng = random.Random(seed)
+                coeffs = tuple(rng.choice(RAIL_COEFFICIENTS) if rng.randrange(4)
+                               else rng.randrange(-32768, 32768) for _ in KEYS)
+                gain = index % len(GAINS)
+                profile = (1, 2, 3)[index % 3]
+                futures.extend(pool.submit(execute, sku, output, build, index, "complex",
+                                           1, gain, profile, seed=seed, coefficient_override=coeffs)
+                               for sku, build in builds.items())
+        else:
+            futures=[pool.submit(execute,sku,output,build,index,*case)
+                     for index,case in enumerate(cases) for sku,build in builds.items()]
         rows=[future.result() for future in futures]
     (output/"results.json").write_text(json.dumps(rows,indent=2)+"\n")
     return int(any(row["status"]!="PASS" for row in rows))

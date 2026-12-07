@@ -1,6 +1,18 @@
 # Execution frontier
 
-## Current execution state — V1.8 final formal coverage review (2026-12-07)
+## Current execution state — V1.8 targeted coverage closure (2026-12-07)
+
+The new legal coverage union adds 2,508 code hits and native FSM
+state and transition coverage is complete in all four scopes. The code
+ledger holds 10,984 raw misses, with 9,208 scoped technical waiver
+recommendations and 1,776 items requiring further evidence. The
+independent approval count is zero. Product raw Functional/Cross
+remain 400/420 and 192/210. The Restart endpoint and parent reset
+evidence remain the proof gates for 14 of those missing bins.
+
+[Targeted closure results and bin ledger](../../evidence/v18-targeted-closure/REPORT.md)
+
+## Previous execution state — V1.8 final formal coverage review (2026-12-07)
 
 The read-empty endpoint at accepted RUN is inconclusive at depth 164
 for EF1 and 156 for MASH11 after four independently proved helpers

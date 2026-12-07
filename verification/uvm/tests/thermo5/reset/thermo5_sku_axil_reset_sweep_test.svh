@@ -110,6 +110,10 @@ class thermo5_sku_axil_reset_sweep_test extends thermo5_sku_axil_base_test;
         end
       join
 
+      if (epoch==0 && $test$plusargs("THERMO5_RESET_MASH11_FIFO_SINGLE")) begin
+        reset_mash11_output_fifo_single();
+        continue;
+      end
       begin
         bit target_seen;
         target_seen=0;

@@ -14,6 +14,7 @@ interface thermo5_sku_if(input logic src_clk, core_clk);
   logic fifo_empty;
   logic fifo_generic_pointers_available;
   logic fifo_generic_pointers_equal;
+  logic [1:0] mash11_output_fifo_count;
   logic axil_run_write_fire;
   logic gearbox_empty;
   logic core_enable = 0;

@@ -1,0 +1,350 @@
+{
+  "ef1/parallel": {
+    "before": {
+      "line": {
+        "total": 2651,
+        "covered": 2501,
+        "missing": 150
+      },
+      "cond": {
+        "total": 540,
+        "covered": 441,
+        "missing": 99
+      },
+      "toggle": {
+        "total": 90334,
+        "covered": 85722,
+        "missing": 4612
+      },
+      "branch": {
+        "total": 432,
+        "covered": 360,
+        "missing": 72
+      },
+      "fsm_states": {
+        "total": 13,
+        "covered": 13,
+        "missing": 0
+      },
+      "fsm_transitions": {
+        "total": 22,
+        "covered": 22,
+        "missing": 0
+      }
+    },
+    "after": {
+      "line": {
+        "total": 2651,
+        "covered": 2501,
+        "missing": 150
+      },
+      "cond": {
+        "total": 540,
+        "covered": 458,
+        "missing": 82
+      },
+      "toggle": {
+        "total": 90334,
+        "covered": 85744,
+        "missing": 4590
+      },
+      "branch": {
+        "total": 432,
+        "covered": 360,
+        "missing": 72
+      },
+      "fsm_states": {
+        "total": 13,
+        "covered": 13,
+        "missing": 0
+      },
+      "fsm_transitions": {
+        "total": 22,
+        "covered": 22,
+        "missing": 0
+      }
+    },
+    "newly_hit": {
+      "cond": 17,
+      "toggle": 22
+    },
+    "remaining": {
+      "line": 150,
+      "branch": 72,
+      "cond": 82,
+      "toggle": 4590
+    },
+    "candidates": {
+      "line": 128,
+      "branch": 64,
+      "cond": 2,
+      "toggle": 4402
+    },
+    "approved": 0,
+    "approved_adjusted": null,
+    "before_dashboard_sha256": "0dff8f351fa8c473cbaa709831dbcc7024ed3acaefeffe1764bc25ffedd9f964",
+    "after_dashboard_sha256": "a4d4dc6a831c256e24ef9ee57bed171ce73f22f40d79d7dc2d1850e953274599"
+  },
+  "ef1/axi_lite": {
+    "before": {
+      "line": {
+        "total": 2886,
+        "covered": 2862,
+        "missing": 24
+      },
+      "cond": {
+        "total": 677,
+        "covered": 617,
+        "missing": 60
+      },
+      "toggle": {
+        "total": 96554,
+        "covered": 95142,
+        "missing": 1412
+      },
+      "branch": {
+        "total": 536,
+        "covered": 523,
+        "missing": 13
+      },
+      "fsm_states": {
+        "total": 13,
+        "covered": 13,
+        "missing": 0
+      },
+      "fsm_transitions": {
+        "total": 22,
+        "covered": 22,
+        "missing": 0
+      }
+    },
+    "after": {
+      "line": {
+        "total": 2886,
+        "covered": 2876,
+        "missing": 10
+      },
+      "cond": {
+        "total": 677,
+        "covered": 624,
+        "missing": 53
+      },
+      "toggle": {
+        "total": 96554,
+        "covered": 96340,
+        "missing": 214
+      },
+      "branch": {
+        "total": 536,
+        "covered": 525,
+        "missing": 11
+      },
+      "fsm_states": {
+        "total": 13,
+        "covered": 13,
+        "missing": 0
+      },
+      "fsm_transitions": {
+        "total": 22,
+        "covered": 22,
+        "missing": 0
+      }
+    },
+    "newly_hit": {
+      "line": 14,
+      "branch": 2,
+      "cond": 7,
+      "toggle": 1198
+    },
+    "remaining": {
+      "line": 10,
+      "branch": 11,
+      "cond": 53,
+      "toggle": 214
+    },
+    "candidates": {
+      "line": 2,
+      "branch": 3,
+      "cond": 3
+    },
+    "approved": 0,
+    "approved_adjusted": null,
+    "before_dashboard_sha256": "0f99d7985939b461b406a59680be46993f1e279a9e75ae7845aecbf958bfcb64",
+    "after_dashboard_sha256": "e61b4abf5505daf3cb0075d503dbc6ad2fd6cc4706d61e2e45e703b8b227daac"
+  },
+  "mash11/parallel": {
+    "before": {
+      "line": {
+        "total": 2627,
+        "covered": 2474,
+        "missing": 153
+      },
+      "cond": {
+        "total": 575,
+        "covered": 481,
+        "missing": 94
+      },
+      "toggle": {
+        "total": 90932,
+        "covered": 86024,
+        "missing": 4908
+      },
+      "branch": {
+        "total": 461,
+        "covered": 385,
+        "missing": 76
+      },
+      "fsm_states": {
+        "total": 16,
+        "covered": 16,
+        "missing": 0
+      },
+      "fsm_transitions": {
+        "total": 26,
+        "covered": 25,
+        "missing": 1
+      }
+    },
+    "after": {
+      "line": {
+        "total": 2627,
+        "covered": 2474,
+        "missing": 153
+      },
+      "cond": {
+        "total": 575,
+        "covered": 483,
+        "missing": 92
+      },
+      "toggle": {
+        "total": 90932,
+        "covered": 86048,
+        "missing": 4884
+      },
+      "branch": {
+        "total": 461,
+        "covered": 385,
+        "missing": 76
+      },
+      "fsm_states": {
+        "total": 16,
+        "covered": 16,
+        "missing": 0
+      },
+      "fsm_transitions": {
+        "total": 26,
+        "covered": 26,
+        "missing": 0
+      }
+    },
+    "newly_hit": {
+      "cond": 2,
+      "toggle": 24,
+      "fsm": 1
+    },
+    "remaining": {
+      "line": 153,
+      "branch": 76,
+      "cond": 92,
+      "toggle": 4884
+    },
+    "candidates": {
+      "line": 128,
+      "branch": 64,
+      "cond": 2,
+      "toggle": 4402
+    },
+    "approved": 0,
+    "approved_adjusted": null,
+    "before_dashboard_sha256": "e0a5c8fb7f76dc34ed118bc349ee64d8494bd610f19ba9dda07ecee32d97a388",
+    "after_dashboard_sha256": "89eb9628745f69929a9abfa25f274d6a0cbd5b4a9bb66d8f03daa1818f24c2ae"
+  },
+  "mash11/axi_lite": {
+    "before": {
+      "line": {
+        "total": 2862,
+        "covered": 2835,
+        "missing": 27
+      },
+      "cond": {
+        "total": 712,
+        "covered": 643,
+        "missing": 69
+      },
+      "toggle": {
+        "total": 97152,
+        "covered": 95448,
+        "missing": 1704
+      },
+      "branch": {
+        "total": 565,
+        "covered": 548,
+        "missing": 17
+      },
+      "fsm_states": {
+        "total": 16,
+        "covered": 16,
+        "missing": 0
+      },
+      "fsm_transitions": {
+        "total": 26,
+        "covered": 25,
+        "missing": 1
+      }
+    },
+    "after": {
+      "line": {
+        "total": 2862,
+        "covered": 2849,
+        "missing": 13
+      },
+      "cond": {
+        "total": 712,
+        "covered": 649,
+        "missing": 63
+      },
+      "toggle": {
+        "total": 97152,
+        "covered": 96646,
+        "missing": 506
+      },
+      "branch": {
+        "total": 565,
+        "covered": 550,
+        "missing": 15
+      },
+      "fsm_states": {
+        "total": 16,
+        "covered": 16,
+        "missing": 0
+      },
+      "fsm_transitions": {
+        "total": 26,
+        "covered": 26,
+        "missing": 0
+      }
+    },
+    "newly_hit": {
+      "line": 14,
+      "branch": 2,
+      "cond": 6,
+      "toggle": 1198,
+      "fsm": 1
+    },
+    "remaining": {
+      "line": 13,
+      "branch": 15,
+      "cond": 63,
+      "toggle": 506
+    },
+    "candidates": {
+      "line": 2,
+      "branch": 3,
+      "cond": 3
+    },
+    "approved": 0,
+    "approved_adjusted": null,
+    "before_dashboard_sha256": "7df6d97b94a9809c63aae79935756f5236f9141caf282ecfd9d94c2c89071192",
+    "after_dashboard_sha256": "0d762d714cd9446dfea29229a47a4c3579a125c944fade13da1752426b38ab84"
+  }
+}

@@ -201,6 +201,12 @@ module thermo5_sku_uvm_tb #(parameter int DSM_ARCH=2);
     end
   endgenerate
   generate
+    if (DSM_ARCH == 3) begin : g_mash11_fifo_probe
+      assign bus.mash11_output_fifo_count =
+        dut.u_frontend.g_mash11_product.u_mash11.u_mash_core.output_fifo_count;
+    end else begin : g_no_mash11_fifo_probe
+      assign bus.mash11_output_fifo_count = 'x;
+    end
     if (DSM_ARCH == 2) begin : g_selected_ef2_state
       assign bus.tidsm_state_zero = bus.ef2_state_zero;
     end else if (DSM_ARCH == 3) begin : g_selected_mash_state

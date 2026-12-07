@@ -1,3 +1,16 @@
+## 2026-12-07 17:46 SGT — Thermo5 V1.8 targeted coverage closure
+
+- Ran rail-biased DPD, interpolator scheduling, directed inter-packet
+  gap and MASH11 FIFO reset scenarios. Native URG identified 2,508
+  new code hits and full instrumented FSM coverage in all four scopes.
+- Proved the AXI-Lite decoder and Mailbox guard properties and mapped
+  fixed Parallel DPD pins to their exact Toggle bins. Exclusions
+  remain pending review and raw denominators retain their scope.
+- Recompiled and replayed the 78-case compatibility regression.
+  Retained the deliberate source starvation diagnostics separately.
+  Functional/Cross hits and the Restart/parent proof gates remain open.
+- [Targeted coverage report](evidence/v18-targeted-closure/REPORT.md)
+
 ## 2026-12-07 11:43 SGT — Thermo5 V1.8 Restart and parent reset review
 
 - Added Restart and FIFO FPV binds, the conservative feedback cut
