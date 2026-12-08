@@ -18,13 +18,13 @@ lappend files $formal/${top}.sv $formal/thermo5_v18_restart_invariants.sv
 if {$mode eq "fifo_unit"} {set top thermo5_v18_fifo_epoch_harness}
 set epoch_modes {restart_epoch restart_epoch_fresh restart_epoch_stop restart_epoch_step
                  restart_epoch_ingress restart_epoch_fifo restart_epoch_base restart_epoch_reset
-                 restart_epoch_domains}
+                 restart_epoch_domains restart_epoch_inductive restart_epoch_ctrl restart_epoch_ctrl_cut}
 if {$mode in {free_feedback restart_bridge} || $mode in $epoch_modes} {
   set options {}
   if {$mode in {restart_epoch_fresh restart_epoch_stop}} {lappend options --free-drain}
-  if {$mode eq "restart_epoch_ingress"} {lappend options --guarded-drain --free-source-ready}
+  if {$mode in {restart_epoch_ingress restart_epoch_ctrl restart_epoch_ctrl_cut}} {lappend options --guarded-drain --free-source-ready}
   if {$mode eq "restart_epoch_fifo"} {lappend options --fifo-drain}
-  if {$mode in {restart_epoch restart_epoch_step restart_epoch_base restart_epoch_reset restart_epoch_domains}} {lappend options --free-source}
+  if {$mode in {restart_epoch restart_epoch_step restart_epoch_base restart_epoch_reset restart_epoch_domains restart_epoch_inductive}} {lappend options --free-source}
   exec python3 $formal/prepare_v18_restart_feedback_cut.py [pwd] {*}$options
   set files [lsearch -all -inline -not -exact $files $formal/${top}.sv]
   set files [lsearch -all -inline -not -exact $files $repo/rtl/core/tid32_thermo5_axi_lite_axis_frontend_tx.sv]
@@ -52,7 +52,7 @@ if {$mode eq "arithmetic"} {
   set_abstractions -construct {mult=16} $top.dut.u_frontend
   report_abstractions > abstractions.txt
 }
-if {$mode eq "frontend_cut"} {
+if {$mode in {frontend_cut restart_epoch_ctrl_cut}} {
   # Keep real downstream feedback pins as arbitrary cut outputs.
   set_abstractions -construct instance $top.dut.u_frontend
   report_abstractions > abstractions.txt
@@ -99,6 +99,111 @@ if {$mode eq "witness"} {
   set scope $top.restart_epoch
   check_fv -property [list $scope.a_quiescent_core_step_without_run \
     $scope.a_quiescent_source_step_without_run $scope.c_quiescent_step_then_run] -block
+} elseif {$mode eq "restart_epoch_ctrl"} {
+  set scope $top.restart_epoch
+  set_fml_var fml_max_time 120s
+  set_fml_var fml_property_time_limit 60s
+  set helpers {
+    a_h_axil_fsm_inv
+    a_waiting_keeps_run_low
+    a_h_run_clears_source
+    a_h_run_clears_core_close
+    a_h_run_clears_core_stamp
+    a_h_stop_pipe_monotonic
+    a_h_stamp_implies_stopped
+    a_idle_status_is_current_drain
+  }
+  set out_promoted [open promoted.txt w]
+  foreach h $helpers {
+    set prop $scope.$h
+    check_fv -property $prop -subtype property -block
+    report_fv -list > tmp_helpers.txt
+    set fd [open tmp_helpers.txt r]
+    set txt [read $fd]
+    close $fd
+    if {[regexp [format {\][[:space:]]*proven.*-[[:space:]]+%s($|[[:space:]])} $prop] $txt]} {
+      fvassume $prop
+      puts $out_promoted $prop
+    } else {
+      puts "HELPER_NOT_PROVEN=$prop"
+    }
+  }
+  close $out_promoted
+  check_fv -property [list $scope.a_idle_has_stopped_ingress $scope.a_idle_status_is_current_drain \
+    $scope.c_current_stamp_at_idle $scope.c_tagged_wait_and_restart] -block
+} elseif {$mode eq "restart_epoch_ctrl_cut"} {
+  set scope $top.restart_epoch
+  set_fml_var fml_max_time 120s
+  set_fml_var fml_property_time_limit 90s
+  set helpers {
+    a_h_axil_fsm_inv
+    a_waiting_keeps_run_low
+  }
+  set out_promoted [open promoted.txt w]
+  foreach h $helpers {
+    set prop $scope.$h
+    check_fv -property $prop -subtype property -block
+    report_fv -list > tmp_helpers.txt
+    set fd [open tmp_helpers.txt r]
+    set txt [read $fd]
+    close $fd
+    if {[regexp [format {\][[:space:]]*proven.*-[[:space:]]+%s($|[[:space:]])} $prop] $txt]} {
+      fvassume $prop
+      puts $out_promoted $prop
+    } else {
+      puts "HELPER_NOT_PROVEN=$prop"
+    }
+  }
+  close $out_promoted
+  check_fv -property [list $scope.a_idle_has_stopped_ingress $scope.a_idle_status_is_current_drain \
+    $scope.c_current_stamp_at_idle $scope.c_tagged_wait_and_restart] -block
+} elseif {$mode eq "restart_epoch_inductive"} {
+  set scope $top.restart_epoch
+  set helpers {
+    a_fifo_write_reset_releases
+    a_fifo_read_reset_releases
+    a_inactive_fall_follows_drain
+    a_closed_ingress_preserves_write
+    a_run_low_holds_closed
+    a_waiting_keeps_run_low
+    a_quiescent_core_stays_empty
+    a_idle_status_is_current_drain
+    a_quiescent_step_without_run
+    a_quiescent_core_step_without_run
+    a_quiescent_source_step_without_run
+    a_h_running_run_high
+    a_h_poll_or_restart_run_low
+    a_h_close_sq_stopped
+    a_h_close_c1_stopped
+    a_h_close_c2_stopped
+    a_h_close_c3_stopped
+    a_h_core_drain_stamp_quiescent
+    a_h_reg_stamp_quiescent
+    a_h_sync1_stamp_quiescent
+    a_h_sync2_stamp_quiescent
+    a_h_resp_stamp_quiescent
+  }
+  set out_promoted [open promoted.txt w]
+  foreach h $helpers {
+    set prop $scope.$h
+    check_fv -property $prop -subtype property -block
+    report_fv -list > tmp_helpers.txt
+    set fd [open tmp_helpers.txt r]
+    set txt [read $fd]
+    close $fd
+    if {[regexp [format {\][[:space:]]*proven.*-[[:space:]]+%s($|[[:space:]])} $prop] $txt]} {
+      fvassume $prop
+      puts $out_promoted $prop
+    } else {
+      puts "HELPER_NOT_PROVEN=$prop"
+    }
+  }
+  close $out_promoted
+  report_fv -list > inductive_helpers.txt
+  check_fv -property [list $scope.a_idle_has_stopped_ingress $scope.a_idle_has_aligned_fifo \
+    $scope.a_idle_reaches_quiescence $scope.a_empty_through_run_accept \
+    $scope.a_restart_has_current_empty $scope.c_tagged_wait_and_restart \
+    $scope.c_second_tagged_drain] -block
 } elseif {$mode in {restart_epoch restart_epoch_concrete}} {
   set scope $top.restart_epoch
   set names {a_inactive_fall_follows_drain a_closed_ingress_preserves_write

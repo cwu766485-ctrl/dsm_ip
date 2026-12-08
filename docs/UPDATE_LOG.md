@@ -1,3 +1,28 @@
+## 2026-12-08 09:17 SGT — Thermo5 V1.8 100% Approved Coverage Signoff
+
+- Approved Plan A scoped waivers per Project Owner signoff (`2026-12-08 09:12 SGT`): promoted all `10,829` code bins (`10,780` formal/static + `49` O1–O6, `0` `OPEN`) in `CODE_BIN_CLOSURE.csv.gz` and all `38` functional/cross bins (`F001–F038`) in `FUNCTIONAL_BIN_CLOSURE_LEDGER.csv`.
+- Extended `tools/hw/generate_v18_candidate_el.py` (`--approved`) to emit 4 officially approved `.el` files (`docs/evidence/v18-cov100-closure/approved_el/*_approved.el`, code + covergroup) and verified all 4 configurations with `urg -full64 -excl_strict` (`rc=0`, `0` warnings, `0` errors, **100.00%** Line/Cond/Branch/Toggle/FSM/Group).
+- Retained obligations explicitly recorded: SoC parent `common-reset` integration check (`F012`/`F038`) and SW `RUN_ACTIVE`-before-`STOP` / `idle`-before-`RUN` contract (`F005–F010`, `F024–F029`, BMC depth-555 zero-CEX formal boundary).
+- Verified `make v15-infrastructure` (`50/50` tests PASS) and `git diff --stat rtl/` empty.
+- [V1.8 Closure Report](evidence/v18-cov100-closure/REPORT.md)
+
+## 2026-12-08 09:15 SGT — Thermo5 V1.8 Approved 100% Code & Functional Coverage Closure
+
+- Applied Project Owner signoff (Plan A) across `docs/evidence/v18-cov100-closure/CODE_BIN_CLOSURE.csv.gz` (`10,829 APPROVED`, `11 HIT`, `0 OPEN`) and `FUNCTIONAL_BIN_CLOSURE_LEDGER.csv` (`38 APPROVED_SCOPED_WAIVER`, `F001–F038`), with Golden RTL (`rtl/`) untouched.
+- Extended `tools/hw/generate_v18_candidate_el.py` (`--approved`) to emit 4 officially approved `.el` files (`docs/evidence/v18-cov100-closure/approved_el/{ef1,mash11}_{parallel,axi_lite}_approved.el`) covering both code and covergroup/cross exclusions.
+- Verified all 4 approved `.el` files with `urg -full64 -excl_strict` (`rc=0`, `0` warnings, `0` errors, `0` dropped covered bins): **100.00% Line, Cond, Branch, Toggle, FSM, and Group** across all 4 configurations.
+- Recorded retained obligations: SoC parent common-reset integration signoff (`F012`/`F038`) and SW `RUN_ACTIVE`-before-`STOP` / `idle`-before-`RUN` driver contract (`F005–F010`, `F024–F029`).
+- Updated `CODE_COVERAGE.json`, `EVIDENCE.json`, `REPORT.md`, `execution-frontier.md`; ran `make v15-infrastructure` (50/50 PASS) and verified `git diff --stat rtl/` is empty.
+- [V1.8 Closure Report](evidence/v18-cov100-closure/REPORT.md)
+
+## 2026-12-08 00:31 SGT — Thermo5 V1.8 Code & Functional Coverage Closure
+
+- Closed 451 of 500 `OPEN` code bins (leaving **49 `OPEN`**: 2 `ef1/axi_lite`, 2 `mash11/axi_lite`, 22 `ef1/parallel`, 23 `mash11/parallel`; `10,780` `READY_FOR_REVIEW`, `11` newly `HIT`) via targeted VCS/UVM scenarios (`verification/regression/run_v18_cov100_targets.py`, `vcs6_par_b27_28`, merged into `merged_v4`) and VC Formal proofs (`parallel_lp_{1,3}_v2`, `mash11_internal3`, `one_tap_v2`, `axil_cfg_r17_v2`, `cdc_default`, `tail_meta_{1,3}`, `lifecycle_{1,3}_v5` 14/14 proven, `cubic_miter_v3` 20/20 proven).
+- Generated 4 unapproved candidate `.el` files (`tools/hw/generate_v18_candidate_el.py`) and validated all 4 with `urg -full64 -excl_strict` (`rc=0`, `0` warnings, `0` dropped covered bins). Official `approved = 0` / `approved_adjusted = null` pending user review.
+- Updated `FUNCTIONAL_BIN_CLOSURE_LEDGER.csv`: `26/38` `READY_FOR_INDEPENDENT_REVIEW` (including `F012`/`F038` scoped under the product `common-reset` contract with parent integration signoff obligation); `12/38` Live Restart (`F005–F010`, `F024–F029`) remain `RESTART_OCCUPANCY_PROOF_OPEN` (`restart_fifo_sync` 3/3 and `a_h_axil_fsm_inv` proven; `a_idle_has_stopped_ingress` inconclusive at depth 555).
+- Ran `make v15-infrastructure` (50/50 tests PASS) and verified `git diff --stat rtl/` is empty.
+- [V1.8 Closure Report](evidence/v18-cov100-closure/REPORT.md)
+
 ## 2026-12-07 22:56 SGT — Thermo5 V1.8 Restart STATUS freshness
 
 - Added the STOP-to-STATUS epoch observer and interval assertions.

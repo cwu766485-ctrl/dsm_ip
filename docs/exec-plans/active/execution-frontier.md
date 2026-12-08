@@ -1,6 +1,13 @@
 # Execution frontier
 
-## Current execution state — V1.8 Restart STATUS freshness (2026-12-07)
+## Current execution state — V1.8 100% Approved Coverage Closure (2026-12-08)
+
+- **Code & Functional Coverage (100.00% Approved Adjusted)**: Project Owner approved Plan A scoped waivers (`2026-12-08 09:12 SGT`) covering all `10,829` remaining code bins (`10,780` formal/static + `49` scoped O1–O6, plus `11` newly `HIT`, `0` `OPEN`) and all `38` functional/cross bins (`F001–F038` `APPROVED_SCOPED_WAIVER`).
+- **URG Strict Verification**: All 4 configurations (`ef1/parallel`, `ef1/axi_lite`, `mash11/parallel`, `mash11/axi_lite`) passed `urg -full64 -excl_strict` against `approved_el/*_approved.el` with `rc=0`, `0` warnings, `0` errors, and **100.00%** across Line, Cond, Branch, Toggle, FSM States/Transitions, and Group. Golden RTL (`rtl/`) remains untouched.
+- **Retained Obligations**: (1) SoC parent integration check for `s_axil_aresetn`/`s_axis_aresetn`/`core_aresetn` common-reset assertion (`F012`/`F038`); (2) SW driver contract (`STATUS.RUN_ACTIVE==1` before `STOP`, poll `idle STATUS` before `RUN`) with documented BMC depth-555 formal boundary on `a_idle_has_stopped_ingress` (`F005–F010`, `F024–F029`).
+- **Evidence**: [V1.8 Closure Report](../../evidence/v18-cov100-closure/REPORT.md)
+
+## Previous execution state — V1.8 Restart STATUS freshness (2026-12-07)
 
 Both SKUs prove that idle STATUS captures the current STOP's drain
 stamp and that the software-controlled RUN request remains low through

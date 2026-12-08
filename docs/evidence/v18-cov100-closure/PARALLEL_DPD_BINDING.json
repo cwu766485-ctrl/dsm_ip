@@ -1,0 +1,17 @@
+{
+  "parallel_dpd": {
+    "verification/uvm/tb/thermo5_sku_uvm_tb.sv": "c9d6799b150a80ed610b837a635c0219a69971485b90c8526386ad5b724a6403",
+    "rtl/interface/axis/tid32_thermo5_axis_frontend_tx.sv": "77aee80384f91f16aa232d7fc3b268740cfe312a8d896df4ae002259c0db0be3",
+    "rtl/core/tid32_thermo5_frontend_tx.sv": "e881530aa651b24caf90f638897526f42d69bf4c3db6633560483d066b7ebda9",
+    "rtl/datapath/dpd/dpd_vector16_memory_poly.sv": "6d43b2d132c47187aca87b1fe9365fe30c9966ecb1ecdc8f659689e0e2c49d4f",
+    "rtl/datapath/dpd/dpd_memory_poly_core.v": "2d85bbaee2755d356a2773fa677ce17e0bec44ea1b7349e3e22d1a25743fe726"
+  },
+  "static_rtl": {
+    "rtl/interface/axis/tid32_thermo5_axis_frontend_tx.sv": "77aee80384f91f16aa232d7fc3b268740cfe312a8d896df4ae002259c0db0be3",
+    "rtl/datapath/dsm/ef1/tid32_cartesian_fs4_gt_tx.sv": "0ff8b1f6ddc0285bb61c068088b79dea3c0045402a7c0b451b78e9ea84cc19cf",
+    "rtl/datapath/dsm/mash11/thermo5_mash11_core.sv": "1628869010f44925670ed835ab082940536a510283421e10ef5d17f6c8251b7d",
+    "rtl/datapath/dsm/mash11/thermo5_mash_cartesian_stage.sv": "28019eca9478e76a4a1a183c3a14c6af9e147fd1c1c03cd1aee8c60b70039639",
+    "rtl/interface/axi_lite/thermo5_dpd_axi_lite_cfg.sv": "05ed22d75693a800630a183b1d3e60f4f97f5986df5282070586a4461c478cf3",
+    "rtl/datapath/interpolation/dsm_interp_x2_centered_cubic_vector.sv": "4c39feb14530547f991e8dcbc9d8c063460d3e64347f4aa6d3a649fa93428926"
+  }
+}

@@ -1,0 +1,474 @@
+{
+  "ef1/parallel": {
+    "before": {
+      "line": {
+        "total": 2651,
+        "covered": 2501,
+        "missing": 150
+      },
+      "cond": {
+        "total": 540,
+        "covered": 458,
+        "missing": 82
+      },
+      "toggle": {
+        "total": 90334,
+        "covered": 85780,
+        "missing": 4554
+      },
+      "branch": {
+        "total": 432,
+        "covered": 360,
+        "missing": 72
+      },
+      "fsm_states": {
+        "total": 13,
+        "covered": 13,
+        "missing": 0
+      },
+      "fsm_transitions": {
+        "total": 22,
+        "covered": 22,
+        "missing": 0
+      }
+    },
+    "after": {
+      "line": {
+        "total": 2651,
+        "covered": 2501,
+        "missing": 150
+      },
+      "cond": {
+        "total": 540,
+        "covered": 461,
+        "missing": 79
+      },
+      "toggle": {
+        "total": 90334,
+        "covered": 85780,
+        "missing": 4554
+      },
+      "branch": {
+        "total": 432,
+        "covered": 360,
+        "missing": 72
+      },
+      "fsm_states": {
+        "total": 13,
+        "covered": 13,
+        "missing": 0
+      },
+      "fsm_transitions": {
+        "total": 22,
+        "covered": 22,
+        "missing": 0
+      }
+    },
+    "newly_hit": {
+      "cond": 3
+    },
+    "remaining": {
+      "line": 150,
+      "branch": 72,
+      "cond": 79,
+      "toggle": 4554
+    },
+    "candidates": {
+      "line": 136,
+      "branch": 70,
+      "cond": 73,
+      "toggle": 4554
+    },
+    "approved": 4855,
+    "approved_adjusted": {
+      "line": {
+        "total": 2501,
+        "covered": 2501,
+        "missing": 0
+      },
+      "cond": {
+        "total": 461,
+        "covered": 461,
+        "missing": 0
+      },
+      "toggle": {
+        "total": 85780,
+        "covered": 85780,
+        "missing": 0
+      },
+      "branch": {
+        "total": 360,
+        "covered": 360,
+        "missing": 0
+      },
+      "fsm_states": {
+        "total": 13,
+        "covered": 13,
+        "missing": 0
+      },
+      "fsm_transitions": {
+        "total": 22,
+        "covered": 22,
+        "missing": 0
+      }
+    },
+    "before_dashboard_sha256": "8596f1683ee624bb748037f78bfe4e9ec8e78eadf9f7245c168a446b37cd8bef",
+    "after_dashboard_sha256": "e0273a4f6026aa36d0403756bdac72d30ff829ef8ac052cc568d12719eb3c4af",
+    "approved_el": "docs/evidence/v18-cov100-closure/approved_el/ef1_parallel_approved.el",
+    "approved_el_sha256": "22c65667ff8c9b82a50a1f2a2e7931def260946db7444cdbaa0026cd5ffafcca"
+  },
+  "ef1/axi_lite": {
+    "before": {
+      "line": {
+        "total": 2886,
+        "covered": 2876,
+        "missing": 10
+      },
+      "cond": {
+        "total": 677,
+        "covered": 624,
+        "missing": 53
+      },
+      "toggle": {
+        "total": 96554,
+        "covered": 96376,
+        "missing": 178
+      },
+      "branch": {
+        "total": 536,
+        "covered": 525,
+        "missing": 11
+      },
+      "fsm_states": {
+        "total": 13,
+        "covered": 13,
+        "missing": 0
+      },
+      "fsm_transitions": {
+        "total": 22,
+        "covered": 22,
+        "missing": 0
+      }
+    },
+    "after": {
+      "line": {
+        "total": 2886,
+        "covered": 2876,
+        "missing": 10
+      },
+      "cond": {
+        "total": 677,
+        "covered": 627,
+        "missing": 50
+      },
+      "toggle": {
+        "total": 96554,
+        "covered": 96376,
+        "missing": 178
+      },
+      "branch": {
+        "total": 536,
+        "covered": 525,
+        "missing": 11
+      },
+      "fsm_states": {
+        "total": 13,
+        "covered": 13,
+        "missing": 0
+      },
+      "fsm_transitions": {
+        "total": 22,
+        "covered": 22,
+        "missing": 0
+      }
+    },
+    "newly_hit": {
+      "cond": 3
+    },
+    "remaining": {
+      "line": 10,
+      "branch": 11,
+      "cond": 50,
+      "toggle": 178
+    },
+    "candidates": {
+      "line": 10,
+      "branch": 11,
+      "cond": 48,
+      "toggle": 178
+    },
+    "approved": 249,
+    "approved_adjusted": {
+      "line": {
+        "total": 2876,
+        "covered": 2876,
+        "missing": 0
+      },
+      "cond": {
+        "total": 627,
+        "covered": 627,
+        "missing": 0
+      },
+      "toggle": {
+        "total": 96376,
+        "covered": 96376,
+        "missing": 0
+      },
+      "branch": {
+        "total": 525,
+        "covered": 525,
+        "missing": 0
+      },
+      "fsm_states": {
+        "total": 13,
+        "covered": 13,
+        "missing": 0
+      },
+      "fsm_transitions": {
+        "total": 22,
+        "covered": 22,
+        "missing": 0
+      }
+    },
+    "before_dashboard_sha256": "338caa17eed847e0269aa9a69e1acd9a989e7baf6e46863aeeba2133a2029ef1",
+    "after_dashboard_sha256": "241e0a5d009c9231304a77ce5740a9a5401a0a4af142c5e306b6b400f3044f96",
+    "approved_el": "docs/evidence/v18-cov100-closure/approved_el/ef1_axi_lite_approved.el",
+    "approved_el_sha256": "53411317c13a0c99c4b5d0d0b996c0f7f9beaf1cc03fe33a0663ff60c49c1be1"
+  },
+  "mash11/parallel": {
+    "before": {
+      "line": {
+        "total": 2627,
+        "covered": 2474,
+        "missing": 153
+      },
+      "cond": {
+        "total": 575,
+        "covered": 483,
+        "missing": 92
+      },
+      "toggle": {
+        "total": 90932,
+        "covered": 86084,
+        "missing": 4848
+      },
+      "branch": {
+        "total": 461,
+        "covered": 385,
+        "missing": 76
+      },
+      "fsm_states": {
+        "total": 16,
+        "covered": 16,
+        "missing": 0
+      },
+      "fsm_transitions": {
+        "total": 26,
+        "covered": 26,
+        "missing": 0
+      }
+    },
+    "after": {
+      "line": {
+        "total": 2627,
+        "covered": 2474,
+        "missing": 153
+      },
+      "cond": {
+        "total": 575,
+        "covered": 485,
+        "missing": 90
+      },
+      "toggle": {
+        "total": 90932,
+        "covered": 86084,
+        "missing": 4848
+      },
+      "branch": {
+        "total": 461,
+        "covered": 385,
+        "missing": 76
+      },
+      "fsm_states": {
+        "total": 16,
+        "covered": 16,
+        "missing": 0
+      },
+      "fsm_transitions": {
+        "total": 26,
+        "covered": 26,
+        "missing": 0
+      }
+    },
+    "newly_hit": {
+      "cond": 2
+    },
+    "remaining": {
+      "line": 153,
+      "branch": 76,
+      "cond": 90,
+      "toggle": 4848
+    },
+    "candidates": {
+      "line": 139,
+      "branch": 74,
+      "cond": 83,
+      "toggle": 4848
+    },
+    "approved": 5167,
+    "approved_adjusted": {
+      "line": {
+        "total": 2474,
+        "covered": 2474,
+        "missing": 0
+      },
+      "cond": {
+        "total": 485,
+        "covered": 485,
+        "missing": 0
+      },
+      "toggle": {
+        "total": 86084,
+        "covered": 86084,
+        "missing": 0
+      },
+      "branch": {
+        "total": 385,
+        "covered": 385,
+        "missing": 0
+      },
+      "fsm_states": {
+        "total": 16,
+        "covered": 16,
+        "missing": 0
+      },
+      "fsm_transitions": {
+        "total": 26,
+        "covered": 26,
+        "missing": 0
+      }
+    },
+    "before_dashboard_sha256": "f608cb3fee6582440eb4b514938250914422a37a48ed024030f614481ca8c9a0",
+    "after_dashboard_sha256": "dbdf5c6c1f1171f50285e9d20733663925aa2e291e61ce8cab80f4148bd0dd94",
+    "approved_el": "docs/evidence/v18-cov100-closure/approved_el/mash11_parallel_approved.el",
+    "approved_el_sha256": "2ce13c963530ae4d9b4dc785008f1212aa5c04206b6fab46321cd31343f47c92"
+  },
+  "mash11/axi_lite": {
+    "before": {
+      "line": {
+        "total": 2862,
+        "covered": 2849,
+        "missing": 13
+      },
+      "cond": {
+        "total": 712,
+        "covered": 649,
+        "missing": 63
+      },
+      "toggle": {
+        "total": 97152,
+        "covered": 96682,
+        "missing": 470
+      },
+      "branch": {
+        "total": 565,
+        "covered": 550,
+        "missing": 15
+      },
+      "fsm_states": {
+        "total": 16,
+        "covered": 16,
+        "missing": 0
+      },
+      "fsm_transitions": {
+        "total": 26,
+        "covered": 26,
+        "missing": 0
+      }
+    },
+    "after": {
+      "line": {
+        "total": 2862,
+        "covered": 2849,
+        "missing": 13
+      },
+      "cond": {
+        "total": 712,
+        "covered": 652,
+        "missing": 60
+      },
+      "toggle": {
+        "total": 97152,
+        "covered": 96682,
+        "missing": 470
+      },
+      "branch": {
+        "total": 565,
+        "covered": 550,
+        "missing": 15
+      },
+      "fsm_states": {
+        "total": 16,
+        "covered": 16,
+        "missing": 0
+      },
+      "fsm_transitions": {
+        "total": 26,
+        "covered": 26,
+        "missing": 0
+      }
+    },
+    "newly_hit": {
+      "cond": 3
+    },
+    "remaining": {
+      "line": 13,
+      "branch": 15,
+      "cond": 60,
+      "toggle": 470
+    },
+    "candidates": {
+      "line": 13,
+      "branch": 15,
+      "cond": 58,
+      "toggle": 470
+    },
+    "approved": 558,
+    "approved_adjusted": {
+      "line": {
+        "total": 2849,
+        "covered": 2849,
+        "missing": 0
+      },
+      "cond": {
+        "total": 652,
+        "covered": 652,
+        "missing": 0
+      },
+      "toggle": {
+        "total": 96682,
+        "covered": 96682,
+        "missing": 0
+      },
+      "branch": {
+        "total": 550,
+        "covered": 550,
+        "missing": 0
+      },
+      "fsm_states": {
+        "total": 16,
+        "covered": 16,
+        "missing": 0
+      },
+      "fsm_transitions": {
+        "total": 26,
+        "covered": 26,
+        "missing": 0
+      }
+    },
+    "before_dashboard_sha256": "5015db90c176dbad21a1921c9b5c85ce732f3d58bd22eb89df439de60cfee378",
+    "after_dashboard_sha256": "36eda8654dfece454c8a05dae115f9d4da26ba2de69c02893fe0c4094eaeceed",
+    "approved_el": "docs/evidence/v18-cov100-closure/approved_el/mash11_axi_lite_approved.el",
+    "approved_el_sha256": "3350356c676e94acac30c3fed1b78536931a7d211d0ab9bff4d6cc94b3a21d06"
+  }
+}

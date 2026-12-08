@@ -4,8 +4,15 @@
 module thermo5_v18_restart_epoch (
   input wire axil_clk, core_clk, source_clk, rst_n,
   input wire stop_accept, restart_accept, run_accept, read_status, idle_response,
-  input wire run_request, core_run_s1, core_enable, core_active, core_draining, drain_complete,
-  input wire ingress_closed, source_run_s1, source_run_s2,
+  input wire aw_valid, w_valid, b_valid, ar_valid, r_valid, read_pending,
+  input wire run_write, write_run_bit, aw_pending, w_pending,
+  input wire [1:0] b_resp, r_resp,
+  input wire [2:0] sw_state,
+  input wire response_pending,
+  input wire run_request, core_run_s1, core_enable, core_active, core_active_q, core_draining, drain_complete,
+  input wire ingress_closed, ingress_closed_sq, ingress_closed_c1, ingress_closed_c2, ingress_closed_c3,
+  input wire run_seen_s, source_run_s1, source_run_s2,
+  input wire tx_active_sync1, tx_active_sync2,
   input wire fifo_write_rst_n, fifo_read_rst_n,
   input wire fifo_empty, gearbox_empty, core_valid,
   input wire [7:0] outstanding,
@@ -113,6 +120,58 @@ module thermo5_v18_restart_epoch (
     restarted && idle_response && response_stamp == {1'b1, stop_id} && drained_storage);
   c_current_stamp_at_idle: cover property (@(posedge axil_clk) disable iff (!rst_n)
     idle_response && response_stamp == {1'b1, stop_id});
+
+  // Inductive bridge for idle-response quiescence:
+  logic [2:0] axil_run_age;
+  always_ff @(posedge axil_clk or negedge rst_n) begin
+    if (!rst_n)
+      axil_run_age <= 3'd0;
+    else if (!run_request)
+      axil_run_age <= 3'd0;
+    else if (axil_run_age != 3'd7)
+      axil_run_age <= axil_run_age + 3'd1;
+  end
+
+  a_h_axil_fsm_inv: assert property (@(posedge axil_clk) disable iff (!rst_n)
+    (sw_state inside {3'd0, 3'd1, 3'd2, 3'd3, 3'd4}) &&
+    !aw_pending && !w_pending && (b_resp == 2'b00) && (r_resp == 2'b00) &&
+    (aw_valid == w_valid) && (run_write == response_pending) &&
+    (response_pending -> (aw_valid != b_valid)) &&
+    (!response_pending -> (!aw_valid && !b_valid)) &&
+    (read_pending -> (ar_valid != r_valid)) &&
+    (!read_pending -> (!ar_valid && !r_valid)) &&
+    !(response_pending && read_pending) &&
+    ((sw_state == 3'd0) -> (!read_pending && !waiting_to_run && (response_pending -> write_run_bit) && (run_request == b_valid))) &&
+    ((sw_state == 3'd1) -> (!response_pending && !waiting_to_run && run_request && (axil_run_age >= 3'd1) && ((read_pending && r_valid) -> (axil_run_age >= 3'd3)))) &&
+    ((sw_state == 3'd2) -> (!read_pending && !waiting_to_run && (response_pending -> !write_run_bit) && (run_request == !b_valid) && (!b_valid -> (axil_run_age >= 3'd4)))) &&
+    ((sw_state == 3'd3) -> (!response_pending && !waiting_to_run && !run_request)) &&
+    ((sw_state == 3'd4) -> (!read_pending && (response_pending -> write_run_bit) && (run_request == b_valid) && (waiting_to_run == !b_valid))));
+
+  a_h_run_clears_source: assert property (@(posedge source_clk) disable iff (!rst_n)
+    (run_request && (axil_run_age >= 3'd3)) |->
+      (source_run_s1 && source_run_s2 && run_seen_s && !ingress_closed && !ingress_closed_sq));
+
+  a_h_run_clears_core_close: assert property (@(posedge core_clk) disable iff (!rst_n)
+    (run_request && (axil_run_age >= 3'd4)) |->
+      (!ingress_closed_c1 && !ingress_closed_c2 && !ingress_closed_c3));
+
+  a_h_run_clears_core_stamp: assert property (@(posedge core_clk) disable iff (!rst_n)
+    (run_request && (axil_run_age >= 3'd4)) |->
+      (core_enable && (core_drain_stamp == '0) && (registered_stamp == '0)));
+
+  a_h_stop_pipe_monotonic: assert property (@(posedge core_clk) disable iff (!rst_n)
+    (!run_request && (sw_state inside {3'd2, 3'd3, 3'd4})) ->
+      ((ingress_closed -> (!source_run_s1 && !source_run_s2)) &&
+       (ingress_closed_sq -> (ingress_closed && !source_run_s1 && !source_run_s2)) &&
+       (ingress_closed_c1 -> (ingress_closed_sq && ingress_closed && !source_run_s1 && !source_run_s2)) &&
+       (ingress_closed_c2 -> (ingress_closed_c1 && ingress_closed_sq && ingress_closed && !source_run_s1 && !source_run_s2)) &&
+       (ingress_closed_c3 -> (ingress_closed_c2 && ingress_closed_c1 && ingress_closed_sq && ingress_closed && !source_run_s1 && !source_run_s2))));
+
+  a_h_stamp_implies_stopped: assert property (@(posedge core_clk) disable iff (!rst_n)
+    (!run_request && (sw_state inside {3'd2, 3'd3, 3'd4}) &&
+     ((core_drain_stamp == {1'b1, stop_id}) || (registered_stamp == {1'b1, stop_id}) ||
+      (stamp_sync1 == {1'b1, stop_id}) || (stamp_sync2 == {1'b1, stop_id}) ||
+      (response_stamp == {1'b1, stop_id}))) -> (ingress_closed && !source_run_s1 && !source_run_s2));
 endmodule
 
 bind thermo5_v18_restart_harness thermo5_v18_restart_epoch restart_epoch (
@@ -122,9 +181,20 @@ bind thermo5_v18_restart_harness thermo5_v18_restart_epoch restart_epoch (
   .run_accept(dut.u_cfg.write_fire && dut.u_cfg.write_resp == 0 && write_run_bit),
   .read_status(ar_valid && ar_ready),
   .idle_response(state == POLL_DRAIN && status_complete && r_resp == 0 && r_data[4:3] == 0),
+  .aw_valid(aw_valid), .w_valid(w_valid), .b_valid(b_valid), .b_resp(b_resp),
+  .ar_valid(ar_valid), .r_valid(r_valid), .r_resp(r_resp), .read_pending(read_pending),
+  .run_write(run_write), .write_run_bit(write_run_bit),
+  .aw_pending(dut.u_cfg.aw_pending), .w_pending(dut.u_cfg.w_pending),
+  .sw_state(state),
+  .response_pending(response_pending),
   .run_request(dut.run_request_async), .core_run_s1(dut.u_cfg.run_sync1), .core_enable(dut.core_enable),
-  .core_active(dut.core_tx_active), .core_draining(dut.core_draining), .drain_complete(dut.drain_complete),
-  .ingress_closed(dut.ingress_closed_s), .source_run_s1(dut.run_s1), .source_run_s2(dut.run_s2),
+  .core_active(dut.core_tx_active), .core_active_q(dut.core_tx_active_q),
+  .core_draining(dut.core_draining), .drain_complete(dut.drain_complete),
+  .ingress_closed(dut.ingress_closed_s), .ingress_closed_sq(dut.ingress_closed_s_q),
+  .ingress_closed_c1(dut.ingress_closed_c1), .ingress_closed_c2(dut.ingress_closed_c2),
+  .ingress_closed_c3(dut.ingress_closed_c3),
+  .run_seen_s(dut.run_seen_s), .source_run_s1(dut.run_s1), .source_run_s2(dut.run_s2),
+  .tx_active_sync1(dut.u_cfg.tx_active_sync1), .tx_active_sync2(dut.u_cfg.tx_active_sync2),
   .fifo_write_rst_n(dut.u_cdc.g_generic_fifo.u_async_fifo.wr_rst_n),
   .fifo_read_rst_n(dut.u_cdc.g_generic_fifo.u_async_fifo.rd_rst_n),
   .fifo_empty(dut.u_cdc.fifo_rd_empty), .gearbox_empty(dut.core_data_empty),
