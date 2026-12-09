@@ -6,10 +6,14 @@ class thermo5_source_sequence extends uvm_sequence#(thermo5_source_item);
   bit mark_last;
   int force_early_tlast_beat = -1;
   int packet_beats = 0;
+  // V1.9: first vector beat to send (default 0). Lets a test feed the
+  // stream beat by beat without restarting the vector.
+  int first_beat = 0;
   int gap_before_beat = -1;
   int unsigned gap_cycles = 0;
   int unsigned random_gap_max_cycles = 0;
   int unsigned random_gap_limit_beats = '1;
+  int unsigned random_gap_first_beat = 0; // V1.9: random gaps on [first, limit)
   logic [15:0] i_mem[], q_mem[], frame_mem[], gain_mem[];
   function new(string name = "thermo5_source_sequence"); super.new(name); endfunction
   task body();
@@ -18,7 +22,7 @@ class thermo5_source_sequence extends uvm_sequence#(thermo5_source_item);
     if (packet_beats != 0 && (packet_beats < 1 || beat_count % packet_beats != 0))
       `uvm_fatal("PACKET_BEATS","packet_beats must divide the complete source beat count")
     if (cfg == null) `uvm_fatal("NOCFG","Source sequence configuration missing")
-    if (beat_count < 1 || beat_count > cfg.source_beats)
+    if (beat_count < 1 || first_beat < 0 || first_beat + beat_count > cfg.source_beats)
       `uvm_fatal("BEATS","Source beat count is outside the SKU vector")
     i_mem=new[cfg.core_words*8]; q_mem=new[cfg.core_words*8];
     frame_mem=new[cfg.core_words]; gain_mem=new[cfg.core_words];
@@ -26,16 +30,16 @@ class thermo5_source_sequence extends uvm_sequence#(thermo5_source_item);
     $readmemh({cfg.vector_dir,"/tid32_thermo5_frontend_q.mem"},q_mem);
     $readmemh({cfg.vector_dir,"/tid32_thermo5_frontend_frame_start.mem"},frame_mem);
     $readmemh({cfg.vector_dir,"/tid32_thermo5_frontend_frame_gain.mem"},gain_mem);
-    for (int beat=0;beat<beat_count;beat++) begin
+    for (int beat=first_beat;beat<first_beat+beat_count;beat++) begin
       tr=thermo5_source_item::type_id::create($sformatf("beat_%0d",beat));
       sample=14*beat;
       core_word=sample/8;
       tr.beat_index=beat;
       tr.tlast=(packet_beats > 0 && ((beat+1)%packet_beats)==0) ||
-               (mark_last && (beat==beat_count-1)) ||
+               (mark_last && (beat==first_beat+beat_count-1)) ||
                (beat==force_early_tlast_beat);
       tr.valid_gap_cycles=(beat==gap_before_beat) ? gap_cycles : 0;
-      if (random_gap_max_cycles!=0 && beat<random_gap_limit_beats)
+      if (random_gap_max_cycles!=0 && beat>=random_gap_first_beat && beat<random_gap_limit_beats)
         tr.valid_gap_cycles=$urandom_range(0,random_gap_max_cycles);
       tr.frame_start=frame_mem[core_word][0] || (illegal_frame && beat==1);
       tr.frame_gain=gain_mem[core_word];

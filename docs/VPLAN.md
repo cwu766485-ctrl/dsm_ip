@@ -64,16 +64,22 @@ Experimental **EF2** (`DSM_ARCH=2`), legacy **BP-EFDSM2** (`dsm_ip_axi_top`) and
 
 V1.9 adds software-side verification on the frozen RTL. A C reference driver
 runs in the UVM environment through DPI-C and drives the real AXI-Lite agent.
-Testpoints `V19-SW-01..10` are listed in
-[TESTPOINTS.csv](verification/v19-sw/TESTPOINTS.csv).
+Testpoints `V19-SW-01..14` are listed in
+[TESTPOINTS.csv](verification/v19-sw/TESTPOINTS.csv) and checked by
+`tools/hw/check_v19_testpoints.py`.
 
 - **Legal lifecycle:** 20 seeds per SKU, two epochs, four commits per epoch,
-  all bit-true (`V19-SW-02/03`).
+  all bit-true (`V19-SW-02/03`); performance samples (`V19-SW-14`).
 - **Misuse classes:** A, hardware rejections with exact checks (`V19-SW-04`);
   C, driver guards that issue no bus access (`V19-SW-05`); B, out-of-contract
-  RUN/STOP sequences followed by a bit-true recovery (`V19-SW-06..08`).
-- **Result:** 70/70 regression runs and 78/78 host checks pass. The RTL does
-  not enforce the RUN/STOP contract. After a contract violation the sticky
-  `core_underflow` pin sets, and only a common reset clears it.
-- **Commands:** `make v19-sw-unit` and `make v19-sw-regression`.
+  RUN/STOP sequences, including RUN during DRAINING at three FIFO levels,
+  followed by a bit-true recovery (`V19-SW-06..08`).
+- **Random firmware and software quality:** constrained-random driver calls
+  checked by a C reference model (`V19-SW-12`); gcov, valgrind, strict
+  warnings, bus-fault sweep and mutation (`V19-SW-13`).
+- **Integration constraint:** source gaps right after a drained restart
+  latch `core_underflow` (`V19-SW-11`, characterization).
+- **Result:** 108/108 regression runs, V1.9 covergroups 100%, host quality
+  gate PASS.
+- **Commands:** `make v19-sw-quality` and `make v19-sw-regression`.
 - **Report:** [V1.9 software-driver report](verification/v19-sw/REPORT.md).

@@ -1,13 +1,13 @@
 {
- "command": "make v19-sw-regression V19_SW_OUT=runs/v19_sw_driver_final",
- "tool": "VCS V-2023.12-SP1 (WSL Rocky 8.10), generic FIFO, DPD_MAX_TAPS=1, centered cubic",
+ "command": "make v19-sw-regression V19_SW_OUT=runs/v19_sw_driver_s6",
+ "tool": "VCS V-2023.12-SP1 (WSL Rocky 8.10), generic FIFO, DPD_MAX_TAPS=1, centered cubic; host gcc 8.5.0, valgrind",
  "rtl_baseline": "c4033e0 (rtl/ unchanged)",
  "builds": {
   "ef1": {
-   "simv_sha256": "0b0604a6a0d5d195c3184b7e114a118bdcd34b0c9a6b8392a025c498064f569a"
+   "simv_sha256": "4df760710f23ebcf239ed88a2a98aabf5cd8489b421198708b9b59519bc7022e"
   },
   "mash11": {
-   "simv_sha256": "99f908a8e761d5fbe8a7c6023899ad59e470cacceca11976c7be489c66fc5404"
+   "simv_sha256": "6375363cd13b21289899d362abc7ebaa9af4f888f298c0d3022dc05dc2cd37b4"
   }
  },
  "summary": {
@@ -17,6 +17,22 @@
   },
   "legal/mash11": {
    "PASS": 20,
+   "FAIL": 0
+  },
+  "random_fw/ef1": {
+   "PASS": 10,
+   "FAIL": 0
+  },
+  "random_fw/mash11": {
+   "PASS": 10,
+   "FAIL": 0
+  },
+  "restart_gap/ef1": {
+   "PASS": 3,
+   "FAIL": 0
+  },
+  "restart_gap/mash11": {
+   "PASS": 3,
    "FAIL": 0
   },
   "hw_rejects/ef1": {
@@ -51,13 +67,360 @@
    "PASS": 3,
    "FAIL": 0
   },
-  "raw_restart/ef1": {
+  "raw_restart_empty/ef1": {
    "PASS": 3,
    "FAIL": 0
   },
-  "raw_restart/mash11": {
+  "raw_restart_empty/mash11": {
    "PASS": 3,
    "FAIL": 0
+  },
+  "raw_restart_partial/ef1": {
+   "PASS": 3,
+   "FAIL": 0
+  },
+  "raw_restart_partial/mash11": {
+   "PASS": 3,
+   "FAIL": 0
+  },
+  "raw_restart_full/ef1": {
+   "PASS": 3,
+   "FAIL": 0
+  },
+  "raw_restart_full/mash11": {
+   "PASS": 3,
+   "FAIL": 0
+  }
+ },
+ "host_quality": {
+  "unit": {
+   "status": "PASS",
+   "command": "make v19-sw-unit",
+   "checks": 32254,
+   "failures": 0
+  },
+  "random_firmware": {
+   "status": "PASS",
+   "seeds": 400,
+   "calls": 16264,
+   "call_phase_bins": "40/40"
+  },
+  "bus_fault_sweep": {
+   "status": "PASS",
+   "faults_reported_as_E_BUS": "39/39"
+  },
+  "coverage": {
+   "status": "PASS",
+   "tool": "gcov (gcc 8.5.0)",
+   "thermo5_drv.c": {
+    "lines": "100.00% of 212",
+    "branches_taken": "92.63% of 190"
+   },
+   "thermo5_fw_random.c": {
+    "lines": "89.95% of 189",
+    "branches_taken": "70.40% of 125",
+    "note": "uncovered lines are model failure-report paths, reached only when a check fails"
+   }
+  },
+  "memcheck": {
+   "status": "PASS",
+   "tool": "valgrind memcheck",
+   "errors": 0,
+   "leaks_bytes": 0
+  },
+  "strict": {
+   "status": "PASS",
+   "note": "-Wconversion -Wsign-conversion -Wshadow -Wformat=2 -Wnull-dereference and others, -Werror; driver, random firmware, DPI glue"
+  },
+  "mutation": {
+   "status": "PASS",
+   "killed": "16/16",
+   "command": "python3 sw/thermo5_driver/tests/mutate.py"
+  },
+  "not_available": "gcc -fanalyzer needs GCC 10+ (host has 8.5.0); ASan/UBSan runtime libraries not installed; cppcheck and clang-tidy not installed"
+ },
+ "functional_coverage": {
+  "t5_sw_fw_coverage": {
+   "score": 100.0,
+   "source": "urg merge of 108 case.vdb"
+  },
+  "sw_misuse_cg": {
+   "score": 100.0,
+   "source": "urg merge of 108 case.vdb"
+  },
+  "sw_restart_fifo_cg": {
+   "score": 100.0,
+   "source": "urg merge of 108 case.vdb"
+  }
+ },
+ "performance": {
+  "ef1": {
+   "first_start": {
+    "start": {
+     "ns": {
+      "n": 40,
+      "min": 140,
+      "median": 160,
+      "p95": 180,
+      "max": 200
+     },
+     "polls": {
+      "n": 40,
+      "min": 1,
+      "median": 1,
+      "p95": 1,
+      "max": 1
+     }
+    },
+    "parked_commit": {
+     "ns": {
+      "n": 40,
+      "min": 90,
+      "median": 190,
+      "p95": 220,
+      "max": 230
+     },
+     "polls": {
+      "n": 40,
+      "min": 1,
+      "median": 2,
+      "p95": 2,
+      "max": 2
+     }
+    },
+    "runtime_commit": {
+     "ns": {
+      "n": 40,
+      "min": 430,
+      "median": 620,
+      "p95": 760,
+      "max": 840
+     },
+     "polls": {
+      "n": 40,
+      "min": 3,
+      "median": 5,
+      "p95": 7,
+      "max": 7
+     }
+    },
+    "drain": {
+     "ns": {
+      "n": 40,
+      "min": 620,
+      "median": 694,
+      "p95": 804,
+      "max": 840
+     },
+     "polls": {
+      "n": 40,
+      "min": 7,
+      "median": 8,
+      "p95": 9,
+      "max": 10
+     }
+    }
+   },
+   "drained_restart": {
+    "start": {
+     "ns": {
+      "n": 40,
+      "min": 140,
+      "median": 170,
+      "p95": 180,
+      "max": 190
+     },
+     "polls": {
+      "n": 40,
+      "min": 1,
+      "median": 1,
+      "p95": 1,
+      "max": 1
+     }
+    },
+    "parked_commit": {
+     "ns": {
+      "n": 40,
+      "min": 160,
+      "median": 200,
+      "p95": 220,
+      "max": 230
+     },
+     "polls": {
+      "n": 40,
+      "min": 2,
+      "median": 2,
+      "p95": 2,
+      "max": 2
+     }
+    },
+    "runtime_commit": {
+     "ns": {
+      "n": 40,
+      "min": 500,
+      "median": 630,
+      "p95": 770,
+      "max": 830
+     },
+     "polls": {
+      "n": 40,
+      "min": 4,
+      "median": 5,
+      "p95": 7,
+      "max": 8
+     }
+    },
+    "drain": {
+     "ns": {
+      "n": 40,
+      "min": 593,
+      "median": 700,
+      "p95": 870,
+      "max": 907
+     },
+     "polls": {
+      "n": 40,
+      "min": 6,
+      "median": 8,
+      "p95": 10,
+      "max": 10
+     }
+    }
+   }
+  },
+  "mash11": {
+   "first_start": {
+    "start": {
+     "ns": {
+      "n": 40,
+      "min": 140,
+      "median": 160,
+      "p95": 180,
+      "max": 200
+     },
+     "polls": {
+      "n": 40,
+      "min": 1,
+      "median": 1,
+      "p95": 1,
+      "max": 1
+     }
+    },
+    "parked_commit": {
+     "ns": {
+      "n": 40,
+      "min": 120,
+      "median": 190,
+      "p95": 220,
+      "max": 220
+     },
+     "polls": {
+      "n": 40,
+      "min": 1,
+      "median": 2,
+      "p95": 2,
+      "max": 2
+     }
+    },
+    "runtime_commit": {
+     "ns": {
+      "n": 40,
+      "min": 410,
+      "median": 550,
+      "p95": 690,
+      "max": 730
+     },
+     "polls": {
+      "n": 40,
+      "min": 2,
+      "median": 4,
+      "p95": 6,
+      "max": 7
+     }
+    },
+    "drain": {
+     "ns": {
+      "n": 40,
+      "min": 666,
+      "median": 783,
+      "p95": 921,
+      "max": 956
+     },
+     "polls": {
+      "n": 40,
+      "min": 7,
+      "median": 9,
+      "p95": 10,
+      "max": 11
+     }
+    }
+   },
+   "drained_restart": {
+    "start": {
+     "ns": {
+      "n": 40,
+      "min": 140,
+      "median": 170,
+      "p95": 190,
+      "max": 200
+     },
+     "polls": {
+      "n": 40,
+      "min": 1,
+      "median": 1,
+      "p95": 1,
+      "max": 1
+     }
+    },
+    "parked_commit": {
+     "ns": {
+      "n": 40,
+      "min": 160,
+      "median": 200,
+      "p95": 220,
+      "max": 220
+     },
+     "polls": {
+      "n": 40,
+      "min": 2,
+      "median": 2,
+      "p95": 2,
+      "max": 2
+     }
+    },
+    "runtime_commit": {
+     "ns": {
+      "n": 40,
+      "min": 370,
+      "median": 550,
+      "p95": 700,
+      "max": 770
+     },
+     "polls": {
+      "n": 40,
+      "min": 2,
+      "median": 4,
+      "p95": 6,
+      "max": 7
+     }
+    },
+    "drain": {
+     "ns": {
+      "n": 40,
+      "min": 661,
+      "median": 785,
+      "p95": 947,
+      "max": 975
+     },
+     "polls": {
+      "n": 40,
+      "min": 7,
+      "median": 9,
+      "p95": 11,
+      "max": 11
+     }
+    }
+   }
   }
  },
  "cases": [
@@ -73,8 +436,55 @@
     14628,
     19784
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_driver_test.svh(102) @ 12163215: uvm_test_top [SKU_PASS] THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=133",
-   "log_sha256": "00533a48ef21f1e585047f9e5ac5f09dc28052d2d742230deb9c347103570c80"
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=133 underflow_seen=0 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 750,
+     "runtime_polls": 7,
+     "drain_ns": 725,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 770,
+     "runtime_polls": 7,
+     "drain_ns": 765,
+     "drain_polls": 9
+    },
+    {
+     "packet": 0,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 780,
+     "runtime_polls": 7,
+     "drain_ns": 749,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 830,
+     "runtime_polls": 8,
+     "drain_ns": 751,
+     "drain_polls": 9
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "7fd227eb1a756d7c4707cb033d4e02e984bbdb98fb50992d8ed46ce2db0c0dda"
   },
   {
    "family": "legal",
@@ -88,8 +498,55 @@
     14628,
     19784
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_driver_test.svh(102) @ 12373215: uvm_test_top [SKU_PASS] THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=135",
-   "log_sha256": "64d5e6f2677d8cdfa2e731938e340ee1df4ee330d49261c6996473117410b776"
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=135 underflow_seen=0 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 660,
+     "runtime_polls": 6,
+     "drain_ns": 797,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 700,
+     "runtime_polls": 6,
+     "drain_ns": 835,
+     "drain_polls": 10
+    },
+    {
+     "packet": 0,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 690,
+     "runtime_polls": 6,
+     "drain_ns": 921,
+     "drain_polls": 10
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 770,
+     "runtime_polls": 7,
+     "drain_ns": 905,
+     "drain_polls": 11
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "b3f9edbe359c8edbf07b9d2792b7874fe116c091992038ce2849f92b42f9f3e6"
   },
   {
    "family": "legal",
@@ -103,8 +560,55 @@
     15503,
     20756
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_driver_test.svh(102) @ 11432245: uvm_test_top [SKU_PASS] THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=122",
-   "log_sha256": "0f939697f1aedd8357adca95a511043248c8f3963b72ea835c2623439558c241"
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=122 underflow_seen=0 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 650,
+     "runtime_polls": 6,
+     "drain_ns": 670,
+     "drain_polls": 7
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 670,
+     "runtime_polls": 6,
+     "drain_ns": 664,
+     "drain_polls": 7
+    },
+    {
+     "packet": 0,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 660,
+     "runtime_polls": 6,
+     "drain_ns": 662,
+     "drain_polls": 7
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 700,
+     "runtime_polls": 6,
+     "drain_ns": 614,
+     "drain_polls": 7
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "e50f27883ab1755de940579251fbc1fed9a09d7ec243b01400ab12e5c0ebe11e"
   },
   {
    "family": "legal",
@@ -118,8 +622,55 @@
     15503,
     20756
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_driver_test.svh(102) @ 11532245: uvm_test_top [SKU_PASS] THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=124",
-   "log_sha256": "7c2475a40641fe9cfde4268900ab1995fabdb541c90fcf7eaff3bc0ed579d46d"
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=124 underflow_seen=0 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 570,
+     "runtime_polls": 5,
+     "drain_ns": 730,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 600,
+     "runtime_polls": 5,
+     "drain_ns": 762,
+     "drain_polls": 8
+    },
+    {
+     "packet": 0,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 590,
+     "runtime_polls": 5,
+     "drain_ns": 734,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 700,
+     "runtime_polls": 6,
+     "drain_ns": 770,
+     "drain_polls": 9
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "d89653ad734b2c829e5efab92e8c50d2968ab123d8b04ed5263e95c6ddd741fd"
   },
   {
    "family": "legal",
@@ -133,8 +684,55 @@
     15102,
     20361
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_driver_test.svh(102) @ 11790954: uvm_test_top [SKU_PASS] THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=126",
-   "log_sha256": "36a0e0019068c525979aa1aaff1ebce6164c449aed7dab8402ef2a5961ff77df"
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=126 underflow_seen=0 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 630,
+     "runtime_polls": 5,
+     "drain_ns": 715,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 220,
+     "parked_polls": 2,
+     "runtime_commit_ns": 670,
+     "runtime_polls": 6,
+     "drain_ns": 741,
+     "drain_polls": 8
+    },
+    {
+     "packet": 0,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 760,
+     "runtime_polls": 6,
+     "drain_ns": 793,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 680,
+     "runtime_polls": 6,
+     "drain_ns": 713,
+     "drain_polls": 8
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "47202c9ce017a2f8ce15698a0aa61368883e8764cfee2d6b689e8335c04525e0"
   },
   {
    "family": "legal",
@@ -148,8 +746,55 @@
     15102,
     20361
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_driver_test.svh(102) @ 11870954: uvm_test_top [SKU_PASS] THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=128",
-   "log_sha256": "33b6972a6152f915be958fe15787049c701ac1a0e97eefffd144a29c80d7d150"
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=128 underflow_seen=0 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 630,
+     "runtime_polls": 5,
+     "drain_ns": 799,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 180,
+     "parked_polls": 2,
+     "runtime_commit_ns": 700,
+     "runtime_polls": 6,
+     "drain_ns": 821,
+     "drain_polls": 9
+    },
+    {
+     "packet": 0,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 650,
+     "runtime_polls": 5,
+     "drain_ns": 809,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 220,
+     "parked_polls": 2,
+     "runtime_commit_ns": 690,
+     "runtime_polls": 6,
+     "drain_ns": 785,
+     "drain_polls": 9
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "140756442555c592b4b6e2c2675e8f14334fb8660bb2ba4dcf0693a67c6384f5"
   },
   {
    "family": "legal",
@@ -163,8 +808,55 @@
     15834,
     20680
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_driver_test.svh(102) @ 11046998: uvm_test_top [SKU_PASS] THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=128",
-   "log_sha256": "466924f5ff75b28fb1c8de1347af39a12b6da7819676938c45fcfebddbc99c20"
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=128 underflow_seen=0 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 570,
+     "runtime_polls": 5,
+     "drain_ns": 799,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 170,
+     "parked_polls": 2,
+     "runtime_commit_ns": 640,
+     "runtime_polls": 6,
+     "drain_ns": 893,
+     "drain_polls": 10
+    },
+    {
+     "packet": 0,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 180,
+     "parked_polls": 2,
+     "runtime_commit_ns": 710,
+     "runtime_polls": 6,
+     "drain_ns": 749,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 610,
+     "runtime_polls": 5,
+     "drain_ns": 767,
+     "drain_polls": 9
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "cfe328dc9d3997e73978b05fa9778916c096a7880f298ba527a1bb91f41e38bc"
   },
   {
    "family": "legal",
@@ -178,8 +870,55 @@
     15834,
     20680
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_driver_test.svh(102) @ 11176998: uvm_test_top [SKU_PASS] THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=129",
-   "log_sha256": "754cf35a8fc6a3b8fccbba1f73ef40c558e1b8ee3d653f183de13f24d6941af2"
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=129 underflow_seen=0 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 480,
+     "runtime_polls": 4,
+     "drain_ns": 899,
+     "drain_polls": 10
+    },
+    {
+     "packet": 1,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 170,
+     "parked_polls": 2,
+     "runtime_commit_ns": 560,
+     "runtime_polls": 5,
+     "drain_ns": 947,
+     "drain_polls": 11
+    },
+    {
+     "packet": 0,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 180,
+     "parked_polls": 2,
+     "runtime_commit_ns": 640,
+     "runtime_polls": 5,
+     "drain_ns": 823,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 510,
+     "runtime_polls": 4,
+     "drain_ns": 921,
+     "drain_polls": 11
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "058af64671e0779a722f9c96ae8065d8c9e1a063f41310f458ca65cf1759bbb3"
   },
   {
    "family": "legal",
@@ -193,8 +932,55 @@
     16099,
     19785
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_driver_test.svh(102) @ 12374389: uvm_test_top [SKU_PASS] THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=133",
-   "log_sha256": "6c01a7daaf8b4da7e18e44de995fceca1ba5af5999a42f2ec6b75f29db8acc61"
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=133 underflow_seen=0 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 730,
+     "runtime_polls": 7,
+     "drain_ns": 778,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 220,
+     "parked_polls": 2,
+     "runtime_commit_ns": 740,
+     "runtime_polls": 7,
+     "drain_ns": 820,
+     "drain_polls": 9
+    },
+    {
+     "packet": 0,
+     "start_ns": 140,
+     "start_polls": 1,
+     "parked_commit_ns": 170,
+     "parked_polls": 2,
+     "runtime_commit_ns": 840,
+     "runtime_polls": 7,
+     "drain_ns": 840,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 770,
+     "runtime_polls": 7,
+     "drain_ns": 714,
+     "drain_polls": 8
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "9a5a224b6f64eb0b786c30243fe6327af0a9e8bf64ce168bdc151ab3fbbecefe"
   },
   {
    "family": "legal",
@@ -208,8 +994,55 @@
     16099,
     19785
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_driver_test.svh(102) @ 12454389: uvm_test_top [SKU_PASS] THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=134",
-   "log_sha256": "5ec564a53a1f45a1998d105f19cb044ae8e00e69cf0c699cb0baf88bd5089ee4"
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=134 underflow_seen=0 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 730,
+     "runtime_polls": 7,
+     "drain_ns": 862,
+     "drain_polls": 10
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 220,
+     "parked_polls": 2,
+     "runtime_commit_ns": 650,
+     "runtime_polls": 6,
+     "drain_ns": 904,
+     "drain_polls": 10
+    },
+    {
+     "packet": 0,
+     "start_ns": 140,
+     "start_polls": 1,
+     "parked_commit_ns": 170,
+     "parked_polls": 2,
+     "runtime_commit_ns": 730,
+     "runtime_polls": 6,
+     "drain_ns": 940,
+     "drain_polls": 10
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 680,
+     "runtime_polls": 6,
+     "drain_ns": 794,
+     "drain_polls": 9
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "fd0ab732dac0bfc2a97125ee9601db4266f601bb6febb0f6cbfd80c1d5f4a09c"
   },
   {
    "family": "legal",
@@ -223,8 +1056,55 @@
     14794,
     20712
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_driver_test.svh(102) @ 9999898: uvm_test_top [SKU_PASS] THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=116",
-   "log_sha256": "3e121edb9dbadf68c1c278cd0ade0fefb37e085d2b2438b8f65f464bfad10ec0"
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=116 underflow_seen=0 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 480,
+     "runtime_polls": 4,
+     "drain_ns": 666,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 510,
+     "runtime_polls": 4,
+     "drain_ns": 690,
+     "drain_polls": 8
+    },
+    {
+     "packet": 0,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 510,
+     "runtime_polls": 3,
+     "drain_ns": 650,
+     "drain_polls": 7
+    },
+    {
+     "packet": 1,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 520,
+     "runtime_polls": 4,
+     "drain_ns": 720,
+     "drain_polls": 8
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "b2e6547e07077f5694abf787d07597c5c2fcc7d2f5f3c1ea50b9df74f74e8887"
   },
   {
    "family": "legal",
@@ -238,8 +1118,55 @@
     14794,
     20712
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_driver_test.svh(102) @ 9989898: uvm_test_top [SKU_PASS] THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=115",
-   "log_sha256": "46f567a307b7f3da952a19fb46752673f4ecbcf7d0679c20ce5045b815e889cf"
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=115 underflow_seen=0 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 440,
+     "runtime_polls": 3,
+     "drain_ns": 750,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 420,
+     "runtime_polls": 3,
+     "drain_ns": 770,
+     "drain_polls": 9
+    },
+    {
+     "packet": 0,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 410,
+     "runtime_polls": 2,
+     "drain_ns": 666,
+     "drain_polls": 7
+    },
+    {
+     "packet": 1,
+     "start_ns": 140,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 470,
+     "runtime_polls": 3,
+     "drain_ns": 800,
+     "drain_polls": 9
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "9fa12d819d84c3dbfcf81d451251f178eb46ae03986a5397306c56533889077d"
   },
   {
    "family": "legal",
@@ -253,8 +1180,55 @@
     15224,
     20352
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_driver_test.svh(102) @ 10280639: uvm_test_top [SKU_PASS] THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=117",
-   "log_sha256": "0b19ccc6ee94361a750e6adbb984e8f5f066f083a2976ebe07bfc715416b70f5"
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=117 underflow_seen=0 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 520,
+     "runtime_polls": 4,
+     "drain_ns": 669,
+     "drain_polls": 7
+    },
+    {
+     "packet": 1,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 580,
+     "runtime_polls": 5,
+     "drain_ns": 660,
+     "drain_polls": 7
+    },
+    {
+     "packet": 0,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 590,
+     "runtime_polls": 5,
+     "drain_ns": 670,
+     "drain_polls": 7
+    },
+    {
+     "packet": 1,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 590,
+     "runtime_polls": 5,
+     "drain_ns": 650,
+     "drain_polls": 7
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "6af62532ca32368fdf991d9fad6c9548d156d7d01ac6ce23e963da997bbb0c74"
   },
   {
    "family": "legal",
@@ -268,8 +1242,55 @@
     15224,
     20352
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_driver_test.svh(102) @ 10340639: uvm_test_top [SKU_PASS] THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=118",
-   "log_sha256": "3f2a0c37b767639ede23590b17a1aa6e17c5c7bf730cec7861306cf13c0a119f"
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=118 underflow_seen=0 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 430,
+     "runtime_polls": 3,
+     "drain_ns": 723,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 510,
+     "runtime_polls": 4,
+     "drain_ns": 740,
+     "drain_polls": 8
+    },
+    {
+     "packet": 0,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 530,
+     "runtime_polls": 4,
+     "drain_ns": 731,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 500,
+     "runtime_polls": 4,
+     "drain_ns": 793,
+     "drain_polls": 9
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "416c451dbe3e990577e5b011eb5016e7e4752dce1f20ed4e9bd09502e7adee25"
   },
   {
    "family": "legal",
@@ -283,8 +1304,55 @@
     15807,
     19113
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_driver_test.svh(102) @ 10724925: uvm_test_top [SKU_PASS] THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=121",
-   "log_sha256": "d73dd8d7039d218bd9d3ceffb98fde25584381eb487c6f6d6b895ba42084ca7b"
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=121 underflow_seen=0 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 620,
+     "runtime_polls": 5,
+     "drain_ns": 804,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 140,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 540,
+     "runtime_polls": 4,
+     "drain_ns": 726,
+     "drain_polls": 8
+    },
+    {
+     "packet": 0,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 90,
+     "parked_polls": 1,
+     "runtime_commit_ns": 700,
+     "runtime_polls": 6,
+     "drain_ns": 730,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 190,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 510,
+     "runtime_polls": 4,
+     "drain_ns": 758,
+     "drain_polls": 8
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "dea2eab1cd0b7f531cf402e4a07d37cd3072167114378cd3344175dc305322b8"
   },
   {
    "family": "legal",
@@ -298,8 +1366,55 @@
     15807,
     19113
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_driver_test.svh(102) @ 10824925: uvm_test_top [SKU_PASS] THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=122",
-   "log_sha256": "6f4ffc80cb882f51e53a5e492d86e6ee6a9660561648785d55d502bb3dd7917c"
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=122 underflow_seen=0 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 550,
+     "runtime_polls": 4,
+     "drain_ns": 956,
+     "drain_polls": 11
+    },
+    {
+     "packet": 1,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 470,
+     "runtime_polls": 3,
+     "drain_ns": 798,
+     "drain_polls": 9
+    },
+    {
+     "packet": 0,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 180,
+     "parked_polls": 2,
+     "runtime_commit_ns": 460,
+     "runtime_polls": 3,
+     "drain_ns": 814,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 190,
+     "start_polls": 1,
+     "parked_commit_ns": 180,
+     "parked_polls": 2,
+     "runtime_commit_ns": 500,
+     "runtime_polls": 4,
+     "drain_ns": 858,
+     "drain_polls": 9
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "f8a773442d187e391f4941ee57981b7502f8511960aa8a6c3962258b66eea867"
   },
   {
    "family": "legal",
@@ -313,8 +1428,55 @@
     15244,
     20556
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_driver_test.svh(102) @ 10331602: uvm_test_top [SKU_PASS] THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=119",
-   "log_sha256": "7bd3f408a560891410ab916265b594584fe1f17b340d66b519ace15d8f8c999d"
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=119 underflow_seen=0 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 170,
+     "parked_polls": 2,
+     "runtime_commit_ns": 600,
+     "runtime_polls": 5,
+     "drain_ns": 690,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 550,
+     "runtime_polls": 4,
+     "drain_ns": 650,
+     "drain_polls": 7
+    },
+    {
+     "packet": 0,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 490,
+     "runtime_polls": 4,
+     "drain_ns": 694,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 180,
+     "parked_polls": 2,
+     "runtime_commit_ns": 590,
+     "runtime_polls": 5,
+     "drain_ns": 734,
+     "drain_polls": 8
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "d6d0cc96af13bd3e421f9e58378acb21a6b7027d6224e2626d53d32c9938bbd4"
   },
   {
    "family": "legal",
@@ -328,8 +1490,55 @@
     15244,
     20556
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_driver_test.svh(102) @ 10371602: uvm_test_top [SKU_PASS] THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=120",
-   "log_sha256": "d15e6900a67c2dfb1a763d6f3722d39f5e9added0e09dffec35967a0672d5b37"
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=120 underflow_seen=0 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 170,
+     "parked_polls": 2,
+     "runtime_commit_ns": 510,
+     "runtime_polls": 4,
+     "drain_ns": 784,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 440,
+     "runtime_polls": 3,
+     "drain_ns": 794,
+     "drain_polls": 9
+    },
+    {
+     "packet": 0,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 430,
+     "runtime_polls": 3,
+     "drain_ns": 834,
+     "drain_polls": 10
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 170,
+     "parked_polls": 2,
+     "runtime_commit_ns": 540,
+     "runtime_polls": 4,
+     "drain_ns": 734,
+     "drain_polls": 8
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "731966728bf706454091ab7d9d252a6ad1a7af793442278b6382d2069473cf20"
   },
   {
    "family": "legal",
@@ -343,8 +1552,55 @@
     15247,
     20031
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_driver_test.svh(102) @ 11190086: uvm_test_top [SKU_PASS] THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=123",
-   "log_sha256": "81b287235cf33a9d5f2895742d91b1e43de8cd9a5b969ecafed86607e2cfd228"
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=123 underflow_seen=0 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 660,
+     "runtime_polls": 6,
+     "drain_ns": 668,
+     "drain_polls": 7
+    },
+    {
+     "packet": 1,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 170,
+     "parked_polls": 2,
+     "runtime_commit_ns": 740,
+     "runtime_polls": 6,
+     "drain_ns": 708,
+     "drain_polls": 8
+    },
+    {
+     "packet": 0,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 580,
+     "runtime_polls": 5,
+     "drain_ns": 646,
+     "drain_polls": 7
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 690,
+     "runtime_polls": 6,
+     "drain_ns": 762,
+     "drain_polls": 8
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "a1d0846838446286aba06df1e4303cd2ed85286fbef69d6295be1c4adeb80634"
   },
   {
    "family": "legal",
@@ -358,8 +1614,55 @@
     15247,
     20031
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_driver_test.svh(102) @ 11180086: uvm_test_top [SKU_PASS] THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=123",
-   "log_sha256": "6d5433aec2cefadfe32f010ef8af8c1c07fd1c7407f1e4e5469cd2313575daba"
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=123 underflow_seen=0 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 580,
+     "runtime_polls": 5,
+     "drain_ns": 740,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 170,
+     "parked_polls": 2,
+     "runtime_commit_ns": 740,
+     "runtime_polls": 6,
+     "drain_ns": 782,
+     "drain_polls": 9
+    },
+    {
+     "packet": 0,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 530,
+     "runtime_polls": 4,
+     "drain_ns": 740,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 610,
+     "runtime_polls": 5,
+     "drain_ns": 760,
+     "drain_polls": 8
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "4000223fd9d9495a650d75f0480abe73839f6cf2c74c7dbf5eac5c02d35153a3"
   },
   {
    "family": "legal",
@@ -373,8 +1676,55 @@
     15899,
     19650
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_driver_test.svh(102) @ 11269261: uvm_test_top [SKU_PASS] THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=128",
-   "log_sha256": "647c8004fb28759bec7d48e5f0786019b7ef19fc58456da6b7a0c5c441b1f20e"
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=128 underflow_seen=0 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 600,
+     "runtime_polls": 5,
+     "drain_ns": 699,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 600,
+     "runtime_polls": 5,
+     "drain_ns": 870,
+     "drain_polls": 10
+    },
+    {
+     "packet": 0,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 630,
+     "runtime_polls": 5,
+     "drain_ns": 755,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 140,
+     "start_polls": 1,
+     "parked_commit_ns": 170,
+     "parked_polls": 2,
+     "runtime_commit_ns": 760,
+     "runtime_polls": 7,
+     "drain_ns": 907,
+     "drain_polls": 10
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "8b617957641317f828d845e2348e804f3b285e4ccab1d8132ff9ef5ac944d227"
   },
   {
    "family": "legal",
@@ -388,8 +1738,55 @@
     15899,
     19650
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_driver_test.svh(102) @ 11329261: uvm_test_top [SKU_PASS] THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=128",
-   "log_sha256": "fa592e40883bc03e69a6a0acf42d8d7786f3ea34b4348c09016f07e2e2c52529"
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=128 underflow_seen=0 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 510,
+     "runtime_polls": 4,
+     "drain_ns": 785,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 500,
+     "runtime_polls": 4,
+     "drain_ns": 951,
+     "drain_polls": 11
+    },
+    {
+     "packet": 0,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 560,
+     "runtime_polls": 4,
+     "drain_ns": 907,
+     "drain_polls": 10
+    },
+    {
+     "packet": 1,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 570,
+     "runtime_polls": 5,
+     "drain_ns": 975,
+     "drain_polls": 11
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "643d845c4813d3ebb567ddab3fb61b83c772829116b0e3dda2b63a4b3eecef56"
   },
   {
    "family": "legal",
@@ -403,8 +1800,55 @@
     14748,
     19567
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_driver_test.svh(102) @ 11060320: uvm_test_top [SKU_PASS] THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=127",
-   "log_sha256": "95cc4fd49fd349058ec9258de81bcf5ceac6cc01a4d85ea35704bc7f825446f4"
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=127 underflow_seen=0 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 220,
+     "parked_polls": 2,
+     "runtime_commit_ns": 640,
+     "runtime_polls": 5,
+     "drain_ns": 770,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 640,
+     "runtime_polls": 6,
+     "drain_ns": 844,
+     "drain_polls": 10
+    },
+    {
+     "packet": 0,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 180,
+     "parked_polls": 2,
+     "runtime_commit_ns": 690,
+     "runtime_polls": 6,
+     "drain_ns": 830,
+     "drain_polls": 10
+    },
+    {
+     "packet": 1,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 590,
+     "runtime_polls": 5,
+     "drain_ns": 692,
+     "drain_polls": 7
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "c571ac858313d7aca9a0626bf3adea6498b723b84f3e103d720f4162b1059228"
   },
   {
    "family": "legal",
@@ -418,8 +1862,55 @@
     14748,
     19567
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_driver_test.svh(102) @ 11070320: uvm_test_top [SKU_PASS] THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=127",
-   "log_sha256": "42491602d62a9ab0e311c32a0b412c6304a55344d8db6e3d01b8fd7fed42a030"
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=127 underflow_seen=0 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 220,
+     "parked_polls": 2,
+     "runtime_commit_ns": 540,
+     "runtime_polls": 4,
+     "drain_ns": 868,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 560,
+     "runtime_polls": 5,
+     "drain_ns": 946,
+     "drain_polls": 11
+    },
+    {
+     "packet": 0,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 180,
+     "parked_polls": 2,
+     "runtime_commit_ns": 580,
+     "runtime_polls": 5,
+     "drain_ns": 904,
+     "drain_polls": 11
+    },
+    {
+     "packet": 1,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 500,
+     "runtime_polls": 4,
+     "drain_ns": 758,
+     "drain_polls": 8
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "4a8edb53579efa59a9b648020cd1a8446f7767cb7a591b9fff9cfca7f743fcca"
   },
   {
    "family": "legal",
@@ -433,8 +1924,55 @@
     15062,
     20523
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_driver_test.svh(102) @ 10516179: uvm_test_top [SKU_PASS] THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=119",
-   "log_sha256": "3f656edc92f8cccce8aa466c63f6c3d1416dfd82a6345225fe6058beeddaf97b"
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=119 underflow_seen=0 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 580,
+     "runtime_polls": 5,
+     "drain_ns": 792,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 220,
+     "parked_polls": 2,
+     "runtime_commit_ns": 540,
+     "runtime_polls": 4,
+     "drain_ns": 690,
+     "drain_polls": 8
+    },
+    {
+     "packet": 0,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 180,
+     "parked_polls": 2,
+     "runtime_commit_ns": 600,
+     "runtime_polls": 5,
+     "drain_ns": 640,
+     "drain_polls": 7
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 230,
+     "parked_polls": 2,
+     "runtime_commit_ns": 530,
+     "runtime_polls": 4,
+     "drain_ns": 648,
+     "drain_polls": 7
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "414bbd942d4c7070c05ca0f0776048a5625e9210ab346b6bb40c4d428170b65a"
   },
   {
    "family": "legal",
@@ -448,8 +1986,55 @@
     15062,
     20523
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_driver_test.svh(102) @ 10606179: uvm_test_top [SKU_PASS] THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=121",
-   "log_sha256": "f752eebbe875997d99a78c1c7f1a605759b24f2ef55d9d847f415651af39349a"
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=121 underflow_seen=0 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 490,
+     "runtime_polls": 4,
+     "drain_ns": 850,
+     "drain_polls": 10
+    },
+    {
+     "packet": 1,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 220,
+     "parked_polls": 2,
+     "runtime_commit_ns": 440,
+     "runtime_polls": 3,
+     "drain_ns": 846,
+     "drain_polls": 10
+    },
+    {
+     "packet": 0,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 180,
+     "parked_polls": 2,
+     "runtime_commit_ns": 520,
+     "runtime_polls": 4,
+     "drain_ns": 782,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 200,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 450,
+     "runtime_polls": 3,
+     "drain_ns": 730,
+     "drain_polls": 8
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "e194ce918754d7a1b9fdba68a5cd87f73b959d03fee8293658b913394cc8b4e9"
   },
   {
    "family": "legal",
@@ -463,8 +2048,55 @@
     14919,
     20194
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_driver_test.svh(102) @ 9921431: uvm_test_top [SKU_PASS] THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=116",
-   "log_sha256": "599383d7744933d4ce04c4ce21f5f650f66709b5708d451b6804da3cf91f903d"
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=116 underflow_seen=0 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 490,
+     "runtime_polls": 4,
+     "drain_ns": 642,
+     "drain_polls": 7
+    },
+    {
+     "packet": 1,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 500,
+     "runtime_polls": 4,
+     "drain_ns": 676,
+     "drain_polls": 8
+    },
+    {
+     "packet": 0,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 220,
+     "parked_polls": 2,
+     "runtime_commit_ns": 490,
+     "runtime_polls": 4,
+     "drain_ns": 620,
+     "drain_polls": 7
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 180,
+     "parked_polls": 2,
+     "runtime_commit_ns": 590,
+     "runtime_polls": 5,
+     "drain_ns": 648,
+     "drain_polls": 7
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "c2f4f72e3ebbb653859aad85ee1b656c7eaf6c757c70fece216b87ac9324c463"
   },
   {
    "family": "legal",
@@ -478,8 +2110,55 @@
     14919,
     20194
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_driver_test.svh(102) @ 9991431: uvm_test_top [SKU_PASS] THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=118",
-   "log_sha256": "ff91641da2804611bcad1674ee4fa9195fdaa3c959f3e718e7ea1d8f4f261c50"
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=118 underflow_seen=0 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 490,
+     "runtime_polls": 4,
+     "drain_ns": 740,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 420,
+     "runtime_polls": 3,
+     "drain_ns": 846,
+     "drain_polls": 10
+    },
+    {
+     "packet": 0,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 220,
+     "parked_polls": 2,
+     "runtime_commit_ns": 420,
+     "runtime_polls": 3,
+     "drain_ns": 708,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 180,
+     "parked_polls": 2,
+     "runtime_commit_ns": 510,
+     "runtime_polls": 4,
+     "drain_ns": 718,
+     "drain_polls": 8
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "1b2329b0bbbd127c4f60fdb9929c8e6a74f68be91ae45738a2ec2ca3602153e4"
   },
   {
    "family": "legal",
@@ -493,8 +2172,55 @@
     15377,
     20278
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_driver_test.svh(102) @ 11394158: uvm_test_top [SKU_PASS] THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=124",
-   "log_sha256": "8f10f7451232379aa5dd470839156cedc04e01b7df3576b0d2a74aa37a3673ca"
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=124 underflow_seen=0 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 740,
+     "runtime_polls": 7,
+     "drain_ns": 657,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 770,
+     "runtime_polls": 7,
+     "drain_ns": 677,
+     "drain_polls": 7
+    },
+    {
+     "packet": 0,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 230,
+     "parked_polls": 2,
+     "runtime_commit_ns": 620,
+     "runtime_polls": 5,
+     "drain_ns": 661,
+     "drain_polls": 7
+    },
+    {
+     "packet": 1,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 670,
+     "runtime_polls": 6,
+     "drain_ns": 621,
+     "drain_polls": 7
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "bebeb15116cbe347e3d587bec34169f67ae3c5469edccacf0db212c1daf5f42c"
   },
   {
    "family": "legal",
@@ -508,8 +2234,55 @@
     15377,
     20278
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_driver_test.svh(102) @ 11494158: uvm_test_top [SKU_PASS] THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=125",
-   "log_sha256": "09444686a20a33e4e9b6c26da0fae15b1eeae50c249c42e386d154eda20ea90e"
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=125 underflow_seen=0 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 690,
+     "runtime_polls": 6,
+     "drain_ns": 755,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 670,
+     "runtime_polls": 6,
+     "drain_ns": 759,
+     "drain_polls": 8
+    },
+    {
+     "packet": 0,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 120,
+     "parked_polls": 1,
+     "runtime_commit_ns": 690,
+     "runtime_polls": 6,
+     "drain_ns": 753,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 620,
+     "runtime_polls": 5,
+     "drain_ns": 713,
+     "drain_polls": 8
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "6fceb81063531454257c919d0f5d85e81ed8a9e989b1973032fb586c60e19c8d"
   },
   {
    "family": "legal",
@@ -523,8 +2296,55 @@
     15810,
     19722
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_driver_test.svh(102) @ 10049505: uvm_test_top [SKU_PASS] THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=115",
-   "log_sha256": "50023a1b28e4193183761c695cfabe1cb5c1a1c447e90f980035582173e3267e"
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=115 underflow_seen=0 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 430,
+     "runtime_polls": 3,
+     "drain_ns": 666,
+     "drain_polls": 7
+    },
+    {
+     "packet": 1,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 180,
+     "parked_polls": 2,
+     "runtime_commit_ns": 500,
+     "runtime_polls": 4,
+     "drain_ns": 670,
+     "drain_polls": 7
+    },
+    {
+     "packet": 0,
+     "start_ns": 200,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 520,
+     "runtime_polls": 4,
+     "drain_ns": 668,
+     "drain_polls": 7
+    },
+    {
+     "packet": 1,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 620,
+     "runtime_polls": 5,
+     "drain_ns": 690,
+     "drain_polls": 8
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "a741a4940a723ff3067d3a42a070e1786bdf7660b3fa0410f22e64f8834b60b1"
   },
   {
    "family": "legal",
@@ -538,8 +2358,55 @@
     15810,
     19722
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_driver_test.svh(102) @ 10109505: uvm_test_top [SKU_PASS] THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=116",
-   "log_sha256": "b575abe9b0d7ff3d8c39b6962539e642c076f1e7cdb2badc51f4c402931d6f61"
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=116 underflow_seen=0 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 430,
+     "runtime_polls": 3,
+     "drain_ns": 760,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 170,
+     "parked_polls": 2,
+     "runtime_commit_ns": 430,
+     "runtime_polls": 3,
+     "drain_ns": 754,
+     "drain_polls": 8
+    },
+    {
+     "packet": 0,
+     "start_ns": 200,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 440,
+     "runtime_polls": 3,
+     "drain_ns": 730,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 550,
+     "runtime_polls": 4,
+     "drain_ns": 750,
+     "drain_polls": 9
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "bc7575c02063d8d6d13139c214f9db66732577fdb44388b61882c7e2c9b437f5"
   },
   {
    "family": "legal",
@@ -553,8 +2420,55 @@
     14619,
     19804
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_driver_test.svh(102) @ 11128291: uvm_test_top [SKU_PASS] THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=121",
-   "log_sha256": "2ba3a907a96452973c2e691b2acaedb69c314ddce491e9d0e3c8d475fc6344ab"
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=121 underflow_seen=0 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 670,
+     "runtime_polls": 6,
+     "drain_ns": 643,
+     "drain_polls": 7
+    },
+    {
+     "packet": 1,
+     "start_ns": 140,
+     "start_polls": 1,
+     "parked_commit_ns": 220,
+     "parked_polls": 2,
+     "runtime_commit_ns": 710,
+     "runtime_polls": 7,
+     "drain_ns": 609,
+     "drain_polls": 7
+    },
+    {
+     "packet": 0,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 580,
+     "runtime_polls": 5,
+     "drain_ns": 657,
+     "drain_polls": 7
+    },
+    {
+     "packet": 1,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 180,
+     "parked_polls": 2,
+     "runtime_commit_ns": 640,
+     "runtime_polls": 6,
+     "drain_ns": 593,
+     "drain_polls": 6
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "681b7f4e24ed47adb036148b5cedd083b3ad44af152c8c67148efa068057fa6b"
   },
   {
    "family": "legal",
@@ -568,8 +2482,55 @@
     14619,
     19804
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_driver_test.svh(102) @ 11228291: uvm_test_top [SKU_PASS] THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=123",
-   "log_sha256": "78518dac1f01cfed4fc7bfb256eba617f1bd43c62e444f585af07ca02d380151"
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=123 underflow_seen=0 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 590,
+     "runtime_polls": 5,
+     "drain_ns": 709,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 140,
+     "start_polls": 1,
+     "parked_commit_ns": 220,
+     "parked_polls": 2,
+     "runtime_commit_ns": 640,
+     "runtime_polls": 6,
+     "drain_ns": 687,
+     "drain_polls": 8
+    },
+    {
+     "packet": 0,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 580,
+     "runtime_polls": 5,
+     "drain_ns": 723,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 170,
+     "parked_polls": 2,
+     "runtime_commit_ns": 680,
+     "runtime_polls": 6,
+     "drain_ns": 661,
+     "drain_polls": 7
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "a9d6c0fe8b49ad46752e699580f8b298c1d72f294f9093a70bd4cc45a411bb9a"
   },
   {
    "family": "legal",
@@ -583,8 +2544,55 @@
     15709,
     20700
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_driver_test.svh(102) @ 10156648: uvm_test_top [SKU_PASS] THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=118",
-   "log_sha256": "a104ed61c4a6b38ee4a3472d49c3ba3984cc5b3a2af7b0225359547eb71c39d2"
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=118 underflow_seen=0 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 490,
+     "runtime_polls": 4,
+     "drain_ns": 699,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 190,
+     "start_polls": 1,
+     "parked_commit_ns": 220,
+     "parked_polls": 2,
+     "runtime_commit_ns": 500,
+     "runtime_polls": 4,
+     "drain_ns": 700,
+     "drain_polls": 8
+    },
+    {
+     "packet": 0,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 550,
+     "runtime_polls": 4,
+     "drain_ns": 735,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 160,
+     "parked_polls": 2,
+     "runtime_commit_ns": 630,
+     "runtime_polls": 5,
+     "drain_ns": 640,
+     "drain_polls": 7
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "98a4a1d739e3da19ed3035cbc4be0ac7fcdc9f5c879e1723513352d04d1314ad"
   },
   {
    "family": "legal",
@@ -598,8 +2606,55 @@
     15709,
     20700
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_driver_test.svh(102) @ 10226648: uvm_test_top [SKU_PASS] THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=119",
-   "log_sha256": "4d3e4f23d9eae93ae416e92dc35f80a7df7a80a6838c5d82cb7177c5716be693"
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=119 underflow_seen=0 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 490,
+     "runtime_polls": 4,
+     "drain_ns": 783,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 190,
+     "start_polls": 1,
+     "parked_commit_ns": 180,
+     "parked_polls": 2,
+     "runtime_commit_ns": 430,
+     "runtime_polls": 3,
+     "drain_ns": 767,
+     "drain_polls": 9
+    },
+    {
+     "packet": 0,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 550,
+     "runtime_polls": 4,
+     "drain_ns": 740,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 160,
+     "parked_polls": 2,
+     "runtime_commit_ns": 530,
+     "runtime_polls": 4,
+     "drain_ns": 721,
+     "drain_polls": 8
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "f909a536f13486979886f2c7348473949171006c9c1b8063c2f08805b7e76d8f"
   },
   {
    "family": "legal",
@@ -613,8 +2668,55 @@
     15119,
     20731
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_driver_test.svh(102) @ 10409788: uvm_test_top [SKU_PASS] THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=118",
-   "log_sha256": "6ec7ffa36a4ad203d8fb97a36c1356d5da85e160700b9a1ecc42558a6c54c568"
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=118 underflow_seen=0 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 140,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 480,
+     "runtime_polls": 4,
+     "drain_ns": 725,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 160,
+     "parked_polls": 2,
+     "runtime_commit_ns": 550,
+     "runtime_polls": 4,
+     "drain_ns": 713,
+     "drain_polls": 8
+    },
+    {
+     "packet": 0,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 530,
+     "runtime_polls": 4,
+     "drain_ns": 700,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 540,
+     "runtime_polls": 4,
+     "drain_ns": 710,
+     "drain_polls": 8
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "53a161f1be6ccd9c0995213ad300234619f7b70fa25e264703c89b8c7985b5ab"
   },
   {
    "family": "legal",
@@ -628,8 +2730,55 @@
     15119,
     20731
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_driver_test.svh(102) @ 10529788: uvm_test_top [SKU_PASS] THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=120",
-   "log_sha256": "f049c827ba84ae872a8489823987ef2dec41c5b7f03abfcd3f964315a9d9e250"
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=120 underflow_seen=0 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 140,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 480,
+     "runtime_polls": 4,
+     "drain_ns": 820,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 140,
+     "start_polls": 1,
+     "parked_commit_ns": 170,
+     "parked_polls": 2,
+     "runtime_commit_ns": 540,
+     "runtime_polls": 4,
+     "drain_ns": 791,
+     "drain_polls": 9
+    },
+    {
+     "packet": 0,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 450,
+     "runtime_polls": 3,
+     "drain_ns": 887,
+     "drain_polls": 10
+    },
+    {
+     "packet": 1,
+     "start_ns": 190,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 370,
+     "runtime_polls": 2,
+     "drain_ns": 797,
+     "drain_polls": 9
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "2c5556ef5febe94ecff43f3ae72725f0cbde2d1649d5bae9bb244790bad78aa9"
   },
   {
    "family": "legal",
@@ -643,8 +2792,55 @@
     15450,
     20255
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_driver_test.svh(102) @ 11316184: uvm_test_top [SKU_PASS] THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=123",
-   "log_sha256": "703d3eec32d1af691f2e295d95e50bc4cf573455b5d819f4f9329f3729c52235"
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=123 underflow_seen=0 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 670,
+     "runtime_polls": 6,
+     "drain_ns": 674,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 680,
+     "runtime_polls": 6,
+     "drain_ns": 622,
+     "drain_polls": 7
+    },
+    {
+     "packet": 0,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 220,
+     "parked_polls": 2,
+     "runtime_commit_ns": 690,
+     "runtime_polls": 6,
+     "drain_ns": 672,
+     "drain_polls": 7
+    },
+    {
+     "packet": 1,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 700,
+     "runtime_polls": 7,
+     "drain_ns": 594,
+     "drain_polls": 6
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "6776d14346cb0f49c96cfe8cbb8d8f0366a7eec872d00c8cd3d5e6f3beab4176"
   },
   {
    "family": "legal",
@@ -658,8 +2854,1667 @@
     15450,
     20255
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_driver_test.svh(102) @ 11356184: uvm_test_top [SKU_PASS] THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=125",
-   "log_sha256": "1e39e59051349d986d5c24c8a018a3a5de0ba0db804bddd589832bdcc9ca80ee"
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=125 underflow_seen=0 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 670,
+     "runtime_polls": 6,
+     "drain_ns": 748,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 590,
+     "runtime_polls": 5,
+     "drain_ns": 714,
+     "drain_polls": 8
+    },
+    {
+     "packet": 0,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 220,
+     "parked_polls": 2,
+     "runtime_commit_ns": 690,
+     "runtime_polls": 6,
+     "drain_ns": 758,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 640,
+     "runtime_polls": 6,
+     "drain_ns": 666,
+     "drain_polls": 7
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "fccd4111ba231be505e5717cb055b38742f5eab0b7f2a6488833f049aee451d6"
+  },
+  {
+   "family": "random_fw",
+   "sku": "ef1",
+   "seed": 190000,
+   "status": "PASS",
+   "packet_beats": 160,
+   "coefficient_q14": [
+    13758,
+    18622,
+    14628,
+    19784
+   ],
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=56 axil_reads=136 underflow_seen=0 fw_calls=57",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 690,
+     "runtime_polls": 6,
+     "drain_ns": 705,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 140,
+     "start_polls": 1,
+     "parked_commit_ns": 220,
+     "parked_polls": 2,
+     "runtime_commit_ns": 780,
+     "runtime_polls": 7,
+     "drain_ns": 773,
+     "drain_polls": 9
+    },
+    {
+     "packet": 0,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 800,
+     "runtime_polls": 7,
+     "drain_ns": 807,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 220,
+     "parked_polls": 2,
+     "runtime_commit_ns": 760,
+     "runtime_polls": 7,
+     "drain_ns": 899,
+     "drain_polls": 10
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "0bc224a27a1ea77f9cd6990b8e474a752d17e02bd913c7231aad732fef13b24d"
+  },
+  {
+   "family": "random_fw",
+   "sku": "mash11",
+   "seed": 190000,
+   "status": "PASS",
+   "packet_beats": 160,
+   "coefficient_q14": [
+    13758,
+    18622,
+    14628,
+    19784
+   ],
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=56 axil_reads=135 underflow_seen=0 fw_calls=57",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 600,
+     "runtime_polls": 5,
+     "drain_ns": 749,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 690,
+     "runtime_polls": 6,
+     "drain_ns": 791,
+     "drain_polls": 9
+    },
+    {
+     "packet": 0,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 730,
+     "runtime_polls": 6,
+     "drain_ns": 945,
+     "drain_polls": 11
+    },
+    {
+     "packet": 1,
+     "start_ns": 190,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 690,
+     "runtime_polls": 6,
+     "drain_ns": 967,
+     "drain_polls": 11
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "9ef0fe6345fe459fb7056c4d5bf2d856d30cd4b0b4b9ad84954d3b51fdfe21ae"
+  },
+  {
+   "family": "random_fw",
+   "sku": "ef1",
+   "seed": 190001,
+   "status": "PASS",
+   "packet_beats": 160,
+   "coefficient_q14": [
+    13601,
+    18260,
+    15503,
+    20756
+   ],
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=50 axil_reads=135 underflow_seen=0 fw_calls=64",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 620,
+     "runtime_polls": 5,
+     "drain_ns": 650,
+     "drain_polls": 7
+    },
+    {
+     "packet": 1,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 840,
+     "runtime_polls": 8,
+     "drain_ns": 676,
+     "drain_polls": 7
+    },
+    {
+     "packet": 0,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 660,
+     "runtime_polls": 6,
+     "drain_ns": 708,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 170,
+     "parked_polls": 2,
+     "runtime_commit_ns": 680,
+     "runtime_polls": 6,
+     "drain_ns": 700,
+     "drain_polls": 8
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "8d576736fe370d8307c553d547ef3b4fb8f709e5f17e15243b435943e16a55fa"
+  },
+  {
+   "family": "random_fw",
+   "sku": "mash11",
+   "seed": 190001,
+   "status": "PASS",
+   "packet_beats": 160,
+   "coefficient_q14": [
+    13601,
+    18260,
+    15503,
+    20756
+   ],
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=50 axil_reads=136 underflow_seen=0 fw_calls=64",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 550,
+     "runtime_polls": 4,
+     "drain_ns": 724,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 760,
+     "runtime_polls": 7,
+     "drain_ns": 822,
+     "drain_polls": 9
+    },
+    {
+     "packet": 0,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 560,
+     "runtime_polls": 5,
+     "drain_ns": 710,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 190,
+     "start_polls": 1,
+     "parked_commit_ns": 160,
+     "parked_polls": 2,
+     "runtime_commit_ns": 660,
+     "runtime_polls": 6,
+     "drain_ns": 782,
+     "drain_polls": 9
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "7eda16745c995abc0b92b2a55bb194498e1e3a6f0dfd2a842e752930624b0377"
+  },
+  {
+   "family": "random_fw",
+   "sku": "ef1",
+   "seed": 190002,
+   "status": "PASS",
+   "packet_beats": 160,
+   "coefficient_q14": [
+    14404,
+    18275,
+    15102,
+    20361
+   ],
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=47 axil_reads=133 underflow_seen=0 fw_calls=66",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 160,
+     "parked_polls": 2,
+     "runtime_commit_ns": 670,
+     "runtime_polls": 6,
+     "drain_ns": 733,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 190,
+     "start_polls": 1,
+     "parked_commit_ns": 180,
+     "parked_polls": 2,
+     "runtime_commit_ns": 710,
+     "runtime_polls": 6,
+     "drain_ns": 743,
+     "drain_polls": 8
+    },
+    {
+     "packet": 0,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 180,
+     "parked_polls": 2,
+     "runtime_commit_ns": 770,
+     "runtime_polls": 8,
+     "drain_ns": 701,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 180,
+     "parked_polls": 2,
+     "runtime_commit_ns": 720,
+     "runtime_polls": 7,
+     "drain_ns": 771,
+     "drain_polls": 9
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "583a14ddcfa71494728bf1837edcecfde17c840395c503e13ca217847a66a91e"
+  },
+  {
+   "family": "random_fw",
+   "sku": "mash11",
+   "seed": 190002,
+   "status": "PASS",
+   "packet_beats": 160,
+   "coefficient_q14": [
+    14404,
+    18275,
+    15102,
+    20361
+   ],
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=47 axil_reads=133 underflow_seen=0 fw_calls=66",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 160,
+     "parked_polls": 2,
+     "runtime_commit_ns": 590,
+     "runtime_polls": 5,
+     "drain_ns": 763,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 190,
+     "start_polls": 1,
+     "parked_commit_ns": 170,
+     "parked_polls": 2,
+     "runtime_commit_ns": 610,
+     "runtime_polls": 5,
+     "drain_ns": 867,
+     "drain_polls": 9
+    },
+    {
+     "packet": 0,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 180,
+     "parked_polls": 2,
+     "runtime_commit_ns": 680,
+     "runtime_polls": 7,
+     "drain_ns": 873,
+     "drain_polls": 10
+    },
+    {
+     "packet": 1,
+     "start_ns": 140,
+     "start_polls": 1,
+     "parked_commit_ns": 180,
+     "parked_polls": 2,
+     "runtime_commit_ns": 650,
+     "runtime_polls": 6,
+     "drain_ns": 867,
+     "drain_polls": 10
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "b6d07e6140800f02a74c9a538c10b06f5ddfc0a0d27e32d226b3f1932e204bc3"
+  },
+  {
+   "family": "random_fw",
+   "sku": "ef1",
+   "seed": 190003,
+   "status": "PASS",
+   "packet_beats": 128,
+   "coefficient_q14": [
+    13324,
+    17173,
+    15834,
+    20680
+   ],
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=56 axil_reads=131 underflow_seen=0 fw_calls=62",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 640,
+     "runtime_polls": 5,
+     "drain_ns": 740,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 660,
+     "runtime_polls": 6,
+     "drain_ns": 769,
+     "drain_polls": 8
+    },
+    {
+     "packet": 0,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 630,
+     "runtime_polls": 6,
+     "drain_ns": 737,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 170,
+     "parked_polls": 2,
+     "runtime_commit_ns": 660,
+     "runtime_polls": 5,
+     "drain_ns": 823,
+     "drain_polls": 9
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "4bac85a791f24dcf5b4a7e0d745e9a03501c78c4709dfbd8805c45a6126bdce9"
+  },
+  {
+   "family": "random_fw",
+   "sku": "mash11",
+   "seed": 190003,
+   "status": "PASS",
+   "packet_beats": 128,
+   "coefficient_q14": [
+    13324,
+    17173,
+    15834,
+    20680
+   ],
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=56 axil_reads=133 underflow_seen=0 fw_calls=62",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 530,
+     "runtime_polls": 4,
+     "drain_ns": 827,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 580,
+     "runtime_polls": 5,
+     "drain_ns": 907,
+     "drain_polls": 10
+    },
+    {
+     "packet": 0,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 560,
+     "runtime_polls": 5,
+     "drain_ns": 873,
+     "drain_polls": 10
+    },
+    {
+     "packet": 1,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 560,
+     "runtime_polls": 4,
+     "drain_ns": 891,
+     "drain_polls": 10
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "cebc00f7b5535dd2b4ce857ae6dbfa48f3cd605b01af83479ff03c7d08d5fc9d"
+  },
+  {
+   "family": "random_fw",
+   "sku": "ef1",
+   "seed": 190004,
+   "status": "PASS",
+   "packet_beats": 160,
+   "coefficient_q14": [
+    13794,
+    18227,
+    16099,
+    19785
+   ],
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=50 axil_reads=145 underflow_seen=0 fw_calls=75",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 190,
+     "start_polls": 1,
+     "parked_commit_ns": 160,
+     "parked_polls": 2,
+     "runtime_commit_ns": 740,
+     "runtime_polls": 7,
+     "drain_ns": 780,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 180,
+     "parked_polls": 2,
+     "runtime_commit_ns": 760,
+     "runtime_polls": 7,
+     "drain_ns": 798,
+     "drain_polls": 9
+    },
+    {
+     "packet": 0,
+     "start_ns": 130,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 820,
+     "runtime_polls": 8,
+     "drain_ns": 750,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 140,
+     "start_polls": 1,
+     "parked_commit_ns": 170,
+     "parked_polls": 2,
+     "runtime_commit_ns": 810,
+     "runtime_polls": 7,
+     "drain_ns": 772,
+     "drain_polls": 9
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "7cf1bd5bd45638adc61b61b3d5930a61e05c5d8606c54fef79c90d747669d90f"
+  },
+  {
+   "family": "random_fw",
+   "sku": "mash11",
+   "seed": 190004,
+   "status": "PASS",
+   "packet_beats": 160,
+   "coefficient_q14": [
+    13794,
+    18227,
+    16099,
+    19785
+   ],
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=50 axil_reads=146 underflow_seen=0 fw_calls=75",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 190,
+     "start_polls": 1,
+     "parked_commit_ns": 160,
+     "parked_polls": 2,
+     "runtime_commit_ns": 740,
+     "runtime_polls": 7,
+     "drain_ns": 862,
+     "drain_polls": 10
+    },
+    {
+     "packet": 1,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 680,
+     "runtime_polls": 6,
+     "drain_ns": 886,
+     "drain_polls": 10
+    },
+    {
+     "packet": 0,
+     "start_ns": 130,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 640,
+     "runtime_polls": 6,
+     "drain_ns": 902,
+     "drain_polls": 11
+    },
+    {
+     "packet": 1,
+     "start_ns": 140,
+     "start_polls": 1,
+     "parked_commit_ns": 170,
+     "parked_polls": 2,
+     "runtime_commit_ns": 720,
+     "runtime_polls": 6,
+     "drain_ns": 868,
+     "drain_polls": 10
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "dc8d8cd3000f823506fae9b2984d179d2b0fbb3a7f8216183e40b099a22b5763"
+  },
+  {
+   "family": "random_fw",
+   "sku": "ef1",
+   "seed": 190005,
+   "status": "PASS",
+   "packet_beats": 128,
+   "coefficient_q14": [
+    12344,
+    17577,
+    14794,
+    20712
+   ],
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=52 axil_reads=130 underflow_seen=0 fw_calls=60",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 140,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 540,
+     "runtime_polls": 4,
+     "drain_ns": 690,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 220,
+     "parked_polls": 2,
+     "runtime_commit_ns": 440,
+     "runtime_polls": 3,
+     "drain_ns": 660,
+     "drain_polls": 7
+    },
+    {
+     "packet": 0,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 540,
+     "runtime_polls": 4,
+     "drain_ns": 630,
+     "drain_polls": 7
+    },
+    {
+     "packet": 1,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 500,
+     "runtime_polls": 4,
+     "drain_ns": 700,
+     "drain_polls": 8
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "0abccb851704b0460c3b3c69381751be40732e90c26d40c6612fd2522abdc203"
+  },
+  {
+   "family": "random_fw",
+   "sku": "mash11",
+   "seed": 190005,
+   "status": "PASS",
+   "packet_beats": 128,
+   "coefficient_q14": [
+    12344,
+    17577,
+    14794,
+    20712
+   ],
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=52 axil_reads=131 underflow_seen=0 fw_calls=60",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 140,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 450,
+     "runtime_polls": 3,
+     "drain_ns": 850,
+     "drain_polls": 10
+    },
+    {
+     "packet": 1,
+     "start_ns": 190,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 420,
+     "runtime_polls": 3,
+     "drain_ns": 678,
+     "drain_polls": 7
+    },
+    {
+     "packet": 0,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 480,
+     "runtime_polls": 3,
+     "drain_ns": 730,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 430,
+     "runtime_polls": 3,
+     "drain_ns": 766,
+     "drain_polls": 9
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "37d7085274805bb352620cd253c91b37d0d1472a51470c772494a5f6be88fb15"
+  },
+  {
+   "family": "random_fw",
+   "sku": "ef1",
+   "seed": 190006,
+   "status": "PASS",
+   "packet_beats": 128,
+   "coefficient_q14": [
+    13168,
+    17202,
+    15224,
+    20352
+   ],
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=49 axil_reads=133 underflow_seen=0 fw_calls=76",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 630,
+     "runtime_polls": 5,
+     "drain_ns": 600,
+     "drain_polls": 6
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 180,
+     "parked_polls": 2,
+     "runtime_commit_ns": 540,
+     "runtime_polls": 4,
+     "drain_ns": 743,
+     "drain_polls": 9
+    },
+    {
+     "packet": 0,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 600,
+     "runtime_polls": 5,
+     "drain_ns": 720,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 160,
+     "parked_polls": 2,
+     "runtime_commit_ns": 640,
+     "runtime_polls": 5,
+     "drain_ns": 710,
+     "drain_polls": 7
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "85f991819b2db67450152bd0ffdf0b1b2c1e917db6278935b5840e717e43f3b5"
+  },
+  {
+   "family": "random_fw",
+   "sku": "mash11",
+   "seed": 190006,
+   "status": "PASS",
+   "packet_beats": 128,
+   "coefficient_q14": [
+    13168,
+    17202,
+    15224,
+    20352
+   ],
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=49 axil_reads=133 underflow_seen=0 fw_calls=76",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 520,
+     "runtime_polls": 4,
+     "drain_ns": 690,
+     "drain_polls": 7
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 180,
+     "parked_polls": 2,
+     "runtime_commit_ns": 540,
+     "runtime_polls": 4,
+     "drain_ns": 750,
+     "drain_polls": 9
+    },
+    {
+     "packet": 0,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 530,
+     "runtime_polls": 4,
+     "drain_ns": 790,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 160,
+     "parked_polls": 2,
+     "runtime_commit_ns": 540,
+     "runtime_polls": 4,
+     "drain_ns": 803,
+     "drain_polls": 8
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "a71400d3fc12351a5df6dd534bbf5a5b098fa3337f7b01f27b5efec5fc1d43cf"
+  },
+  {
+   "family": "random_fw",
+   "sku": "ef1",
+   "seed": 190007,
+   "status": "PASS",
+   "packet_beats": 128,
+   "coefficient_q14": [
+    12573,
+    17417,
+    15807,
+    19113
+   ],
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=45 axil_reads=140 underflow_seen=0 fw_calls=65",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 140,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 600,
+     "runtime_polls": 5,
+     "drain_ns": 716,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 140,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 590,
+     "runtime_polls": 5,
+     "drain_ns": 766,
+     "drain_polls": 9
+    },
+    {
+     "packet": 0,
+     "start_ns": 190,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 560,
+     "runtime_polls": 5,
+     "drain_ns": 728,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 160,
+     "parked_polls": 2,
+     "runtime_commit_ns": 640,
+     "runtime_polls": 6,
+     "drain_ns": 700,
+     "drain_polls": 8
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "ac06d6002e7116e69fe72b8cbc0aa784e1d8d3106644ad8ca406237c5fa55a6d"
+  },
+  {
+   "family": "random_fw",
+   "sku": "mash11",
+   "seed": 190007,
+   "status": "PASS",
+   "packet_beats": 128,
+   "coefficient_q14": [
+    12573,
+    17417,
+    15807,
+    19113
+   ],
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=45 axil_reads=142 underflow_seen=0 fw_calls=65",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 140,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 530,
+     "runtime_polls": 4,
+     "drain_ns": 808,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 140,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 590,
+     "runtime_polls": 5,
+     "drain_ns": 850,
+     "drain_polls": 10
+    },
+    {
+     "packet": 0,
+     "start_ns": 190,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 480,
+     "runtime_polls": 4,
+     "drain_ns": 794,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 160,
+     "parked_polls": 2,
+     "runtime_commit_ns": 550,
+     "runtime_polls": 5,
+     "drain_ns": 848,
+     "drain_polls": 10
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "dac0273ec071d4445fcba448215c757adf4a5525e1a6431b7778083ff237ff0c"
+  },
+  {
+   "family": "random_fw",
+   "sku": "ef1",
+   "seed": 190008,
+   "status": "PASS",
+   "packet_beats": 128,
+   "coefficient_q14": [
+    13186,
+    17065,
+    15244,
+    20556
+   ],
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=52 axil_reads=127 underflow_seen=0 fw_calls=71",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 510,
+     "runtime_polls": 4,
+     "drain_ns": 736,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 560,
+     "runtime_polls": 4,
+     "drain_ns": 688,
+     "drain_polls": 7
+    },
+    {
+     "packet": 0,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 520,
+     "runtime_polls": 4,
+     "drain_ns": 680,
+     "drain_polls": 7
+    },
+    {
+     "packet": 1,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 550,
+     "runtime_polls": 4,
+     "drain_ns": 704,
+     "drain_polls": 8
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "5380f808ec582b5a6655cee58a9008b53ab710a13a24880c0c54335964319c74"
+  },
+  {
+   "family": "random_fw",
+   "sku": "mash11",
+   "seed": 190008,
+   "status": "PASS",
+   "packet_beats": 128,
+   "coefficient_q14": [
+    13186,
+    17065,
+    15244,
+    20556
+   ],
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=52 axil_reads=130 underflow_seen=0 fw_calls=71",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 510,
+     "runtime_polls": 4,
+     "drain_ns": 820,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 510,
+     "runtime_polls": 3,
+     "drain_ns": 780,
+     "drain_polls": 8
+    },
+    {
+     "packet": 0,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 460,
+     "runtime_polls": 3,
+     "drain_ns": 818,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 180,
+     "parked_polls": 2,
+     "runtime_commit_ns": 540,
+     "runtime_polls": 4,
+     "drain_ns": 810,
+     "drain_polls": 9
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "8d3fadd8a0cc325cdb4adbf651f83d3d8610c18ce532a3878643d35fdbc1986f"
+  },
+  {
+   "family": "random_fw",
+   "sku": "ef1",
+   "seed": 190009,
+   "status": "PASS",
+   "packet_beats": 160,
+   "coefficient_q14": [
+    12958,
+    18844,
+    15247,
+    20031
+   ],
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=55 axil_reads=125 underflow_seen=0 fw_calls=65",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 650,
+     "runtime_polls": 6,
+     "drain_ns": 624,
+     "drain_polls": 7
+    },
+    {
+     "packet": 1,
+     "start_ns": 190,
+     "start_polls": 1,
+     "parked_commit_ns": 180,
+     "parked_polls": 2,
+     "runtime_commit_ns": 590,
+     "runtime_polls": 5,
+     "drain_ns": 626,
+     "drain_polls": 6
+    },
+    {
+     "packet": 0,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 660,
+     "runtime_polls": 5,
+     "drain_ns": 648,
+     "drain_polls": 7
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 690,
+     "runtime_polls": 6,
+     "drain_ns": 628,
+     "drain_polls": 7
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "caa035ea8a8dc4b4a41f2f26b4b38a1c2d9bf0bf106f169df185262196e622b1"
+  },
+  {
+   "family": "random_fw",
+   "sku": "mash11",
+   "seed": 190009,
+   "status": "PASS",
+   "packet_beats": 160,
+   "coefficient_q14": [
+    12958,
+    18844,
+    15247,
+    20031
+   ],
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=55 axil_reads=126 underflow_seen=0 fw_calls=65",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 580,
+     "runtime_polls": 5,
+     "drain_ns": 702,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 190,
+     "start_polls": 1,
+     "parked_commit_ns": 180,
+     "parked_polls": 2,
+     "runtime_commit_ns": 500,
+     "runtime_polls": 4,
+     "drain_ns": 778,
+     "drain_polls": 8
+    },
+    {
+     "packet": 0,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 570,
+     "runtime_polls": 4,
+     "drain_ns": 730,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 610,
+     "runtime_polls": 5,
+     "drain_ns": 708,
+     "drain_polls": 8
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "c6362c9a619976ecb41ef7220c7e3ab2678c7100a739755f2edfdf0afafdc45d"
+  },
+  {
+   "family": "restart_gap",
+   "sku": "ef1",
+   "seed": 190000,
+   "status": "PASS",
+   "packet_beats": 160,
+   "coefficient_q14": [
+    13758,
+    18622,
+    14628,
+    19784
+   ],
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=133 underflow_seen=1 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 750,
+     "runtime_polls": 7,
+     "drain_ns": 725,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 770,
+     "runtime_polls": 7,
+     "drain_ns": 765,
+     "drain_polls": 9
+    },
+    {
+     "packet": 0,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 780,
+     "runtime_polls": 7,
+     "drain_ns": 749,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 830,
+     "runtime_polls": 8,
+     "drain_ns": 751,
+     "drain_polls": 9
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "7a1fd536d2e24dddd1d14d62f8c15592e9bad4caad980a0f30ba94a43475f0ea"
+  },
+  {
+   "family": "restart_gap",
+   "sku": "mash11",
+   "seed": 190000,
+   "status": "PASS",
+   "packet_beats": 160,
+   "coefficient_q14": [
+    13758,
+    18622,
+    14628,
+    19784
+   ],
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=134 underflow_seen=1 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 660,
+     "runtime_polls": 6,
+     "drain_ns": 797,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 700,
+     "runtime_polls": 6,
+     "drain_ns": 835,
+     "drain_polls": 10
+    },
+    {
+     "packet": 0,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 690,
+     "runtime_polls": 6,
+     "drain_ns": 921,
+     "drain_polls": 10
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 770,
+     "runtime_polls": 7,
+     "drain_ns": 829,
+     "drain_polls": 10
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "515bde453ff8febf46de1efe75c293d1cb78e6cacb76f23044ffd09d387b58a8"
+  },
+  {
+   "family": "restart_gap",
+   "sku": "ef1",
+   "seed": 190001,
+   "status": "PASS",
+   "packet_beats": 160,
+   "coefficient_q14": [
+    13601,
+    18260,
+    15503,
+    20756
+   ],
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=125 underflow_seen=1 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 650,
+     "runtime_polls": 6,
+     "drain_ns": 670,
+     "drain_polls": 7
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 730,
+     "runtime_polls": 7,
+     "drain_ns": 662,
+     "drain_polls": 7
+    },
+    {
+     "packet": 0,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 660,
+     "runtime_polls": 6,
+     "drain_ns": 664,
+     "drain_polls": 7
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 760,
+     "runtime_polls": 7,
+     "drain_ns": 692,
+     "drain_polls": 8
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "50217ff21b29e4bdde6a77ad1ee4065bfee2d8a3be724862f963748b58c200e1"
+  },
+  {
+   "family": "restart_gap",
+   "sku": "mash11",
+   "seed": 190001,
+   "status": "PASS",
+   "packet_beats": 160,
+   "coefficient_q14": [
+    13601,
+    18260,
+    15503,
+    20756
+   ],
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=125 underflow_seen=1 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 570,
+     "runtime_polls": 5,
+     "drain_ns": 730,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 670,
+     "runtime_polls": 6,
+     "drain_ns": 738,
+     "drain_polls": 8
+    },
+    {
+     "packet": 0,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 590,
+     "runtime_polls": 5,
+     "drain_ns": 736,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 700,
+     "runtime_polls": 6,
+     "drain_ns": 778,
+     "drain_polls": 9
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "80e8f1ca526bd3b1c10a4953d44bf138c4f975fcd42275200d0fe529901cfc33"
+  },
+  {
+   "family": "restart_gap",
+   "sku": "ef1",
+   "seed": 190002,
+   "status": "PASS",
+   "packet_beats": 160,
+   "coefficient_q14": [
+    14404,
+    18275,
+    15102,
+    20361
+   ],
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=128 underflow_seen=1 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 630,
+     "runtime_polls": 5,
+     "drain_ns": 715,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 220,
+     "parked_polls": 2,
+     "runtime_commit_ns": 770,
+     "runtime_polls": 7,
+     "drain_ns": 737,
+     "drain_polls": 8
+    },
+    {
+     "packet": 0,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 760,
+     "runtime_polls": 6,
+     "drain_ns": 799,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 760,
+     "runtime_polls": 7,
+     "drain_ns": 669,
+     "drain_polls": 8
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "705c0cdeddc0abd104463f8ef6cf2385ea517aa28a527d652cfb3bc3c670012b"
+  },
+  {
+   "family": "restart_gap",
+   "sku": "mash11",
+   "seed": 190002,
+   "status": "PASS",
+   "packet_beats": 160,
+   "coefficient_q14": [
+    14404,
+    18275,
+    15102,
+    20361
+   ],
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=131 underflow_seen=1 fw_calls=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 630,
+     "runtime_polls": 5,
+     "drain_ns": 799,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 180,
+     "parked_polls": 2,
+     "runtime_commit_ns": 700,
+     "runtime_polls": 6,
+     "drain_ns": 825,
+     "drain_polls": 9
+    },
+    {
+     "packet": 0,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 760,
+     "runtime_polls": 6,
+     "drain_ns": 885,
+     "drain_polls": 10
+    },
+    {
+     "packet": 1,
+     "start_ns": 190,
+     "start_polls": 1,
+     "parked_commit_ns": 180,
+     "parked_polls": 2,
+     "runtime_commit_ns": 680,
+     "runtime_polls": 6,
+     "drain_ns": 827,
+     "drain_polls": 10
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "2f61507df932634723629e8f28ce1d69242158f59585976bb1c73ab733ef4906"
   },
   {
    "family": "hw_rejects",
@@ -673,8 +4528,33 @@
     14628,
     19784
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_misuse_test.svh(134) @ 9243215: uvm_test_top [SKU_PASS] THERMO5_SW_MISUSE_PASS kind=hw_rejects self_idle=0 polls=0 status_seen=0x5 reset=1 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=0 recovery_words=560 SLVERR=4 DECERR=3",
-   "log_sha256": "6c6de41faba604b82307c83bc84018a2638c911cde41b518f00727532544ef72"
+   "pass_line": "THERMO5_SW_MISUSE_PASS kind=hw_rejects self_idle=0 polls=0 status_seen=0x5 restart_fifo=-1 reset=1 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=0 recovery_words=560 SLVERR=4 DECERR=3",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 180,
+     "parked_polls": 2,
+     "runtime_commit_ns": 770,
+     "runtime_polls": 7,
+     "drain_ns": 759,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 710,
+     "runtime_polls": 7,
+     "drain_ns": 783,
+     "drain_polls": 9
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "73dc04e375209319a3bde626c03f448d668cdd06e70c6e6c8a5b4c1a77ee051e"
   },
   {
    "family": "hw_rejects",
@@ -688,8 +4568,33 @@
     14628,
     19784
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_misuse_test.svh(134) @ 9253215: uvm_test_top [SKU_PASS] THERMO5_SW_MISUSE_PASS kind=hw_rejects self_idle=0 polls=0 status_seen=0x5 reset=1 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=0 recovery_words=560 SLVERR=4 DECERR=3",
-   "log_sha256": "f1b3df3a1a3c2c6692d5b24dec61448f4582080bcbea4cff80095cc2b6296fac"
+   "pass_line": "THERMO5_SW_MISUSE_PASS kind=hw_rejects self_idle=0 polls=0 status_seen=0x5 restart_fifo=-1 reset=1 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=0 recovery_words=560 SLVERR=4 DECERR=3",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 180,
+     "parked_polls": 2,
+     "runtime_commit_ns": 690,
+     "runtime_polls": 6,
+     "drain_ns": 821,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 620,
+     "runtime_polls": 6,
+     "drain_ns": 881,
+     "drain_polls": 10
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "af981dfe1d971664d4c5ad4a8849c9a98756249f44e74137168013c7d65305e0"
   },
   {
    "family": "hw_rejects",
@@ -703,8 +4608,33 @@
     15503,
     20756
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_misuse_test.svh(134) @ 8802245: uvm_test_top [SKU_PASS] THERMO5_SW_MISUSE_PASS kind=hw_rejects self_idle=0 polls=0 status_seen=0x5 reset=1 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=0 recovery_words=560 SLVERR=4 DECERR=3",
-   "log_sha256": "29eeb63b80b7ff565b865d44fdd17306f34231b7bfd31b2991c3f282d60c8e58"
+   "pass_line": "THERMO5_SW_MISUSE_PASS kind=hw_rejects self_idle=0 polls=0 status_seen=0x5 restart_fifo=-1 reset=1 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=0 recovery_words=560 SLVERR=4 DECERR=3",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 690,
+     "runtime_polls": 6,
+     "drain_ns": 626,
+     "drain_polls": 7
+    },
+    {
+     "packet": 1,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 640,
+     "runtime_polls": 5,
+     "drain_ns": 664,
+     "drain_polls": 7
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "bec15e8983c6a1f75186d1a1dd72082e8cccbfb5e8d36e8493c69f70c29a1fcf"
   },
   {
    "family": "hw_rejects",
@@ -718,8 +4648,33 @@
     15503,
     20756
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_misuse_test.svh(134) @ 8812245: uvm_test_top [SKU_PASS] THERMO5_SW_MISUSE_PASS kind=hw_rejects self_idle=0 polls=0 status_seen=0x5 reset=1 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=0 recovery_words=560 SLVERR=4 DECERR=3",
-   "log_sha256": "0151a3e10f2402371a62993a728db8f61794ba14f0e9f62fdfc8c523e755367e"
+   "pass_line": "THERMO5_SW_MISUSE_PASS kind=hw_rejects self_idle=0 polls=0 status_seen=0x5 restart_fifo=-1 reset=1 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=0 recovery_words=560 SLVERR=4 DECERR=3",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 590,
+     "runtime_polls": 5,
+     "drain_ns": 710,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 570,
+     "runtime_polls": 4,
+     "drain_ns": 738,
+     "drain_polls": 8
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "b093a12dda2060ba2b5108a658336f800d803550f3f69bbc29b9bcf54c858cc0"
   },
   {
    "family": "hw_rejects",
@@ -733,8 +4688,33 @@
     15102,
     20361
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_misuse_test.svh(134) @ 9150954: uvm_test_top [SKU_PASS] THERMO5_SW_MISUSE_PASS kind=hw_rejects self_idle=0 polls=0 status_seen=0x5 reset=1 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=0 recovery_words=560 SLVERR=4 DECERR=3",
-   "log_sha256": "b3e86033e9cb1955c8617c4e696be2700f2c922871d4c81c70a3b33333a02fc3"
+   "pass_line": "THERMO5_SW_MISUSE_PASS kind=hw_rejects self_idle=0 polls=0 status_seen=0x5 restart_fifo=-1 reset=1 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=0 recovery_words=560 SLVERR=4 DECERR=3",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 200,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 710,
+     "runtime_polls": 7,
+     "drain_ns": 723,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 180,
+     "parked_polls": 2,
+     "runtime_commit_ns": 820,
+     "runtime_polls": 8,
+     "drain_ns": 761,
+     "drain_polls": 9
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "72ecdd9b0ee56f74a65f9d9cd0f3a720528741c8ca369703a601f8811376acdd"
   },
   {
    "family": "hw_rejects",
@@ -748,8 +4728,33 @@
     15102,
     20361
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_misuse_test.svh(134) @ 9130954: uvm_test_top [SKU_PASS] THERMO5_SW_MISUSE_PASS kind=hw_rejects self_idle=0 polls=0 status_seen=0x5 reset=1 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=0 recovery_words=560 SLVERR=4 DECERR=3",
-   "log_sha256": "e825dd61a9ccf6e74437b62c6d6a38062b4005bb2e4cd75da7b7137bdd3814fc"
+   "pass_line": "THERMO5_SW_MISUSE_PASS kind=hw_rejects self_idle=0 polls=0 status_seen=0x5 restart_fifo=-1 reset=1 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=0 recovery_words=560 SLVERR=4 DECERR=3",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 200,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 620,
+     "runtime_polls": 6,
+     "drain_ns": 799,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 180,
+     "parked_polls": 2,
+     "runtime_commit_ns": 660,
+     "runtime_polls": 6,
+     "drain_ns": 789,
+     "drain_polls": 9
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "85bb0b6f738772c9ed686476ce73352c01f928a4e6f1618d6ca33ec8c40bc6ed"
   },
   {
    "family": "driver_guards",
@@ -763,8 +4768,44 @@
     14628,
     19784
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_misuse_test.svh(134) @ 11883215: uvm_test_top [SKU_PASS] THERMO5_SW_MISUSE_PASS kind=driver_guards self_idle=1 polls=0 status_seen=0xa reset=1 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=0 recovery_words=560 SLVERR=0 DECERR=0",
-   "log_sha256": "05ac389db714829a6204f4deddbea19f291c13a1719b464d0d4b44995220698e"
+   "pass_line": "THERMO5_SW_MISUSE_PASS kind=driver_guards self_idle=1 polls=0 status_seen=0xa restart_fifo=-1 reset=1 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=0 recovery_words=560 SLVERR=0 DECERR=0",
+   "perf": [
+    {
+     "packet": 1,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 770,
+     "runtime_polls": 7,
+     "drain_ns": 765,
+     "drain_polls": 9
+    },
+    {
+     "packet": 0,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 820,
+     "runtime_polls": 8,
+     "drain_ns": 795,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 200,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 770,
+     "runtime_polls": 8,
+     "drain_ns": 703,
+     "drain_polls": 8
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "8e8b088f01bc90de19c7f211bea18127fd36f251781fcc4c01f00f344fa2abfc"
   },
   {
    "family": "driver_guards",
@@ -778,8 +4819,44 @@
     14628,
     19784
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_misuse_test.svh(134) @ 11883215: uvm_test_top [SKU_PASS] THERMO5_SW_MISUSE_PASS kind=driver_guards self_idle=1 polls=0 status_seen=0xa reset=1 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=0 recovery_words=560 SLVERR=0 DECERR=0",
-   "log_sha256": "f9ca044461f1ae65dbc8d8c207153587c0d3da4b4bce36b245cc8b77c0824489"
+   "pass_line": "THERMO5_SW_MISUSE_PASS kind=driver_guards self_idle=1 polls=0 status_seen=0xa restart_fifo=-1 reset=1 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=0 recovery_words=560 SLVERR=0 DECERR=0",
+   "perf": [
+    {
+     "packet": 1,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 700,
+     "runtime_polls": 6,
+     "drain_ns": 835,
+     "drain_polls": 10
+    },
+    {
+     "packet": 0,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 740,
+     "runtime_polls": 7,
+     "drain_ns": 861,
+     "drain_polls": 10
+    },
+    {
+     "packet": 1,
+     "start_ns": 200,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 700,
+     "runtime_polls": 7,
+     "drain_ns": 791,
+     "drain_polls": 9
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "67a573f901ab73b7757aeba0f24a57a45c9ad40800ff32e1e02bb4e81e9a535a"
   },
   {
    "family": "driver_guards",
@@ -793,8 +4870,44 @@
     15503,
     20756
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_misuse_test.svh(134) @ 11222245: uvm_test_top [SKU_PASS] THERMO5_SW_MISUSE_PASS kind=driver_guards self_idle=1 polls=0 status_seen=0xa reset=1 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=0 recovery_words=560 SLVERR=0 DECERR=0",
-   "log_sha256": "1819633adbead5439122af3aa9af148572f9458028b2fc09ad93ba1640fca49c"
+   "pass_line": "THERMO5_SW_MISUSE_PASS kind=driver_guards self_idle=1 polls=0 status_seen=0xa restart_fifo=-1 reset=1 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=0 recovery_words=560 SLVERR=0 DECERR=0",
+   "perf": [
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 670,
+     "runtime_polls": 6,
+     "drain_ns": 664,
+     "drain_polls": 7
+    },
+    {
+     "packet": 0,
+     "start_ns": 190,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 710,
+     "runtime_polls": 6,
+     "drain_ns": 694,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 180,
+     "parked_polls": 2,
+     "runtime_commit_ns": 710,
+     "runtime_polls": 7,
+     "drain_ns": 668,
+     "drain_polls": 7
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "07daccf9ed5e343a92cd6c7af9e827c34c6b56ba458b6336dedc86fec31010e5"
   },
   {
    "family": "driver_guards",
@@ -808,8 +4921,44 @@
     15503,
     20756
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_misuse_test.svh(134) @ 11252245: uvm_test_top [SKU_PASS] THERMO5_SW_MISUSE_PASS kind=driver_guards self_idle=1 polls=0 status_seen=0xa reset=1 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=0 recovery_words=560 SLVERR=0 DECERR=0",
-   "log_sha256": "cb303cc426a3956f67ca1df0fcb9909ccfd76922bc875e41104dc49c8c913b59"
+   "pass_line": "THERMO5_SW_MISUSE_PASS kind=driver_guards self_idle=1 polls=0 status_seen=0xa restart_fifo=-1 reset=1 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=0 recovery_words=560 SLVERR=0 DECERR=0",
+   "perf": [
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 600,
+     "runtime_polls": 5,
+     "drain_ns": 762,
+     "drain_polls": 8
+    },
+    {
+     "packet": 0,
+     "start_ns": 190,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 620,
+     "runtime_polls": 5,
+     "drain_ns": 782,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 180,
+     "parked_polls": 2,
+     "runtime_commit_ns": 650,
+     "runtime_polls": 6,
+     "drain_ns": 722,
+     "drain_polls": 8
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "5e1777e89973239aa01f650a069435ef7d692aebbe0ab152d360f26d739b392a"
   },
   {
    "family": "driver_guards",
@@ -823,8 +4972,44 @@
     15102,
     20361
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_misuse_test.svh(134) @ 11420954: uvm_test_top [SKU_PASS] THERMO5_SW_MISUSE_PASS kind=driver_guards self_idle=1 polls=0 status_seen=0xa reset=1 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=0 recovery_words=560 SLVERR=0 DECERR=0",
-   "log_sha256": "20e6693c08c08a5fed0dc27ea18198680f3a96dd229318df28451679951fe71c"
+   "pass_line": "THERMO5_SW_MISUSE_PASS kind=driver_guards self_idle=1 polls=0 status_seen=0xa restart_fifo=-1 reset=1 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=0 recovery_words=560 SLVERR=0 DECERR=0",
+   "perf": [
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 220,
+     "parked_polls": 2,
+     "runtime_commit_ns": 670,
+     "runtime_polls": 6,
+     "drain_ns": 741,
+     "drain_polls": 8
+    },
+    {
+     "packet": 0,
+     "start_ns": 140,
+     "start_polls": 1,
+     "parked_commit_ns": 220,
+     "parked_polls": 2,
+     "runtime_commit_ns": 740,
+     "runtime_polls": 7,
+     "drain_ns": 741,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 180,
+     "parked_polls": 2,
+     "runtime_commit_ns": 770,
+     "runtime_polls": 7,
+     "drain_ns": 695,
+     "drain_polls": 8
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "fa1a03301dced4896f35d3edff48f37b7a5cc216cb54b12f2d86b142a36b3d10"
   },
   {
    "family": "driver_guards",
@@ -838,8 +5023,44 @@
     15102,
     20361
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_misuse_test.svh(134) @ 11570954: uvm_test_top [SKU_PASS] THERMO5_SW_MISUSE_PASS kind=driver_guards self_idle=1 polls=0 status_seen=0xa reset=1 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=0 recovery_words=560 SLVERR=0 DECERR=0",
-   "log_sha256": "6231082a7f68ae9ee50bfc0558f9303679e8098bacd1847751eec0881328833f"
+   "pass_line": "THERMO5_SW_MISUSE_PASS kind=driver_guards self_idle=1 polls=0 status_seen=0xa restart_fifo=-1 reset=1 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=0 recovery_words=560 SLVERR=0 DECERR=0",
+   "perf": [
+    {
+     "packet": 1,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 180,
+     "parked_polls": 2,
+     "runtime_commit_ns": 700,
+     "runtime_polls": 6,
+     "drain_ns": 821,
+     "drain_polls": 9
+    },
+    {
+     "packet": 0,
+     "start_ns": 140,
+     "start_polls": 1,
+     "parked_commit_ns": 220,
+     "parked_polls": 2,
+     "runtime_commit_ns": 670,
+     "runtime_polls": 6,
+     "drain_ns": 813,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 180,
+     "parked_polls": 2,
+     "runtime_commit_ns": 720,
+     "runtime_polls": 6,
+     "drain_ns": 821,
+     "drain_polls": 10
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "651385d6ffa89b74a0478c4b3657e0ee076b7e26a5d2eb3ee3b7befc607d927f"
   },
   {
    "family": "raw_run_toggle",
@@ -853,8 +5074,33 @@
     14628,
     19784
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_misuse_test.svh(134) @ 7113215: uvm_test_top [SKU_PASS] THERMO5_SW_MISUSE_PASS kind=raw_run_toggle self_idle=1 polls=2 status_seen=0x18 reset=1 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=2 recovery_words=560 SLVERR=0 DECERR=0",
-   "log_sha256": "335642bb5710a9b17c5df2b3ec846297f5bf9fe9f9d4d11941fd1055210adcc5"
+   "pass_line": "THERMO5_SW_MISUSE_PASS kind=raw_run_toggle self_idle=1 polls=2 status_seen=0x18 restart_fifo=-1 reset=1 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=2 recovery_words=560 SLVERR=0 DECERR=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 730,
+     "runtime_polls": 7,
+     "drain_ns": 763,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 780,
+     "runtime_polls": 7,
+     "drain_ns": 733,
+     "drain_polls": 8
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "bee80a66e896242cdbf5d8f8aa56bf3c3315edd628d08b3e7ae4bd2575a0cf94"
   },
   {
    "family": "raw_run_toggle",
@@ -868,8 +5114,33 @@
     14628,
     19784
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_misuse_test.svh(134) @ 7183215: uvm_test_top [SKU_PASS] THERMO5_SW_MISUSE_PASS kind=raw_run_toggle self_idle=1 polls=2 status_seen=0x18 reset=1 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=2 recovery_words=560 SLVERR=0 DECERR=0",
-   "log_sha256": "1063139729887e4c3d871e2154458fc305218c2261eb596eef06453471872170"
+   "pass_line": "THERMO5_SW_MISUSE_PASS kind=raw_run_toggle self_idle=1 polls=2 status_seen=0x18 restart_fifo=-1 reset=1 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=2 recovery_words=560 SLVERR=0 DECERR=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 670,
+     "runtime_polls": 6,
+     "drain_ns": 827,
+     "drain_polls": 10
+    },
+    {
+     "packet": 1,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 700,
+     "runtime_polls": 6,
+     "drain_ns": 875,
+     "drain_polls": 10
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "e8d6a1a338a7074333610e835f0c2b4e15d079b55158aad18c7b572d307d335c"
   },
   {
    "family": "raw_run_toggle",
@@ -883,8 +5154,33 @@
     15503,
     20756
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_misuse_test.svh(134) @ 6562245: uvm_test_top [SKU_PASS] THERMO5_SW_MISUSE_PASS kind=raw_run_toggle self_idle=1 polls=1 status_seen=0x0 reset=1 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=1 recovery_words=560 SLVERR=0 DECERR=0",
-   "log_sha256": "767d3d8f05a45b5b180d372e79e434497950db5814574e0cb99a198ae36b6552"
+   "pass_line": "THERMO5_SW_MISUSE_PASS kind=raw_run_toggle self_idle=1 polls=1 status_seen=0x0 restart_fifo=-1 reset=1 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=1 recovery_words=560 SLVERR=0 DECERR=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 690,
+     "runtime_polls": 6,
+     "drain_ns": 600,
+     "drain_polls": 7
+    },
+    {
+     "packet": 1,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 790,
+     "runtime_polls": 7,
+     "drain_ns": 616,
+     "drain_polls": 7
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "8f70d11596c4dbb04c7ed4a4019d7bc2d47bfa3e8b419f814d35395144b0f296"
   },
   {
    "family": "raw_run_toggle",
@@ -898,8 +5194,33 @@
     15503,
     20756
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_misuse_test.svh(134) @ 6552245: uvm_test_top [SKU_PASS] THERMO5_SW_MISUSE_PASS kind=raw_run_toggle self_idle=1 polls=1 status_seen=0x0 reset=1 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=1 recovery_words=560 SLVERR=0 DECERR=0",
-   "log_sha256": "398cbb4d297b525a77bbe6df3b254f2ac653b8cf2240898716c3cdaba81c96c8"
+   "pass_line": "THERMO5_SW_MISUSE_PASS kind=raw_run_toggle self_idle=1 polls=1 status_seen=0x0 restart_fifo=-1 reset=1 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=1 recovery_words=560 SLVERR=0 DECERR=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 620,
+     "runtime_polls": 5,
+     "drain_ns": 626,
+     "drain_polls": 7
+    },
+    {
+     "packet": 1,
+     "start_ns": 140,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 630,
+     "runtime_polls": 5,
+     "drain_ns": 694,
+     "drain_polls": 8
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "cecbe7b443823781a378c58d33567af377f436e2c610faeb339c668dd36960a6"
   },
   {
    "family": "raw_run_toggle",
@@ -913,8 +5234,33 @@
     15102,
     20361
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_misuse_test.svh(134) @ 6860954: uvm_test_top [SKU_PASS] THERMO5_SW_MISUSE_PASS kind=raw_run_toggle self_idle=1 polls=2 status_seen=0x18 reset=1 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=2 recovery_words=560 SLVERR=0 DECERR=0",
-   "log_sha256": "637b6ee064d0a76c0a023e2a2e305d1afb4fdb65b8908334a2252024945ecd7c"
+   "pass_line": "THERMO5_SW_MISUSE_PASS kind=raw_run_toggle self_idle=1 polls=2 status_seen=0x18 restart_fifo=-1 reset=1 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=2 recovery_words=560 SLVERR=0 DECERR=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 710,
+     "runtime_polls": 7,
+     "drain_ns": 645,
+     "drain_polls": 7
+    },
+    {
+     "packet": 1,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 220,
+     "parked_polls": 2,
+     "runtime_commit_ns": 700,
+     "runtime_polls": 6,
+     "drain_ns": 711,
+     "drain_polls": 8
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "fa2b61738acf143b5356806dcdb46f0c8a8bc4778dbfb519e70c55d32b493ef7"
   },
   {
    "family": "raw_run_toggle",
@@ -928,8 +5274,33 @@
     15102,
     20361
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_misuse_test.svh(134) @ 6910954: uvm_test_top [SKU_PASS] THERMO5_SW_MISUSE_PASS kind=raw_run_toggle self_idle=1 polls=2 status_seen=0x18 reset=1 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=2 recovery_words=560 SLVERR=0 DECERR=0",
-   "log_sha256": "e5db181543d2665eea91c76db440fc949b81d0bb04e9179ece9539ce7fa3eb58"
+   "pass_line": "THERMO5_SW_MISUSE_PASS kind=raw_run_toggle self_idle=1 polls=2 status_seen=0x18 restart_fifo=-1 reset=1 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=2 recovery_words=560 SLVERR=0 DECERR=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 640,
+     "runtime_polls": 6,
+     "drain_ns": 711,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 220,
+     "parked_polls": 2,
+     "runtime_commit_ns": 700,
+     "runtime_polls": 6,
+     "drain_ns": 809,
+     "drain_polls": 9
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "8ac391277f174c6e00418ceebbafd0d386296887dbe7ea6d2dbe6548acfd9d24"
   },
   {
    "family": "raw_run_toggle_noreset",
@@ -943,8 +5314,33 @@
     14628,
     19784
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_misuse_test.svh(134) @ 7063215: uvm_test_top [SKU_PASS] THERMO5_SW_MISUSE_PASS kind=raw_run_toggle_noreset self_idle=1 polls=2 status_seen=0x18 reset=0 underflow_seen=1 protocol_error_seen=0 ooc_status_reads=2 recovery_words=560 SLVERR=0 DECERR=0",
-   "log_sha256": "2b6923f17a04b90a86148162ea3730126a1327e83a635de96de7d74ccfc4a1b9"
+   "pass_line": "THERMO5_SW_MISUSE_PASS kind=raw_run_toggle_noreset self_idle=1 polls=2 status_seen=0x18 restart_fifo=-1 reset=0 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=2 recovery_words=560 SLVERR=0 DECERR=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 140,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 730,
+     "runtime_polls": 7,
+     "drain_ns": 783,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 820,
+     "runtime_polls": 8,
+     "drain_ns": 697,
+     "drain_polls": 8
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "7e21e83c2a6ee8aa85bbb7b773fd80945a7ab3ee30dc3d9daf63376611309058"
   },
   {
    "family": "raw_run_toggle_noreset",
@@ -958,8 +5354,33 @@
     14628,
     19784
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_misuse_test.svh(134) @ 7133215: uvm_test_top [SKU_PASS] THERMO5_SW_MISUSE_PASS kind=raw_run_toggle_noreset self_idle=1 polls=2 status_seen=0x18 reset=0 underflow_seen=1 protocol_error_seen=0 ooc_status_reads=2 recovery_words=560 SLVERR=0 DECERR=0",
-   "log_sha256": "f57e538f8b4a5232a0fd536b518ee30dcee453e314dfc85ce35da5884a692304"
+   "pass_line": "THERMO5_SW_MISUSE_PASS kind=raw_run_toggle_noreset self_idle=1 polls=2 status_seen=0x18 restart_fifo=-1 reset=0 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=2 recovery_words=560 SLVERR=0 DECERR=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 140,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 730,
+     "runtime_polls": 7,
+     "drain_ns": 863,
+     "drain_polls": 10
+    },
+    {
+     "packet": 1,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 750,
+     "runtime_polls": 7,
+     "drain_ns": 857,
+     "drain_polls": 10
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "fc3ad28ed100809a817fcdaf80b6f06a4cb751153dbad308fcb3dffb21be48d3"
   },
   {
    "family": "raw_run_toggle_noreset",
@@ -973,8 +5394,33 @@
     15503,
     20756
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_misuse_test.svh(134) @ 6512245: uvm_test_top [SKU_PASS] THERMO5_SW_MISUSE_PASS kind=raw_run_toggle_noreset self_idle=1 polls=1 status_seen=0x0 reset=0 underflow_seen=1 protocol_error_seen=0 ooc_status_reads=1 recovery_words=560 SLVERR=0 DECERR=0",
-   "log_sha256": "bdf7db5f3c916f7c57b98faed500272e2b741d8e06edbee2dfb83602688223a5"
+   "pass_line": "THERMO5_SW_MISUSE_PASS kind=raw_run_toggle_noreset self_idle=1 polls=1 status_seen=0x0 restart_fifo=-1 reset=0 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=1 recovery_words=560 SLVERR=0 DECERR=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 680,
+     "runtime_polls": 6,
+     "drain_ns": 628,
+     "drain_polls": 7
+    },
+    {
+     "packet": 1,
+     "start_ns": 140,
+     "start_polls": 1,
+     "parked_commit_ns": 220,
+     "parked_polls": 2,
+     "runtime_commit_ns": 680,
+     "runtime_polls": 6,
+     "drain_ns": 686,
+     "drain_polls": 8
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "d53052cbf42fe566d37035b5c032944db6f67d049671838b41c61ea5f80ace06"
   },
   {
    "family": "raw_run_toggle_noreset",
@@ -988,8 +5434,33 @@
     15503,
     20756
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_misuse_test.svh(134) @ 6532245: uvm_test_top [SKU_PASS] THERMO5_SW_MISUSE_PASS kind=raw_run_toggle_noreset self_idle=1 polls=1 status_seen=0x0 reset=0 underflow_seen=1 protocol_error_seen=0 ooc_status_reads=1 recovery_words=560 SLVERR=0 DECERR=0",
-   "log_sha256": "9a6762ade6d11f12c30e2257af3708fa0664b94a9b9a0fc26f8f5f54571fab80"
+   "pass_line": "THERMO5_SW_MISUSE_PASS kind=raw_run_toggle_noreset self_idle=1 polls=1 status_seen=0x0 restart_fifo=-1 reset=0 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=1 recovery_words=560 SLVERR=0 DECERR=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 600,
+     "runtime_polls": 5,
+     "drain_ns": 650,
+     "drain_polls": 7
+    },
+    {
+     "packet": 1,
+     "start_ns": 140,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 630,
+     "runtime_polls": 5,
+     "drain_ns": 730,
+     "drain_polls": 8
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "0e8c136c35c7cfb78d53e4ec029fb1524c94a60b4b84f9a8f3a0d8d6a9c78dac"
   },
   {
    "family": "raw_run_toggle_noreset",
@@ -1003,8 +5474,33 @@
     15102,
     20361
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_misuse_test.svh(134) @ 6850954: uvm_test_top [SKU_PASS] THERMO5_SW_MISUSE_PASS kind=raw_run_toggle_noreset self_idle=1 polls=2 status_seen=0x18 reset=0 underflow_seen=1 protocol_error_seen=0 ooc_status_reads=2 recovery_words=560 SLVERR=0 DECERR=0",
-   "log_sha256": "b1e6884e28cc42830a50557d1a5f201062e5a68bbfcb9879ce8913d1d535bdb0"
+   "pass_line": "THERMO5_SW_MISUSE_PASS kind=raw_run_toggle_noreset self_idle=1 polls=2 status_seen=0x18 restart_fifo=-1 reset=0 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=2 recovery_words=560 SLVERR=0 DECERR=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 140,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 770,
+     "runtime_polls": 7,
+     "drain_ns": 681,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 160,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 750,
+     "runtime_polls": 7,
+     "drain_ns": 701,
+     "drain_polls": 8
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "b570ec0216ffed62dd2b5f71d9ed6187811028a1faf7f3492679cc1862c75503"
   },
   {
    "family": "raw_run_toggle_noreset",
@@ -1018,11 +5514,36 @@
     15102,
     20361
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_misuse_test.svh(134) @ 6820954: uvm_test_top [SKU_PASS] THERMO5_SW_MISUSE_PASS kind=raw_run_toggle_noreset self_idle=1 polls=2 status_seen=0x18 reset=0 underflow_seen=1 protocol_error_seen=0 ooc_status_reads=2 recovery_words=560 SLVERR=0 DECERR=0",
-   "log_sha256": "edb28b59a12cd8f8a77031221bb6f211d03270930265a7eb3a36379e168a2c13"
+   "pass_line": "THERMO5_SW_MISUSE_PASS kind=raw_run_toggle_noreset self_idle=1 polls=2 status_seen=0x18 restart_fifo=-1 reset=0 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=2 recovery_words=560 SLVERR=0 DECERR=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 140,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 700,
+     "runtime_polls": 6,
+     "drain_ns": 701,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 130,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 750,
+     "runtime_polls": 7,
+     "drain_ns": 777,
+     "drain_polls": 9
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "2fe4f49feb43aa20c3b9e1608796b4502fe602292703156e80085b17ce52aa5b"
   },
   {
-   "family": "raw_restart",
+   "family": "raw_restart_empty",
    "sku": "ef1",
    "seed": 190000,
    "status": "PASS",
@@ -1033,11 +5554,36 @@
     14628,
     19784
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_misuse_test.svh(134) @ 23513215: uvm_test_top [SKU_PASS] THERMO5_SW_MISUSE_PASS kind=raw_restart self_idle=0 polls=0 status_seen=0xa1a reset=1 underflow_seen=1 protocol_error_seen=0 ooc_status_reads=206 recovery_words=560 SLVERR=0 DECERR=0",
-   "log_sha256": "33c58ff9e010581de3e69679af6aae7c8b7a271b0e903b23d6e6e41c7dec7164"
+   "pass_line": "THERMO5_SW_MISUSE_PASS kind=raw_restart_empty self_idle=0 polls=0 status_seen=0xa1a restart_fifo=0 reset=1 underflow_seen=1 protocol_error_seen=0 ooc_status_reads=207 recovery_words=560 SLVERR=0 DECERR=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 740,
+     "runtime_polls": 7,
+     "drain_ns": 715,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 730,
+     "runtime_polls": 7,
+     "drain_ns": 771,
+     "drain_polls": 9
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "f90e68c64a19fa7262985b674bc455d55ab20eae9777204ac429c0002d799e5f"
   },
   {
-   "family": "raw_restart",
+   "family": "raw_restart_empty",
    "sku": "mash11",
    "seed": 190000,
    "status": "PASS",
@@ -1048,11 +5594,36 @@
     14628,
     19784
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_misuse_test.svh(134) @ 23513215: uvm_test_top [SKU_PASS] THERMO5_SW_MISUSE_PASS kind=raw_restart self_idle=0 polls=0 status_seen=0xa1a reset=1 underflow_seen=1 protocol_error_seen=0 ooc_status_reads=206 recovery_words=560 SLVERR=0 DECERR=0",
-   "log_sha256": "0f09f974eb941994984b81ad304416cab5af4e1ba54ae4a0e536c5fea603207e"
+   "pass_line": "THERMO5_SW_MISUSE_PASS kind=raw_restart_empty self_idle=0 polls=0 status_seen=0xa1a restart_fifo=0 reset=1 underflow_seen=1 protocol_error_seen=0 ooc_status_reads=207 recovery_words=560 SLVERR=0 DECERR=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 670,
+     "runtime_polls": 6,
+     "drain_ns": 801,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 670,
+     "runtime_polls": 6,
+     "drain_ns": 863,
+     "drain_polls": 10
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "44a681236fcd1763f586841aa202513e54ab365e3b0f2493773b59ed19b76e65"
   },
   {
-   "family": "raw_restart",
+   "family": "raw_restart_empty",
    "sku": "ef1",
    "seed": 190001,
    "status": "PASS",
@@ -1063,11 +5634,36 @@
     15503,
     20756
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_misuse_test.svh(134) @ 23552245: uvm_test_top [SKU_PASS] THERMO5_SW_MISUSE_PASS kind=raw_restart self_idle=0 polls=0 status_seen=0xa1a reset=1 underflow_seen=1 protocol_error_seen=0 ooc_status_reads=206 recovery_words=560 SLVERR=0 DECERR=0",
-   "log_sha256": "e238412b56a9875f79ecc21d9852ec58a2172be84cbec46d9496fb563ab0c420"
+   "pass_line": "THERMO5_SW_MISUSE_PASS kind=raw_restart_empty self_idle=0 polls=0 status_seen=0xa1a restart_fifo=0 reset=1 underflow_seen=1 protocol_error_seen=0 ooc_status_reads=207 recovery_words=560 SLVERR=0 DECERR=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 190,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 620,
+     "runtime_polls": 5,
+     "drain_ns": 704,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 630,
+     "runtime_polls": 6,
+     "drain_ns": 674,
+     "drain_polls": 7
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "286789bd6a81617c335f0649feda914b06ec7ebcff5761727122d494b249f982"
   },
   {
-   "family": "raw_restart",
+   "family": "raw_restart_empty",
    "sku": "mash11",
    "seed": 190001,
    "status": "PASS",
@@ -1078,11 +5674,36 @@
     15503,
     20756
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_misuse_test.svh(134) @ 23582245: uvm_test_top [SKU_PASS] THERMO5_SW_MISUSE_PASS kind=raw_restart self_idle=0 polls=0 status_seen=0xa1a reset=1 underflow_seen=1 protocol_error_seen=0 ooc_status_reads=206 recovery_words=560 SLVERR=0 DECERR=0",
-   "log_sha256": "d0f02fda6312158d3d91003104a99cc140472912bafbd93fe4cbc0c728a0e3ce"
+   "pass_line": "THERMO5_SW_MISUSE_PASS kind=raw_restart_empty self_idle=0 polls=0 status_seen=0xa1a restart_fifo=0 reset=1 underflow_seen=1 protocol_error_seen=0 ooc_status_reads=207 recovery_words=560 SLVERR=0 DECERR=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 190,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 540,
+     "runtime_polls": 4,
+     "drain_ns": 768,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 630,
+     "runtime_polls": 6,
+     "drain_ns": 748,
+     "drain_polls": 8
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "907c25ee7692c7f26bdede82c8e020f19fa69d09ac7cc785f2725cdc1d1d2d48"
   },
   {
-   "family": "raw_restart",
+   "family": "raw_restart_empty",
    "sku": "ef1",
    "seed": 190002,
    "status": "PASS",
@@ -1093,11 +5714,36 @@
     15102,
     20361
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_misuse_test.svh(134) @ 23480954: uvm_test_top [SKU_PASS] THERMO5_SW_MISUSE_PASS kind=raw_restart self_idle=0 polls=0 status_seen=0xa1a reset=1 underflow_seen=1 protocol_error_seen=0 ooc_status_reads=206 recovery_words=560 SLVERR=0 DECERR=0",
-   "log_sha256": "c22e55243eaa637699cc54e3edc78e05953c4eed62047345addbc5194bdd8bf9"
+   "pass_line": "THERMO5_SW_MISUSE_PASS kind=raw_restart_empty self_idle=0 polls=0 status_seen=0xa1a restart_fifo=0 reset=1 underflow_seen=1 protocol_error_seen=0 ooc_status_reads=207 recovery_words=560 SLVERR=0 DECERR=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 140,
+     "start_polls": 1,
+     "parked_commit_ns": 220,
+     "parked_polls": 2,
+     "runtime_commit_ns": 670,
+     "runtime_polls": 6,
+     "drain_ns": 653,
+     "drain_polls": 7
+    },
+    {
+     "packet": 1,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 690,
+     "runtime_polls": 6,
+     "drain_ns": 699,
+     "drain_polls": 8
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "54dfa3ac3cac02f5f296b2db6a19d5d11258987dccd2d4228071a5478a660546"
   },
   {
-   "family": "raw_restart",
+   "family": "raw_restart_empty",
    "sku": "mash11",
    "seed": 190002,
    "status": "PASS",
@@ -1108,8 +5754,513 @@
     15102,
     20361
    ],
-   "pass_line": "UVM_INFO verification/uvm/tests/thermo5/sw/thermo5_sku_axil_sw_misuse_test.svh(134) @ 23560954: uvm_test_top [SKU_PASS] THERMO5_SW_MISUSE_PASS kind=raw_restart self_idle=0 polls=0 status_seen=0xa1a reset=1 underflow_seen=1 protocol_error_seen=0 ooc_status_reads=206 recovery_words=560 SLVERR=0 DECERR=0",
-   "log_sha256": "b031b0619302acb454acd469f375ed55d990d6851802fd669393e0a8b84693e4"
+   "pass_line": "THERMO5_SW_MISUSE_PASS kind=raw_restart_empty self_idle=0 polls=0 status_seen=0xa1a restart_fifo=0 reset=1 underflow_seen=1 protocol_error_seen=0 ooc_status_reads=207 recovery_words=560 SLVERR=0 DECERR=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 140,
+     "start_polls": 1,
+     "parked_commit_ns": 220,
+     "parked_polls": 2,
+     "runtime_commit_ns": 670,
+     "runtime_polls": 6,
+     "drain_ns": 817,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 180,
+     "parked_polls": 2,
+     "runtime_commit_ns": 610,
+     "runtime_polls": 5,
+     "drain_ns": 767,
+     "drain_polls": 9
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "5f59d9b298ba51ef3edf9c1d0ea084323cb90da2072ac171d46bb9028a111ffe"
+  },
+  {
+   "family": "raw_restart_partial",
+   "sku": "ef1",
+   "seed": 190000,
+   "status": "PASS",
+   "packet_beats": 160,
+   "coefficient_q14": [
+    13758,
+    18622,
+    14628,
+    19784
+   ],
+   "pass_line": "THERMO5_SW_MISUSE_PASS kind=raw_restart_partial self_idle=0 polls=0 status_seen=0xa1a restart_fifo=1 reset=1 underflow_seen=1 protocol_error_seen=0 ooc_status_reads=207 recovery_words=560 SLVERR=0 DECERR=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 740,
+     "runtime_polls": 7,
+     "drain_ns": 717,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 730,
+     "runtime_polls": 7,
+     "drain_ns": 777,
+     "drain_polls": 9
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "07f0844cdcd1b48a01666afa5e36c1007e93a968ee3745751ffa9869ac198121"
+  },
+  {
+   "family": "raw_restart_partial",
+   "sku": "mash11",
+   "seed": 190000,
+   "status": "PASS",
+   "packet_beats": 160,
+   "coefficient_q14": [
+    13758,
+    18622,
+    14628,
+    19784
+   ],
+   "pass_line": "THERMO5_SW_MISUSE_PASS kind=raw_restart_partial self_idle=0 polls=0 status_seen=0xa1a restart_fifo=1 reset=1 underflow_seen=1 protocol_error_seen=0 ooc_status_reads=207 recovery_words=560 SLVERR=0 DECERR=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 670,
+     "runtime_polls": 6,
+     "drain_ns": 803,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 670,
+     "runtime_polls": 6,
+     "drain_ns": 863,
+     "drain_polls": 10
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "4870388d0045955e44ac2312f98f0fb21a47121a98a39ac28ab0e6007186fce5"
+  },
+  {
+   "family": "raw_restart_partial",
+   "sku": "ef1",
+   "seed": 190001,
+   "status": "PASS",
+   "packet_beats": 160,
+   "coefficient_q14": [
+    13601,
+    18260,
+    15503,
+    20756
+   ],
+   "pass_line": "THERMO5_SW_MISUSE_PASS kind=raw_restart_partial self_idle=0 polls=0 status_seen=0xa1a restart_fifo=1 reset=1 underflow_seen=1 protocol_error_seen=0 ooc_status_reads=207 recovery_words=560 SLVERR=0 DECERR=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 190,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 620,
+     "runtime_polls": 5,
+     "drain_ns": 704,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 630,
+     "runtime_polls": 6,
+     "drain_ns": 674,
+     "drain_polls": 7
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "0165a64a936600593488239b623c2bcbd0eeee87a6fe14f177a03788ade14eec"
+  },
+  {
+   "family": "raw_restart_partial",
+   "sku": "mash11",
+   "seed": 190001,
+   "status": "PASS",
+   "packet_beats": 160,
+   "coefficient_q14": [
+    13601,
+    18260,
+    15503,
+    20756
+   ],
+   "pass_line": "THERMO5_SW_MISUSE_PASS kind=raw_restart_partial self_idle=0 polls=0 status_seen=0xa1a restart_fifo=1 reset=1 underflow_seen=1 protocol_error_seen=0 ooc_status_reads=207 recovery_words=560 SLVERR=0 DECERR=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 190,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 540,
+     "runtime_polls": 4,
+     "drain_ns": 766,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 630,
+     "runtime_polls": 6,
+     "drain_ns": 744,
+     "drain_polls": 8
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "6a731bf5014fcc61134edbbb0a33bb1ba02acbdbb7d4c3100fac1e54011008bb"
+  },
+  {
+   "family": "raw_restart_partial",
+   "sku": "ef1",
+   "seed": 190002,
+   "status": "PASS",
+   "packet_beats": 160,
+   "coefficient_q14": [
+    14404,
+    18275,
+    15102,
+    20361
+   ],
+   "pass_line": "THERMO5_SW_MISUSE_PASS kind=raw_restart_partial self_idle=0 polls=0 status_seen=0xa1a restart_fifo=1 reset=1 underflow_seen=1 protocol_error_seen=0 ooc_status_reads=207 recovery_words=560 SLVERR=0 DECERR=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 140,
+     "start_polls": 1,
+     "parked_commit_ns": 220,
+     "parked_polls": 2,
+     "runtime_commit_ns": 670,
+     "runtime_polls": 6,
+     "drain_ns": 659,
+     "drain_polls": 7
+    },
+    {
+     "packet": 1,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 690,
+     "runtime_polls": 6,
+     "drain_ns": 691,
+     "drain_polls": 8
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "b0fe9e973bad26b77bd01dce5dfe41340e6c291032c3abc89fd61d20a188c4fe"
+  },
+  {
+   "family": "raw_restart_partial",
+   "sku": "mash11",
+   "seed": 190002,
+   "status": "PASS",
+   "packet_beats": 160,
+   "coefficient_q14": [
+    14404,
+    18275,
+    15102,
+    20361
+   ],
+   "pass_line": "THERMO5_SW_MISUSE_PASS kind=raw_restart_partial self_idle=0 polls=0 status_seen=0xa1a restart_fifo=1 reset=1 underflow_seen=1 protocol_error_seen=0 ooc_status_reads=207 recovery_words=560 SLVERR=0 DECERR=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 140,
+     "start_polls": 1,
+     "parked_commit_ns": 220,
+     "parked_polls": 2,
+     "runtime_commit_ns": 670,
+     "runtime_polls": 6,
+     "drain_ns": 815,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 180,
+     "parked_polls": 2,
+     "runtime_commit_ns": 610,
+     "runtime_polls": 5,
+     "drain_ns": 765,
+     "drain_polls": 9
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "db6d1c31f5f1bc9566ea842d22492984214f67ea07a97d614d6717a3441ecdf1"
+  },
+  {
+   "family": "raw_restart_full",
+   "sku": "ef1",
+   "seed": 190000,
+   "status": "PASS",
+   "packet_beats": 160,
+   "coefficient_q14": [
+    13758,
+    18622,
+    14628,
+    19784
+   ],
+   "pass_line": "THERMO5_SW_MISUSE_PASS kind=raw_restart_full self_idle=0 polls=0 status_seen=0xa1a restart_fifo=2 reset=1 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=207 recovery_words=560 SLVERR=0 DECERR=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 740,
+     "runtime_polls": 7,
+     "drain_ns": 717,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 730,
+     "runtime_polls": 7,
+     "drain_ns": 777,
+     "drain_polls": 9
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "5d9afdf6d38e18726245ceaf47a7dcf495d3d9e2ae19db75145e2b5220880578"
+  },
+  {
+   "family": "raw_restart_full",
+   "sku": "mash11",
+   "seed": 190000,
+   "status": "PASS",
+   "packet_beats": 160,
+   "coefficient_q14": [
+    13758,
+    18622,
+    14628,
+    19784
+   ],
+   "pass_line": "THERMO5_SW_MISUSE_PASS kind=raw_restart_full self_idle=0 polls=0 status_seen=0xa1a restart_fifo=2 reset=1 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=207 recovery_words=560 SLVERR=0 DECERR=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 190,
+     "parked_polls": 2,
+     "runtime_commit_ns": 670,
+     "runtime_polls": 6,
+     "drain_ns": 801,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 170,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 670,
+     "runtime_polls": 6,
+     "drain_ns": 863,
+     "drain_polls": 10
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "23e10becd456a66d7b9db5d784571255b1e459fc77f3eaf42e0add24832b542e"
+  },
+  {
+   "family": "raw_restart_full",
+   "sku": "ef1",
+   "seed": 190001,
+   "status": "PASS",
+   "packet_beats": 160,
+   "coefficient_q14": [
+    13601,
+    18260,
+    15503,
+    20756
+   ],
+   "pass_line": "THERMO5_SW_MISUSE_PASS kind=raw_restart_full self_idle=0 polls=0 status_seen=0xa1a restart_fifo=2 reset=1 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=207 recovery_words=560 SLVERR=0 DECERR=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 190,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 620,
+     "runtime_polls": 5,
+     "drain_ns": 706,
+     "drain_polls": 8
+    },
+    {
+     "packet": 1,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 630,
+     "runtime_polls": 6,
+     "drain_ns": 676,
+     "drain_polls": 7
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "89549e14b48096bc348c4a6bdf3d7fd71fba3dd8d84bf77452627750f6d54e9c"
+  },
+  {
+   "family": "raw_restart_full",
+   "sku": "mash11",
+   "seed": 190001,
+   "status": "PASS",
+   "packet_beats": 160,
+   "coefficient_q14": [
+    13601,
+    18260,
+    15503,
+    20756
+   ],
+   "pass_line": "THERMO5_SW_MISUSE_PASS kind=raw_restart_full self_idle=0 polls=0 status_seen=0xa1a restart_fifo=2 reset=1 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=207 recovery_words=560 SLVERR=0 DECERR=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 190,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 540,
+     "runtime_polls": 4,
+     "drain_ns": 764,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 150,
+     "start_polls": 1,
+     "parked_commit_ns": 200,
+     "parked_polls": 2,
+     "runtime_commit_ns": 630,
+     "runtime_polls": 6,
+     "drain_ns": 742,
+     "drain_polls": 8
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "9fdd0d7d04c0f25d6877a57d3dc9c8f14fc285d9e5594364243d1e6f48034d0f"
+  },
+  {
+   "family": "raw_restart_full",
+   "sku": "ef1",
+   "seed": 190002,
+   "status": "PASS",
+   "packet_beats": 160,
+   "coefficient_q14": [
+    14404,
+    18275,
+    15102,
+    20361
+   ],
+   "pass_line": "THERMO5_SW_MISUSE_PASS kind=raw_restart_full self_idle=0 polls=0 status_seen=0xa1a restart_fifo=2 reset=1 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=207 recovery_words=560 SLVERR=0 DECERR=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 140,
+     "start_polls": 1,
+     "parked_commit_ns": 220,
+     "parked_polls": 2,
+     "runtime_commit_ns": 670,
+     "runtime_polls": 6,
+     "drain_ns": 657,
+     "drain_polls": 7
+    },
+    {
+     "packet": 1,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 210,
+     "parked_polls": 2,
+     "runtime_commit_ns": 690,
+     "runtime_polls": 6,
+     "drain_ns": 699,
+     "drain_polls": 8
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "4f1cb04a0b5906b52e2282ec0d44b0709f63541a69d2f6c508797b066cdc71ae"
+  },
+  {
+   "family": "raw_restart_full",
+   "sku": "mash11",
+   "seed": 190002,
+   "status": "PASS",
+   "packet_beats": 160,
+   "coefficient_q14": [
+    14404,
+    18275,
+    15102,
+    20361
+   ],
+   "pass_line": "THERMO5_SW_MISUSE_PASS kind=raw_restart_full self_idle=0 polls=0 status_seen=0xa1a restart_fifo=2 reset=1 underflow_seen=0 protocol_error_seen=0 ooc_status_reads=207 recovery_words=560 SLVERR=0 DECERR=0",
+   "perf": [
+    {
+     "packet": 0,
+     "start_ns": 140,
+     "start_polls": 1,
+     "parked_commit_ns": 220,
+     "parked_polls": 2,
+     "runtime_commit_ns": 670,
+     "runtime_polls": 6,
+     "drain_ns": 813,
+     "drain_polls": 9
+    },
+    {
+     "packet": 1,
+     "start_ns": 180,
+     "start_polls": 1,
+     "parked_commit_ns": 180,
+     "parked_polls": 2,
+     "runtime_commit_ns": 610,
+     "runtime_polls": 5,
+     "drain_ns": 763,
+     "drain_polls": 9
+    }
+   ],
+   "sim_exit": 0,
+   "log_sha256": "8283eb6539d8451d86f6f9788954a6174e30ec359f9d444c3f9c88c97a8d5c44"
   }
  ]
 }

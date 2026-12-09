@@ -6,17 +6,21 @@ A portable C reference driver runs inside the UVM environment through DPI-C
 and drives the real AXI-Lite agent, so the existing scoreboards and register
 predictor check its traffic. The RTL is unchanged.
 
-- Legal lifecycle through the driver: 40/40 runs on EF1 and MASH11, bit-true.
-- Software-misuse suite: 30/30 runs covering hardware rejections, driver
-  guards that issue no bus access, and out-of-contract RUN/STOP sequences
-  with recovery.
-- Finding: the RTL does not enforce the RUN/STOP contract. The driver does.
-  After a violation, the sticky `core_underflow` pin sets and only a reset
-  clears it.
+- 108/108 VCS runs on EF1 and MASH11: legal lifecycle (40), constrained-random
+  firmware checked by a C reference model (20), software misuse with recovery
+  (42) and a restart-gap characterization (6). V1.9 covergroups 100%.
+- Host quality: 100% driver line coverage (gcov), valgrind clean, strict
+  warnings clean, 16/16 mutants killed.
+- Findings: the RTL does not enforce the RUN/STOP contract, so the driver
+  does. After a drained restart, any early source gap latches
+  `core_underflow` (RF mute on the ASIC top) until reset, even with legal
+  software; the programming guide states the integration rule and the
+  measured timeouts.
 
 [Report](docs/verification/v19-sw/REPORT.md) ·
+[One-page notes](docs/verification/v19-sw/INTERVIEW_NOTES.md) ·
 [Programming guide](docs/sw/THERMO5_PROGRAMMING_GUIDE.md) ·
-`make v19-sw-unit` · `make v19-sw-regression`
+`make v19-sw-quality` · `make v19-sw-regression`
 
 ## Latest status — V1.8 DV consolidation (2026-12-08)
 

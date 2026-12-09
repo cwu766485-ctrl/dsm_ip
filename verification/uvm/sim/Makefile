@@ -74,7 +74,8 @@ THERMO5_DPD_ARGS := $(if $(strip $(THERMO5_DPD_MAX_TAPS)),+define+THERMO5_DPD_MA
 THERMO5_SW_DRIVER ?= 0
 THERMO5_SW_DIR := $(ROOT)/sw/thermo5_driver
 THERMO5_SW_ARGS := $(if $(filter 1,$(THERMO5_SW_DRIVER)),+define+THERMO5_SW_DRIVER \
-  $(THERMO5_SW_DIR)/thermo5_drv.c $(THERMO5_SW_DIR)/dpi/thermo5_dpi.c \
+  $(THERMO5_SW_DIR)/thermo5_drv.c $(THERMO5_SW_DIR)/thermo5_fw_random.c \
+  $(THERMO5_SW_DIR)/dpi/thermo5_dpi.c \
   -CFLAGS "-Wall -Wextra -I$(THERMO5_SW_DIR) -I$(THERMO5_SW_DIR)/dpi",)
 THERMO5_DEBUG_ARGS := $(if $(filter 1,$(THERMO5_USE_AXIL)),-debug_access+all,)
 THERMO5_RUN_LOG := $(THERMO5_OUT)/$(THERMO5_TESTNAME)_seed$(UVM_SEED).log

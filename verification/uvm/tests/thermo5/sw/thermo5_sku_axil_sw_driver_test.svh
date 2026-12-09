@@ -44,25 +44,36 @@ class thermo5_sku_axil_sw_driver_test extends thermo5_sku_axil_stateful_lifecycl
     source_sequence.packet_beats=packet_beats;
     source_sequence.random_gap_max_cycles=2;
     source_sequence.random_gap_limit_beats=8;
+    // Experiments: +SW_SOURCE_GAP_MAX=<n> (default 2) and the gap window
+    // +SW_SOURCE_GAP_FIRST/+SW_SOURCE_GAP_LIMIT (default beats [0,8)).
+    void'($value$plusargs("SW_SOURCE_GAP_MAX=%d",source_sequence.random_gap_max_cycles));
+    void'($value$plusargs("SW_SOURCE_GAP_FIRST=%d",source_sequence.random_gap_first_beat));
+    void'($value$plusargs("SW_SOURCE_GAP_LIMIT=%d",source_sequence.random_gap_limit_beats));
     return source_sequence;
   endfunction
 
   // One full legal epoch: init, two drained packets with four commits.
   // restart_first: the device is stopped with ingress closed (no reset since
-  // a stop), so packet 0 also uses the drained-restart flow, and a sticky
-  // core_underflow is recorded instead of failing (characterization only).
+  // a stop), so packet 0 also uses the drained-restart flow.
+  // +SW_RECORD_UNDERFLOW (characterization runs only): record a sticky
+  // core_underflow instead of failing; every other check still applies.
   task legal_epoch(string label, bit restart_first=0);
     int unsigned packet_beats;
+    int record;
     packet_beats=cfg.source_beats/2;
+    record=$test$plusargs("SW_RECORD_UNDERFLOW") ? 1 : 0;
     wait(vif.src_rst_n && vif.core_rst_n && env.axil.monitor.vif.aresetn);
     t5_sw_call({label," init"},T5_SC_INIT);
+    // +SW_RANDOM_FW: constrained-random driver calls around the legal flow,
+    // seeded from the simulation seed so each run is reproducible.
+    if ($test$plusargs("SW_RANDOM_FW"))
+      t5_sw_call({label," random firmware"},T5_SC_FW_SEED,int'($urandom()|1));
     fork
       make_source(cfg.source_beats,packet_beats).start(env.source.sequencer);
       begin
         t5_sw_call({label," packet 0"},T5_SC_PACKET,
-                   (int'(restart_first)<<8)|(int'(restart_first)<<9),
-                   coefficient[0],coefficient[1]);
-        t5_sw_call({label," packet 1"},T5_SC_PACKET,1|(int'(restart_first)<<9),
+                   (int'(restart_first)<<8)|(record<<9),coefficient[0],coefficient[1]);
+        t5_sw_call({label," packet 1"},T5_SC_PACKET,1|(record<<9),
                    coefficient[2],coefficient[3]);
       end
     join
@@ -100,8 +111,11 @@ class thermo5_sku_axil_sw_driver_test extends thermo5_sku_axil_stateful_lifecycl
             t5_sw_applied,env.scoreboard.reset_epochs,total_source,total_pa,
             t5_sw_resp_count[2],t5_sw_resp_count[3]))
         `uvm_info("SKU_PASS",$sformatf(
-          "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=%0d PA=%0d applied=%0d epochs=2 axil_writes=%0d axil_reads=%0d",
-          total_source,total_pa,t5_sw_applied,t5_sw_axil_writes,t5_sw_axil_reads),UVM_NONE)
+          "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=%0d PA=%0d applied=%0d epochs=2 axil_writes=%0d axil_reads=%0d underflow_seen=%0d fw_calls=%0d",
+          total_source,total_pa,t5_sw_applied,t5_sw_axil_writes,t5_sw_axil_reads,
+          t5_sw_obs_underflow,t5_sw_fw_cov==null ? 0 : t5_sw_fw_cov.calls),UVM_NONE)
+        if ($test$plusargs("SW_RANDOM_FW") && (t5_sw_fw_cov==null || t5_sw_fw_cov.calls==0))
+          `uvm_fatal("SW_RANDOM_FW","Random firmware was enabled but issued no calls")
       end
       begin
         repeat(40000) @(posedge vif.core_clk);

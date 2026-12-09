@@ -7,6 +7,7 @@
 #include "svdpi.h"
 #include "thermo5_drv.h"
 #include "thermo5_dpi_scenarios.h"
+#include "thermo5_fw_random.h"
 
 /* SystemVerilog exports. Exported tasks return the DPI disable status. */
 extern int t5_sv_write32(int offset, int value, int *resp);
@@ -14,6 +15,13 @@ extern int t5_sv_read32(int offset, int *value, int *resp);
 extern int t5_sv_wait_cycles(int cycles);
 extern int t5_sv_tb_hook(int kind, int arg0, int arg1, int *status);
 extern void t5_sv_log(const char *message);
+extern void t5_sv_fw_op(int op, int phase, int rc);
+extern int t5_sv_time_ns(void);
+extern void t5_sv_perf(int packet, int start_ns, int start_polls, int parked_ns,
+                       int parked_polls, int runtime_ns, int runtime_polls,
+                       int drain_ns, int drain_polls);
+/* DPI-C import called by thermo5_sw_dpi.svh. */
+int t5_sw_run(int scenario, int arg0, int arg1, int arg2, int *result);
 
 static int hal_write32(void *ctx, uint32_t offset, uint32_t value)
 {
@@ -40,6 +48,8 @@ static void hal_wait_cycles(void *ctx, uint32_t cycles)
 
 static const thermo5_hal_t dpi_hal = {0, hal_write32, hal_read32, hal_wait_cycles};
 static thermo5_dev_t dev;
+static t5_fw_model_t fw;
+static int fw_enabled;
 
 static void log_msg(const char *step, int rc)
 {
@@ -70,9 +80,40 @@ static int scenario_init(void)
     thermo5_default_opts(&opts);
     opts.max_taps = 1;
     opts.require_reset_image = 1;
+    fw_enabled = 0;            /* a new epoch starts without random firmware */
     STEP(thermo5_init(&dev, &dpi_hal, &opts), THERMO5_OK);
     return T5_SC_PASS;
 }
+
+/* ---------------------------------------------------------------------
+ * Constrained-random firmware (V1.9 step 3). When enabled, random driver
+ * calls are inserted at five points of every legal packet; the reference
+ * model in thermo5_fw_random.c predicts each result. The legal flow and
+ * all scoreboards are unchanged, so the data must stay bit-true.
+ * --------------------------------------------------------------------- */
+static void fw_cb(void *ctx, int op, int phase, int rc)
+{
+    char text[120];
+    (void)ctx;
+    snprintf(text, sizeof text, "random firmware: %s phase=%d -> %s",
+             t5_fw_op_name(op), phase, thermo5_rc_name(rc));
+    t5_sv_log(text);
+    t5_sv_fw_op(op, phase, rc);
+}
+
+static int scenario_fw_seed(int seed)
+{
+    if (dev.state != THERMO5_STATE_IDLE || dev.commit_pending)
+        return T5_SC_FAIL_ARG; /* the model starts from a fresh init */
+    t5_fw_init(&fw, (uint32_t)seed, dev.max_taps);
+    fw.cb = fw_cb;
+    fw_enabled = 1;
+    return T5_SC_PASS;
+}
+
+#define FW_NOISE(max) do { if (fw_enabled && t5_fw_noise(&fw, &dev, (max))) { \
+    t5_sv_log(fw.error); return T5_SC_FAIL_DRIVER; } } while (0)
+#define FW_EVENT(ev, arg) do { if (fw_enabled) t5_fw_event(&fw, (ev), (arg)); } while (0)
 
 /* One drained packet: a parked commit applied at the first frame, a runtime
  * commit applied at the second frame, then a graceful stop. */
@@ -83,24 +124,59 @@ static int scenario_packet(int index_flags, int c_parked, int c_runtime)
      * than fail on, a sticky core_underflow (no-reset characterization). */
     const int index = index_flags & 0xff, restart = (index_flags >> 8) & 1;
     const int record_sticky = (index_flags >> 9) & 1;
+    FW_NOISE(8);                                   /* IDLE */
+    if (fw_enabled && t5_fw_restore(&fw, &dev)) {
+        t5_sv_log(fw.error);
+        return T5_SC_FAIL_DRIVER;
+    }
     STEP(thermo5_set_coeff_tap0(&dev, THERMO5_C1_RE, (int16_t)c_parked), THERMO5_OK);
+    FW_EVENT(T5_FW_EV_SET_C1, c_parked);
     STEP(thermo5_commit_request(&dev), THERMO5_OK);
+    FW_EVENT(T5_FW_EV_COMMIT_REQUEST, 0);
     HOOK(T5_HOOK_WAIT_CFG_PENDING, 0, 0);
     if (index == 0 && !restart)
         HOOK(T5_HOOK_WAIT_SOURCE_BEATS, 8, 0);
     else
         HOOK(T5_HOOK_CHECK_DRAINED_RESTART, index, 0);
+    FW_NOISE(8);                                   /* IDLE, commit parked */
+    /* Performance (V1.9 step 5): time and STATUS polls of each wait. */
+    int t0 = t5_sv_time_ns(), start_ns, start_polls, parked_ns, parked_polls;
+    int runtime_ns, runtime_polls, drain_ns, drain_polls;
     STEP(thermo5_start(&dev), THERMO5_OK);
+    start_ns = t5_sv_time_ns() - t0;
+    start_polls = (int)dev.last_polls;
+    FW_EVENT(T5_FW_EV_START, 0);
+    t0 = t5_sv_time_ns();
     STEP(thermo5_commit_wait(&dev), THERMO5_OK);
+    parked_ns = t5_sv_time_ns() - t0;
+    parked_polls = (int)dev.last_polls;
+    FW_EVENT(T5_FW_EV_COMMIT_DONE, 0);
     HOOK(T5_HOOK_CHECK_COMMIT, 2 * index + 1, c_parked);
+    FW_NOISE(8);                                   /* RUNNING: no bus traffic */
     HOOK(T5_HOOK_WAIT_CORE_RANDOM, 0, 5);
     STEP(thermo5_set_coeff_tap0(&dev, THERMO5_C1_RE, (int16_t)c_runtime), THERMO5_OK);
+    FW_EVENT(T5_FW_EV_SET_C1, c_runtime);
+    t0 = t5_sv_time_ns();
     STEP(thermo5_commit_request(&dev), THERMO5_OK);
+    FW_EVENT(T5_FW_EV_COMMIT_REQUEST, 0);
     STEP(thermo5_commit_wait(&dev), THERMO5_OK);
+    runtime_ns = t5_sv_time_ns() - t0;
+    runtime_polls = (int)dev.last_polls;
+    FW_EVENT(T5_FW_EV_COMMIT_DONE, 0);
     HOOK(T5_HOOK_CHECK_COMMIT, 2 * index + 2, c_runtime);
+    FW_NOISE(8);                                   /* RUNNING: no bus traffic */
     HOOK(T5_HOOK_WAIT_PACKET_TAIL, index, 24);
-    STEP(thermo5_stop(&dev), THERMO5_OK);
+    t0 = t5_sv_time_ns();
+    STEP(thermo5_stop_request(&dev), THERMO5_OK);
+    FW_EVENT(T5_FW_EV_STOP_REQUEST, 0);
+    FW_NOISE(4);                                   /* DRAINING */
+    STEP(thermo5_wait_idle(&dev), THERMO5_OK);
+    drain_ns = t5_sv_time_ns() - t0;
+    drain_polls = (int)dev.last_polls;
+    FW_EVENT(T5_FW_EV_IDLE, 0);
     HOOK(T5_HOOK_CHECK_DRAINED, index, record_sticky);
+    t5_sv_perf(index, start_ns, start_polls, parked_ns, parked_polls,
+               runtime_ns, runtime_polls, drain_ns, drain_polls);
     return T5_SC_PASS;
 }
 
@@ -125,7 +201,7 @@ static int scenario_park(int c1)
  * --------------------------------------------------------------------- */
 extern void t5_sv_outcome(int kind, int self_idle, int polls, int status_seen);
 
-#define EXPECT(cond) do { if (!(cond)) { char t_[160]; snprintf(t_, sizeof t_, \
+#define EXPECT(cond) do { if (!(cond)) { char t_[400]; snprintf(t_, sizeof t_, \
     "misuse check failed at line %d: %s (status=0x%02x)", __LINE__, #cond, \
     (unsigned)dev.last_status); t5_sv_log(t_); return T5_SC_FAIL_CHECK; } } while (0)
 
@@ -267,14 +343,14 @@ static int misuse_raw_run_toggle(void)
     return T5_SC_PASS;
 }
 
-static int misuse_raw_restart(int c_parked)
+static int misuse_raw_restart(int c_parked, int fifo_target)
 {
     uint32_t seen = 0, w, s;
     int polls;
 
     /* Legal prefix: the parked first-frame commit the oracle expects, so the
-     * internal DPD stream of the accepted beats stays bit-true. PA is held,
-     * so no PA word is produced during the misuse window. */
+     * internal DPD stream of the accepted beats stays bit-true. PA is held
+     * by the testbench, except while it drains the FIFO for the empty case. */
     STEP(thermo5_set_coeff_tap0(&dev, THERMO5_C1_RE, (int16_t)c_parked), THERMO5_OK);
     STEP(thermo5_commit_request(&dev), THERMO5_OK);
     HOOK(T5_HOOK_WAIT_CFG_PENDING, 0, 0);
@@ -288,7 +364,12 @@ static int misuse_raw_restart(int c_parked)
     w = dev.bus_writes;
     STEP(thermo5_start(&dev), THERMO5_E_STATE);                 /* driver refuses */
     EXPECT(dev.bus_writes == w);
+    /* Bring the ingress FIFO to the requested occupancy while DRAINING. */
+    HOOK(T5_HOOK_PREPARE_RESTART_FIFO, fifo_target, 0);
+    s = status_now();
+    EXPECT(s & THERMO5_STATUS_DRAINING);
     /* Bypass the driver: RUN during DRAINING. The RTL accepts it. */
+    HOOK(T5_HOOK_SAMPLE_RESTART_FIFO, fifo_target, 0);
     EXPECT(hal_write32(0, THERMO5_REG_CONTROL, THERMO5_CONTROL_RUN) == THERMO5_RESP_OKAY);
     hal_wait_cycles(0, 16);
     s = status_now();
@@ -309,7 +390,7 @@ static int scenario_misuse(int kind_index, int arg1, int arg2)
     case T5_MISUSE_HW_REJECTS: return misuse_hw_rejects();
     case T5_MISUSE_DRIVER_GUARDS: return misuse_driver_guards(kind_index >> 8, arg1, arg2);
     case T5_MISUSE_RAW_RUN_TOGGLE: return misuse_raw_run_toggle();
-    case T5_MISUSE_RAW_RESTART: return misuse_raw_restart(arg1);
+    case T5_MISUSE_RAW_RESTART: return misuse_raw_restart(arg1, arg2);
     default: return T5_SC_FAIL_ARG;
     }
 }
@@ -321,6 +402,7 @@ int t5_sw_run(int scenario, int arg0, int arg1, int arg2, int *result)
     case T5_SC_PACKET: *result = scenario_packet(arg0, arg1, arg2); break;
     case T5_SC_PARK: *result = scenario_park(arg0); break;
     case T5_SC_MISUSE: *result = scenario_misuse(arg0, arg1, arg2); break;
+    case T5_SC_FW_SEED: *result = scenario_fw_seed(arg0); break;
     default: *result = T5_SC_FAIL_ARG; break;
     }
     return 0;

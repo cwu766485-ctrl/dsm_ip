@@ -110,8 +110,83 @@ These results come from the V1.9 misuse suite. They describe the frozen RTL
 
 | Violation | Observed behavior | Recovery |
 | --- | --- | --- |
-| `RUN=1` then `RUN=0` before `RUN_ACTIVE` | `STATUS` shows `RUN_ACTIVE` and `DRAINING` briefly, then returns to idle within 2 polls | Without reset, data stays bit-true, but the next `RUN` sets the sticky `core_underflow` pin. Apply a common reset. |
-| `RUN=1` while `DRAINING` (packet open, PA back-pressured) | The device does not return to idle; `core_underflow` sets | Common reset. The historical reproducer also shows four-plane data errors for this sequence. |
+| `RUN=1` then `RUN=0` before `RUN_ACTIVE` | `STATUS` shows `RUN_ACTIVE` and `DRAINING` for at most one poll, then returns to idle within 2 polls | Either a common reset, or the normal drained-restart flow: with a gapless source the next transmission is bit-true and `core_underflow` stays clear. |
+| `RUN=1` while `DRAINING` (packet open, PA back-pressured), ingress FIFO empty, partial or full | The device does not return to idle. `core_underflow` sets when the FIFO is empty or partial, because the source has already stopped when `RUN` is reasserted. | Common reset. The historical reproducer also shows four-plane data errors for this sequence. |
 
-After any contract violation, apply the common reset, run `thermo5_init`,
-and reprogram the configuration.
+After a contract violation that leaves the device active, apply the common
+reset, run `thermo5_init`, and reprogram the configuration.
+
+An earlier V1.9 draft attributed a sticky `core_underflow` to the
+`RUN`/`RUN=0` toggle itself. A controlled experiment showed that the
+underflow came from source gaps after the restart (section 8): with a
+gapless source it does not occur, and with source gaps it also occurs after
+a fully legal drained restart.
+
+## 8. Integration rule: stream source after a drained restart
+
+After a drained restart the ingress is closed until `RUN=1`. The datapath
+then starts after a prefill of only 2 beats (SPEC §2), and the AXI-Stream
+source rate equals the core consumption rate. If the source inserts any
+idle cycle (`TVALID=0`) during the first beats after `RUN`, the ingress FIFO
+runs empty and the core latches the sticky `core_underflow` pin. On the ASIC
+top this also latches `rf_stream_fault` (RF output muted) until reset.
+Software cannot see or clear either pin.
+
+Evidence (V19-SW-11, `restart_gap` family): legal driver calls, random
+1–2 cycle source gaps on the first 8 beats after the restart, underflow set
+in every run on both SKUs. The same gaps in the middle of a packet do not
+cause underflow, and a gapless source after the restart never does.
+
+Rules for the SoC integrator:
+
+1. Have the stream source ready with data **before** software writes
+   `RUN=1` after a drained restart, and keep `TVALID` high without gaps for at
+   least the first packet quantum (32 beats).
+2. If the source cannot guarantee this, treat a restart as a full
+   reinitialization: common reset, `thermo5_init`, configuration.
+3. Monitor `core_underflow` / `rf_stream_fault` at the SoC level. They are
+   the only indication of this failure.
+
+The first start after reset differs: the ingress is open before `RUN`, so
+the source can fill the 16-beat FIFO before software writes `RUN=1`. The
+verified legal flow lets at least 8 beats arrive first. Software cannot read
+the FIFO level, so the SoC must provide that ordering (for example, start
+the source, then wait a fixed time before `RUN=1`).
+
+## 9. Measured timing and recommended timeouts
+
+Measured by the driver itself over the V1.9 `legal` family (20 seeds × 2
+packets per SKU, 80 samples per wait and SKU): simulation time from the call
+to its successful return, and the number of `STATUS` reads it used.
+Conditions: AXI-Lite 100 MHz, stream and core 125 MHz, driver `poll_gap=4`
+AXI-Lite cycles (one poll ≈ 90–100 ns including the read), PA ready 60–78%
+of the time (`STATEFUL_PA_STALL` 22–40%), and `STOP` issued 24 beats before
+the packet's `TLAST`. RTL simulation, not silicon.
+
+| Wait | EF1 median / max | MASH11 median / max | Max polls |
+| --- | --- | --- | --- |
+| `thermo5_start` (`RUN=1` → `RUN_ACTIVE`) | 160 / 200 ns | 160 / 200 ns | 1 |
+| Parked commit applied after start (`commit_wait`) | 190 / 230 ns | 190 / 220 ns | 2 |
+| Runtime commit (`commit_request` → `DONE`) | 620 / 840 ns | 550 / 770 ns | 8 |
+| Drain (`stop_request` → idle) | 700 / 907 ns | 785 / 975 ns | 11 |
+
+First start and drained restart give the same numbers within 20 ns. Full
+per-SKU distributions are in
+[RESULTS_SUMMARY.json](../verification/v19-sw/RESULTS_SUMMARY.json)
+(`performance`).
+
+Recommended timeouts. Set them as time budgets and convert to polls with
+your own poll period. The margins cover CDC phase and bus jitter, not a
+different traffic pattern.
+
+| Wait | Budget | Reason |
+| --- | --- | --- |
+| Start | 2 µs | 10× the measured maximum; `RUN_ACTIVE` needs only the CDC |
+| Commit, while running | 10 µs | the bundle applies at the next DPD frame boundary; about 12× the measured maximum |
+| Drain | `remaining_beats × 8 ns / PA_ready_fraction + 2 µs` | the core finishes the current packet first, so drain time grows with the data still to send and with PA back-pressure |
+
+The driver default (`poll_limit=20000`, about 2 ms) is a safe upper bound
+for bring-up. A product port should use the budgets above, so that a stuck
+device is reported quickly. A timeout is reported as `THERMO5_E_TIMEOUT`.
+The driver state stays where it was (for example DRAINING), and the safe
+recovery is the common reset.

@@ -1,3 +1,60 @@
+## 2026-12-09 — V1.9 follow-up: restart FIFO, root cause, random firmware, quality, timing
+
+- Branch: `dsm_v1.9_sw_driver_dv`; tag `thermo5-v1.9-sw-driver`. RTL
+  unchanged (`git diff --stat rtl/` empty).
+- Added: `sw/thermo5_driver/thermo5_fw_random.{h,c}` (constrained-random
+  firmware and reference model); `sw/thermo5_driver/tests/mutate.py`;
+  `tools/hw/check_v19_testpoints.py`;
+  `docs/verification/v19-sw/INTERVIEW_NOTES.md`.
+- Changed:
+  - Driver: `last_polls` counter.
+  - Host test: ERROR/DONE independence, bus-fault sweep, defensive paths,
+    random firmware.
+  - `sw/thermo5_driver/Makefile`: `strict`, `coverage`, `memcheck`,
+    `mutation` and `quality` targets.
+  - DPI scenarios: random firmware, perf probes, raw restart at a target
+    FIFO level.
+  - `thermo5_sw_dpi.svh`: firmware covergroup, time/perf exports, FIFO
+    preparation hooks.
+  - `thermo5_source_sequence.svh`: `first_beat` and gap-window start. The
+    defaults keep V1.8 behavior.
+  - SW tests: gap plusargs, `+SW_RANDOM_FW`, `+SW_RECORD_UNDERFLOW`,
+    `raw_restart_{empty,partial,full}`, `sw_restart_fifo_cg`.
+  - Runner: `random_fw` and `restart_gap` families, performance summary.
+  - Root `Makefile`: `v19-sw-quality`.
+  - Docs: programming guide §7–§9, REPORT, TESTPOINTS (`V19-SW-01..14`),
+    RESULTS_SUMMARY, README, VPLAN §6, regression README, release README,
+    frontier.
+- Reason: complete the six V1.9 follow-up steps:
+  1. restart with a non-empty FIFO;
+  2. underflow root cause;
+  3. randomized firmware;
+  4. software quality metrics;
+  5. performance;
+  6. testpoint check and wrap-up.
+- Root cause corrected: the sticky `core_underflow` previously attributed to
+  STOP before `RUN_ACTIVE` comes from source gaps right after a drained
+  restart (2-beat prefill, source rate equals core rate). It also occurs
+  with legal software. This is now an integration rule (guide §8).
+- Checks:
+  - `make v19-sw-quality`: 32,254 checks; gcov 100% driver lines; valgrind
+    0 errors; strict warnings clean; mutation 16/16.
+  - `make v19-sw-regression V19_SW_OUT=runs/v19_sw_driver_s6`: 108/108.
+  - URG merge: `t5_sw_fw_coverage`, `sw_misuse_cg` and `sw_restart_fifo_cg`
+    100%.
+  - `python3 tools/hw/check_v19_testpoints.py`: 14 testpoints, 0 errors.
+    A negative run with injected failures reports 6 errors.
+  - `run_v18_stateful_lifecycle.py --count 2`: 4/4.
+  - `make v15-infrastructure`: 50/50.
+  - `git diff --check`: clean.
+- Remaining limitations:
+  - `gcc -fanalyzer`, sanitizers, cppcheck and clang-tidy are unavailable on
+    this host.
+  - gcov covers the host test only.
+  - Performance numbers hold only for the stated traffic.
+  - The minimum gap-free window after a restart is not bounded.
+  - DPI-C only, with no CPU model or board.
+
 ## 2026-12-09 — V1.9 C reference driver and software-misuse verification
 
 - Branch: `dsm_v1.9_sw_driver_dv`. RTL unchanged (`git diff --stat rtl/` empty).
@@ -25,7 +82,9 @@
   STATUS returns to idle within 2 polls, but without a reset the next RUN
   sets sticky `core_underflow` (6/6). After RUN during DRAINING with an open
   packet and PA held, the device stays active and `core_underflow` sets
-  (6/6). A common reset recovers both cases bit-true.
+  (6/6). A common reset recovers both cases bit-true. (Corrected by the
+  follow-up entry above: the no-reset underflow came from testbench source
+  gaps after the restart, not from the RUN toggle.)
 - Remaining limitations: DPI-C simulation only (no CPU model or board);
   testbench hooks synchronize firmware with stimulus; no root cause is
   claimed for the sticky underflow; the V1.8 traceability audit is not

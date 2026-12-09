@@ -43,6 +43,7 @@ typedef struct thermo5_dev {
     int last_resp;
     /* Statistics, used by tests to prove that guarded calls stay silent. */
     uint32_t bus_writes, bus_reads, rejected_calls;
+    uint32_t last_polls;     /* STATUS reads used by the last polling call */
 } thermo5_dev_t;
 
 typedef struct thermo5_init_opts {

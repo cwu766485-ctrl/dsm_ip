@@ -7,12 +7,14 @@
 // t5_sv_tb_hook only synchronizes with stimulus and runs testbench checks.
 // Hook and scenario numbers must match sw/thermo5_driver/dpi/thermo5_dpi_scenarios.h.
 
-localparam int T5_SC_INIT=0, T5_SC_PACKET=1, T5_SC_PARK=2, T5_SC_MISUSE=3;
+localparam int T5_SC_INIT=0, T5_SC_PACKET=1, T5_SC_PARK=2, T5_SC_MISUSE=3,
+               T5_SC_FW_SEED=4;
 localparam int T5_HOOK_WAIT_SOURCE_BEATS=0, T5_HOOK_WAIT_CFG_PENDING=1,
                T5_HOOK_WAIT_CORE_RANDOM=2, T5_HOOK_CHECK_DRAINED_RESTART=3,
                T5_HOOK_CHECK_COMMIT=4, T5_HOOK_WAIT_PACKET_TAIL=5,
-               T5_HOOK_CHECK_DRAINED=6, T5_HOOK_HOLD_PA=7,
-               T5_HOOK_COMMON_RESET=8, T5_HOOK_CHECK_QUIET=9;
+               T5_HOOK_CHECK_DRAINED=6, T5_HOOK_CHECK_QUIET=7,
+               T5_HOOK_PREPARE_RESTART_FIFO=8, T5_HOOK_SAMPLE_RESTART_FIFO=9;
+localparam int T5_FIFO_EMPTY=0, T5_FIFO_PARTIAL=1, T5_FIFO_FULL=2;
 localparam int T5_MISUSE_HW_REJECTS=0, T5_MISUSE_DRIVER_GUARDS=1,
                T5_MISUSE_RAW_RUN_TOGGLE=2, T5_MISUSE_RAW_RESTART=3;
 
@@ -24,6 +26,10 @@ int unsigned t5_sw_resp_count[4];
 // Last misuse outcome reported by C: whether the device returned to idle on
 // its own, the STATUS polls used, and the OR of observed STATUS values.
 bit t5_sw_obs_underflow, t5_sw_obs_protocol;
+// Raw-restart FIFO preparation: the test's beat feeder sets feeder_done; the
+// sample hook records the ingress FIFO occupancy at the raw RUN write.
+bit t5_sw_feeder_done;
+int t5_sw_restart_fifo_state=-1;
 int t5_sw_outcome_kind=-1, t5_sw_outcome_self_idle, t5_sw_outcome_polls,
     t5_sw_outcome_status;
 
@@ -82,8 +88,71 @@ function automatic void t5_sv_outcome(input int kind, input int self_idle,
     kind,self_idle,polls,status_seen),UVM_LOW)
 endfunction
 
+// Constrained-random firmware coverage: driver call x lifecycle phase x
+// return code. The ignore_bins mirror t5_fw_allowed() in
+// sw/thermo5_driver/thermo5_fw_random.c (the C model checks every call).
+class t5_sw_fw_coverage;
+  int op, phase, rc;
+  int unsigned calls;
+  covergroup cg;
+    option.per_instance=1;
+    op_cp: coverpoint op {
+      bins set_taps_legal={0}; bins set_taps_bad={1}; bins coeff_bad_index={2};
+      bins coeff_bad_tap={3}; bins coeff_null={4}; bins coeff_random={5};
+      bins readback={6}; bins commit_request={7}; bins commit_wait={8};
+      bins start={9}; bins stop_request={10}; bins wait_idle={11};
+      bins read_status={12}; bins clear_errors={13}; }
+    phase_cp: coverpoint phase {
+      bins idle={0}; bins idle_pending={1}; bins running={2}; bins draining={3}; }
+    rc_cp: coverpoint rc {
+      bins ok={0}; bins e_inval={-1}; bins e_state={-2}; bins e_busy={-3}; }
+    op_x_phase: cross op_cp, phase_cp {
+      ignore_bins idle_only=binsof(op_cp) intersect {0,5,6,13} &&
+                            binsof(phase_cp) intersect {2,3};
+      ignore_bins coeff_parked=binsof(op_cp) intersect {5} && binsof(phase_cp) intersect {1};
+      ignore_bins commit_req=binsof(op_cp) intersect {7} && binsof(phase_cp) intersect {0,2};
+      ignore_bins start_ok=binsof(op_cp) intersect {9} && binsof(phase_cp) intersect {0,1};
+      ignore_bins stop_ok=binsof(op_cp) intersect {10} && binsof(phase_cp) intersect {2};
+      ignore_bins idle_ok=binsof(op_cp) intersect {11} && binsof(phase_cp) intersect {3};
+      ignore_bins status_run=binsof(op_cp) intersect {12} && binsof(phase_cp) intersect {2}; }
+  endgroup
+  function new();
+    cg=new();
+  endfunction
+endclass
+t5_sw_fw_coverage t5_sw_fw_cov;
+
+function automatic void t5_sv_fw_op(input int op, input int phase, input int rc);
+  if (t5_sw_fw_cov==null) t5_sw_fw_cov=new();
+  t5_sw_fw_cov.op=op;
+  t5_sw_fw_cov.phase=phase;
+  t5_sw_fw_cov.rc=rc;
+  t5_sw_fw_cov.cg.sample();
+  t5_sw_fw_cov.calls++;
+endfunction
+
+// Performance probes (V1.9 step 5): simulation time in ns and one summary
+// line per drained packet, parsed by run_v19_sw_driver.py.
+function automatic int t5_sv_time_ns();
+  return int'($realtime/1ns);
+endfunction
+
+function automatic void t5_sv_perf(input int packet, input int start_ns,
+    input int start_polls, input int parked_ns, input int parked_polls,
+    input int runtime_ns, input int runtime_polls, input int drain_ns,
+    input int drain_polls);
+  `uvm_info("SW_PERF",$sformatf(
+    "THERMO5_SW_PERF packet=%0d start_ns=%0d start_polls=%0d parked_commit_ns=%0d parked_polls=%0d runtime_commit_ns=%0d runtime_polls=%0d drain_ns=%0d drain_polls=%0d",
+    packet,start_ns,start_polls,parked_ns,parked_polls,runtime_ns,runtime_polls,
+    drain_ns,drain_polls),UVM_LOW)
+endfunction
+
 function automatic void t5_sv_log(input string message);
   `uvm_info("SW_DRIVER",message,UVM_MEDIUM)
+endfunction
+
+function automatic int t5_sw_fifo_state();
+  return t5_sw_vif.fifo_empty ? T5_FIFO_EMPTY : (t5_sw_vif.fifo_full ? T5_FIFO_FULL : T5_FIFO_PARTIAL);
 endfunction
 
 task automatic t5_sv_tb_hook(input int kind, input int arg0, input int arg1,
@@ -143,11 +212,6 @@ task automatic t5_sv_tb_hook(input int kind, input int arg0, input int arg1,
         status=1;
       end
     end
-    T5_HOOK_HOLD_PA:
-      if (arg0) t5_sw_env.pa_sink.set_ready(4'h0);
-      else t5_sw_env.cfg.manual_pa_ready=1'b0; // back to the random PA sink
-    T5_HOOK_COMMON_RESET:
-      t5_sw_env.control.reset_both(0,1'($urandom_range(0,1)));
     T5_HOOK_CHECK_QUIET: begin
       // X on PA valid or the sticky diagnostics is always an error. With
       // arg0=1 the sticky diagnostics must also be clear; otherwise they are
@@ -159,6 +223,37 @@ task automatic t5_sv_tb_hook(input int kind, input int arg0, input int arg1,
           (arg0 && (t5_sw_vif.underflow || t5_sw_vif.protocol_error))) begin
         `uvm_error("SW_QUIET",$sformatf("pa_valid=%b underflow=%b protocol_error=%b strict=%0d",
           t5_sw_vif.pa_valid,t5_sw_vif.underflow,t5_sw_vif.protocol_error,arg0))
+        status=1;
+      end
+    end
+    T5_HOOK_PREPARE_RESTART_FIFO: begin
+      int n;
+      if (arg0==T5_FIFO_EMPTY) begin
+        // Let the legal prefix drain to PA (checked bit-true), then hold PA.
+        t5_sw_env.cfg.manual_pa_ready=1'b0;
+        for (n=0;n<20000 && !(t5_sw_feeder_done && t5_sw_vif.fifo_empty);n++)
+          @(posedge t5_sw_vif.core_clk);
+        t5_sw_env.pa_sink.set_ready(4'h0);
+      end else if (arg0==T5_FIFO_FULL) begin
+        for (n=0;n<20000 && !(t5_sw_feeder_done && t5_sw_vif.fifo_full);n++)
+          @(posedge t5_sw_vif.core_clk);
+      end else begin
+        for (n=0;n<20000 && !t5_sw_feeder_done;n++) @(posedge t5_sw_vif.core_clk);
+      end
+      if (t5_sw_fifo_state()!=arg0) begin
+        `uvm_error("SW_RESTART_FIFO",$sformatf(
+          "FIFO occupancy %0d did not reach target %0d (feeder_done=%b accepted=%0d pa_words_checked=%0d pa_ready=%b pa_valid=%b gearbox_empty=%b src_ready=%b)",
+          t5_sw_fifo_state(),arg0,t5_sw_feeder_done,t5_sw_env.source.monitor.accepted_beats,
+          t5_sw_env.scoreboard.checked,t5_sw_vif.pa_ready,t5_sw_vif.pa_valid,
+          t5_sw_vif.gearbox_empty,t5_sw_vif.src_ready))
+        status=1;
+      end
+    end
+    T5_HOOK_SAMPLE_RESTART_FIFO: begin
+      t5_sw_restart_fifo_state=t5_sw_fifo_state();
+      if (t5_sw_restart_fifo_state!=arg0) begin
+        `uvm_error("SW_RESTART_FIFO",$sformatf("FIFO occupancy changed to %0d before the raw RUN (target %0d)",
+          t5_sw_restart_fifo_state,arg0))
         status=1;
       end
     end
@@ -175,6 +270,9 @@ export "DPI-C" task t5_sv_wait_cycles;
 export "DPI-C" task t5_sv_tb_hook;
 export "DPI-C" function t5_sv_log;
 export "DPI-C" function t5_sv_outcome;
+export "DPI-C" function t5_sv_fw_op;
+export "DPI-C" function t5_sv_time_ns;
+export "DPI-C" function t5_sv_perf;
 import "DPI-C" context task t5_sw_run(input int scenario, input int arg0,
                                       input int arg1, input int arg2,
                                       output int result);

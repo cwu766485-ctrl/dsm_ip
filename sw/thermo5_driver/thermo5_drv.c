@@ -32,7 +32,9 @@ static uint32_t t5_control(const thermo5_dev_t *dev)
 /* Poll STATUS until (status & mask) == want. */
 static int t5_poll(thermo5_dev_t *dev, uint32_t mask, uint32_t want)
 {
+    dev->last_polls = 0;
     for (uint32_t n = 0; n < dev->poll_limit; n++) {
+        dev->last_polls++;
         int rc = t5_read(dev, THERMO5_REG_STATUS, &dev->last_status);
         if (rc != THERMO5_OK)
             return rc;
@@ -103,6 +105,7 @@ int thermo5_init(thermo5_dev_t *dev, const thermo5_hal_t *hal,
     dev->last_status = 0;
     dev->last_resp = THERMO5_RESP_OKAY;
     dev->bus_writes = dev->bus_reads = dev->rejected_calls = 0;
+    dev->last_polls = 0;
 
     if ((rc = t5_read(dev, THERMO5_REG_IP_ID, &value)) != THERMO5_OK)
         return rc;
@@ -213,7 +216,9 @@ int thermo5_commit_wait(thermo5_dev_t *dev)
         return t5_reject(dev, THERMO5_E_STATE);
     if (dev->state != THERMO5_STATE_RUNNING)
         return t5_reject(dev, THERMO5_E_STATE); /* would never complete */
+    dev->last_polls = 0;
     for (uint32_t n = 0; n < dev->poll_limit; n++) {
+        dev->last_polls++;
         int rc = t5_read(dev, THERMO5_REG_STATUS, &dev->last_status);
         if (rc != THERMO5_OK)
             return rc;

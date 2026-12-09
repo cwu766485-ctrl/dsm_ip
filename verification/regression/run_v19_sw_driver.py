@@ -3,6 +3,9 @@
 
 Legal family: thermo5_sku_axil_sw_driver_test drives the stateful two-epoch
 lifecycle through the C driver (DPI-C) against fresh bit-true vectors.
+random_fw: the same lifecycle with constrained-random driver calls inserted
+at five points per packet; a C reference model predicts every result.
+restart_gap: characterization of source gaps right after a drained restart.
 Misuse family: thermo5_sku_axil_sw_misuse_test runs each software-misuse
 scenario, then requires recovery and a bit-true replay.
 """
@@ -23,7 +26,7 @@ from dsm_refmodel.thermo5 import (generate_source_vectors, one_tap_complex_coeff
     run_centered_cubic_ef2_inputs, run_centered_cubic_frontend, write_vectors)
 
 MISUSE = ("hw_rejects", "driver_guards", "raw_run_toggle", "raw_run_toggle_noreset",
-          "raw_restart")
+          "raw_restart_empty", "raw_restart_partial", "raw_restart_full")
 
 
 def build(output, sku):
@@ -76,8 +79,23 @@ def execute(output, family, sku, seed, binary):
         test, extra = "thermo5_sku_axil_sw_driver_test", []
         marker = (f"THERMO5_SW_DRIVER_LIFECYCLE_PASS source={4*packet} PA={2*words} "
                   "applied=8 epochs=2")
+    elif family == "random_fw":
+        # Constrained-random firmware calls around the legal flow (step 3).
+        test, extra = "thermo5_sku_axil_sw_driver_test", ["+SW_RANDOM_FW"]
+        marker = (f"THERMO5_SW_DRIVER_LIFECYCLE_PASS source={4*packet} PA={2*words} "
+                  "applied=8 epochs=2")
+    elif family == "restart_gap":
+        # Characterization: legal software, random 1-2 cycle source gaps on the
+        # first 8 beats after each drained restart (packet 1).
+        test = "thermo5_sku_axil_sw_driver_test"
+        extra = ["+SW_RECORD_UNDERFLOW", "+SW_SOURCE_GAP_MAX=2",
+                 f"+SW_SOURCE_GAP_FIRST={packet}", f"+SW_SOURCE_GAP_LIMIT={packet + 8}"]
+        marker = (f"THERMO5_SW_DRIVER_LIFECYCLE_PASS source={4*packet} PA={2*words} "
+                  "applied=8 epochs=2")
     else:
         test, extra = "thermo5_sku_axil_sw_misuse_test", [f"+SW_MISUSE={family}"]
+        if family == "raw_run_toggle_noreset":
+            extra.append("+SW_SOURCE_GAP_MAX=0")
         marker = f"THERMO5_SW_MISUSE_PASS kind={family}"
     command = [binary, f"+UVM_TESTNAME={test}", f"+VEC_DIR={data}",
                f"+ntb_random_seed={seed}", f"+CORE_WORDS={words}",
@@ -97,12 +115,47 @@ def execute(output, family, sku, seed, binary):
                 for kind in ("ERROR", "FATAL"))
     passed = (process.returncode == 0 and marker in content and clean and not diagnostics)
     pass_line = next((line for line in content.splitlines() if marker in line), "")
+    perf = [{key: int(value) for key, value in re.findall(r"(\w+)=(-?\d+)", line)}
+            for line in re.findall(r"THERMO5_SW_PERF ([^\n]*)", content)]
     return dict(family=family, sku=sku, seed=seed, status="PASS" if passed else "FAIL",
                 test=test, packet_beats=packet, coefficient_q14=coefficients,
-                frame_gains=gains, pass_line=pass_line.strip(),
+                frame_gains=gains, pass_line=pass_line.strip(), perf=perf,
                 command=list(map(str, command)), sim_exit=process.returncode,
                 log_sha256=digest(log) if log.is_file() else None,
                 diagnostics=diagnostics[:10])
+
+
+PERF_METRICS = ("start", "parked_commit", "runtime_commit", "drain")
+
+
+def performance(rows):
+    """Distribution of each wait over the legal family (packets with no
+    random firmware calls in between), in ns and in STATUS polls."""
+    def stats(values):
+        values = sorted(values)
+        if not values:
+            return None
+        pick = lambda q: values[min(len(values) - 1, int(q * (len(values) - 1) + 0.5))]
+        return dict(n=len(values), min=values[0], median=pick(0.5), p95=pick(0.95),
+                    max=values[-1])
+    result = {}
+    for row in rows:
+        if row["family"] != "legal" or row["status"] != "PASS":
+            continue
+        for sample in row["perf"]:
+            kind = "first_start" if sample["packet"] == 0 else "drained_restart"
+            for metric in PERF_METRICS:
+                slot = result.setdefault(row["sku"], {}).setdefault(kind, {})
+                slot.setdefault(metric, {"ns": [], "polls": []})
+                slot[metric]["ns"].append(sample[f"{metric}_ns"])
+                polls_key = "start_polls" if metric == "start" else (
+                    "parked_polls" if metric == "parked_commit" else
+                    "runtime_polls" if metric == "runtime_commit" else "drain_polls")
+                slot[metric]["polls"].append(sample[polls_key])
+    return {sku: {kind: {metric: {unit: stats(values) for unit, values in data.items()}
+                         for metric, data in kinds.items()}
+                  for kind, kinds in by_kind.items()}
+            for sku, by_kind in result.items()}
 
 
 def main():
@@ -110,14 +163,16 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--build-root", type=Path, help="reuse <root>/<sku>/simv")
     parser.add_argument("--legal-count", type=int, default=20)
+    parser.add_argument("--random-count", type=int, default=10,
+                        help="seeds per SKU for the random_fw family")
     parser.add_argument("--misuse-count", type=int, default=3,
                         help="seeds per misuse kind and SKU")
-    parser.add_argument("--families", default="legal," + ",".join(MISUSE))
+    parser.add_argument("--families", default="legal,random_fw,restart_gap," + ",".join(MISUSE))
     parser.add_argument("--seed-start", type=int, default=190000)
     parser.add_argument("--jobs", type=int, default=6)
     args = parser.parse_args()
     families = [f for f in args.families.split(",") if f]
-    unknown = set(families) - {"legal", *MISUSE}
+    unknown = set(families) - {"legal", "random_fw", "restart_gap", *MISUSE}
     if unknown or args.jobs < 1:
         parser.error(f"unknown families {sorted(unknown)} or bad job count")
     output = args.output.resolve()
@@ -130,7 +185,8 @@ def main():
         binaries = {sku: path / "simv" for sku, path in builds.items()}
         jobs = []
         for family in families:
-            count = args.legal_count if family == "legal" else args.misuse_count
+            count = {"legal": args.legal_count,
+                     "random_fw": args.random_count}.get(family, args.misuse_count)
             for seed in range(args.seed_start, args.seed_start + count):
                 for sku in CONFIG:
                     jobs.append(pool.submit(execute, output, family, sku, seed, binaries[sku]))
@@ -144,7 +200,8 @@ def main():
         text=True).splitlines() if (ROOT / name).is_file()}
     (output / "results.json").write_text(json.dumps({
         "builds": {sku: {"simv_sha256": digest(b)} for sku, b in binaries.items()},
-        "summary": summary, "sources_sha256": sources, "cases": rows}, indent=2) + "\n")
+        "summary": summary, "performance": performance(rows),
+        "sources_sha256": sources, "cases": rows}, indent=2) + "\n")
     for key, value in sorted(summary.items()):
         print(f"{key}: {value['PASS']} PASS, {value['FAIL']} FAIL")
     return int(any(row["status"] != "PASS" for row in rows))

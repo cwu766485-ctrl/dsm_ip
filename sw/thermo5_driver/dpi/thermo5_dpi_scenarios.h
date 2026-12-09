@@ -7,7 +7,8 @@ enum t5_scenario {
     T5_SC_INIT = 0,
     T5_SC_PACKET = 1,
     T5_SC_PARK = 2,
-    T5_SC_MISUSE = 3
+    T5_SC_MISUSE = 3,
+    T5_SC_FW_SEED = 4      /* arg0: seed; enables constrained-random firmware */
 };
 
 enum t5_scenario_result {
@@ -25,10 +26,13 @@ enum t5_hook {
     T5_HOOK_CHECK_COMMIT = 4,          /* arg0: config id, arg1: C1 */
     T5_HOOK_WAIT_PACKET_TAIL = 5,      /* arg0: packet index, arg1: beats left */
     T5_HOOK_CHECK_DRAINED = 6,         /* arg0: packet index, arg1: record sticky underflow */
-    T5_HOOK_HOLD_PA = 7,               /* arg0: 1 hold PA ready low, 0 release */
-    T5_HOOK_COMMON_RESET = 8,          /* assert and release the common reset */
-    T5_HOOK_CHECK_QUIET = 9            /* X-free outputs; arg0=1 also no sticky core errors */
+    T5_HOOK_CHECK_QUIET = 7,           /* X-free outputs; arg0=1 also no sticky core errors */
+    T5_HOOK_PREPARE_RESTART_FIFO = 8,  /* arg0: T5_FIFO_* target occupancy */
+    T5_HOOK_SAMPLE_RESTART_FIFO = 9    /* sample occupancy right before raw RUN */
 };
+
+/* FIFO occupancy targets for T5_MISUSE_RAW_RESTART (arg2). */
+enum t5_fifo_target { T5_FIFO_EMPTY = 0, T5_FIFO_PARTIAL = 1, T5_FIFO_FULL = 2 };
 
 /* Misuse kinds for T5_SC_MISUSE. */
 enum t5_misuse {

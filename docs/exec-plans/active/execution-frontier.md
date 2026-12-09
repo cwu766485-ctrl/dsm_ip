@@ -5,18 +5,21 @@
 - V1.8 signoff branch: `dsm_v1.8_dv_consolidation`, consolidated from
   `dsm_v1.8_asic_gls_final_release` and `refactor/thermo5-v1.8_dv_consolidation`
   by fast-forward. Use it for review and portfolio walkthroughs.
-- V1.9 (`dsm_v1.9_sw_driver_dv`, 2026-12-09): the C reference driver, the
-  DPI-C bridge and the software-misuse suite are complete. 78/78 host checks
-  and 70/70 VCS runs pass; the V1.8 stateful lifecycle (4/4) and
-  `make v15-infrastructure` (50/50) still pass. Finding: the RTL does not
-  enforce the RUN/STOP contract, and `core_underflow` sets after a violation.
+- V1.9 (`dsm_v1.9_sw_driver_dv`, 2026-12-09): follow-up steps 1–6 complete
+  and tagged `thermo5-v1.9-sw-driver`. 108/108 VCS runs, V1.9 covergroups
+  100%, host quality gate PASS, testpoint check 0 errors, V1.8 stateful 4/4
+  and `make v15-infrastructure` 50/50. Root cause confirmed: early source
+  gaps after a drained restart latch `core_underflow`; the earlier
+  attribution to the RUN toggle was corrected.
   [Report](../../verification/v19-sw/REPORT.md)
 - Decided (2026-12-09): V1.9 stays a separate branch and is not merged into
   `dsm_v1.8_dv_consolidation`. No RTL guard for RUN during DRAINING: the
   frozen RTL stays unchanged and the driver enforces the contract. Any RTL
   fix needs explicit approval and its own branch.
-- Next action: close the three OPEN gates (`V18-SYS-06`, `V18-SYS-07`,
-  `V18-SYS-11`) or record their dispositions.
+- Next action: close the three OPEN V1.8 gates (`V18-SYS-06`, `V18-SYS-07`,
+  `V18-SYS-11`) or record their dispositions. Optional V1.9 follow-ups:
+  bound the minimum gap-free window after a restart, and run the driver on a
+  CPU model.
 
 ## Current execution state — V1.8 Verification Plan & Requirement Traceability Audit (2026-12-08)
 
