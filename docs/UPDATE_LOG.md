@@ -1,3 +1,18 @@
+## 2026-12-09 — Consolidate V1.8 branches
+
+- Changed files: `README.md`, `asic/release/README.md`,
+  `docs/exec-plans/active/execution-frontier.md`, `docs/UPDATE_LOG.md`.
+- Reason: V1.8 now has a single signoff branch, `dsm_v1.8_dv_consolidation`.
+  `refactor/thermo5-v1.8_dv_consolidation` descended linearly from
+  `dsm_v1.8_asic_gls_final_release`, so the consolidation is a fast-forward
+  with no content change. Both old branch tips stay reachable through the
+  tags `thermo5-v1.8-dv-final` (7e8f538) and
+  `thermo5-v1.8-dv-consolidation` (fe691f3). Evidence manifests that name
+  the old branches are unchanged, because they are provenance records.
+- Checks: `git diff --stat rtl/` empty; `git diff --check` clean.
+- Remaining limitations: external links to the removed branch names now
+  need the tags or the new branch instead.
+
 ## 2026-12-09 — Branch management and documentation refresh
 
 - Changed files: `README.md`, `asic/release/README.md`,

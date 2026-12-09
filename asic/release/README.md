@@ -25,11 +25,11 @@ layout and R0 audit. Generated release archives live in the repository-root
 
 ## GitHub branches and release milestones
 
-The repository retains ten branches. The version rows below identify
-engineering milestones. Refer to Git ancestry for dependencies. The
-latest work is `refactor/thermo5-v1.8_dv_consolidation`, which descends
-linearly from `dsm_v1.8_asic_gls_final_release`. `main` is not
-fast-forwarded because it keeps the original multi-SKU tree.
+The version rows below identify engineering milestones. Refer to Git
+ancestry for dependencies. V1.8 has a single signoff branch,
+`dsm_v1.8_dv_consolidation`. `main` is not fast-forwarded because it keeps
+the original multi-SKU tree. `dsm_v1.9_sw_driver_dv` is the
+in-progress branch for software-driver verification.
 
 | Branch | Scope | Frozen reference |
 | --- | --- | --- |
@@ -41,12 +41,17 @@ fast-forwarded because it keeps the original multi-SKU tree.
 | [dsm_v1.6_asic_lec_power](https://github.com/cwu766485-ctrl/dsm_ip/tree/dsm_v1.6_asic_lec_power) | V1.6 LEC and power, promoted V1.6.1 inputs | [thermo5-v1.6-original-baseline](https://github.com/cwu766485-ctrl/dsm_ip/tree/thermo5-v1.6-original-baseline) at be56b5a |
 | [dsm_v1.6.1_asic_clock_gating](https://github.com/cwu766485-ctrl/dsm_ip/tree/dsm_v1.6.1_asic_clock_gating) | V1.6.1 clock gating audit | [thermo5-v1.6.1-cg-audit](https://github.com/cwu766485-ctrl/dsm_ip/tree/thermo5-v1.6.1-cg-audit) at eaaf129 |
 | [dsm_v1.7_asic_dft_atpg](https://github.com/cwu766485-ctrl/dsm_ip/tree/dsm_v1.7_asic_dft_atpg) | V1.7 DFT Lite and ATPG | [thermo5-v1.7-dft-atpg](https://github.com/cwu766485-ctrl/dsm_ip/tree/thermo5-v1.7-dft-atpg) at 19deda4 |
-| [dsm_v1.8_asic_gls_final_release](https://github.com/cwu766485-ctrl/dsm_ip/tree/dsm_v1.8_asic_gls_final_release) | V1.8 ASIC GLS, R0 follow-up and frozen DV portfolio | [thermo5-v1.8-dv-final](https://github.com/cwu766485-ctrl/dsm_ip/tree/thermo5-v1.8-dv-final) at 7e8f538 |
-| [refactor/thermo5-v1.8_dv_consolidation](https://github.com/cwu766485-ctrl/dsm_ip/tree/refactor/thermo5-v1.8_dv_consolidation) | **Latest.** V1.8 DV consolidation, 100% approved adjusted coverage and VPLAN traceability audit | [thermo5-v1.8-dv-consolidation](https://github.com/cwu766485-ctrl/dsm_ip/tree/thermo5-v1.8-dv-consolidation) at branch head |
+| [dsm_v1.8_dv_consolidation](https://github.com/cwu766485-ctrl/dsm_ip/tree/dsm_v1.8_dv_consolidation) | **V1.8 signoff.** ASIC GLS, R0 follow-up, frozen DV portfolio, DV consolidation, 100% approved adjusted coverage and VPLAN traceability audit | [thermo5-v1.8-dv-final](https://github.com/cwu766485-ctrl/dsm_ip/tree/thermo5-v1.8-dv-final) at 7e8f538; [thermo5-v1.8-dv-consolidation](https://github.com/cwu766485-ctrl/dsm_ip/tree/thermo5-v1.8-dv-consolidation) at fe691f3 |
+| [dsm_v1.9_sw_driver_dv](https://github.com/cwu766485-ctrl/dsm_ip/tree/dsm_v1.9_sw_driver_dv) | V1.9 C reference driver and software-misuse verification (in progress) | — |
 
 The `thermo5-v1.8-academic` tag (618b763) freezes the ASIC release
 manifest, and `thermo5-v1.8-dv-portfolio-candidate` (14114ba) freezes the DV
-candidate. Local working and backup branches are not published; tags
+candidate. On 2026-12-09 the two V1.8 branches were consolidated into
+`dsm_v1.8_dv_consolidation`. `dsm_v1.8_asic_gls_final_release` (tip 7e8f538,
+tag `thermo5-v1.8-dv-final`) and `refactor/thermo5-v1.8_dv_consolidation`
+(tip fe691f3, tag `thermo5-v1.8-dv-consolidation`) were removed after the
+fast-forward. Evidence files that name the old branches keep those names
+as provenance records. Local working and backup branches are not published; tags
 under `archive/` preserve earlier remote branch tips.
 
 V1.6, V1.6.1 and V1.7 also have historical tags.

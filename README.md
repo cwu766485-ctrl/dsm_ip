@@ -2,8 +2,9 @@
 
 ## Latest status — V1.8 DV consolidation (2026-12-08)
 
-Latest branch: `refactor/thermo5-v1.8_dv_consolidation`, which descends
-from `dsm_v1.8_asic_gls_final_release`. The product RTL is unchanged from
+V1.8 signoff branch: `dsm_v1.8_dv_consolidation`. It holds the complete
+V1.8 history: the ASIC GLS release followed by the DV consolidation.
+The product RTL is unchanged from
 the frozen V1.8 baseline `c4033e0`.
 
 - **Coverage:** 100.00% approved adjusted Line, Condition, Branch, Toggle,

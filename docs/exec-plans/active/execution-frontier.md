@@ -2,9 +2,10 @@
 
 ## Repository state (2026-12-09)
 
-- Latest branch: `refactor/thermo5-v1.8_dv_consolidation`, tagged
-  `thermo5-v1.8-dv-consolidation`. Use this branch for review and portfolio
-  walkthroughs.
+- V1.8 signoff branch: `dsm_v1.8_dv_consolidation`, consolidated from
+  `dsm_v1.8_asic_gls_final_release` and `refactor/thermo5-v1.8_dv_consolidation`
+  by fast-forward. Use it for review and portfolio walkthroughs.
+- V1.9 work happens on `dsm_v1.9_sw_driver_dv`.
 - Next action: close the three OPEN gates (`V18-SYS-06`, `V18-SYS-07`,
   `V18-SYS-11`) or record their dispositions.
 
