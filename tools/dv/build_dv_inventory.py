@@ -133,6 +133,10 @@ def propose(path, area, link, live, doc, historical, ef2):
     if area == "directed" and "/scripts/" in path and name.endswith(".ps1"):
         return ("retarget-then-delete" if live else "delete-candidate",
                 "XSim shim duplicating the runner beside its testbench")
+    if re.search(r"/tests/test_\w+\.py$|/__init__\.py$", path):
+        return "keep", "discovered by unittest (CI) or package marker"
+    if area == "formal":
+        return "keep", "formal harness/runner bound to proof and waiver evidence (Gate 7)"
     if area == "regression":
         return "keep", "canonical regression entry point (rename in Phase 4)" if historical else \
             "canonical regression entry point"
@@ -142,10 +146,6 @@ def propose(path, area, link, live, doc, historical, ef2):
     if ef2:
         return ("review-ef2", "EF2 is experimental; archive only after its Make target/campaign is retired"
                 if live else "EF2-only and no live caller")
-    if area == "uvm/formal":
-        return "move", "Phase 1 target verification/formal/ (reverse link keeps evidence paths)"
-    if area == "uvm/refmodel":
-        return "move", "Phase 1 target verification/refmodel/ (reverse link keeps evidence paths)"
     if not live and kind_of(path, link) in {"py", "sh", "ps1", "tcl"}:
         if any(ENTRY_DOCS.search(d) for d in doc):
             return "keep", "documented entry point (README/RUN_REGRESSION)"

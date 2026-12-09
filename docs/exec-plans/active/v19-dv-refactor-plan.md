@@ -126,6 +126,26 @@ with a wrong file name; fixed.
 
 ### Phase C: one physical layout
 
+Status: formal move done. `verification/uvm/formal` (125 files) is now
+`verification/formal`; `verification/uvm/formal` is a link to `../formal`.
+The 13 Python runners use `parents[2]`. The 19 Tcl runners that derived the
+root from their own location now search upward for `rtl/` and
+`verification/`: VC Formal's Tcl does not resolve symlinks, so a fixed
+`../..` breaks when a run starts from the link or the `dv/` alias. Live
+callers (Makefile, CI, runners, env-var Tcl harness paths) use the new
+path. `tools/hw` keeps `dv/uvm/formal/...` because those strings are keys
+of recorded source hashes. VC Formal check: the V1.8 mailbox-reset job gives
+the same final property results from the real path, the link, the `dv/`
+alias and the baseline; the outstanding job's assertion and cover results
+match the baseline (both INCONCLUSIVE at the baseline, pre-existing).
+
+Pre-existing broken references found, not caused by the move:
+`make formal-check-tools` names `check_formal_tools_linux.sh`, and
+`run_commit_bug_repro.py` names `dsm_formal_filelist.f`; neither file
+exists at the baseline.
+
+Remaining Phase C work:
+
 - `verification/uvm/formal` to `verification/formal`, with a reverse link.
 - `verification/uvm/refmodel` stays in place (owner decision 2026-12-10).
   It is an offline Python golden model, not compiled into UVM; moving it

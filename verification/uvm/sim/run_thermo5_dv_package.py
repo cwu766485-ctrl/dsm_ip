@@ -51,7 +51,7 @@ def main():
             '--out-dir',str(out/'coverage'),'--xpm-root',args.xpm_root,
             '--range-vectors',args.range_vectors,'--range-words',str(args.range_words),
             '--endpoint-vectors',args.endpoint_vectors]),
-          ('formal',[sys.executable,str(ROOT/'dv/uvm/formal/run_thermo5_scoped_formal.py'),
+          ('formal',[sys.executable,str(ROOT/'verification/formal/run_thermo5_scoped_formal.py'),
             '--out-dir',str(out/'formal')]),
           ('bugs',[sys.executable,str(ROOT/'dv/uvm/sim/run_commit_bug_repro.py'),
             '--simulator','vcs','--out-dir',str(out/'bugs')])]

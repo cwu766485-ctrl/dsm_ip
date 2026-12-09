@@ -250,7 +250,7 @@ check-tools:
 # This target only discovers whether a formal engine is present. It does not
 # claim that any property has been proven.
 formal-check-tools:
-	@bash $(UVM_ROOT)/formal/check_formal_tools_linux.sh
+	@bash $(ROOT)/verification/formal/check_formal_tools_linux.sh
 
 vcs:
 	@mkdir -p $(VCS_OUT)
@@ -705,7 +705,7 @@ dsm-v13-multi-sku-regression: dsm-v13-ef1-regression dsm-v13-ef2-regression \
 	dsm-v13-mash11-core-regression
 
 dsm-v13-round3-formal:
-	@$(PYTHON) $(ROOT)/verification/uvm/formal/run_dsm_v13_mash11_reachability_fpv.py \
+	@$(PYTHON) $(ROOT)/verification/formal/run_dsm_v13_mash11_reachability_fpv.py \
 	  --out-dir $(DSM_V13_OUT)/formal_mash_reachability
 
 thermo5-vcs-negative:

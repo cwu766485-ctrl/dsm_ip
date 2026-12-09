@@ -18,7 +18,7 @@ EF2 is an experimental and historical verification target.
 | assertions | Product UVM assertions |
 | refmodel/python | Fixed-point reference and per-seed oracle generation |
 | sim | VCS Makefile, filelist and integration helpers |
-| formal | Source-path-bound Formal evidence and entry points |
+| formal | Compatibility link to [../formal](../formal/README.md), kept for published evidence paths |
 
 The product filelist is sim/thermo5_sku_filelist.f. The package owns the
 include order. RTL UVM and ASIC GLS share the package. Existing UVM test
