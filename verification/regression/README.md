@@ -3,7 +3,7 @@
 Run the licensed VCS/URG flow from the repository root. The base runner
 compiles EF1 and Pipelined MASH11 separately in Parallel and AXI-Lite mode.
 It saves tool logs, per-case VDBs, vector hashes, seeds and one native URG
-report per build. The existing V1.8 launch paths in uvm/sim delegate here.
+report per build.
 
 ```bash
 out=$(mktemp -d "$PWD/runs/thermo5-product.XXXXXX")

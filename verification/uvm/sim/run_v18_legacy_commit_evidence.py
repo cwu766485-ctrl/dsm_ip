@@ -1,1 +1,0 @@
-../../legacy/sim/run_v18_legacy_commit_evidence.py

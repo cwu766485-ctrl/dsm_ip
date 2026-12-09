@@ -1,1 +1,0 @@
-../../regression/merge_v18_candidate_coverage.py

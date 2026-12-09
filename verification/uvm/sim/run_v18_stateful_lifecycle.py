@@ -1,1 +1,0 @@
-../../regression/run_v18_stateful_lifecycle.py

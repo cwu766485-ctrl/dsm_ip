@@ -1,1 +1,0 @@
-../../regression/run_v18_gate3.py

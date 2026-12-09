@@ -11655,5 +11655,132 @@
       "to": "verification/uvm/sequences/thermo5/virtual/thermo5_sku_stateful_lifecycle_vseq.svh",
       "validation": "byte-identical virtual sequence body and same factory class"
     }
+  },
+  "v19_dv_refactor": {
+    "baseline": "13df63146337d7bc95e0d5628a3c086262f360aa",
+    "plan": "docs/exec-plans/active/v19-dv-refactor-plan.md",
+    "moves": [],
+    "removals": [
+      {
+        "path": "verification/uvm/sim/merge_v18_candidate_coverage.py",
+        "phase": "A",
+        "reason": "compatibility link to verification/regression or verification/legacy; no live caller",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/uvm/sim/merge_v18_candidate_coverage.py"
+      },
+      {
+        "path": "verification/uvm/sim/run_v18_candidate_targets.py",
+        "phase": "A",
+        "reason": "compatibility link to verification/regression or verification/legacy; no live caller",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/uvm/sim/run_v18_candidate_targets.py"
+      },
+      {
+        "path": "verification/uvm/sim/run_v18_dpd_gap_targets.py",
+        "phase": "A",
+        "reason": "compatibility link to verification/regression or verification/legacy; no live caller",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/uvm/sim/run_v18_dpd_gap_targets.py"
+      },
+      {
+        "path": "verification/uvm/sim/run_v18_gate3.py",
+        "phase": "A",
+        "reason": "compatibility link to verification/regression or verification/legacy; no live caller",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/uvm/sim/run_v18_gate3.py"
+      },
+      {
+        "path": "verification/uvm/sim/run_v18_legacy_commit_evidence.py",
+        "phase": "A",
+        "reason": "compatibility link to verification/regression or verification/legacy; no live caller",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/uvm/sim/run_v18_legacy_commit_evidence.py"
+      },
+      {
+        "path": "verification/uvm/sim/run_v18_pa_sample_qualification.py",
+        "phase": "A",
+        "reason": "compatibility link to verification/regression or verification/legacy; no live caller",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/uvm/sim/run_v18_pa_sample_qualification.py"
+      },
+      {
+        "path": "verification/uvm/sim/run_v18_product_refresh.py",
+        "phase": "A",
+        "reason": "compatibility link to verification/regression or verification/legacy; no live caller",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/uvm/sim/run_v18_product_refresh.py"
+      },
+      {
+        "path": "verification/uvm/sim/run_v18_stateful_lifecycle.py",
+        "phase": "A",
+        "reason": "compatibility link to verification/regression or verification/legacy; no live caller",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/uvm/sim/run_v18_stateful_lifecycle.py"
+      },
+      {
+        "path": "verification/directed/scripts/README.md",
+        "phase": "A",
+        "reason": "forwarding shim; the runner beside each testbench is canonical",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/directed/scripts/README.md"
+      },
+      {
+        "path": "verification/directed/scripts/run_xsim_axis14_to_core8_cdc.ps1",
+        "phase": "A",
+        "reason": "forwarding shim; the runner beside each testbench is canonical",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/directed/scripts/run_xsim_axis14_to_core8_cdc.ps1"
+      },
+      {
+        "path": "verification/directed/scripts/run_xsim_axis14_to_core8_cdc_xpm.ps1",
+        "phase": "A",
+        "reason": "forwarding shim; the runner beside each testbench is canonical",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/directed/scripts/run_xsim_axis14_to_core8_cdc_xpm.ps1"
+      },
+      {
+        "path": "verification/directed/scripts/run_xsim_frame_power_ctrl.ps1",
+        "phase": "A",
+        "reason": "forwarding shim; the runner beside each testbench is canonical",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/directed/scripts/run_xsim_frame_power_ctrl.ps1"
+      },
+      {
+        "path": "verification/directed/scripts/run_xsim_interp2_reachable.ps1",
+        "phase": "A",
+        "reason": "forwarding shim; the runner beside each testbench is canonical",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/directed/scripts/run_xsim_interp2_reachable.ps1"
+      },
+      {
+        "path": "verification/directed/scripts/run_xsim_thermo5_i2_d1_axis.ps1",
+        "phase": "A",
+        "reason": "forwarding shim; the runner beside each testbench is canonical",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/directed/scripts/run_xsim_thermo5_i2_d1_axis.ps1"
+      },
+      {
+        "path": "verification/directed/scripts/run_xsim_thermo5_raw64_continuous_tx.ps1",
+        "phase": "A",
+        "reason": "forwarding shim; the runner beside each testbench is canonical",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/directed/scripts/run_xsim_thermo5_raw64_continuous_tx.ps1"
+      },
+      {
+        "path": "verification/directed/scripts/run_xsim_tid32_cartesian_fs4_gt_tx.ps1",
+        "phase": "A",
+        "reason": "forwarding shim; the runner beside each testbench is canonical",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/directed/scripts/run_xsim_tid32_cartesian_fs4_gt_tx.ps1"
+      },
+      {
+        "path": "verification/directed/scripts/run_xsim_tid32_thermo5_frontend_tx.ps1",
+        "phase": "A",
+        "reason": "forwarding shim; the runner beside each testbench is canonical",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/directed/scripts/run_xsim_tid32_thermo5_frontend_tx.ps1"
+      },
+      {
+        "path": "verification/directed/scripts/run_xsim_tid32_thermo5_fs4_multipa_tx.ps1",
+        "phase": "A",
+        "reason": "forwarding shim; the runner beside each testbench is canonical",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/directed/scripts/run_xsim_tid32_thermo5_fs4_multipa_tx.ps1"
+      },
+      {
+        "path": "verification/directed/scripts/run_xsim_tid32_thermo5_serdes_loopback.ps1",
+        "phase": "A",
+        "reason": "forwarding shim; the runner beside each testbench is canonical",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/directed/scripts/run_xsim_tid32_thermo5_serdes_loopback.ps1"
+      },
+      {
+        "path": "verification/directed/scripts/run_xsim_xpm_async_fifo_reset.ps1",
+        "phase": "A",
+        "reason": "forwarding shim; the runner beside each testbench is canonical",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/directed/scripts/run_xsim_xpm_async_fifo_reset.ps1"
+      }
+    ]
   }
 }

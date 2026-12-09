@@ -21,10 +21,12 @@ packaging, synthesis evidence, and documentation.
 Run the relevant checks before opening a pull request:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\verif\scripts\run_xsim_p0_all.ps1
-powershell -NoProfile -ExecutionPolicy Bypass -File .\verif\scripts\run_xsim_ip_smoke.ps1
-.\scripts\run_matlab_p0_bittrue_check.cmd
+powershell -NoProfile -ExecutionPolicy Bypass -File .\verification\directed\subsystem\tx_frontend\run_xsim_thermo5_i2_d1_axis.ps1 -VectorDir .\runs\uvm_thermo5_i2_d1\vectors
 ```
+
+Each directed runner sits beside its testbench; see
+`verification/directed/RUN_REGRESSION.md` for the full list. Linux VCS/UVM
+checks are listed in `docs/ai-native/commands.md`.
 
 For IP wrapper changes:
 

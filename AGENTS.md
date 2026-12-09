@@ -55,7 +55,7 @@ When information conflicts, follow this order:
 After RTL changes:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\verification\directed\scripts\run_xsim_thermo5_i2_d1_axis.ps1 -VectorDir .\runs\uvm_thermo5_i2_d1\vectors
+powershell -NoProfile -ExecutionPolicy Bypass -File .\verification\directed\subsystem\tx_frontend\run_xsim_thermo5_i2_d1_axis.ps1 -VectorDir .\runs\uvm_thermo5_i2_d1\vectors
 wsl -d Rocky-8.10 -- bash -ilc 'export VCS_HOME=/opt/Synopsys/vcs/V-2023.12-SP1; make -C verification/uvm/sim thermo5-vcs-regression THERMO5_OUT=/mnt/e/workspace/chip/dsm_ip/runs/thermo5_verify_<unique>'
 ```
 
