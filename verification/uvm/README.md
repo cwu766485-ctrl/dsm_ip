@@ -1,7 +1,6 @@
 # Thermo5 UVM Verification
 
 [Product regression](../regression/README.md) ·
-[Historical campaigns](../legacy/README.md) ·
 [Digital/RF contract](../../docs/interface/THERMO5_DIGITAL_RF_INTERFACE_SPEC.md)
 
 EF1 and Pipelined MASH11 use the same UVM package and four-plane bit-true

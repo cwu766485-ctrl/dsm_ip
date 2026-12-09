@@ -28,7 +28,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\dv\verif\block\axis\run_xs
 powershell -NoProfile -ExecutionPolicy Bypass -File .\dv\verif\subsystem\tx_frontend\run_xsim_tid32_thermo5_frontend_tx.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File .\dv\verif\subsystem\tx_frontend\run_xsim_thermo5_frontend_flow_control.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File .\dv\verif\subsystem\tx_backend\run_xsim_tid32_thermo5_fs4_multipa_tx.ps1
-powershell -NoProfile -ExecutionPolicy Bypass -File .\dv\verif\subsystem\tx_backend\run_xsim_tid32_thermo5_fs4_multipa_tx_backpressure.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\dv\verif\subsystem\tx_backend\run_xsim_tid32_thermo5_fs4_multipa_backpressure.ps1
 ```
 
 The first command targets `subsystem/tx_frontend/`; the second targets

@@ -22,6 +22,8 @@ bash dv/verif/block/dpd/run_memory_poly_random_vcs.sh
 ```
 
 The identity sweep runner is `dv/verif/block/dpd/run_identity_exhaustive_vcs.sh`.
+The polynomial order 3/5/7 arithmetic closure runner is
+`verification/directed/block/dpd/run_poly_coverage_closure_vcs.sh`.
 Both runners write to `runs/`; no generated simulator products are stored in
 this source directory.
 

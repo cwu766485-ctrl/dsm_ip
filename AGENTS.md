@@ -115,8 +115,8 @@ Read `docs/ai-native/repository-map.md`, `docs/ai-native/design-verification-ind
 - ASIC GLS and release: `asic/gls/README.md` and `asic/release/README.md`; run `make v18-gls` with the matching local cell model.
 - Thermo5 DUT top: `tid32_thermo5_axis_frontend_tx`; optional AXI-Lite wrapper: `tid32_thermo5_axi_lite_axis_frontend_tx`.
 - Active product DV: `verification/regression/README.md` and
-  `verification/regression/TEST_INVENTORY.csv`. Historical runners are
-  under `verification/legacy/`. Formal evidence uses the canonical
+  `verification/regression/TEST_INVENTORY.csv`. V1.3/V1.4 historical
+  runners were retired in V1.9; the tag `thermo5-v1.9-sw-driver` keeps them. Formal evidence uses the canonical
   `verification/uvm/formal/` paths.
 - Thermo5 verification source of truth: `verification/uvm/sim/thermo5_sku_filelist.f`; directed XSim tests are under `verification/directed/`.
 - ZU15EG thermo5 AXI-Lite OOC routed evidence is positive at 218.75 MHz under the modeled OOC constraints. Parent I/O budgets, system CDC/RDC, and physical board output remain outside that signoff.

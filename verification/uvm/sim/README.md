@@ -1,7 +1,7 @@
 # UVM Simulation Flow
 
 Start dual-SKU workloads from [Product regression](../../regression/README.md).
-Historical campaign launchers are indexed in [Legacy](../../legacy/README.md).
+V1.3/V1.4 campaign launchers were retired in V1.9 (tag `thermo5-v1.9-sw-driver`).
 
 ## One-command graduate-DV package
 
@@ -258,6 +258,17 @@ folder. They never implement verification logic. Pass the folder explicitly:
 ```
 
 The Linux-side bridge is local infrastructure and must not be committed.
+
+## Focused runners
+
+These runners have no Make target. Each one qualifies a single behavior:
+
+| Runner | Purpose |
+| --- | --- |
+| `run_thermo5_axil_starvation.py` | Expected-underflow qualification on the AXI-Lite product |
+| `run_thermo5_xpm_fwft_edge_sweep.sh SIMV VECTORS OUT_DIR` | XPM FWFT FIFO edge sweep on an existing build |
+| `run_thermo5_round22_directed.py` | EF2 (experimental) public-interface phase cases |
+| `run_thermo5_interp1_empty_blocked.sh` | Generic-FIFO interp1 empty/blocked bin (also in `tools/rocky-bridge.tasks.json`) |
 
 ## Pass Criteria
 

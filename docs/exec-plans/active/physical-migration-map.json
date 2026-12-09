@@ -11780,6 +11780,228 @@
         "phase": "A",
         "reason": "forwarding shim; the runner beside each testbench is canonical",
         "recovery": "git show thermo5-v1.9-sw-driver:verification/directed/scripts/run_xsim_xpm_async_fifo_reset.ps1"
+      },
+      {
+        "path": "verification/directed/integration/refactor_equiv/run_round15_refactor_equiv_vcs.sh",
+        "phase": "B",
+        "reason": "no live caller and no entry document",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/directed/integration/refactor_equiv/run_round15_refactor_equiv_vcs.sh"
+      },
+      {
+        "path": "verification/directed/integration/refactor_equiv/tb_thermo5_round15_refactor_equiv.sv",
+        "phase": "B",
+        "reason": "no live caller and no entry document",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/directed/integration/refactor_equiv/tb_thermo5_round15_refactor_equiv.sv"
+      },
+      {
+        "path": "verification/legacy/README.md",
+        "phase": "B",
+        "reason": "V1.3/V1.4 historical campaign launcher or note; its Make target was removed",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/legacy/README.md"
+      },
+      {
+        "path": "verification/legacy/sim/audit_dsm_v13_round2.py",
+        "phase": "B",
+        "reason": "V1.3/V1.4 historical campaign launcher or note; its Make target was removed",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/legacy/sim/audit_dsm_v13_round2.py"
+      },
+      {
+        "path": "verification/legacy/sim/audit_dsm_v13_round3_baseline.py",
+        "phase": "B",
+        "reason": "V1.3/V1.4 historical campaign launcher or note; its Make target was removed",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/legacy/sim/audit_dsm_v13_round3_baseline.py"
+      },
+      {
+        "path": "verification/legacy/sim/audit_dsm_v13_round5_baseline.py",
+        "phase": "B",
+        "reason": "V1.3/V1.4 historical campaign launcher or note; its Make target was removed",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/legacy/sim/audit_dsm_v13_round5_baseline.py"
+      },
+      {
+        "path": "verification/legacy/sim/audit_dsm_v13_round5_instances.py",
+        "phase": "B",
+        "reason": "V1.3/V1.4 historical campaign launcher or note; its Make target was removed",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/legacy/sim/audit_dsm_v13_round5_instances.py"
+      },
+      {
+        "path": "verification/legacy/sim/audit_dsm_v13_round6_condition.py",
+        "phase": "B",
+        "reason": "V1.3/V1.4 historical campaign launcher or note; its Make target was removed",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/legacy/sim/audit_dsm_v13_round6_condition.py"
+      },
+      {
+        "path": "verification/legacy/sim/audit_dsm_v13_round6_missing_sets.py",
+        "phase": "B",
+        "reason": "V1.3/V1.4 historical campaign launcher or note; its Make target was removed",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/legacy/sim/audit_dsm_v13_round6_missing_sets.py"
+      },
+      {
+        "path": "verification/legacy/sim/audit_dsm_v13_round6_statements.py",
+        "phase": "B",
+        "reason": "V1.3/V1.4 historical campaign launcher or note; its Make target was removed",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/legacy/sim/audit_dsm_v13_round6_statements.py"
+      },
+      {
+        "path": "verification/legacy/sim/generate_dsm_v13_mash11_rail_history.py",
+        "phase": "B",
+        "reason": "V1.3/V1.4 historical campaign launcher or note; its Make target was removed",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/legacy/sim/generate_dsm_v13_mash11_rail_history.py"
+      },
+      {
+        "path": "verification/legacy/sim/generate_dsm_v13_round2_evidence.py",
+        "phase": "B",
+        "reason": "V1.3/V1.4 historical campaign launcher or note; its Make target was removed",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/legacy/sim/generate_dsm_v13_round2_evidence.py"
+      },
+      {
+        "path": "verification/legacy/sim/generate_dsm_v13_round3_evidence.py",
+        "phase": "B",
+        "reason": "V1.3/V1.4 historical campaign launcher or note; its Make target was removed",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/legacy/sim/generate_dsm_v13_round3_evidence.py"
+      },
+      {
+        "path": "verification/legacy/sim/generate_dsm_v13_round4_evidence.py",
+        "phase": "B",
+        "reason": "V1.3/V1.4 historical campaign launcher or note; its Make target was removed",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/legacy/sim/generate_dsm_v13_round4_evidence.py"
+      },
+      {
+        "path": "verification/legacy/sim/merge_dsm_v13_round5_history.py",
+        "phase": "B",
+        "reason": "V1.3/V1.4 historical campaign launcher or note; its Make target was removed",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/legacy/sim/merge_dsm_v13_round5_history.py"
+      },
+      {
+        "path": "verification/legacy/sim/package_dsm_v14_waiver_review.py",
+        "phase": "B",
+        "reason": "V1.3/V1.4 historical campaign launcher or note; its Make target was removed",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/legacy/sim/package_dsm_v14_waiver_review.py"
+      },
+      {
+        "path": "verification/legacy/sim/replay_dsm_v13_round3_directed.py",
+        "phase": "B",
+        "reason": "V1.3/V1.4 historical campaign launcher or note; its Make target was removed",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/legacy/sim/replay_dsm_v13_round3_directed.py"
+      },
+      {
+        "path": "verification/legacy/sim/replay_dsm_v13_round3_random.py",
+        "phase": "B",
+        "reason": "V1.3/V1.4 historical campaign launcher or note; its Make target was removed",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/legacy/sim/replay_dsm_v13_round3_random.py"
+      },
+      {
+        "path": "verification/legacy/sim/report_dsm_v13_round5_progress.py",
+        "phase": "B",
+        "reason": "V1.3/V1.4 historical campaign launcher or note; its Make target was removed",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/legacy/sim/report_dsm_v13_round5_progress.py"
+      },
+      {
+        "path": "verification/legacy/sim/run_dsm_v13_multi_sku_random.py",
+        "phase": "B",
+        "reason": "V1.3/V1.4 historical campaign launcher or note; its Make target was removed",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/legacy/sim/run_dsm_v13_multi_sku_random.py"
+      },
+      {
+        "path": "verification/legacy/sim/run_dsm_v13_round2_urg.py",
+        "phase": "B",
+        "reason": "V1.3/V1.4 historical campaign launcher or note; its Make target was removed",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/legacy/sim/run_dsm_v13_round2_urg.py"
+      },
+      {
+        "path": "verification/legacy/sim/run_dsm_v13_round3_product_random.py",
+        "phase": "B",
+        "reason": "V1.3/V1.4 historical campaign launcher or note; its Make target was removed",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/legacy/sim/run_dsm_v13_round3_product_random.py"
+      },
+      {
+        "path": "verification/legacy/sim/run_dsm_v13_round3_urg.py",
+        "phase": "B",
+        "reason": "V1.3/V1.4 historical campaign launcher or note; its Make target was removed",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/legacy/sim/run_dsm_v13_round3_urg.py"
+      },
+      {
+        "path": "verification/legacy/sim/run_dsm_v13_round4_current_source.py",
+        "phase": "B",
+        "reason": "V1.3/V1.4 historical campaign launcher or note; its Make target was removed",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/legacy/sim/run_dsm_v13_round4_current_source.py"
+      },
+      {
+        "path": "verification/legacy/sim/run_dsm_v13_round4_urg.py",
+        "phase": "B",
+        "reason": "V1.3/V1.4 historical campaign launcher or note; its Make target was removed",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/legacy/sim/run_dsm_v13_round4_urg.py"
+      },
+      {
+        "path": "verification/legacy/sim/run_dsm_v13_round5_arithmetic.py",
+        "phase": "B",
+        "reason": "V1.3/V1.4 historical campaign launcher or note; its Make target was removed",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/legacy/sim/run_dsm_v13_round5_arithmetic.py"
+      },
+      {
+        "path": "verification/legacy/sim/run_dsm_v13_round5_axil_focus.py",
+        "phase": "B",
+        "reason": "V1.3/V1.4 historical campaign launcher or note; its Make target was removed",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/legacy/sim/run_dsm_v13_round5_axil_focus.py"
+      },
+      {
+        "path": "verification/legacy/sim/run_dsm_v13_round6_product.py",
+        "phase": "B",
+        "reason": "V1.3/V1.4 historical campaign launcher or note; its Make target was removed",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/legacy/sim/run_dsm_v13_round6_product.py"
+      },
+      {
+        "path": "verification/legacy/sim/run_dsm_v14_commit_counter.py",
+        "phase": "B",
+        "reason": "V1.3/V1.4 historical campaign launcher or note; its Make target was removed",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/legacy/sim/run_dsm_v14_commit_counter.py"
+      },
+      {
+        "path": "verification/legacy/sim/run_dsm_v14_counter_soak.py",
+        "phase": "B",
+        "reason": "V1.3/V1.4 historical campaign launcher or note; its Make target was removed",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/legacy/sim/run_dsm_v14_counter_soak.py"
+      },
+      {
+        "path": "verification/legacy/sim/run_dsm_v14_frame_replacement.py",
+        "phase": "B",
+        "reason": "V1.3/V1.4 historical campaign launcher or note; its Make target was removed",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/legacy/sim/run_dsm_v14_frame_replacement.py"
+      },
+      {
+        "path": "verification/legacy/sim/run_v18_legacy_commit_evidence.py",
+        "phase": "B",
+        "reason": "V1.3/V1.4 historical campaign launcher or note; its Make target was removed",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/legacy/sim/run_v18_legacy_commit_evidence.py"
+      },
+      {
+        "path": "verification/legacy/test-notes/axil.md",
+        "phase": "B",
+        "reason": "V1.3/V1.4 historical campaign launcher or note; its Make target was removed",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/legacy/test-notes/axil.md"
+      },
+      {
+        "path": "verification/legacy/test-notes/parallel.md",
+        "phase": "B",
+        "reason": "V1.3/V1.4 historical campaign launcher or note; its Make target was removed",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/legacy/test-notes/parallel.md"
+      },
+      {
+        "path": "verification/uvm/sim/run_thermo5_fault_detection_xsim.ps1",
+        "phase": "B",
+        "reason": "no live caller and no entry document",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/uvm/sim/run_thermo5_fault_detection_xsim.ps1"
+      },
+      {
+        "path": "verification/uvm/sim/run_thermo5_phase_probe.sh",
+        "phase": "B",
+        "reason": "no live caller and no entry document",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/uvm/sim/run_thermo5_phase_probe.sh"
+      },
+      {
+        "path": "verification/uvm/sim/vcs_login_wrapper.sh",
+        "phase": "B",
+        "reason": "no live caller and no entry document",
+        "recovery": "git show thermo5-v1.9-sw-driver:verification/uvm/sim/vcs_login_wrapper.sh"
       }
     ]
   }

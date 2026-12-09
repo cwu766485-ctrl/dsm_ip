@@ -28,5 +28,5 @@ Run from the repository root:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\dv\verif\subsystem\tx_backend\run_xsim_tid32_thermo5_fs4_multipa_tx.ps1
-powershell -NoProfile -ExecutionPolicy Bypass -File .\dv\verif\subsystem\tx_backend\run_xsim_tid32_thermo5_fs4_multipa_tx_backpressure.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\dv\verif\subsystem\tx_backend\run_xsim_tid32_thermo5_fs4_multipa_backpressure.ps1
 ```

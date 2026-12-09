@@ -36,7 +36,10 @@ LIVE_PATTERNS = (
     re.compile(r"^AGENTS\.md$"),
     re.compile(r"^docs/ai-native/commands\.md$"),
     re.compile(r"^\.gitignore$"),
+    re.compile(r"\.tasks\.json$"),
 )
+# Documents that name a script as a supported command.
+ENTRY_DOCS = re.compile(r"(README|RUN_REGRESSION|BLOCK_SIGNOFF)\.md$|^docs/ai-native/commands\.md$")
 IGNORED_CALLERS = re.compile(r"^verification/inventory/|^docs/exec-plans/active/physical-migration-map\.json$")
 GENERIC_NAMES = {"README.md", "Makefile", "BLOCK_SIGNOFF.md", "VECTOR_MANIFEST.md", "RUN_REGRESSION.md",
                  "__init__.py", "conftest.py"}
@@ -120,7 +123,7 @@ def callers_of(needle, self_path):
     return sorted(live), sorted(doc)
 
 
-def propose(path, area, link, live, historical, ef2):
+def propose(path, area, link, live, doc, historical, ef2):
     name = Path(path).name
     if link:
         if path.startswith("verification/uvm/sim/run_v18") or path.startswith("verification/uvm/sim/merge_v18"):
@@ -144,7 +147,9 @@ def propose(path, area, link, live, historical, ef2):
     if area == "uvm/refmodel":
         return "move", "Phase 1 target verification/refmodel/ (reverse link keeps evidence paths)"
     if not live and kind_of(path, link) in {"py", "sh", "ps1", "tcl"}:
-        return "review-orphan", "script with no live caller; check docs before archiving"
+        if any(ENTRY_DOCS.search(d) for d in doc):
+            return "keep", "documented entry point (README/RUN_REGRESSION)"
+        return "review-orphan", "script with no live caller or entry document; check before archiving"
     if historical and live:
         return "rename-candidate", "version/round name on a live file; rename with a compatibility path"
     return "keep", ""
@@ -165,7 +170,7 @@ def build_file_rows():
         area = area_of(path)
         historical = bool(HISTORICAL.search(name))
         ef2 = bool(EF2.search(name))
-        action, reason = propose(path, area, link, live, historical, ef2)
+        action, reason = propose(path, area, link, live, doc, historical, ef2)
         rows.append(dict(path=path, area=area, kind=kind_of(path, link), lines=lines,
                          link_target=indexed(path) if link else "",
                          historical_name=int(historical), ef2_specific=int(ef2),

@@ -103,6 +103,15 @@ equivalence gate before the next phase starts.
 
 ### Phase B: retire historical runners
 
+Status: B1 done. Removed `verification/legacy/` (29 scripts, notes and
+README) and the round campaign targets. Retired four scripts with no
+caller or entry document: the Round 15 refactor-equivalence runner and TB
+(V1.8 mapping `TP-DSM-071` is `OUT_OF_SCOPE_NA`), the XSim twin of the
+live VCS fault-detection runner, `vcs_login_wrapper.sh` and
+`run_thermo5_phase_probe.sh`. The other orphan scripts are documented as
+focused runners. The directed docs named the multi-PA backpressure runner
+with a wrong file name; fixed.
+
 - `verification/legacy/sim/` (29 scripts) is still called by `dsm-v13-*`
   round Make targets (`round2/3/4-urg`, `round3-evidence`,
   `coverage-audit`, `closure-check`, `multi-sku-random-regression`).
@@ -118,8 +127,10 @@ equivalence gate before the next phase starts.
 ### Phase C: one physical layout
 
 - `verification/uvm/formal` to `verification/formal`, with a reverse link.
-- `verification/uvm/refmodel` to `verification/refmodel`, with a reverse
-  link. Update CI `PYTHONPATH` and the runners' `MODEL` constants.
+- `verification/uvm/refmodel` stays in place (owner decision 2026-12-10).
+  It is an offline Python golden model, not compiled into UVM; moving it
+  would add a link and touch 475 references for little readability gain.
+  `verification/README.md` states its role instead.
 - Split simulator infrastructure in `verification/uvm/sim/` from
   regression runners. Move runners into `verification/regression/`.
 - Record every move in `physical-migration-map.json` under
@@ -152,9 +163,13 @@ files, the waiver-backed formal replays, checker mutation and GLS. Tag
 `thermo5-v1.9-dv-refactor`. Record the results in `docs/UPDATE_LOG.md`
 and the execution frontier.
 
-## Decisions needed from the owner
+## Owner decisions (2026-12-10)
 
-1. EF2: archive the EF2 campaigns, or keep them on the active branch?
-2. Legacy round targets: remove the `dsm-v13-round*` Make targets together
-   with `verification/legacy/sim/`?
-3. The four evidence-only test classes: add them to a runner, or retire them?
+1. EF2 stays as the experimental SKU; it is not advertised in the main
+   entry points.
+2. The `dsm-v13-round*` campaign targets and `verification/legacy/` are
+   removed. `dsm-v13-round3-formal` stays until Phase E renames it.
+3. The early-restart reproducer is retired (superseded by the V1.9
+   `raw_restart_partial/full` families). The other three evidence-only
+   tests are added to a runner.
+4. The reference model is not moved.
