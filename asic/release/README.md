@@ -28,8 +28,8 @@ layout and R0 audit. Generated release archives live in the repository-root
 The version rows below identify engineering milestones. Refer to Git
 ancestry for dependencies. V1.8 has a single signoff branch,
 `dsm_v1.8_dv_consolidation`. `main` is not fast-forwarded because it keeps
-the original multi-SKU tree. `dsm_v1.9_sw_driver_dv` is the
-in-progress branch for software-driver verification.
+the original multi-SKU tree. `dsm_v1.9_sw_driver_dv` carries the
+V1.9 software-driver verification.
 
 | Branch | Scope | Frozen reference |
 | --- | --- | --- |
@@ -42,7 +42,7 @@ in-progress branch for software-driver verification.
 | [dsm_v1.6.1_asic_clock_gating](https://github.com/cwu766485-ctrl/dsm_ip/tree/dsm_v1.6.1_asic_clock_gating) | V1.6.1 clock gating audit | [thermo5-v1.6.1-cg-audit](https://github.com/cwu766485-ctrl/dsm_ip/tree/thermo5-v1.6.1-cg-audit) at eaaf129 |
 | [dsm_v1.7_asic_dft_atpg](https://github.com/cwu766485-ctrl/dsm_ip/tree/dsm_v1.7_asic_dft_atpg) | V1.7 DFT Lite and ATPG | [thermo5-v1.7-dft-atpg](https://github.com/cwu766485-ctrl/dsm_ip/tree/thermo5-v1.7-dft-atpg) at 19deda4 |
 | [dsm_v1.8_dv_consolidation](https://github.com/cwu766485-ctrl/dsm_ip/tree/dsm_v1.8_dv_consolidation) | **V1.8 signoff.** ASIC GLS, R0 follow-up, frozen DV portfolio, DV consolidation, 100% approved adjusted coverage and VPLAN traceability audit | [thermo5-v1.8-dv-final](https://github.com/cwu766485-ctrl/dsm_ip/tree/thermo5-v1.8-dv-final) at 7e8f538; [thermo5-v1.8-dv-consolidation](https://github.com/cwu766485-ctrl/dsm_ip/tree/thermo5-v1.8-dv-consolidation) at fe691f3 |
-| [dsm_v1.9_sw_driver_dv](https://github.com/cwu766485-ctrl/dsm_ip/tree/dsm_v1.9_sw_driver_dv) | V1.9 C reference driver and software-misuse verification (in progress) | — |
+| [dsm_v1.9_sw_driver_dv](https://github.com/cwu766485-ctrl/dsm_ip/tree/dsm_v1.9_sw_driver_dv) | V1.9 C reference driver over DPI-C and software-misuse verification ([report](../../docs/verification/v19-sw/REPORT.md)) | — |
 
 The `thermo5-v1.8-academic` tag (618b763) freezes the ASIC release
 manifest, and `thermo5-v1.8-dv-portfolio-candidate` (14114ba) freezes the DV

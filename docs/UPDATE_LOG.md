@@ -1,3 +1,36 @@
+## 2026-12-09 — V1.9 C reference driver and software-misuse verification
+
+- Branch: `dsm_v1.9_sw_driver_dv`. RTL unchanged (`git diff --stat rtl/` empty).
+- Added: `sw/thermo5_driver/` (driver, HAL, host unit test, DPI-C
+  scenarios); `verification/uvm/env/thermo5/sw/thermo5_sw_dpi.svh`;
+  `verification/uvm/tests/thermo5/sw/` (`thermo5_sku_axil_sw_driver_test`,
+  `thermo5_sku_axil_sw_misuse_test`); `verification/regression/run_v19_sw_driver.py`;
+  `docs/sw/THERMO5_PROGRAMMING_GUIDE.md`; `docs/verification/v19-sw/`.
+- Changed: `thermo5_sku_uvm_pkg.sv` (V1.9 includes under
+  `+define+THERMO5_SW_DRIVER`); `verification/uvm/sim/Makefile`
+  (`THERMO5_SW_DRIVER=1` adds the define and C sources); the register
+  predictor (explicit, default-off out-of-contract window that excludes only
+  `STATUS[4:3]` and counts the excluded reads); root `Makefile`
+  (`v19-sw-unit`, `v19-sw-regression`); README, VPLAN, regression README,
+  release README and execution frontier.
+- Reason: verify the IP from the software side, and characterize contract
+  violations that the RTL does not prevent.
+- Checks: `make v19-sw-unit` (78/78; a guard mutation is caught);
+  `make v19-sw-regression V19_SW_OUT=runs/v19_sw_driver_final` (70/70: legal
+  20 seeds × 2 SKUs, misuse 5 kinds × 3 seeds × 2 SKUs; `sw_misuse_cg`
+  all bins hit); negative control (a wrong C1 is caught by the unified
+  scoreboard); `run_v18_stateful_lifecycle.py --count 2` (4/4);
+  `make v15-infrastructure` (50/50); `git diff --check` clean.
+- Findings: the RTL accepts RUN while DRAINING. After STOP before RUN_ACTIVE,
+  STATUS returns to idle within 2 polls, but without a reset the next RUN
+  sets sticky `core_underflow` (6/6). After RUN during DRAINING with an open
+  packet and PA held, the device stays active and `core_underflow` sets
+  (6/6). A common reset recovers both cases bit-true.
+- Remaining limitations: DPI-C simulation only (no CPU model or board);
+  testbench hooks synchronize firmware with stimulus; no root cause is
+  claimed for the sticky underflow; the V1.8 traceability audit is not
+  extended to V1.9.
+
 ## 2026-12-09 — Consolidate V1.8 branches
 
 - Changed files: `README.md`, `asic/release/README.md`,

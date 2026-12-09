@@ -1,7 +1,8 @@
 V15_OUT ?= $(CURDIR)/runs/v15_round1/local
 PYTHON ?= python3.12
 
-.PHONY: v15-asic-smoke v15-ef1-asic-smoke v15-mash11-asic-smoke v15-core-regression v15-infrastructure
+.PHONY: v15-asic-smoke v15-ef1-asic-smoke v15-mash11-asic-smoke v15-core-regression v15-infrastructure \
+	v19-sw-unit v19-sw-regression
 v15-asic-smoke: v15-ef1-asic-smoke v15-mash11-asic-smoke
 
 v15-ef1-asic-smoke:
@@ -39,3 +40,11 @@ v18-gls:
 v18-baseline-audit:
 	$(PYTHON) asic/gls/scripts/audit_baseline.py --cell-model "$(GLS_CELL_MODEL)" \
 		--output "$(GLS_OUT)/baseline.json" $(if $(GLS_HANDOFF),--handoff "$(GLS_HANDOFF)")
+
+# V1.9 C reference driver: host unit test (gcc) and VCS DPI-C regression.
+V19_SW_OUT ?= runs/v19_sw_driver_$(shell date +%Y%m%d_%H%M%S)
+v19-sw-unit:
+	$(MAKE) -C sw/thermo5_driver test
+
+v19-sw-regression: v19-sw-unit
+	$(PYTHON) verification/regression/run_v19_sw_driver.py "$(V19_SW_OUT)"

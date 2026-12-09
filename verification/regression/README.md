@@ -63,3 +63,17 @@ recommendations.
 
 [Signed-gain and final proof attempt](../../docs/evidence/v18-last-mile/REPORT.md)
 records the additional Toggle hits and scoped Formal evidence.
+
+## V1.9 software-driver suite
+
+`run_v19_sw_driver.py` builds both product SKUs with `THERMO5_SW_DRIVER=1`.
+It runs the C reference driver lifecycle (`legal`, 20 seeds per SKU) and the
+misuse kinds `hw_rejects`, `driver_guards`, `raw_run_toggle`,
+`raw_run_toggle_noreset` and `raw_restart` (3 seeds each per SKU):
+
+```bash
+make v19-sw-regression V19_SW_OUT=runs/v19_sw_driver_final
+```
+
+The base inventory above is unchanged. V1.9 testpoints and results are in
+[docs/verification/v19-sw/](../../docs/verification/v19-sw/REPORT.md).

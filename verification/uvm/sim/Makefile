@@ -70,6 +70,12 @@ THERMO5_DUT_ARGS := $(if $(filter 1,$(THERMO5_USE_AXIL)),+define+THERMO5_AXIL_CO
 	+define+THERMO5_TIDSM_ORDER=$(THERMO5_TIDSM_ORDER) \
 	+define+THERMO5_STEP=$(THERMO5_STEP)
 THERMO5_DPD_ARGS := $(if $(strip $(THERMO5_DPD_MAX_TAPS)),+define+THERMO5_DPD_MAX_TAPS=$(THERMO5_DPD_MAX_TAPS),)
+# V1.9: compile the C reference driver and its DPI-C bridge into the UVM build.
+THERMO5_SW_DRIVER ?= 0
+THERMO5_SW_DIR := $(ROOT)/sw/thermo5_driver
+THERMO5_SW_ARGS := $(if $(filter 1,$(THERMO5_SW_DRIVER)),+define+THERMO5_SW_DRIVER \
+  $(THERMO5_SW_DIR)/thermo5_drv.c $(THERMO5_SW_DIR)/dpi/thermo5_dpi.c \
+  -CFLAGS "-Wall -Wextra -I$(THERMO5_SW_DIR) -I$(THERMO5_SW_DIR)/dpi",)
 THERMO5_DEBUG_ARGS := $(if $(filter 1,$(THERMO5_USE_AXIL)),-debug_access+all,)
 THERMO5_RUN_LOG := $(THERMO5_OUT)/$(THERMO5_TESTNAME)_seed$(UVM_SEED).log
 THERMO5_COVERAGE ?= 1
@@ -294,7 +300,7 @@ thermo5-vcs:
 	@if [ '$(THERMO5_CHECK_VECTORS)' = 1 ]; then test -f $(THERMO5_VECTORS)/tid32_thermo5_frontend_pa3.mem || { echo "ERROR: generate thermo5 vectors with MATLAB or generate_thermo5_frontend_vectors.py first"; exit 2; }; fi
 	@mkdir -p $(THERMO5_OUT)
 	@cd $(ROOT) && $(VCS) -full64 -sverilog -ntb_opts uvm +lint=TFIPC-L \
-		-timescale=1ns/1ps $(THERMO5_EXTRA_SRCS) -f $(THERMO5_FILELIST) $(THERMO5_XPM_ARGS) $(THERMO5_DUT_ARGS) $(THERMO5_DPD_ARGS) \
+		-timescale=1ns/1ps $(THERMO5_EXTRA_SRCS) -f $(THERMO5_FILELIST) $(THERMO5_XPM_ARGS) $(THERMO5_DUT_ARGS) $(THERMO5_DPD_ARGS) $(THERMO5_SW_ARGS) \
 		-top $(THERMO5_TOP) -Mdir=$(THERMO5_OUT)/csrc \
 		$(THERMO5_COV_ARGS) $(THERMO5_COV_HIER_ARGS) $(THERMO5_DEBUG_ARGS) \
 		$(THERMO5_TOP_ARGS) \

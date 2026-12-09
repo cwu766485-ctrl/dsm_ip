@@ -5,7 +5,15 @@
 - V1.8 signoff branch: `dsm_v1.8_dv_consolidation`, consolidated from
   `dsm_v1.8_asic_gls_final_release` and `refactor/thermo5-v1.8_dv_consolidation`
   by fast-forward. Use it for review and portfolio walkthroughs.
-- V1.9 work happens on `dsm_v1.9_sw_driver_dv`.
+- V1.9 (`dsm_v1.9_sw_driver_dv`, 2026-12-09): the C reference driver, the
+  DPI-C bridge and the software-misuse suite are complete. 78/78 host checks
+  and 70/70 VCS runs pass; the V1.8 stateful lifecycle (4/4) and
+  `make v15-infrastructure` (50/50) still pass. Finding: the RTL does not
+  enforce the RUN/STOP contract, and `core_underflow` sets after a violation.
+  [Report](../../verification/v19-sw/REPORT.md)
+- Next action (V1.9): decide whether to merge V1.9 into the V1.8 signoff
+  branch, and whether to propose an RTL guard for RUN during DRAINING. That
+  guard is a behavior change and needs approval.
 - Next action: close the three OPEN gates (`V18-SYS-06`, `V18-SYS-07`,
   `V18-SYS-11`) or record their dispositions.
 

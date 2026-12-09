@@ -95,4 +95,10 @@ package thermo5_sku_uvm_pkg;
   `include "lifecycle/thermo5_sku_axil_frame_replacement_test.svh"
   `include "protocol/thermo5_sku_axil_outstanding_bounds_test.svh"
   `include "lifecycle/thermo5_sku_low_power_drain_test.svh"
+`ifdef THERMO5_SW_DRIVER
+  // V1.9 C reference driver over DPI-C; needs sw/thermo5_driver C sources.
+  `include "sw/thermo5_sw_dpi.svh"
+  `include "sw/thermo5_sku_axil_sw_driver_test.svh"
+  `include "sw/thermo5_sku_axil_sw_misuse_test.svh"
+`endif
 endpackage

@@ -1,0 +1,114 @@
+// Software-driver lifecycle: the C reference driver (via DPI-C) runs the same
+// two-epoch, two-packet, eight-commit flow as the stateful lifecycle test.
+// All bus traffic goes through the UVM AXI-Lite agent. The existing PA
+// scoreboard, unified scoreboard and register predictor check every word.
+class thermo5_sku_axil_sw_driver_test extends thermo5_sku_axil_stateful_lifecycle_test;
+  `uvm_component_utils(thermo5_sku_axil_sw_driver_test)
+
+  int unsigned coefficient[4];
+
+  function new(string name, uvm_component parent);
+    super.new(name,parent);
+  endfunction
+
+  function void bind_bridge();
+    t5_sw_env=env;
+    t5_sw_vif=vif;
+    t5_sw_packet_beats=cfg.source_beats/2;
+    t5_sw_applied=0;
+  endfunction
+
+  task check_epoch_clean(int unsigned packet_beats);
+    if (env.source.monitor.accepted_last_count!=2 ||
+        env.scoreboard.source_checked!=2*packet_beats ||
+        env.unified_scoreboard.ef2_data_mismatches!=0 ||
+        !env.unified_scoreboard.check_expected_queues_drained("sw driver drain") ||
+        env.register_predictor.mismatches!=0)
+      `uvm_fatal("SW_SCOREBOARD","Expected data or configuration queue did not drain cleanly")
+  endtask
+
+  function void read_coefficients();
+    foreach (coefficient[index]) begin
+      string key;
+      key=$sformatf("STATEFUL_C1_%0d=%%d",index);
+      if (!$value$plusargs(key,coefficient[index]))
+        `uvm_fatal("SW_VECTOR","The four oracle C1 coefficients are required")
+    end
+  endfunction
+
+  function thermo5_source_sequence make_source(int unsigned beats, int unsigned packet_beats);
+    thermo5_source_sequence source_sequence;
+    source_sequence=thermo5_source_sequence::type_id::create("sw_source");
+    source_sequence.cfg=cfg;
+    source_sequence.beat_count=beats;
+    source_sequence.packet_beats=packet_beats;
+    source_sequence.random_gap_max_cycles=2;
+    source_sequence.random_gap_limit_beats=8;
+    return source_sequence;
+  endfunction
+
+  // One full legal epoch: init, two drained packets with four commits.
+  // restart_first: the device is stopped with ingress closed (no reset since
+  // a stop), so packet 0 also uses the drained-restart flow, and a sticky
+  // core_underflow is recorded instead of failing (characterization only).
+  task legal_epoch(string label, bit restart_first=0);
+    int unsigned packet_beats;
+    packet_beats=cfg.source_beats/2;
+    wait(vif.src_rst_n && vif.core_rst_n && env.axil.monitor.vif.aresetn);
+    t5_sw_call({label," init"},T5_SC_INIT);
+    fork
+      make_source(cfg.source_beats,packet_beats).start(env.source.sequencer);
+      begin
+        t5_sw_call({label," packet 0"},T5_SC_PACKET,
+                   (int'(restart_first)<<8)|(int'(restart_first)<<9),
+                   coefficient[0],coefficient[1]);
+        t5_sw_call({label," packet 1"},T5_SC_PACKET,1|(int'(restart_first)<<9),
+                   coefficient[2],coefficient[3]);
+      end
+    join
+    check_epoch_clean(packet_beats);
+  endtask
+
+  task run_phase(uvm_phase phase);
+    int unsigned packet_beats, total_source, total_pa;
+    phase.raise_objection(this);
+    bind_bridge();
+    packet_beats=cfg.source_beats/2;
+    read_coefficients();
+    fork
+      begin
+        for (int epoch=0;epoch<2;epoch++) begin
+          legal_epoch($sformatf("epoch %0d",epoch));
+          total_source+=env.scoreboard.source_checked;
+          total_pa+=env.scoreboard.checked;
+          if (epoch==0) begin
+            // Reset while a driver-issued commit is parked, then require a
+            // clean reset image (checked by the driver) and bit-true replay.
+            t5_sw_call("park commit",T5_SC_PARK,16384);
+            wait(vif.cfg_pending_valid);
+            repeat($urandom_range(0,5)) @(posedge vif.core_clk);
+            if (env.event_bus.active_config_id!=4 || !vif.cfg_busy || vif.cfg_ack_core)
+              `uvm_fatal("SW_RESET_PENDING","Reset target was not a parked, unapplied commit")
+            env.control.reset_both(0,1'($urandom_range(0,1)));
+          end
+        end
+        if (t5_sw_applied!=8 || env.scoreboard.reset_epochs!=1 ||
+            total_source!=2*cfg.source_beats || total_pa!=2*cfg.core_words ||
+            t5_sw_resp_count[2]!=0 || t5_sw_resp_count[3]!=0)
+          `uvm_fatal("SW_COUNTS",$sformatf(
+            "applied=%0d epochs=%0d source=%0d PA=%0d SLVERR=%0d DECERR=%0d",
+            t5_sw_applied,env.scoreboard.reset_epochs,total_source,total_pa,
+            t5_sw_resp_count[2],t5_sw_resp_count[3]))
+        `uvm_info("SKU_PASS",$sformatf(
+          "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=%0d PA=%0d applied=%0d epochs=2 axil_writes=%0d axil_reads=%0d",
+          total_source,total_pa,t5_sw_applied,t5_sw_axil_writes,t5_sw_axil_reads),UVM_NONE)
+      end
+      begin
+        repeat(40000) @(posedge vif.core_clk);
+        `uvm_fatal("SW_TIMEOUT","Software-driver lifecycle did not complete")
+      end
+    join_any
+    disable fork;
+    phase.drop_objection(this);
+  endtask
+endclass

@@ -42,6 +42,9 @@ class thermo5_axil_register_predictor extends uvm_component;
   int unsigned expected_early_tlasts, observed_early_tlasts;
   int unsigned source_gap_events_model, source_gap_cycles_model;
   int unsigned status_lifecycle_masked, status_lifecycle_checked;
+  // V1.9 software-misuse windows: see begin_out_of_contract_lifecycle().
+  bit lifecycle_out_of_contract;
+  int unsigned status_lifecycle_out_of_contract;
 
   function new(string name, uvm_component parent);
     super.new(name,parent);
@@ -70,6 +73,23 @@ class thermo5_axil_register_predictor extends uvm_component;
   function void expect_early_tlasts(input int unsigned count);
     expected_early_tlasts=count;
     observed_early_tlasts=0;
+  endfunction
+
+  // The SPEC does not define STATUS.RUN_ACTIVE/DRAINING after a software
+  // contract violation (RUN before drain, STOP before RUN_ACTIVE). A misuse
+  // test may declare that window explicitly. Inside it only STATUS[4:3] are
+  // excluded and every excluded read is counted; STATUS[2:0], CONTROL, TAPS,
+  // IP_ID, coefficients and all write responses stay checked.
+  function void begin_out_of_contract_lifecycle();
+    lifecycle_out_of_contract=1;
+    `uvm_info("AXIL_STATUS_OOC","STATUS[4:3] prediction suspended for an out-of-contract window",UVM_LOW)
+  endfunction
+
+  function void end_out_of_contract_lifecycle();
+    lifecycle_out_of_contract=0;
+    `uvm_info("AXIL_STATUS_OOC",$sformatf(
+      "STATUS[4:3] prediction resumed; %0d STATUS reads were excluded",
+      status_lifecycle_out_of_contract),UVM_LOW)
   endfunction
 
   function void reset_model();
@@ -319,7 +339,8 @@ class thermo5_axil_register_predictor extends uvm_component;
           `uvm_error("AXIL_STATUS_SAMPLE","STATUS read has no AXI-cycle predictor snapshot")
         end
         value=sampled_status_model;
-        compare_mask=sampled_lifecycle_stable ? 32'h0000_001f : 32'h0000_0007;
+        compare_mask=(sampled_lifecycle_stable && !lifecycle_out_of_contract) ?
+                     32'h0000_001f : 32'h0000_0007;
       end
       8'h08: value={29'd0,shadow_taps};
       8'h0c: value=32'h5448_3501;
@@ -347,7 +368,8 @@ class thermo5_axil_register_predictor extends uvm_component;
     end
     expected.data=predict_read_data(tr.addr,expected.response,expected.mask);
     if (tr.addr==8'h04) begin
-      if (sampled_lifecycle_stable) status_lifecycle_checked++;
+      if (lifecycle_out_of_contract) status_lifecycle_out_of_contract++;
+      else if (sampled_lifecycle_stable) status_lifecycle_checked++;
       else status_lifecycle_masked++;
     end
     read_expected.push_back(expected);

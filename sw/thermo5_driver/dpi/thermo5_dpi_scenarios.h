@@ -1,0 +1,41 @@
+/* Scenario and hook identifiers shared by thermo5_dpi*.c and
+ * verification/uvm/env/thermo5/sw/thermo5_sw_dpi.svh. Keep both in step. */
+#ifndef THERMO5_DPI_SCENARIOS_H
+#define THERMO5_DPI_SCENARIOS_H
+
+enum t5_scenario {
+    T5_SC_INIT = 0,
+    T5_SC_PACKET = 1,
+    T5_SC_PARK = 2,
+    T5_SC_MISUSE = 3
+};
+
+enum t5_scenario_result {
+    T5_SC_PASS = 0,
+    T5_SC_FAIL_DRIVER = 1,  /* a driver call returned an unexpected code */
+    T5_SC_FAIL_CHECK = 2,   /* a testbench check failed */
+    T5_SC_FAIL_ARG = 3
+};
+
+enum t5_hook {
+    T5_HOOK_WAIT_SOURCE_BEATS = 0,     /* arg0: accepted source beats */
+    T5_HOOK_WAIT_CFG_PENDING = 1,      /* mailbox reached the core */
+    T5_HOOK_WAIT_CORE_RANDOM = 2,      /* arg0..arg1 core cycles */
+    T5_HOOK_CHECK_DRAINED_RESTART = 3, /* arg0: packet index */
+    T5_HOOK_CHECK_COMMIT = 4,          /* arg0: config id, arg1: C1 */
+    T5_HOOK_WAIT_PACKET_TAIL = 5,      /* arg0: packet index, arg1: beats left */
+    T5_HOOK_CHECK_DRAINED = 6,         /* arg0: packet index, arg1: record sticky underflow */
+    T5_HOOK_HOLD_PA = 7,               /* arg0: 1 hold PA ready low, 0 release */
+    T5_HOOK_COMMON_RESET = 8,          /* assert and release the common reset */
+    T5_HOOK_CHECK_QUIET = 9            /* X-free outputs; arg0=1 also no sticky core errors */
+};
+
+/* Misuse kinds for T5_SC_MISUSE. */
+enum t5_misuse {
+    T5_MISUSE_HW_REJECTS = 0,      /* A: hardware rejections, exact checks */
+    T5_MISUSE_DRIVER_GUARDS = 1,   /* C: driver refuses without bus traffic */
+    T5_MISUSE_RAW_RUN_TOGGLE = 2,  /* B: raw RUN 1->0 before RUN_ACTIVE */
+    T5_MISUSE_RAW_RESTART = 3      /* B: raw RUN during DRAINING */
+};
+
+#endif

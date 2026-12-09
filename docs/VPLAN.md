@@ -59,3 +59,21 @@ Experimental **EF2** (`DSM_ARCH=2`), legacy **BP-EFDSM2** (`dsm_ip_axi_top`) and
 - **Audited Totals**: `12/12` high-level `REQ`s, `36` fine-grained `FEAT`s, `46` deduplicated applicable testpoints (`100.0%` checker-linked): **`13 PROVEN`, `27 PASS`, `3 APPROVED_WAIVER`, `3 OPEN`**.
 - **Remaining Exit Gates (`3 OPEN`)**: (1) SoC-level SpyGlass Lint/CDC warning disposition (`V18-SYS-06`), (2) SoC parent common-reset & RDC signoff (`V18-SYS-07`), and (3) Min/Max Timed SDF GLS once matched SDFs are exported (`V18-SYS-11`).
 - **Automated Audit Command**: `python3 tools/hw/audit_v18_vplan_traceability.py --check` (`0` errors) and `make v15-infrastructure` (`50/50` PASS).
+
+## 6. V1.9 Software-Driver Verification (branch `dsm_v1.9_sw_driver_dv`)
+
+V1.9 adds software-side verification on the frozen RTL. A C reference driver
+runs in the UVM environment through DPI-C and drives the real AXI-Lite agent.
+Testpoints `V19-SW-01..10` are listed in
+[TESTPOINTS.csv](verification/v19-sw/TESTPOINTS.csv).
+
+- **Legal lifecycle:** 20 seeds per SKU, two epochs, four commits per epoch,
+  all bit-true (`V19-SW-02/03`).
+- **Misuse classes:** A, hardware rejections with exact checks (`V19-SW-04`);
+  C, driver guards that issue no bus access (`V19-SW-05`); B, out-of-contract
+  RUN/STOP sequences followed by a bit-true recovery (`V19-SW-06..08`).
+- **Result:** 70/70 regression runs and 78/78 host checks pass. The RTL does
+  not enforce the RUN/STOP contract. After a contract violation the sticky
+  `core_underflow` pin sets, and only a common reset clears it.
+- **Commands:** `make v19-sw-unit` and `make v19-sw-regression`.
+- **Report:** [V1.9 software-driver report](verification/v19-sw/REPORT.md).
