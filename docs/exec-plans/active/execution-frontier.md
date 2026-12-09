@@ -11,9 +11,10 @@
   `make v15-infrastructure` (50/50) still pass. Finding: the RTL does not
   enforce the RUN/STOP contract, and `core_underflow` sets after a violation.
   [Report](../../verification/v19-sw/REPORT.md)
-- Next action (V1.9): decide whether to merge V1.9 into the V1.8 signoff
-  branch, and whether to propose an RTL guard for RUN during DRAINING. That
-  guard is a behavior change and needs approval.
+- Decided (2026-12-09): V1.9 stays a separate branch and is not merged into
+  `dsm_v1.8_dv_consolidation`. No RTL guard for RUN during DRAINING: the
+  frozen RTL stays unchanged and the driver enforces the contract. Any RTL
+  fix needs explicit approval and its own branch.
 - Next action: close the three OPEN gates (`V18-SYS-06`, `V18-SYS-07`,
   `V18-SYS-11`) or record their dispositions.
 
