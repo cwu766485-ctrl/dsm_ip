@@ -68,8 +68,13 @@ five points change how the work must be done.
    `thermo5_sku_axil_cdc_end_remaining_test`,
    `thermo5_sku_axil_product_identity_interframe_gap_test`,
    `thermo5_sku_axil_early_restart_reproducer_test` and
-   `thermo5_sku_cdc_end_remaining_generic_test`. They are either added to
-   a runner or retired with a written reason. They are not deleted silently.
+   `thermo5_sku_cdc_end_remaining_generic_test`. None of them is in the
+   V1.8 cov100 closure evidence, so retiring them cannot change approved
+   coverage. The early-restart reproducer is a diagnostic that was kept
+   out of the passing matrix by design; the V1.9 `raw_restart_partial`
+   and `raw_restart_full` families now cover RUN during DRAINING at those
+   FIFO levels. Each class is either added to a runner or retired with a
+   written reason. None is deleted silently.
 
 ## Phases
 

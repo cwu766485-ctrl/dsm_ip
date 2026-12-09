@@ -10,8 +10,8 @@ Writes two CSV files under verification/inventory/:
   runners, inventories and testpoints that name it.
 
 Every proposed_action is a rule-based proposal for review, never a deletion
-approval. Run with --check to fail when the committed files are stale or a
-tracked verification path has no row.
+approval. Run with --check to fail when a tracked verification path has no row or
+its live callers or proposal changed; doc_ref_count is informational.
 """
 
 import argparse
@@ -249,6 +249,12 @@ def render(rows, fields):
     return buf.getvalue()
 
 
+def structural(text):
+    """Drop doc_ref_count, which moves with every document edit, before --check."""
+    rows = list(csv.DictReader(io.StringIO(text)))
+    return [{k: v for k, v in row.items() if k != "doc_ref_count"} for row in rows]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="fail if committed inventories are stale")
@@ -257,7 +263,7 @@ def main():
                TEST_CSV: render(build_test_rows(), TEST_FIELDS)}
     if args.check:
         stale = [str(p.relative_to(ROOT)) for p, text in outputs.items()
-                 if not p.exists() or p.read_text() != text]
+                 if not p.exists() or structural(p.read_text()) != structural(text)]
         if stale:
             print("Stale DV inventory, rerun tools/dv/build_dv_inventory.py:", *stale, sep="\n  ")
             return 1

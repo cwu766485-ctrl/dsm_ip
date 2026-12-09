@@ -4,6 +4,8 @@
 Every case must match on family, SKU, seed, status, test and stimulus. The
 SKU_PASS line must match after removing the source file path and line number,
 so the simulation time and the checked payload in the line stay identical.
+Commands are compared with the output root removed; logs are compared by
+UVM severity counts and SKU_* report lines, without source locations.
 The performance statistics must match exactly. Build hashes and source hashes
 are expected to change when DV files move, so they are reported, not compared.
 """
@@ -17,16 +19,33 @@ from pathlib import Path
 SOURCE_LOC = re.compile(r"\S+\.svh?\(\d+\)")
 
 
+REPORT_COUNT = re.compile(r"^(UVM_(?:INFO|WARNING|ERROR|FATAL)) :\s*(\d+)", re.M)
+SKU_LINE = re.compile(r"^UVM_\w+ \S+ @ .*\[SKU_\w+\].*$", re.M)
+
+
+def log_signature(path, key):
+    """UVM severity counts and SKU_* report lines with source locations removed."""
+    log = path / key[0] / key[1] / str(key[2]) / "sim.log"
+    text = log.read_text(errors="replace") if log.exists() else ""
+    return dict(counts=REPORT_COUNT.findall(text),
+                sku_lines=[SOURCE_LOC.sub("<src>", line) for line in SKU_LINE.findall(text)])
+
+
 def load(path):
     data = json.loads((path / "results.json").read_text())
+    root = str(path.resolve())
     cases = {}
     for case in data["cases"]:
         key = (case["family"], case["sku"], case["seed"])
         if key in cases:
             raise ValueError(f"duplicate case {key} in {path}")
         row = dict(case)
+        row.pop("log_sha256", None)  # logs embed absolute paths; compared via log_signature
+        if "command" in row:
+            row["command"] = [arg.replace(root, "<out>") for arg in row["command"]]
         if "pass_line" in row:
             row["pass_line"] = SOURCE_LOC.sub("<src>", row["pass_line"])
+        row["log_signature"] = log_signature(path, key)
         cases[key] = row
     return data, cases
 

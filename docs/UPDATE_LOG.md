@@ -1,3 +1,37 @@
+## 2026-12-10 — V1.9 DV refactor: Phase 0 inventory/gates and Phase A de-duplication
+
+- Branch: `dsm_v1.9_dv_refactor` from `13df631` (tag `thermo5-v1.9-sw-driver`).
+  RTL, `configs/` and `filelists/` unchanged.
+- Added: `tools/dv/build_dv_inventory.py`, `tools/dv/compare_sw_runs.py`,
+  `tools/dv/run_refactor_equivalence.sh`,
+  `verification/inventory/DV_FILE_INVENTORY.csv`,
+  `verification/inventory/DV_TEST_INVENTORY.csv`,
+  `docs/exec-plans/active/v19-dv-refactor-plan.md`.
+- Changed: `compare_product_runs.py` takes `--map-key`; the migration map
+  gains a `v19_dv_refactor` section.
+- Removed (Phase A): eight `verification/uvm/sim/{run,merge}_v18_*`
+  compatibility links and the eleven `verification/directed/scripts/*.ps1`
+  forwarding shims plus README. `AGENTS.md`, `CONTRIBUTING.md`, the V1.8
+  test-case inventory and the regression README now name the canonical
+  runners. Tracked DV paths: 447 to 427.
+- Reason: improve DV readability without losing tests, checkers or coverage.
+- Checks:
+  - Baseline at `13df631`: `run_v18_product_refresh.py` 78/78 PASS, URG rc=0
+    in four scopes; `run_v19_sw_driver.py` 108/108 PASS; traceability audit
+    0 errors; `check_v19_testpoints.py` 0 errors; `make v15-infrastructure` 50/50.
+  - `tools/dv/run_refactor_equivalence.sh runs/v19_refactor_baseline
+    runs/v19_refactor_phaseA 2f8150f`: Gate 11 RTL freeze PASS, Gate 1
+    structure PASS, Gate 4/5 native URG text equal in all four scopes,
+    Gate 9 software 108/108 equal per case (after the comparator fix below).
+  - The first software comparison flagged all 108 cases because `command`
+    and `log_sha256` embed the output directory. The comparator now removes
+    the output root and compares UVM severity counts and SKU_* lines. A
+    single tampered SKU_PASS timestamp is detected as exactly one mismatch.
+- Limitations: the pre-existing refmodel unit-test failure
+  `test_centered_mash11_product_oracle_uses_weighted_pa_planes` (1/74) is
+  present at the baseline and untouched. Windows XSim directed checks were
+  not run (Linux host). Gates 6, 7, 8 and 10 are deferred to Phase 5.
+
 ## 2026-12-09 — V1.9 follow-up: restart FIFO, root cause, random firmware, quality, timing
 
 - Branch: `dsm_v1.9_sw_driver_dv`; tag `thermo5-v1.9-sw-driver`. RTL

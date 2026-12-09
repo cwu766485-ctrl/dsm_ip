@@ -16,6 +16,11 @@
   `dsm_v1.8_dv_consolidation`. No RTL guard for RUN during DRAINING: the
   frozen RTL stays unchanged and the driver enforces the contract. Any RTL
   fix needs explicit approval and its own branch.
+- V1.9 DV refactor (`dsm_v1.9_dv_refactor`, 2026-12-10): Phase 0
+  inventory and equivalence gates plus Phase A de-duplication pass the
+  product URG, software and RTL-freeze gates against `13df631`. Next:
+  owner decisions on EF2, legacy round targets and four evidence-only
+  tests, then Phase B. [Plan](v19-dv-refactor-plan.md)
 - Next action: close the three OPEN V1.8 gates (`V18-SYS-06`, `V18-SYS-07`,
   `V18-SYS-11`) or record their dispositions. Optional V1.9 follow-ups:
   bound the minimum gap-free window after a restart, and run the driver on a
