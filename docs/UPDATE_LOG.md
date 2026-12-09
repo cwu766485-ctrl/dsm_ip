@@ -1,3 +1,32 @@
+## 2026-12-10 — V1.9 DV refactor: Phase B retire historical runners, run evidence-only tests
+
+- Branch: `dsm_v1.9_dv_refactor`. RTL, `configs/` and `filelists/` unchanged.
+- Removed: `verification/legacy/` (29 V1.3/V1.4 launchers, two notes,
+  README) and the `dsm-v13` round2/3/4 campaign, audit and evidence Make
+  targets with their variables; the Round 15 refactor-equivalence runner
+  and TB (V1.8 `TP-DSM-071` is out of scope); the XSim twin of the VCS
+  fault-detection runner; `vcs_login_wrapper.sh`; `run_thermo5_phase_probe.sh`.
+  Tracked DV paths: 427 to 391.
+- Added: `verification/regression/run_supplementary_cases.py` runs the four
+  UVM tests that had no runner on both SKUs. Three must pass bit-true; the
+  early-restart reproducer must raise exactly one PA scoreboard `[BITTRUE]`
+  fatal (raw RUN while DRAINING, partial FIFO). The equivalence gate runs it
+  as Gate 3b.
+- Changed: focused runners documented in the sim and DPD READMEs; the
+  multi-PA backpressure runner name fixed in the directed docs; the
+  inventory treats README/RUN_REGRESSION commands and `*.tasks.json` as
+  entry points; reference-model role stated (not moved, owner decision).
+- Reason: owner decisions of 2026-12-10 in
+  `docs/exec-plans/active/v19-dv-refactor-plan.md`.
+- Checks: `tools/dv/run_refactor_equivalence.sh runs/v19_refactor_baseline
+  runs/v19_refactor_phaseB e04c9d7`: Gate 11 PASS; Gate 4/5 native URG text
+  equal in four scopes; Gate 3b 8/8 PASS; Gate 9 108/108 equal. Gate 1
+  failed because the inventory was regenerated before the gate script
+  gained its new caller; fixed in the next commit and Gate 1 rerun PASS.
+- Limitations: the reproducer's `full` FIFO target times out in stimulus
+  setup with the current vectors (covered by V1.9 `raw_restart_full`).
+  Gates 6, 7, 8 and 10 remain for Phase 5.
+
 ## 2026-12-10 — V1.9 DV refactor: Phase 0 inventory/gates and Phase A de-duplication
 
 - Branch: `dsm_v1.9_dv_refactor` from `13df631` (tag `thermo5-v1.9-sw-driver`).

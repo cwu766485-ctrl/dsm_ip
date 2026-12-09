@@ -77,7 +77,7 @@ verification/regression/merge_v18_product_functional.py,regression,py,64,,0,0,,0
 verification/regression/report_v18_code_closure.py,regression,py,483,,0,0,,0,2,keep,canonical regression entry point
 verification/regression/report_v18_product_functional_coverage.py,regression,py,162,,0,0,,0,2,keep,canonical regression entry point
 verification/regression/run_product_scenarios.py,regression,py,222,,0,0,,0,5,keep,canonical regression entry point
-verification/regression/run_supplementary_cases.py,regression,py,114,,0,0,verification/uvm/tests/thermo5/negative/thermo5_sku_axil_early_restart_reproducer_test.svh,1,2,keep,canonical regression entry point
+verification/regression/run_supplementary_cases.py,regression,py,114,,0,0,tools/dv/run_refactor_equivalence.sh;verification/uvm/tests/thermo5/negative/thermo5_sku_axil_early_restart_reproducer_test.svh,2,2,keep,canonical regression entry point
 verification/regression/run_v18_candidate_targets.py,regression,py,105,,0,0,,0,6,keep,canonical regression entry point
 verification/regression/run_v18_cov100_targets.py,regression,py,156,,0,0,,0,1,keep,canonical regression entry point
 verification/regression/run_v18_dpd_gap_targets.py,regression,py,133,,0,0,verification/regression/run_product_scenarios.py,1,6,keep,canonical regression entry point
