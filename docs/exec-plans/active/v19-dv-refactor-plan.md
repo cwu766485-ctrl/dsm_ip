@@ -1,0 +1,155 @@
+# V1.9 DV refactor plan
+
+Branch: `dsm_v1.9_dv_refactor`, based on `dsm_v1.9_sw_driver_dv` at
+`13df631` (tag `thermo5-v1.9-sw-driver`). The V1.8 branch stays frozen.
+
+## Goal
+
+Make the verification platform easier to read and maintain. Remove
+redundant files and merge duplicated code. Keep every test function,
+checker and coverage bin.
+
+Out of scope: functional RTL, SKU configuration, RTL filelists, new DUT
+features, rewriting frozen evidence reports.
+
+## Non-negotiable acceptance
+
+A phase is accepted only when `tools/dv/run_refactor_equivalence.sh`
+passes against the baseline. The script checks out the committed revision
+in a clean worktree, so uncommitted edits cannot leak into the evidence.
+
+| Gate | Check | Command or tool |
+| --- | --- | --- |
+| 1 Structure | Every tracked DV path has an inventory row; all VPLAN paths exist; V1.9 testpoints resolve | `tools/dv/build_dv_inventory.py --check`, `tools/hw/audit_v18_vplan_traceability.py --check`, `tools/hw/check_v19_testpoints.py` |
+| 2 Compile | EF1/MASH11 x Parallel/AXI-Lite build | Part of the product regression |
+| 3 Test list | Same test names, seeds, plusargs and expected results | `cases.json` comparison in `compare_product_runs.py` |
+| 4 Regression | Same vector hashes and outcomes per case | `compare_product_runs.py` |
+| 5 Raw coverage | Native URG hierarchy, module, group, bin and assertion text identical after path normalization | `compare_product_runs.py` |
+| 6 Adjusted coverage | Strict URG with `approved_el/*` stays 100% in all four scopes | V1.8 cov100 flow, rerun at Phase 5 |
+| 7 Formal | Every harness referenced by a retained waiver still resolves and reruns | Phase 5 replay of the waiver-backed jobs |
+| 8 Checker mutation | All mutation classes still detected | `thermo5-unified-scoreboard-mutation-vcs`, fault-detection runner |
+| 9 V1.9 software | 108/108 runs equal per case (status, stimulus, SKU_PASS payload, performance) | `tools/dv/compare_sw_runs.py` |
+| 10 GLS | Shared TB still compiles for GLS | `make v18-gls` with the local cell model (Phase 5) |
+| 11 RTL freeze | No diff under `rtl/`, `configs/`, `filelists/` | `git diff` in the equivalence script |
+
+Baseline recorded 2026-12-10 at `13df631`:
+
+- Product: 78/78 PASS (EF1 and MASH11, 11 Parallel + 28 AXI-Lite each), URG rc=0 in all four scopes.
+- Software: 108/108 PASS, 10 families.
+- Traceability audit: 0 errors. V1.9 testpoints: 0 errors. `make v15-infrastructure`: 50/50.
+- Pre-existing failure, not caused by this work: refmodel unit test
+  `test_centered_mash11_product_oracle_uses_weighted_pa_planes` (1/74).
+  It is a disposition item and is not changed by the refactor.
+
+## Review of the proposed plan
+
+The external review is directionally right. Measured against the tree,
+five points change how the work must be done.
+
+1. **Path moves must not rewrite evidence.** `uvm/formal` appears 1,559
+   times in 173 files, `uvm/refmodel` 475 times in 83 files and `dv/` over
+   5,000 times. Most hits are frozen evidence reports. Moving a directory
+   therefore uses a reverse link: the real directory moves and the old path
+   becomes a link. `verification/formal -> uvm/formal` already exists and
+   only flips direction. The `dv` link stays as a permanent alias.
+2. **Gates 4 and 5 already have a tool.** `compare_product_runs.py` was
+   written for the V1.8 consolidation and compares native URG text per bin.
+   It now takes `--map-key`, and the V1.9 software comparison was added.
+3. **Directed XSim tests do not feed VCS URG.** "Zero coverage
+   contribution" cannot justify removing a directed test. A directed
+   test is retired only when a product test has the same checker on the
+   same block boundary, recorded test by test.
+4. **UVM test class names stay.** Test names appear in `+UVM_TESTNAME`,
+   `TEST_INVENTORY.csv`, VPLAN testpoints and evidence. Agent and
+   component classes can be renamed because no runner names them. Each
+   rename keeps file name and class name equal.
+5. **Some tests sit outside every current runner.** Four classes appear
+   only in historical evidence:
+   `thermo5_sku_axil_cdc_end_remaining_test`,
+   `thermo5_sku_axil_product_identity_interframe_gap_test`,
+   `thermo5_sku_axil_early_restart_reproducer_test` and
+   `thermo5_sku_cdc_end_remaining_generic_test`. They are either added to
+   a runner or retired with a written reason. They are not deleted silently.
+
+## Phases
+
+Each phase is one or more small commits. Each commit passes the
+equivalence gate before the next phase starts.
+
+### Phase 0: inventory and gates (done in this branch)
+
+- `tools/dv/build_dv_inventory.py` generates
+  `verification/inventory/DV_FILE_INVENTORY.csv` (447 paths, live callers
+  apart from documentation references) and `DV_TEST_INVENTORY.csv` (52 UVM
+  test classes, runners, base inventory, V1.8/V1.9 testpoints).
+- `tools/dv/run_refactor_equivalence.sh` runs Gates 1, 4/5, 9 and 11.
+- Every `proposed_action` in the inventory is a proposal for review, not
+  an approval.
+
+### Phase A: remove pure duplicates
+
+- Delete eight `verification/uvm/sim/{run,merge}_v18_*` links that point
+  to `verification/regression/` or `verification/legacy/`.
+- Delete the eleven `verification/directed/scripts/*.ps1` forwarding
+  shims and their README. Repoint `AGENTS.md` and `CONTRIBUTING.md` to the
+  runner beside each testbench.
+- Update the one live document that named a removed path
+  (`docs/verification/v18-audit/TEST_CASE_INVENTORY.csv`).
+
+### Phase B: retire historical runners
+
+- `verification/legacy/sim/` (29 scripts) is still called by `dsm-v13-*`
+  round Make targets (`round2/3/4-urg`, `round3-evidence`,
+  `coverage-audit`, `closure-check`, `multi-sku-random-regression`).
+  Remove those targets and the scripts together. Keep
+  `v15-core-regression` and its target names working.
+- Classify the 21 `review-orphan` scripts in `uvm/sim/` and `directed/`.
+  Keep a script only if a README or required check names it as a current
+  entry point.
+- EF2 (10 files) needs an owner decision: archive the EF2 campaigns, or
+  keep them as the experimental SKU. The EF2 internal monitor in the
+  unified scoreboard is part of the V1.9 legal checks and stays either way.
+
+### Phase C: one physical layout
+
+- `verification/uvm/formal` to `verification/formal`, with a reverse link.
+- `verification/uvm/refmodel` to `verification/refmodel`, with a reverse
+  link. Update CI `PYTHONPATH` and the runners' `MODEL` constants.
+- Split simulator infrastructure in `verification/uvm/sim/` from
+  regression runners. Move runners into `verification/regression/`.
+- Record every move in `physical-migration-map.json` under
+  `v19_dv_refactor`, so the URG comparison normalizes the paths.
+
+### Phase D: split and merge code
+
+- Split `tests/thermo5/base/thermo5_sku_axil_config_test.svh` (742 lines,
+  eight classes) into one base-test file and one file per test class.
+- Move shared AXI-Lite access, reset, drain and timeout tasks from tests
+  into sequences or the base test. Merge code, not scenarios: each reset
+  corner keeps its own test or parameter set.
+- Merge the repeated compile/run/log-check/URG code of the regression
+  runners into one helper module.
+- Rename component files by function (for example
+  `thermo5_source_agent` to `thermo5_axis_agent`). Test class names keep
+  their current names.
+
+### Phase E: unified entry points
+
+Root `make` targets wrap the existing runners: `dv-smoke`, `dv-directed`,
+`dv-random`, `dv-formal`, `dv-checker`, `dv-coverage`, `dv-sw`,
+`dv-signoff`. Version-named targets (`v15-*`, `v18-*`, `v19-*`) remain as
+aliases until the documents stop citing them.
+
+### Phase 5: signoff
+
+Run all eleven gates, including strict URG with the approved exclusion
+files, the waiver-backed formal replays, checker mutation and GLS. Tag
+`thermo5-v1.9-dv-refactor`. Record the results in `docs/UPDATE_LOG.md`
+and the execution frontier.
+
+## Decisions needed from the owner
+
+1. EF2: archive the EF2 campaigns, or keep them on the active branch?
+2. Legacy round targets: remove the `dsm-v13-round*` Make targets together
+   with `verification/legacy/sim/`?
+3. The four evidence-only test classes: add them to a runner, or retire them?

@@ -56,10 +56,13 @@ def main():
     parser.add_argument("before", type=Path)
     parser.add_argument("after", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--map-key", default="v18_dv_consolidation",
+                        help="section of physical-migration-map.json whose moves are normalized")
     args = parser.parse_args()
     plan = json.loads((ROOT/"docs/exec-plans/active/physical-migration-map.json").read_text())
-    paths = Counter(move["to"] for move in plan["v18_dv_consolidation"]["moves"])
-    moves = {move["from"]:move["to"] for move in plan["v18_dv_consolidation"]["moves"]
+    entries = plan.get(args.map_key, {}).get("moves", [])
+    paths = Counter(move["to"] for move in entries)
+    moves = {move["from"]:move["to"] for move in entries
              if paths[move["to"]]==1 and Path(move["to"]).suffix in {".sv", ".svh"}}
     result = {}
     for sku in CONFIG:
