@@ -7,6 +7,7 @@
 # edits do not leak into the evidence, then runs:
 #   Gate 1  structural: inventory check, V1.8 traceability audit, V1.9 testpoints
 #   Gate 4/5 product: 78-case native regression + per-bin URG text comparison
+#   Gate 3b  supplementary: product tests outside the base, on the same builds
 #   Gate 9  software: 108-case V1.9 driver regression + per-case comparison
 #   Gate 11 RTL freeze: no change under rtl/, configs/ or filelists/ vs baseline rev
 # <baseline_dir> must hold base/ and sw/ produced by the same runners at the
@@ -51,6 +52,14 @@ echo "== Gate 4/5: product regression"
 (cd "$wt/verification/regression" && "$python" compare_product_runs.py \
   "$baseline/base" "$out/base" "$out/product_comparison.json" --map-key "$map_key") \
   && echo "PASS native URG text equal" || { echo "FAIL product comparison"; status=1; }
+
+echo "== Gate 3b: supplementary product cases"
+if [ -f "$wt/verification/regression/run_supplementary_cases.py" ]; then
+  (cd "$wt/verification/regression" && "$python" run_supplementary_cases.py "$out/supplementary" \
+    --build-root "$out/base" --urg "${VCS_HOME:+$VCS_HOME/bin/}urg") > "$out/supplementary.console" 2>&1 \
+    && echo "PASS $(grep -c '^PASS' "$out/supplementary.console") cases" \
+    || { echo "FAIL (see $out/supplementary.console)"; status=1; }
+fi
 
 echo "== Gate 9: V1.9 software regression"
 (cd "$wt" && "$python" verification/regression/run_v19_sw_driver.py "$out/sw") \

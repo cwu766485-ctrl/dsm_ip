@@ -64,6 +64,20 @@ recommendations.
 [Signed-gain and final proof attempt](../../docs/evidence/v18-last-mile/REPORT.md)
 records the additional Toggle hits and scoped Formal evidence.
 
+## Supplementary product cases
+
+`run_supplementary_cases.py` runs four product tests that are outside the
+78-case base on both SKUs. Pass `--build-root <base output>` to reuse the
+base builds. Coverage is merged into a separate native report per build and
+never into the signed base report.
+
+| Test | Mode | Expectation |
+| --- | --- | --- |
+| `thermo5_sku_axil_cdc_end_remaining_test` | AXI-Lite | STOP during an open packet drains the CDC residual; bit-true PASS |
+| `thermo5_sku_axil_product_identity_interframe_gap_test` | AXI-Lite | Two packets with an inter-frame gap; bit-true PASS |
+| `thermo5_sku_cdc_end_remaining_generic_test` | Parallel | Generic-FIFO end-of-packet residual; bit-true PASS |
+| `thermo5_sku_axil_early_restart_reproducer_test` | AXI-Lite | Raw RUN while DRAINING, partial FIFO: exactly one PA scoreboard `[BITTRUE]` fatal |
+
 ## V1.9 software-driver suite
 
 `run_v19_sw_driver.py` builds both product SKUs with `THERMO5_SW_DRIVER=1`

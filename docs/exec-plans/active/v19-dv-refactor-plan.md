@@ -73,8 +73,8 @@ five points change how the work must be done.
    coverage. The early-restart reproducer is a diagnostic that was kept
    out of the passing matrix by design; the V1.9 `raw_restart_partial`
    and `raw_restart_full` families now cover RUN during DRAINING at those
-   FIFO levels. Each class is either added to a runner or retired with a
-   written reason. None is deleted silently.
+   FIFO levels. All four now run in `run_supplementary_cases.py`; see the
+   owner decisions below.
 
 ## Phases
 
@@ -169,7 +169,12 @@ and the execution frontier.
    entry points.
 2. The `dsm-v13-round*` campaign targets and `verification/legacy/` are
    removed. `dsm-v13-round3-formal` stays until Phase E renames it.
-3. The early-restart reproducer is retired (superseded by the V1.9
-   `raw_restart_partial/full` families). The other three evidence-only
-   tests are added to a runner.
+3. The three evidence-only positive tests are added to
+   `verification/regression/run_supplementary_cases.py`. The early-restart
+   reproducer was planned for retirement, but it is not superseded: the
+   V1.9 misuse tests hold PA, so only the reproducer shows the data effect
+   of RUN while DRAINING. It is kept as an expected-negative case (partial
+   FIFO, exactly one PA scoreboard `[BITTRUE]` fatal). Its `full` target
+   times out in stimulus setup with these vectors; V1.9 `raw_restart_full`
+   covers that FIFO level.
 4. The reference model is not moved.

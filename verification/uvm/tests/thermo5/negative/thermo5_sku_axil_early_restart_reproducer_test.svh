@@ -1,7 +1,8 @@
 // Diagnostic reproducer for RUN reassertion before STOP drain completes. The
-// held PA sink creates real partial/full ingress occupancy; this test is kept
-// outside the passing regression matrix because the RTL stream checker reports
-// a four-plane mismatch for the early-restart sequence.
+// held PA sink creates real partial/full ingress occupancy. The PA scoreboard
+// reports a four-plane [BITTRUE] mismatch for the early-restart sequence, so
+// verification/regression/run_supplementary_cases.py runs the partial target
+// as an expected-negative case that requires exactly that mismatch.
 class thermo5_sku_axil_early_restart_reproducer_test extends thermo5_sku_axil_base_test;
   `uvm_component_utils(thermo5_sku_axil_early_restart_reproducer_test)
 
