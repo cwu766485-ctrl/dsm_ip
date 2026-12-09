@@ -1,0 +1,109 @@
+Old_TP108_ID,Old_Module_Feature,Old_Type,Old_Case_Ref,Old_Status,V18_Disposition,New_V18_Testpoint_IDs,Existing_TP41_IDs,Current_V18_Status,Audit_Delta_Notes
+TP-DSM-001,System E2E / EF1 & MASH11,Normal,thermo5_sku_bittrue_test.svh,Pending,IN_SCOPE_MAPPED,V18-SYS-01,TP-01,PASS,Verified in V1.8 base regression (78/78)
+TP-DSM-002,System random combination,Boundary,thermo5_sku_product_random_test.svh,Pending,IN_SCOPE_MAPPED,V18-SYS-02,TP-09,PASS,Verified in V1.8 base + Gate 3 (200/200)
+TP-DSM-003,System corner stimulus,Boundary,thermo5_sku_corner_tests.svh,Pending,IN_SCOPE_MAPPED,V18-SYS-01,TP-01,PASS,Deduplicated into V18-SYS-01 corner & bittrue
+TP-DSM-004,Low-power / Drain,Low-power,thermo5_sku_low_power_drain_test.svh,Pending,IN_SCOPE_MAPPED,V18-SUB-10,TP-13,PASS,Mapped to AXI-Lite STOP/drain; Parallel LP=0 formal-proven in V18-BLK-19
+TP-DSM-005,AXI-Lite register access,Normal,thermo5_sku_axil_register_access_test.svh,Pending (RAL missing),IN_SCOPE_MAPPED,V18-BLK-09,TP-14,PASS,Corrected stale Excel note: RAL (thermo5_axil_regmodel) IS implemented & verified
+TP-DSM-006,AXI-Lite COMMIT default,Normal,thermo5_sku_axil_config_test.svh,Pending,IN_SCOPE_MAPPED,"V18-SUB-06,V18-SYS-01",TP-10,PASS,Verified in V1.8 base & stateful lifecycle
+TP-DSM-007,AXI-Lite coeff transport,Normal,thermo5_sku_axil_coeff_transport_test.svh,Pending,IN_SCOPE_MAPPED,V18-BLK-11,TP-15,PROVEN,Verified by VCS + mailbox_common formal
+TP-DSM-008,AXI-Lite COMMIT phase,Boundary,thermo5_sku_axil_boundary_phase_test.svh,Pending,IN_SCOPE_MAPPED,V18-SUB-06,"TP-22,TP-23",PASS,Verified across pre/on/post boundary & stall
+TP-DSM-009,AXI-Lite nonlinear coeff transport,Normal,thermo5_sku_axil_nonlinear_dpd_test.svh,Pending,IN_SCOPE_MAPPED,V18-BLK-06,TP-38,PASS,Merged into V18-BLK-06 & V18-SUB-07
+TP-DSM-010,DPD nonlinear fixed-point,Normal,thermo5_sku_axil_nonlinear_bittrue_test.svh,Pending,IN_SCOPE_MAPPED,"V18-BLK-06,V18-SUB-07",TP-38,PASS,Verified by 60/60 DPD gap suite
+TP-DSM-011,DPD random configuration,Boundary,thermo5_sku_axil_random_dpd_bittrue_test.svh,Pending,IN_SCOPE_MAPPED,"V18-BLK-06,V18-SUB-07",TP-38,PASS,60/60 x_dpd_gain_profile hit
+TP-DSM-012,DPD saturation,Boundary,thermo5_sku_axil_dpd_saturation_bittrue_test.svh,Pending,IN_SCOPE_MAPPED,"V18-BLK-06,V18-SUB-07",TP-38,PASS,High-gain clamp verified against Python oracle
+TP-DSM-013,DPD 4-tap identity (non-product),Boundary,thermo5_sku_axil_tap4_identity_test.svh,Out-of-scope,OUT_OF_SCOPE_NA,N/A,N/A,N/A,Excluded: V1.8 product locks DPD_MAX_TAPS=1
+TP-DSM-014,DPD 4-tap nonlinear (non-product),Boundary,thermo5_sku_axil_nonlinear_tap4_bittrue_test.svh,Out-of-scope,OUT_OF_SCOPE_NA,N/A,N/A,N/A,Excluded: V1.8 product locks DPD_MAX_TAPS=1
+TP-DSM-015,AXI-Lite illegal frame,Exception,thermo5_sku_axil_illegal_frame_test.svh,Pending,IN_SCOPE_MAPPED,V18-SUB-03,TP-20,PASS,Verified sticky core_protocol_error & reset recovery
+TP-DSM-016,AXI-Lite early TLAST,Exception,thermo5_sku_axil_early_tlast_test.svh,Pending,IN_SCOPE_MAPPED,V18-SUB-04,TP-19,PASS,Verified sticky diagnostic without gearbox shift
+TP-DSM-017,Mailbox fault,Exception,thermo5_sku_axil_mailbox_fault_test.svh,Pending,IN_SCOPE_MAPPED,V18-BLK-10,TP-10,PROVEN,SLVERR + W1C ERROR + axil_cfg_r17_v2 formal
+TP-DSM-018,Reset pending COMMIT,Exception,thermo5_sku_axil_reset_pending_commit_test.svh,Pending,IN_SCOPE_MAPPED,"V18-BLK-12,V18-SUB-09","TP-17,TP-26,TP-32,TP-34",PASS,Common reset PASS; independent reset F012/F038 waived
+TP-DSM-019,STOP graceful drain,Normal,thermo5_sku_axil_graceful_stop_test.svh,Pending,IN_SCOPE_MAPPED,V18-SUB-10,"TP-13,TP-27,TP-31",PASS,Verified mid-packet & zero-traffic drain
+TP-DSM-020,STOP restart,Boundary,thermo5_sku_axil_stop_restart_test.svh,Pending,IN_SCOPE_MAPPED,"V18-SUB-11,V18-SUB-12","TP-12,TP-24,TP-35,TP-40",PASS,Empty restart PASS; non-empty bins F005-F010/F024-F029 waived
+TP-DSM-021,Early restart reproducer (out-of-contract),Exception,thermo5_sku_axil_early_restart_reproducer_test.svh,Out-of-scope,OUT_OF_SCOPE_NA,N/A,N/A,N/A,Excluded: diagnostic reproducer violating SW idle-before-RUN contract
+TP-DSM-022,Consecutive restarts & phase,Boundary,thermo5_sku_axil_round22_restarts_test.svh,Pending,IN_SCOPE_MAPPED,V18-SUB-11,TP-12,PASS,Deduplicated into V18-SUB-11
+TP-DSM-023,Random packet,Boundary,thermo5_sku_axil_random_packet_test.svh,Pending,IN_SCOPE_MAPPED,V18-SYS-02,TP-11,PASS,Verified in Gate 3 & consolidation campaign
+TP-DSM-024,Input starvation / underflow,Exception,thermo5_sku_axil_starvation_test.svh,Pending,IN_SCOPE_MAPPED,V18-SUB-02,TP-18,PASS,Expected diagnostic PASS
+TP-DSM-025,Outstanding bounds,Boundary,thermo5_sku_axil_outstanding_bounds_test.svh,Pending,IN_SCOPE_MAPPED,V18-BLK-18,TP-12,PROVEN,"SVA + lifecycle_{1,3}_v5 formal proven"
+TP-DSM-026,Long counter soak,Boundary,thermo5_sku_axil_counter_soak_test.svh,Pending,IN_SCOPE_MAPPED,V18-SYS-03,TP-02,PASS,Deduplicated into V18-SYS-03
+TP-DSM-027,Frame replacement & tail,Boundary,thermo5_sku_axil_frame_replacement_test.svh,Pending,IN_SCOPE_MAPPED,V18-SUB-14,TP-37,PASS,Verified in targeted candidate suite
+TP-DSM-028,AXIL reset sweep,Exception,thermo5_sku_axil_reset_sweep_test.svh,Pending,IN_SCOPE_MAPPED,V18-SUB-08,"TP-16,TP-25,TP-28,TP-29,TP-30",PASS,All FIFO occupancy x stall x reset states covered
+TP-DSM-029,Virtual sequence smoke,Normal,thermo5_sku_axil_virtual_sequence_smoke_test.svh,Pending,IN_SCOPE_MAPPED,V18-SUB-13,TP-21,PASS,Subsumed by stateful lifecycle & smoke
+TP-DSM-030,MASH11 rail / history,Boundary,thermo5_sku_axil_mash11_rail_history_test.svh,Pending,IN_SCOPE_MAPPED,V18-BLK-14,TP-01,PROVEN,MASH11 SKU
+TP-DSM-031,EF2 corner historical,Boundary,thermo5_sku_axil_ef2_corner_test.svh,Historical,OUT_OF_SCOPE_NA,N/A,N/A,N/A,Excluded: experimental EF2 (DSM_ARCH=2) out of V1.8 scope
+TP-DSM-032,Full IP bubble / backpressure,Boundary,thermo5_sku_bubble_backpressure_test.svh,Pending,IN_SCOPE_MAPPED,V18-SUB-01,TP-03,PASS,Verified in Parallel & AXI-Lite
+TP-DSM-033,FIFO full/empty boundary,Boundary,thermo5_sku_fifo_boundary_test.svh,Pending,IN_SCOPE_MAPPED,V18-SUB-01,TP-04,PASS,Verified in V1.8 base regression
+TP-DSM-034,FIFO empty / starvation,Exception,thermo5_sku_fifo_empty_test.svh,Pending,IN_SCOPE_MAPPED,V18-SUB-02,TP-05,PASS,Expected underflow & 7-word oracle PASS
+TP-DSM-035,FIFO full reset,Exception,thermo5_sku_fifo_full_reset_test.svh,Pending,IN_SCOPE_MAPPED,V18-SUB-08,TP-36,PASS,Seeds 239/240 (source/core edge) PASS
+TP-DSM-036,FIFO reset phase,Boundary,thermo5_sku_fifo_reset_phase_test.svh,Pending,IN_SCOPE_MAPPED,V18-SUB-08,TP-36,PASS,Deduplicated into V18-SUB-08
+TP-DSM-037,Full IP illegal frame,Exception,thermo5_sku_illegal_frame_test.svh,Pending,IN_SCOPE_MAPPED,V18-SUB-03,TP-08,PASS,Isolated misaligned frame_start PASS
+TP-DSM-038,Interp1 empty blocked,Boundary,thermo5_sku_interp1_empty_blocked_test.svh,Pending,IN_SCOPE_MAPPED,V18-SUB-02,TP-05,PASS,Deduplicated into V18-SUB-02
+TP-DSM-039,Full IP long counter,Performance,thermo5_sku_long_counter_test.svh,Pending,IN_SCOPE_MAPPED,V18-SYS-03,TP-02,PASS,Deduplicated into V18-SYS-03
+TP-DSM-040,Prestart empty,Boundary,thermo5_sku_prestart_empty_test.svh,Pending,IN_SCOPE_MAPPED,V18-SUB-02,TP-05,PASS,Deduplicated into V18-SUB-02
+TP-DSM-041,Full IP reset sweep,Exception,thermo5_sku_reset_sweep_test.svh,Pending,IN_SCOPE_MAPPED,V18-SUB-08,TP-07,PASS,Verified in Parallel & AXI-Lite
+TP-DSM-042,Full IP reset / replay,Exception,thermo5_sku_reset_test.svh,Pending,IN_SCOPE_MAPPED,V18-SUB-08,TP-06,PASS,Verified in V1.8 base regression
+TP-DSM-043,Sustained throughput,Performance,thermo5_sku_sustained_test.svh,Pending,IN_SCOPE_MAPPED,V18-SYS-03,TP-02,PASS,Deduplicated into V18-SYS-03
+TP-DSM-044,Full IP EF2 corner historical,Boundary,thermo5_sku_ef2_corner_test.svh,Historical,OUT_OF_SCOPE_NA,N/A,N/A,N/A,Excluded: experimental EF2 (DSM_ARCH=2) out of V1.8 scope
+TP-DSM-045,DPD elastic FIFO bubble,Boundary,thermo5_dpd_fifo_bubble_tb.sv,Pending,IN_SCOPE_MAPPED,V18-BLK-07,TP-03,PROVEN,Verified by directed TB & formal payload hold
+TP-DSM-046,Centered cubic chain trace,Boundary,thermo5_v14_cubic_chain_trace_tb.sv,Pending,IN_SCOPE_MAPPED,V18-BLK-08,TP-37,PROVEN,Verified by trace TB & cubic_miter_v3 formal
+TP-DSM-047,Checker mutation qualification,Exception,thermo5_unified_scoreboard_mutation_test.svh,Pending,IN_SCOPE_MAPPED,V18-BLK-20,TP-33,PASS,6 event-boundary + 1 PA pin-sample mutations detected
+TP-DSM-048,Generic AFIFO+Gearbox block,Normal,tb_dsm_axis14_to_core8_cdc.sv,Pending,IN_SCOPE_MAPPED,"V18-BLK-02,V18-BLK-03","TP-01,TP-04",PROVEN,Directed block TB + formal CDC/FIFO proofs
+TP-DSM-049,XPM AFIFO+Gearbox FPGA,Normal,tb_dsm_axis14_to_core8_cdc_xpm.sv,Out-of-scope,OUT_OF_SCOPE_NA,N/A,N/A,N/A,Excluded: FPGA-only XPM FIFO (FPGA_USE_XPM_FIFO=0 in V1.8)
+TP-DSM-050,Frame power controller,Low-power,tb_dsm_frame_power_ctrl.sv,Pending,IN_SCOPE_MAPPED,V18-BLK-19,TP-01,PROVEN,ENABLE_LOW_POWER_CTRL=0 in V1.8; formal proven off
+TP-DSM-051,XPM FIFO reset FPGA,Exception,tb_dsm_xpm_async_fifo_reset.sv,Out-of-scope,OUT_OF_SCOPE_NA,N/A,N/A,N/A,Excluded: FPGA-only XPM FIFO
+TP-DSM-052,Reset sync release,Boundary,tb_thermo5_reset_sync_release_audit.sv,Pending,IN_SCOPE_MAPPED,V18-BLK-01,"TP-06,TP-07",PROVEN,Directed audit TB + restart_epoch domain release proofs
+TP-DSM-053,DPD identity exhaustive,Boundary,tb_dpd_identity_exhaustive.sv,Pending,IN_SCOPE_MAPPED,V18-BLK-05,TP-01,PROVEN,Directed exhaustive sweep + identity_stages formal
+TP-DSM-054,DPD arithmetic block,Normal,tb_dpd_memory_poly_bittrue.sv,Pending,IN_SCOPE_MAPPED,V18-BLK-06,TP-38,PASS,Verified at block & 60/60 system DPD cross
+TP-DSM-055,DPD random protocol,Boundary,tb_dpd_memory_poly_random_protocol.sv,Pending,IN_SCOPE_MAPPED,V18-BLK-07,TP-03,PROVEN,Directed protocol TB + 33/33 formal payload hold
+TP-DSM-056,DPD polynomial closure,Boundary,tb_dpd_poly_closure.sv,Pending,IN_SCOPE_MAPPED,V18-BLK-06,TP-38,PASS,Deduplicated into V18-BLK-06
+TP-DSM-057,DPD fitted coefficients,Normal,tb_thermo5_fitted_dpd.sv,Pending,IN_SCOPE_MAPPED,V18-BLK-06,TP-38,PASS,Deduplicated into V18-BLK-06
+TP-DSM-058,Centered cubic sustained,Performance,tb_centered_cubic_sustained.sv,Pending,IN_SCOPE_MAPPED,V18-BLK-08,TP-37,PROVEN,Sustained throughput TB + formal
+TP-DSM-059,Polyphase interp alternative,Boundary,tb_interp_x2_vector_reachable.sv,Out-of-scope,OUT_OF_SCOPE_NA,N/A,N/A,N/A,Excluded: V1.8 uses INTERP_CENTERED_CUBIC=1
+TP-DSM-060,EF1 Cartesian DSM branch,Normal,tb_tid32_cartesian_fs4_gt_tx_bittrue.sv,Pending,IN_SCOPE_MAPPED,V18-BLK-13,TP-01,PASS,EF1 SKU
+TP-DSM-061,RAW64 digital boundary,Exception,tb_thermo5_raw64_continuous_tx.sv,Pending,IN_SCOPE_MAPPED,V18-BLK-17,TP-41,PASS,Verified at block & ASIC RTL smoke
+TP-DSM-062,AXIL mailbox internal boundary,Boundary,thermo5_axil_cfg_coverage_tb.sv,Pending,IN_SCOPE_MAPPED,"V18-BLK-09,V18-BLK-11","TP-14,TP-15",PASS,Verified at block & UVM RAL/predictor
+TP-DSM-063,Frontend subsystem bittrue,Normal,tb_tid32_thermo5_frontend_tx_bittrue.sv,Pending,IN_SCOPE_MAPPED,V18-SUB-01,TP-01,PASS,Deduplicated into V18-SUB-01 & V18-SYS-01
+TP-DSM-064,Frontend subsystem flow,Boundary,tb_tid32_thermo5_frontend_tx_flow_control.sv,Pending,IN_SCOPE_MAPPED,V18-SUB-01,TP-03,PASS,Deduplicated into V18-SUB-01
+TP-DSM-065,Backend subsystem bittrue,Normal,tb_tid32_thermo5_fs4_multipa_tx_bittrue.sv,Pending,IN_SCOPE_MAPPED,V18-SUB-01,TP-01,PASS,Deduplicated into V18-SUB-01 & V18-SYS-01
+TP-DSM-066,Backend subsystem backpressure,Boundary,tb_tid32_thermo5_fs4_multipa_tx_backpressure.sv,Pending,IN_SCOPE_MAPPED,V18-SUB-01,TP-03,PASS,Deduplicated into V18-SUB-01
+TP-DSM-067,AXIS full-chain directed,Normal,tb_thermo5_i2_d1_axis_bittrue.sv,Pending,IN_SCOPE_MAPPED,V18-SYS-01,TP-01,PASS,Deduplicated into V18-SYS-01
+TP-DSM-068,Serializer loopback FPGA,Performance,tb_tid32_thermo5_frontend_serdes_loopback.sv,Out-of-scope,OUT_OF_SCOPE_NA,N/A,N/A,N/A,Excluded: FPGA SerDes loopback outside ASIC boundary
+TP-DSM-069,GT parent FPGA,Normal,tb_thermo5_qsfp_gt14_parent.sv,Out-of-scope,OUT_OF_SCOPE_NA,N/A,N/A,N/A,Excluded: FPGA QSFP/GT14 parent
+TP-DSM-070,GT link fault FPGA,Exception,tb_thermo5_gt_parent_link_fault.sv,Out-of-scope,OUT_OF_SCOPE_NA,N/A,N/A,N/A,Excluded: FPGA QSFP/GT14 parent
+TP-DSM-071,RTL refactor equivalence,Boundary,tb_thermo5_round15_refactor_equiv.sv,Historical,OUT_OF_SCOPE_NA,N/A,N/A,N/A,Excluded: historical Round 15 refactor check
+TP-DSM-072,EF2 pair lookahead historical,Boundary,tb_thermo5_ef2_pair_lookahead.sv,Historical,OUT_OF_SCOPE_NA,N/A,N/A,N/A,Excluded: experimental EF2
+TP-DSM-073,ASIC dual-SKU smoke/fault,Normal,run_thermo5_asic_smoke.sh,Pending,IN_SCOPE_MAPPED,V18-SYS-04,TP-41,PASS,Verified on thermo5_asic_tx_top for EF1 & MASH11
+TP-DSM-074,256-QAM OFDM RF performance,Performance,make_qam_smoke_vectors.py,Pending,IN_SCOPE_MAPPED,V18-SYS-05,TP-41,PASS,"4-seed 224,256-bit benchmark completed"
+TP-DSM-075,MASH11 4-plane encoder math,Normal,test_thermo5.py,Pending,IN_SCOPE_MAPPED,V18-BLK-16,TP-01,PROVEN,64/64 formal encoder proofs + Python unit tests
+TP-DSM-076,MASH11 scalar residue model,Boundary,test_mash11.py,Pending,IN_SCOPE_MAPPED,V18-BLK-14,TP-01,PROVEN,Verified with MASH11 internal formal + rail test
+TP-DSM-077,RF receiver model,Performance,test_thermo5_receiver.py,Pending,IN_SCOPE_MAPPED,V18-SYS-05,TP-41,PASS,Verified in V18_SPECIAL_A_B.md & infra suite
+TP-DSM-078,ASIC filelist/infrastructure,Normal,test_v15_filelists.py,Pending,IN_SCOPE_MAPPED,V18-SYS-12,TP-41,PASS,50/50 make v15-infrastructure PASS
+TP-DSM-079,Formal outstanding guard SVA,Boundary,thermo5_sku_outstanding_guard_sva.sv,Pending,IN_SCOPE_MAPPED,V18-BLK-18,TP-12,PROVEN,Bound SVA + 14/14 lifecycle formal proven
+TP-DSM-080,Formal CDC/gearbox,Boundary,thermo5_generic_cdc_harness.sv,Pending,IN_SCOPE_MAPPED,"V18-BLK-02,V18-BLK-03",TP-01,PROVEN,cdc_default & restart_fifo_sync proven
+TP-DSM-081,Formal DPD stall,Boundary,thermo5_dpd_payload_hold_harness.sv,Pending,IN_SCOPE_MAPPED,V18-BLK-07,TP-03,PROVEN,"33/33 assertions proven, 3/3 covers"
+TP-DSM-082,Formal DPD identity,Normal,thermo5_dpd_identity_harness.sv,Pending,IN_SCOPE_MAPPED,V18-BLK-05,TP-01,PROVEN,identity_stages + one_tap_v2 proven
+TP-DSM-083,Formal reset,Boundary,thermo5_reset_harness.sv,Pending,IN_SCOPE_MAPPED,"V18-BLK-01,V18-BLK-11","TP-06,TP-17",PROVEN,Common-reset mailbox & domain release proven
+TP-DSM-084,Formal C1 lifecycle,Boundary,thermo5_round22_product_harness.sv,Pending,IN_SCOPE_MAPPED,V18-SUB-11,TP-12,PROVEN,"Superseded/verified by lifecycle_{1,3}_v5 (14/14 proven)"
+TP-DSM-085,Formal C2 prefill visibility,Boundary,thermo5_round22_product_harness.sv,Pending,IN_SCOPE_MAPPED,V18-SUB-11,TP-12,PROVEN,"Superseded/verified by lifecycle_{1,3}_v5"
+TP-DSM-086,Formal C3 standalone cover,Boundary,thermo5_round22_cubic_harness.sv,Pending,IN_SCOPE_MAPPED,V18-BLK-08,TP-37,PROVEN,Covered & proven in cubic_miter_v3
+TP-DSM-087,Formal C3 chain cover,Boundary,thermo5_round22_chain_harness.sv,Pending,IN_SCOPE_MAPPED,V18-BLK-08,TP-37,PROVEN,Covered & proven in cubic_miter_v3
+TP-DSM-088,Formal C3 observable irrelevance,Boundary,thermo5_round22_cubic_miter.sv,Pending,IN_SCOPE_MAPPED,V18-BLK-08,TP-37,PROVEN,20/20 proven in cubic_miter_v3
+TP-DSM-089,Formal legacy MASH reachability,Boundary,dsm_v13_mash11_reachability_harness.sv,Historical,OUT_OF_SCOPE_NA,N/A,N/A,N/A,Excluded: legacy unrolled combinational MASH11
+TP-DSM-090,Trace offline oracle,Normal,check_thermo5_monitor_trace.py,Pending,IN_SCOPE_MAPPED,V18-BLK-20,TP-33,PASS,Verified in V1.8 infrastructure
+TP-DSM-091,Trace oracle mutation,Exception,test_monitor_trace.py,Pending,IN_SCOPE_MAPPED,V18-BLK-20,TP-33,PASS,Verified in make v15-infrastructure
+TP-DSM-092,Coverage regression / waiver,Boundary,run_thermo5_code_coverage_closure.py,Pending,IN_SCOPE_MAPPED,V18-SYS-12,"TP-33,TP-40",APPROVED_WAIVER,100.00% Approved Adjusted via urg -excl_strict (2026-12-08)
+TP-DSM-093,AXIL BUSY / illegal TAPS COMMIT,Exception,thermo5_sku_axil_config_test.svh,Pending,IN_SCOPE_MAPPED,V18-BLK-10,TP-10,PROVEN,SLVERR + W1C + axil_cfg_r17_v2 formal
+TP-DSM-094,AXIL Read Snapshot,Boundary,thermo5_sku_axil_register_access_test.svh,Pending,IN_SCOPE_MAPPED,V18-BLK-09,TP-14,PASS,AR handshake snapshot verified
+TP-DSM-095,AXIS stability,Boundary,thermo5_sku_fifo_boundary_test.svh,Pending,IN_SCOPE_MAPPED,V18-SUB-05,TP-03,PASS,Deduplicated into V18-SUB-05
+TP-DSM-096,Gearbox 7 residuals,Boundary,tb_dsm_axis14_to_core8_cdc.sv,Pending,IN_SCOPE_MAPPED,V18-BLK-03,TP-01,PROVEN,Deduplicated into V18-BLK-03
+TP-DSM-097,AFIFO Gray pointer wrap,Boundary,thermo5_sku_fifo_boundary_test.svh,Pending,IN_SCOPE_MAPPED,V18-BLK-02,TP-04,PROVEN,Deduplicated into V18-BLK-02
+TP-DSM-098,Frame Gain fixed-point & boundary,Boundary,thermo5_sku_axil_random_dpd_bittrue_test.svh,Pending,IN_SCOPE_MAPPED,V18-BLK-04,TP-38,PASS,48 signed-gain cases PASS
+TP-DSM-099,Centered Cubic two-stage,Boundary,thermo5_v14_cubic_chain_trace_tb.sv,Pending,IN_SCOPE_MAPPED,V18-BLK-08,TP-37,PROVEN,Deduplicated into V18-BLK-08
+TP-DSM-100,MASH11 66-word initialization,Boundary,run_thermo5_asic_smoke.sh,Pending,IN_SCOPE_MAPPED,V18-BLK-14,TP-01,PROVEN,Deduplicated into V18-BLK-14
+TP-DSM-101,MASH11 credit FIFO stress,Boundary,thermo5_sku_bubble_backpressure_test.svh,Pending,IN_SCOPE_MAPPED,V18-BLK-15,TP-03,PROVEN,12/12 formal + backpressure simulation
+TP-DSM-102,MASH11 residue & companion alignment,Boundary,thermo5_sku_axil_mash11_rail_history_test.svh,Pending,IN_SCOPE_MAPPED,V18-BLK-14,TP-01,PROVEN,Deduplicated into V18-BLK-14
+TP-DSM-103,Four-plane partial ready/valid,Exception,tb_thermo5_raw64_continuous_tx.sv,Pending,IN_SCOPE_MAPPED,"V18-BLK-17,V18-SUB-05","TP-03,TP-41",PASS,Partial ready holds; partial valid never occurs
+TP-DSM-104,EF1 bank replica consistency,Boundary,tb_tid32_cartesian_fs4_gt_tx_bittrue.sv,Pending,IN_SCOPE_MAPPED,V18-BLK-13,TP-01,PASS,8-bank replica equality assertion clean
+TP-DSM-105,CDC launch glitch ECO,Exception,run_thermo5_code_coverage_closure.py,Pending,IN_SCOPE_MAPPED,V18-SYS-06,TP-41,OPEN,SpyGlass CDC 0 errors; 17 warnings & parent CDC constraints OPEN
+TP-DSM-106,RDC common reset contract,Exception,thermo5_sku_axil_reset_sweep_test.svh,Pending,IN_SCOPE_MAPPED,"V18-SUB-08,V18-SYS-07","TP-16,TP-41",OPEN,IP reset sweep PASS; SoC parent RDC integration OPEN (V18-SYS-07)
+TP-DSM-107,Low-power Clock Gating (V1.6 ICG/SAIF/LEC),Low-power,TBD (Excel),To add,IN_SCOPE_MAPPED,V18-SYS-08,TP-41,PASS,Updated from Excel TBD: V1.6.1 Formality LEC & PrimePower TT evidence exists; direct RTL-to-final LEC noted in risk
+TP-DSM-108,Gate-level reset & DFT (V1.7/V1.8 GLS/scan),Exception,TBD (Excel),To add,IN_SCOPE_MAPPED,"V18-SYS-09,V18-SYS-10,V18-SYS-11",TP-41,OPEN,Updated from Excel TBD: Pre-layout ATPG & Zero-Delay GLS PASS (8/8); Timed SDF GLS OPEN (V18-SYS-11)

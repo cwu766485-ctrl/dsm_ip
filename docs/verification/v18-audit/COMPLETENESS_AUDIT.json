@@ -1,0 +1,141 @@
+{
+  "schema_version": "thermo5-v18-completeness-audit/1",
+  "baseline_commit": "c4033e0 / 59b3655",
+  "golden_rtl_modified": false,
+  "requirements": {
+    "high_level_count": 12,
+    "fine_grained_features_count": 36,
+    "feature_status_counts": {
+      "PROVEN": 12,
+      "PASS": 20,
+      "OPEN": 3,
+      "APPROVED_WAIVER": 1
+    }
+  },
+  "testpoints": {
+    "deduplicated_applicable_count": 46,
+    "by_level": {
+      "Block": 20,
+      "Subsystem": 14,
+      "IP/System": 12
+    },
+    "by_test_type": {
+      "Boundary": 15,
+      "Performance": 4,
+      "Normal": 8,
+      "Exception": 12,
+      "Concurrent": 7
+    },
+    "by_requirement_category": {
+      "Interface & Protocol": 12,
+      "Microarchitectural Constraints": 9,
+      "Product Functional": 14,
+      "Error & Recovery": 8,
+      "Concurrent": 2,
+      "Performance": 1
+    },
+    "by_applicable_arch": {
+      "EF1,MASH11": 42,
+      "EF1": 1,
+      "MASH11": 3
+    },
+    "by_status": {
+      "PROVEN": 13,
+      "PASS": 27,
+      "APPROVED_WAIVER": 3,
+      "OPEN": 3
+    },
+    "checker_linked_count": 46,
+    "checker_linkage_pct": 100.0
+  },
+  "three_way_mapping": {
+    "old_excel_total": 108,
+    "in_scope_mapped": 94,
+    "out_of_scope_na": 14,
+    "existing_tp41_total": 41,
+    "new_v18_total": 46
+  },
+  "coverage_closure": {
+    "raw_functional_bins": "400/420 (95.24%)",
+    "raw_cross_bins": "192/210 (91.43%)",
+    "approved_functional_waivers": 38,
+    "approved_code_waivers": 10829,
+    "newly_hit_code_bins": 11,
+    "open_code_bins": 0,
+    "open_functional_bins": 0,
+    "configs": {
+      "ef1/parallel": {
+        "raw_line": "2501/2651",
+        "raw_cond": "461/540",
+        "raw_branch": "360/432",
+        "raw_toggle": "85780/90334",
+        "raw_fsm_states": "13/13",
+        "raw_fsm_transitions": "22/22",
+        "approved_line": "2501/2501 (100.00%)",
+        "approved_cond": "461/461 (100.00%)",
+        "approved_branch": "360/360 (100.00%)",
+        "approved_toggle": "85780/85780 (100.00%)",
+        "approved_group_pct": 100.0
+      },
+      "ef1/axi_lite": {
+        "raw_line": "2876/2886",
+        "raw_cond": "627/677",
+        "raw_branch": "525/536",
+        "raw_toggle": "96376/96554",
+        "raw_fsm_states": "13/13",
+        "raw_fsm_transitions": "22/22",
+        "approved_line": "2876/2876 (100.00%)",
+        "approved_cond": "627/627 (100.00%)",
+        "approved_branch": "525/525 (100.00%)",
+        "approved_toggle": "96376/96376 (100.00%)",
+        "approved_group_pct": 100.0
+      },
+      "mash11/parallel": {
+        "raw_line": "2474/2627",
+        "raw_cond": "485/575",
+        "raw_branch": "385/461",
+        "raw_toggle": "86084/90932",
+        "raw_fsm_states": "16/16",
+        "raw_fsm_transitions": "26/26",
+        "approved_line": "2474/2474 (100.00%)",
+        "approved_cond": "485/485 (100.00%)",
+        "approved_branch": "385/385 (100.00%)",
+        "approved_toggle": "86084/86084 (100.00%)",
+        "approved_group_pct": 100.0
+      },
+      "mash11/axi_lite": {
+        "raw_line": "2849/2862",
+        "raw_cond": "652/712",
+        "raw_branch": "550/565",
+        "raw_toggle": "96682/97152",
+        "raw_fsm_states": "16/16",
+        "raw_fsm_transitions": "26/26",
+        "approved_line": "2849/2849 (100.00%)",
+        "approved_cond": "652/652 (100.00%)",
+        "approved_branch": "550/550 (100.00%)",
+        "approved_toggle": "96682/96682 (100.00%)",
+        "approved_group_pct": 100.0
+      }
+    }
+  },
+  "regression_scale": {
+    "base_cases": 78,
+    "gate3_seeds_total": 200,
+    "gate3_beats_per_sku": 1546240,
+    "gate3_checked_bits_per_sku": 692715520,
+    "stateful_lifecycle_seeds_total": 48,
+    "stateful_applied_configs_per_sku": 192,
+    "stateful_checked_bits_per_sku": 6078464,
+    "directed_dpd_cases_total": 128,
+    "consolidation_campaign_total": 1000,
+    "zero_error_audit_legal_runs": 1412,
+    "zero_error_audit_expected_neg_runs": 76,
+    "zero_delay_gls_cases_total": 8,
+    "infrastructure_unittests": 50
+  },
+  "retained_obligations": [
+    "SoC parent common-reset integration check: verify s_axil_aresetn, s_axis_aresetn, and core_aresetn are asserted together from a common source (F012, F038, axil_cfg_r17_v2).",
+    "SW graceful-stop/restart driver contract: observe STATUS.RUN_ACTIVE==1 before issuing STOP, and poll idle STATUS before issuing RUN (F005-F010, F024-F029)."
+  ],
+  "audit_errors": []
+}

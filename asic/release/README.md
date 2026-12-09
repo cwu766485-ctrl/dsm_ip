@@ -25,19 +25,31 @@ layout and R0 audit. Generated release archives live in the repository-root
 
 ## GitHub branches and release milestones
 
-The repository retains six branches. The version rows below identify
-engineering milestones. Refer to Git ancestry for dependencies.
+The repository retains ten branches. The version rows below identify
+engineering milestones. Refer to Git ancestry for dependencies. The
+latest work is `refactor/thermo5-v1.8_dv_consolidation`, which descends
+linearly from `dsm_v1.8_asic_gls_final_release`. `main` is not
+fast-forwarded because it keeps the original multi-SKU tree.
 
 | Branch | Scope | Frozen reference |
 | --- | --- | --- |
-| [main](https://github.com/cwu766485-ctrl/dsm_ip/tree/main) | Default repository entry | — |
+| [main](https://github.com/cwu766485-ctrl/dsm_ip/tree/main) | Original multi-SKU source tree and default repository entry | — |
 | [dsm_v1.2_cdc_rdc](https://github.com/cwu766485-ctrl/dsm_ip/tree/dsm_v1.2_cdc_rdc) | V1.2 CDC/RDC | [thermo5-v1.2-cdc-rdc](https://github.com/cwu766485-ctrl/dsm_ip/tree/thermo5-v1.2-cdc-rdc) at e6c3222 |
 | [dsm_v1.3_uvm_platform](https://github.com/cwu766485-ctrl/dsm_ip/tree/dsm_v1.3_uvm_platform) | V1.3 UVM platform | [thermo5-v1.3-uvm-platform](https://github.com/cwu766485-ctrl/dsm_ip/tree/thermo5-v1.3-uvm-platform) at 2d2364f |
 | [dsm_v1.4_coverage_closure](https://github.com/cwu766485-ctrl/dsm_ip/tree/dsm_v1.4_coverage_closure) | V1.4 coverage closure | [thermo5-v1.4-coverage-closure](https://github.com/cwu766485-ctrl/dsm_ip/tree/thermo5-v1.4-coverage-closure) at 7f65486 |
 | [dsm_v1.5_asic_syn_pt_sta](https://github.com/cwu766485-ctrl/dsm_ip/tree/dsm_v1.5_asic_syn_pt_sta) | V1.5 ASIC synthesis and STA | [thermo5-v1.5-asic-syn-pt-sta](https://github.com/cwu766485-ctrl/dsm_ip/tree/thermo5-v1.5-asic-syn-pt-sta) at a457be1 |
-| [dsm_v1.8_asic_gls_final_release](https://github.com/cwu766485-ctrl/dsm_ip/tree/dsm_v1.8_asic_gls_final_release) | V1.8 ASIC GLS and R0 follow-up | [thermo5-v1.8-academic](https://github.com/cwu766485-ctrl/dsm_ip/tree/thermo5-v1.8-academic) at 618b763 |
+| [dsm_v1.6_asic_lec_power](https://github.com/cwu766485-ctrl/dsm_ip/tree/dsm_v1.6_asic_lec_power) | V1.6 LEC and power, promoted V1.6.1 inputs | [thermo5-v1.6-original-baseline](https://github.com/cwu766485-ctrl/dsm_ip/tree/thermo5-v1.6-original-baseline) at be56b5a |
+| [dsm_v1.6.1_asic_clock_gating](https://github.com/cwu766485-ctrl/dsm_ip/tree/dsm_v1.6.1_asic_clock_gating) | V1.6.1 clock gating audit | [thermo5-v1.6.1-cg-audit](https://github.com/cwu766485-ctrl/dsm_ip/tree/thermo5-v1.6.1-cg-audit) at eaaf129 |
+| [dsm_v1.7_asic_dft_atpg](https://github.com/cwu766485-ctrl/dsm_ip/tree/dsm_v1.7_asic_dft_atpg) | V1.7 DFT Lite and ATPG | [thermo5-v1.7-dft-atpg](https://github.com/cwu766485-ctrl/dsm_ip/tree/thermo5-v1.7-dft-atpg) at 19deda4 |
+| [dsm_v1.8_asic_gls_final_release](https://github.com/cwu766485-ctrl/dsm_ip/tree/dsm_v1.8_asic_gls_final_release) | V1.8 ASIC GLS, R0 follow-up and frozen DV portfolio | [thermo5-v1.8-dv-final](https://github.com/cwu766485-ctrl/dsm_ip/tree/thermo5-v1.8-dv-final) at 7e8f538 |
+| [refactor/thermo5-v1.8_dv_consolidation](https://github.com/cwu766485-ctrl/dsm_ip/tree/refactor/thermo5-v1.8_dv_consolidation) | **Latest.** V1.8 DV consolidation, 100% approved adjusted coverage and VPLAN traceability audit | [thermo5-v1.8-dv-consolidation](https://github.com/cwu766485-ctrl/dsm_ip/tree/thermo5-v1.8-dv-consolidation) at branch head |
 
-V1.6, V1.6.1 and V1.7 are available as historical tags.
+The `thermo5-v1.8-academic` tag (618b763) freezes the ASIC release
+manifest, and `thermo5-v1.8-dv-portfolio-candidate` (14114ba) freezes the DV
+candidate. Local working and backup branches are not published; tags
+under `archive/` preserve earlier remote branch tips.
+
+V1.6, V1.6.1 and V1.7 also have historical tags.
 
 | Milestone | Tag | Commit |
 | --- | --- | --- |

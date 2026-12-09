@@ -1,3 +1,31 @@
+## 2026-12-09 — Branch management and documentation refresh
+
+- Changed files: `README.md`, `asic/release/README.md`,
+  `docs/exec-plans/active/execution-frontier.md`, `docs/UPDATE_LOG.md`.
+- Reason: committed the pending V1.8 VPLAN traceability audit, added the
+  latest V1.8 DV status to the README, and corrected the GitHub branch
+  table. The table listed six branches; GitHub now holds ten.
+- Branch state: `refactor/thermo5-v1.8_dv_consolidation` is the latest
+  branch and descends linearly from `dsm_v1.8_asic_gls_final_release`.
+  `main` stays at the original multi-SKU tree. The new tag
+  `thermo5-v1.8-dv-consolidation` marks the latest branch head. No
+  published branches were removed. Local backup and round branches were
+  saved to a Git bundle outside the repository and then pruned locally.
+- Checks: `python3 tools/hw/audit_v18_vplan_traceability.py --check`
+  (0 errors); `make v15-infrastructure` (2 + 48 = 50 tests OK);
+  `git diff --check` clean; `git diff --stat rtl/` empty.
+- Remaining limitations: no RTL, simulation or EDA flow was rerun for this
+  documentation change. SpyGlass Lint/CDC disposition, SoC common-reset
+  and RDC, and Timed SDF GLS remain open.
+
+## 2026-12-08 10:15 SGT — Thermo5 V1.8 Verification Plan & Requirement Traceability Audit
+
+- Rebuilt V1.8 product and verification specs (`docs/SPEC.md`, `docs/verification/thermo5-tx-system-verification-spec.md`, `docs/VPLAN.md`) for official SKUs **EF1** (`DSM_ARCH=1`) and **Pipelined MASH11** (`DSM_ARCH=3`), excluding experimental EF2, legacy BP-EFDSM2/x4, 4-tap DPD, and FPGA-only flows.
+- Created machine-auditable V1.8 traceability package under `docs/verification/v18-audit/` (`DETAILED_TESTPOINT_MATRIX.csv` with 46 deduplicated Block/Subsystem/IP-System testpoints, `REQUIREMENT_TRACEABILITY_MATRIX.csv` with 12 REQs & 36 FEATs, `THREE_WAY_PLAN_MAPPING.csv` reconciling all 108 historical Excel points ↔ 46 detailed ↔ 41 product VPs, `TEST_CASE_INVENTORY.csv`, `COMPLETENESS_AUDIT.md`, and `COMPLETENESS_AUDIT.json`).
+- Added programmatic validator `tools/hw/audit_v18_vplan_traceability.py` (`0` errors, `46/46` 100.0% checker-linked, `13 PROVEN`, `27 PASS`, `3 APPROVED_WAIVER`, `3 OPEN`; `14/108` historical items `N/A`).
+- Refreshed `docs/evidence/PRODUCT_METRICS.{md,json}`, `docs/evidence/RESUME_VERIFICATION.md`, `verification/regression/README.md`, and `docs/exec-plans/active/execution-frontier.md` with Raw (`400/420` 95.24% func, `192/210` 91.43% cross) and Approved Adjusted (`100.00%` across all 4 configs) coverage and retained obligations (`F012/F038`, `F005–F010/F024–F029`).
+- Verified `tools/hw/audit_v18_vplan_traceability.py --check`, `make v15-infrastructure`, and `git diff --stat rtl/` empty.
+
 ## 2026-12-08 09:17 SGT — Thermo5 V1.8 100% Approved Coverage Signoff
 
 - Approved Plan A scoped waivers per Project Owner signoff (`2026-12-08 09:12 SGT`): promoted all `10,829` code bins (`10,780` formal/static + `49` O1–O6, `0` `OPEN`) in `CODE_BIN_CLOSURE.csv.gz` and all `38` functional/cross bins (`F001–F038`) in `FUNCTIONAL_BIN_CLOSURE_LEDGER.csv`.

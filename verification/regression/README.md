@@ -17,7 +17,10 @@ python3 verification/regression/merge_product_scenarios.py "$out/expanded" \
 ```
 
 [Base case inventory](TEST_INVENTORY.csv) records 39 cases per SKU across
-the two modes. Each test name continues to work with the existing VCS
+the two modes. For the full V1.8 suite inventory across Base, Gate 3, Stateful,
+Directed DPD, Formal, ASIC Smoke, and GLS, see
+[V1.8 Test Case Inventory](../../docs/verification/v18-audit/TEST_CASE_INVENTORY.csv)
+and [VPLAN](../../docs/VPLAN.md). Each test name continues to work with the existing VCS
 Make target and plusargs.
 
 | Random family | Mode | Seeds per SKU | Stimulus |

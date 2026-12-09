@@ -1,6 +1,23 @@
 # Execution frontier
 
-## Current execution state — V1.8 100% Approved Coverage Closure (2026-12-08)
+## Repository state (2026-12-09)
+
+- Latest branch: `refactor/thermo5-v1.8_dv_consolidation`, tagged
+  `thermo5-v1.8-dv-consolidation`. Use this branch for review and portfolio
+  walkthroughs.
+- Next action: close the three OPEN gates (`V18-SYS-06`, `V18-SYS-07`,
+  `V18-SYS-11`) or record their dispositions.
+
+## Current execution state — V1.8 Verification Plan & Requirement Traceability Audit (2026-12-08)
+
+- **SPEC & Hierarchical VPLAN Rebuilt**: Updated [SPEC.md](../../SPEC.md), [thermo5-tx-system-verification-spec.md](../../verification/thermo5-tx-system-verification-spec.md), [VPLAN.md](../../VPLAN.md), [PRODUCT_METRICS.md](../../evidence/PRODUCT_METRICS.md), and [RESUME_VERIFICATION.md](../../evidence/RESUME_VERIFICATION.md) to reflect frozen V1.8 **EF1** (`DSM_ARCH=1`) and **Pipelined MASH11** (`DSM_ARCH=3`) RTL (`c4033e0` / `59b3655`).
+- **Programmatic Traceability & Completeness Audit (`audit_v18_vplan_traceability.py --check`, 0 errors)**:
+  - `12/12` high-level requirements (`REQ-01..REQ-12`) and `36` fine-grained features (`FEAT-01..FEAT-36`) mapped across **46 deduplicated testpoints** (`20 Block`, `14 Subsystem`, `12 IP/System`; `100.0%` checker-linked): **`13 PROVEN`, `27 PASS`, `3 APPROVED_WAIVER`, `3 OPEN`**.
+  - Reconciled **108/108** historical Excel testpoints (`94 IN_SCOPE_MAPPED`, `14 OUT_OF_SCOPE_NA`) and **41/41** product verification points in [THREE_WAY_PLAN_MAPPING.csv](../../verification/v18-audit/THREE_WAY_PLAN_MAPPING.csv).
+  - Remaining `3 OPEN` gates are genuine SoC/backend signoffs: `V18-SYS-06` (SpyGlass Lint/CDC warnings), `V18-SYS-07` (SoC parent common-reset & RDC), and `V18-SYS-11` (Timed SDF GLS).
+- **Evidence**: [Completeness Audit](../../verification/v18-audit/COMPLETENESS_AUDIT.md) · [Detailed Testpoint Matrix](../../verification/v18-audit/DETAILED_TESTPOINT_MATRIX.csv)
+
+## Previous execution state — V1.8 100% Approved Coverage Closure (2026-12-08)
 
 - **Code & Functional Coverage (100.00% Approved Adjusted)**: Project Owner approved Plan A scoped waivers (`2026-12-08 09:12 SGT`) covering all `10,829` remaining code bins (`10,780` formal/static + `49` scoped O1–O6, plus `11` newly `HIT`, `0` `OPEN`) and all `38` functional/cross bins (`F001–F038` `APPROVED_SCOPED_WAIVER`).
 - **URG Strict Verification**: All 4 configurations (`ef1/parallel`, `ef1/axi_lite`, `mash11/parallel`, `mash11/axi_lite`) passed `urg -full64 -excl_strict` against `approved_el/*_approved.el` with `rc=0`, `0` warnings, `0` errors, and **100.00%** across Line, Cond, Branch, Toggle, FSM States/Transitions, and Group. Golden RTL (`rtl/`) remains untouched.

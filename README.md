@@ -1,5 +1,33 @@
 # thermo5 Digital Transmitter IP
 
+## Latest status — V1.8 DV consolidation (2026-12-08)
+
+Latest branch: `refactor/thermo5-v1.8_dv_consolidation`, which descends
+from `dsm_v1.8_asic_gls_final_release`. The product RTL is unchanged from
+the frozen V1.8 baseline `c4033e0`.
+
+- **Coverage:** 100.00% approved adjusted Line, Condition, Branch, Toggle,
+  FSM and Group coverage on all four product builds (EF1 and MASH11, each
+  in Parallel and AXI-Lite mode), checked with `urg -full64 -excl_strict`.
+  Raw coverage is kept as well: 400/420 functional bins and 192/210 cross
+  bins. Signed scoped waivers cover 10,829 code bins and 38
+  functional/cross bins.
+- **Traceability:** 12 requirements and 36 features trace to 46
+  deduplicated testpoints (20 Block, 14 Subsystem, 12 IP/System), every
+  one linked to a checker. Status: 13 PROVEN, 27 PASS, 3 APPROVED_WAIVER
+  and 3 OPEN. The audit reconciles all 108 historical and 41 product
+  testpoints. Run `python3 tools/hw/audit_v18_vplan_traceability.py --check`.
+- **Regression:** each SKU passed 39 base cases, 100 Gate 3 seeds
+  (692,715,520 checked output bits) and 24 stateful lifecycle seeds, all
+  with zero mismatches. The 1,000-seed consolidation campaign produced
+  no unexpected errors.
+- **Open:** SpyGlass Lint/CDC warning disposition, SoC parent
+  common-reset and RDC, and Timed SDF GLS.
+
+[VPLAN](docs/VPLAN.md) · [Completeness audit](docs/verification/v18-audit/COMPLETENESS_AUDIT.md) ·
+[Coverage closure report](docs/evidence/v18-cov100-closure/REPORT.md) ·
+[Branches and tags](asic/release/README.md#github-branches-and-release-milestones)
+
 ## V1.8 ASIC Academic/Portfolio Release
 
 The Thermo5 digital ASIC products are EF1 and Pipelined MASH11. The V1.8

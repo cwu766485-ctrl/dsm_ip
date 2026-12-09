@@ -1,36 +1,13 @@
-# Résumé evidence — verification
+# Résumé Evidence — Verification (Thermo5 V1.8)
 
-- Closed the scoped DPD arithmetic cross to 60/60 and the COMMIT ×
-  Boundary × Stall cross to 2/2 for each SKU. Added 3,425 native
-  AXI-Lite Toggle hits per SKU through directed legal tests.
-  [Final DV report](V18_FINAL_DV_CLOSURE.md#round-1--coverage-disposition)
-- Reached a nonempty FIFO → drained STATUS → accepted RUN Formal
-  witness on both product builds. Proved local Gray pointer
-  stability and synchronization properties. The unbounded
-  end-to-end proof remains open.
-  [Formal evidence](V18_FINAL_DV_CLOSURE.md#round-2--drained-restart-formal)
-- Traced 12 functional requirements to 41 checked testpoints and Formal witnesses.
-  EF1 and Pipelined MASH11 each passed 39 base executions, 100 Gate 3
-  seeds and 24 multistage lifecycle seeds. The packet tiers of Gate 3
-  checked 692,715,520 output bits per SKU with zero mismatches.
-  [Regression evidence and traceability](V18_DV_PORTFOLIO_CANDIDATE.md#software-lifecycle-and-regression-populations)
-- Applied 192 DPD configurations per SKU through real AXI-Lite
-  traffic in the stateful campaign. Checked the RAL mirror, independent
-  configuration predictor, reset recovery and 6,078,464 output bits
-  per SKU with zero mismatches.
-  [Stateful case records](v18-dv-candidate/STATEFUL_CASES.csv)
-- Qualified six faults at the SystemVerilog event boundary. Checked an
-  additional single-bit fault at the PA sample boundary and replayed
-  two historical AXI-Lite COMMIT defects with VCS.
-  [Checker qualification](V18_FINAL_DV.md#register-model-and-checker-qualification)
-- Proved 12 scoped adapter assertions for the full-width Pipelined
-  MASH11 path. Proved transaction conservation and no unaccepted
-  retirement independently, then reused them for the 17-credit bound.
-  [Formal evidence](V18_VERIFICATION_CLOSURE.md#mash11-adapter-proof)
-- Correlated zero-delay GLS against the frozen EF1 Round 1 and sized
-  MASH11 Post-DFT netlists. Four cases per SKU completed with zero
-  mismatches. [Original GLS report](../../asic/release/signoff_summary/THERMO5_V18_DUAL_SKU_GLS_FINAL_REPORT.md)
-  [Candidate SHA-256 and RTL source binding](PRODUCT_BASELINE.json)
-
-Functional and cross coverage signoff remains open. The product
-release remains Academic/Portfolio. [Remaining open issues](v18-dv-final/REMAINING_OPEN_ISSUES.md)
+- **Hierarchical VPLAN & Traceability Audit**: Traced **12** product-level requirements (`REQ-01..REQ-12`) and **36** fine-grained features (`FEAT-01..FEAT-36`) to **46** deduplicated applicable testpoints (`20 Block`, `14 Subsystem`, `12 IP/System`; **100.0%** checker-linked; `13 PROVEN`, `27 PASS`, `3 APPROVED_WAIVER`, `3 OPEN`), reconciling 108/108 historical testpoints and 41/41 product verification points with `0` audit errors.
+  [Completeness Audit](../verification/v18-audit/COMPLETENESS_AUDIT.md) · [VPLAN](../VPLAN.md)
+- **100.00% Approved Adjusted Code & Functional Coverage**: Achieved **100.00%** Approved Adjusted Line, Condition, Branch, Toggle, FSM, and Group coverage across all 4 product elaborations (`ef1/parallel`, `ef1/axi_lite`, `mash11/parallel`, `mash11/axi_lite`) validated via `urg -full64 -excl_strict` (0 errors, 0 warnings), while retaining Raw coverage (`400/420` 95.24% functional, `192/210` 91.43% cross) and `10,829` code + `38` functional/cross signed scoped waivers.
+  [V1.8 Coverage Closure Report](v18-cov100-closure/REPORT.md)
+- **Constrained-Random & Bit-True Regression Scale**: EF1 and Pipelined MASH11 each passed **39** base executions (`78/78`), **100** Gate 3 seeds (`200/200`; `1,546,240` input beats and `692,715,520` checked output bits per SKU with 0 mismatches), **24** multistage stateful lifecycle seeds (`48/48`; `192` applied DPD configs and `6,078,464` checked bits per SKU with UVM RAL & predictor), **64** directed DPD arithmetic cases (`60/60` DPD×Gain×Profile + `2/2` COMMIT×Boundary×Stall), and **1,000** consolidation seeds (`1,412` legal + `76` expected negative logs with 0 unexpected errors).
+  [Final DV Report](V18_FINAL_DV.md) · [Consolidation Audit](../verification/THERMO5_V18_DV_CONSOLIDATION.md)
+- **Formal Verification (VC Formal) & Checker Qualification**: Proved DPD payload/metadata hold (`33/33`), Parallel LP-off (`15/15`), MASH11 adapter (`12/12`), MASH11 encoder codebook (`64/64`), lifecycle conservation (`14/14`), centered-cubic miter (`20/20`), AXI-Lite config (`3/3`), and Restart `STATUS` freshness + quiescent storage step (with BMC depth-555 zero-CEX convergence boundary). Qualified scoreboards with 6 event-boundary + 1 PA pin-sample fault injections and 50/50 infrastructure unit tests.
+  [Restart Epoch Report](v18-restart-epoch/REPORT.md) · [Final DV Closure](V18_FINAL_DV_CLOSURE.md)
+- **Pre-Layout ASIC & Zero-Delay GLS Correlation**: Passed `4/4` Zero-Delay Post-DFT GLS cases per SKU (`8/8`, `9,866` 4-plane words, 0 mismatches) on `thermo5_asic_tx_top`, alongside V1.6.1 Formality LEC (`188,635` / `119,763` points) and V1.7 ATPG (`96.48%` / `97.21%`).
+  [Zero-Delay GLS Report](../../asic/release/signoff_summary/THERMO5_V18_DUAL_SKU_GLS_FINAL_REPORT.md)
+- **Explicit Retained Obligations & Open Items**: SoC parent common-reset integration (`F012/F038`), SW `RUN_ACTIVE`-before-`STOP` / `idle`-before-`RUN` driver contract (`F005–F010/F024–F029`), SpyGlass Lint/CDC warning disposition (`V18-SYS-06`), SoC RDC (`V18-SYS-07`), and Timed SDF GLS (`V18-SYS-11`).

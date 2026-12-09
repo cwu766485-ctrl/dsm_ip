@@ -1,10 +1,15 @@
 {
   "schema_version": "dsm-product-metrics/1",
   "audit_entry_commit": "c4033e0fb4c6333058d90314283b31dbaa1d9da3",
-  "status": "EVIDENCE_REFRESH_WITH_OPEN_ITEMS",
+  "status": "APPROVED_SCOPED_DV_CLOSURE_WITH_SOC_ASIC_OPEN_ITEMS",
   "baseline": "docs/evidence/PRODUCT_BASELINE.json",
-  "approved_current_product_waivers": 0,
-  "coverage_closure": "OPEN",
+  "approved_current_product_waivers": {
+    "code": 10829,
+    "functional_cross": 38
+  },
+  "coverage_closure": "APPROVED_SCOPED_100_PCT",
+  "v18_cov100_closure": "docs/evidence/v18-cov100-closure/EVIDENCE.json",
+  "v18_completeness_audit": "docs/verification/v18-audit/COMPLETENESS_AUDIT.json",
   "skus": {
     "ef1": {
       "spyglass": {

@@ -1,195 +1,60 @@
-# Thermo5 TX Transaction and Verification Contract
+# Thermo5 V1.8 TX Transaction and Verification Specification
 
-## Scope and product configuration
+## 1. Scope and Official V1.8 Product Configuration
 
-This contract describes the current TX-only Linux verification configuration:
-Centered-Cubic interpolation enabled for both x2 stages, EF2 TIDSM order 2,
-STEP 5120, one active DPD tap with the reset-loaded identity image, Generic
-asynchronous FIFO, and the AXI-Lite TX wrapper where control-plane behavior is
-under test. The contract is derived from `tid32_thermo5_axi_lite_axis_frontend_tx`,
-`dsm_axis14_to_core8_cdc`, `tid32_thermo5_frontend_tx`, and the UVM interfaces.
+This specification defines the verification contract, transaction rules, checkers, formal scope, and coverage closure governance for **Thermo5 V1.8** across both official product SKUs:
+- **EF1** (`DSM_ARCH=1`, `TIDSM_ORDER=1`, `STEP=7168`)
+- **Pipelined MASH11** (`DSM_ARCH=3`, `THERMO5_ASIC_MASH11`, L=32 2-stage pipelined core + 16-entry credit FIFO + 4-plane `[-3, -1, +1, +3]` encoder)
 
-## Accepted transactions and identifiers
+Both SKUs are verified in **Parallel** (`tid32_thermo5_axis_frontend_tx`, `ENABLE_LOW_POWER_CTRL=0`), **AXI-Lite** (`tid32_thermo5_axi_lite_axis_frontend_tx`), and **ASIC Digital/RF Boundary** (`thermo5_asic_tx_top`) elaborations with:
+- `W=16`, `GAIN_W=16`, `DPD_MAX_TAPS=1`, `INTERP_TAPS=2`, `INTERP_CENTERED_CUBIC=1`, `BYPASS_DPD=0`, `FPGA_USE_XPM_FIFO=0`.
+- Clocks: `s_axil_aclk` (100 MHz), `s_axis_aclk` (125 MHz), `core_clk` (218.75 MHz).
 
-- **AXIS beat:** one handshake (`TVALID && TREADY`) transfers 14 signed 16-bit
-  complex I/Q samples. Lane 0 is earliest. `TUSER_FRAME_START` and gain belong
-  to the accepted beat; they are not sampled from an unaccepted presentation.
-- **DSP frame:** a frame start is legal only at a 56-complex-sample boundary:
-  four AXIS beats or seven 8-sample core words. The source marker must survive
-  the gearbox with zero residual samples. The frame gain is selected at the
-  accepted frame-start word. The same marker is the DPD configuration boundary
-  after it traverses the frontend elastic path.
-- **AXIS packet:** in the AXI-Lite wrapper, an accepted `TLAST` is legal when
-  the accepted-beat phase is 31 modulo 32. Thus each packet is a positive
-  multiple of 32 beats (448 samples, eight DSP frames). An early `TLAST` sets
-  sticky protocol-error status but does not repair or shift gearbox alignment.
-- **PA word:** the four 64-bit planes form one atomic output transaction. A
-  transfer occurs only when all four `PA_VALID` and all four `PA_READY` bits
-  are high. Partial `PA_READY` is legal backpressure; partial `PA_VALID` is a
-  DUT protocol failure. Accepted PA words are ordered and compared against
-  the same epoch's expected word index.
-- **Reset epoch:** source and core resets are asserted together by the current
-  testbench control BFM; AXI-Lite reset is synchronously derived from core
-  reset. A reset discards queued, partial, and in-flight work and clears
-  datapath/config state. No pre-reset sample may be matched to a post-reset PA
-  word. The scoreboard restarts source/PA sequence indices at the epoch edge.
+Experimental **EF2**, legacy **BP-EFDSM2** / **Cartesian x4**, non-product **4-tap DPD**, **FPGA XPM/GT**, and **polyphase** configurations are outside this specification.
 
-The existing source monitor supplies an accepted-beat index, the AXI-Lite
-monitor supplies transaction IDs and sampled event cycles, and the PA monitor
-publishes only accepted four-plane words. The optional JSONL recorder adds a
-monotonic trace-event sequence, an epoch-local packet ID/beat index (advanced
-only on accepted source beats and `TLAST`), a source frame ID (advanced only
-on accepted `FRAME_START`), and an epoch-local accepted PA word index. Core
-frame-boundary events have their own frame ID and are checked against the
-accepted source frame sequence. The output association key is
-`(reset_epoch, pa_word_index)`; expected data is calculated from accepted
-source transactions and the configuration image reconstructed from AXI-Lite
-write-fire, CDC-pending, and accepted frame-boundary events. The DUT's active
-configuration payload and PA data are never inputs to expected-data
-generation; PA data is used only as the comparison target.
+---
 
-## Flow control, STOP, drain, and underflow
+## 2. Accepted Transactions, Identifiers, and Scoreboard Rules
 
-Source gaps are allowed while the source is not backpressured, but the RTL
-specifies no maximum safe gap. Before RUN, the wrapper requires two accepted
-source beats to cross the FIFO before starting the gearbox. During an active
-stream, if the gearbox has started and becomes empty outside drain, the RTL
-sets sticky `core_underflow`. Therefore a legal normal-stream gap is one for
-which the accepted-data backlog prevents underflow; a fixed maximum gap must
-not be assumed without a measured directed test.
+- **AXIS beat**: One handshake (`s_axis_tvalid && s_axis_tready`) transfers 14 signed Q1.15 complex I/Q samples (lane 0 earliest). `s_axis_tuser_frame_start` and `s_axis_tuser_frame_gain` are sampled strictly on accepted beats.
+- **DSP frame**: Legal `frame_start` occurs at 56-complex-sample boundaries (4 AXIS beats = 7 core words = 0 gearbox residual). The same marker propagates as `dpd_config_boundary` to apply committed DPD coefficients.
+- **AXIS packet**: In the AXI-Lite wrapper, legal `s_axis_tlast` occurs at `source_phase_q == 31` (positive multiples of 32 beats = 448 samples = 8 DSP frames = 56 output words). Early `TLAST` asserts sticky `core_protocol_error` without shifting gearbox alignment.
+- **Four-plane PA word**: One atomic 256-bit word (`4 × 64b` planes). Transfer occurs iff `(&pa_valid) && (&pa_ready)`. Partial `pa_ready` is legal backpressure requiring all four planes to hold; partial `pa_valid` is an immediate protocol error.
+- **Reset epoch**: Common assertion of `s_axil_aresetn`, `s_axis_aresetn`, and `core_aresetn` discards queued/in-flight data, aborts any pending `COMMIT`, restores DPD reset identity (`TAPS=1`, `C1_RE=0x4000`), and restarts epoch-local sequence indices.
+- **Bit-true oracle separation**: Expected 4-plane output words are computed independently by the Python reference models (`verification/uvm/refmodel/python/`) from accepted AXIS transactions, frame gains, and reconstructed AXI-Lite commit epochs. DUT active configuration and PA outputs never feed expected-data generation.
 
-The source monitor counts `TVALID=0` source-clock cycles between accepted
-beats. A beat held with `TVALID=1` while `TREADY=0` is backpressure, not a
-source gap. The trace stores the measured gap length and the independently
-observed underflow event. The checker does not infer a universal safe gap from
-the gap length alone: safety depends on FIFO/core backlog and PA backpressure.
-Normal regressions require zero underflow. A deliberate starvation test is
-classified separately and passes only when its expected underflow is observed
-and its accepted output prefix remains bit-true. The existing empty-FIFO test
-is the intentional starvation case.
+---
 
-RUN is a request synchronized into the core clock domain. Clearing RUN closes
-new ingress only after the already-open packet is accepted through its legal
-`TLAST`; the core then drains FIFO/gearbox residuals, datapath pipeline, and
-all four-plane output transactions. `core_tx_active` remains asserted through
-drain and clears only when the drain predicate is satisfied. A subsequent RUN
-waits for two newly accepted beats after the completed drain. STOP without a
-packet-closing `TLAST` is not a legal completed-drain scenario.
+## 3. Flow Control, Graceful STOP/Drain, Underflow, and Reset Recovery
 
-Reset during a transaction is a separately classified recovery test. The
-checker records the pre-reset accepted prefix, permits that epoch's queued
-work to be discarded, and requires the first post-reset output to match only
-post-reset input. A reset is not a normal-stream flush and is excluded from
-the no-loss assertion across epochs. If Reset truncates an incomplete
-56-sample DSP frame, the Python model may zero-pad only to construct a
-candidate full-frame reference. It compares no padded-dependent output. For a
-partial frame with `N` accepted, complete 8-sample core input samples, output
-word `k` is safe only if the frame has at least `8*k + 11` known samples; thus
-the safe partial-frame count is
-`min(7, max(0, floor((N - 11)/8) + 1))`. Each complete earlier frame adds
-seven safe words. An observed PA count beyond this bound is a trace-contract
-failure, even if the padded model happens to match.
+1. **Startup prefill**: AXI-Lite mode requires ≥ 2 accepted source beats (`prefill_gray_c2 == 2'b11`) before starting the 14:8 gearbox from an empty FIFO.
+2. **Underflow**: If the gearbox starts and becomes empty outside drain, sticky `core_underflow` is set. Normal regressions require zero underflow; intentional starvation tests (`thermo5_sku_fifo_empty_test`, `thermo5_sku_axil_starvation_test`) verify sticky `core_underflow`, exact pre-underflow bit-true prefix, and RF mute (`thermo5_asic_tx_top`).
+3. **Graceful STOP & drained restart**:
+   - Clearing `CONTROL.RUN` closes ingress only after the currently open packet completes its legal `TLAST`.
+   - `STATUS.RUN_ACTIVE` and `STATUS.DRAINING` reflect synchronized core drain status (verified with a 4-AXI-clock synchronizer settling window).
+   - Software polls `STATUS` for idle (`RUN_ACTIVE==0 && DRAINING==0`) before issuing the next `RUN=1`.
+4. **Reset truncation bound**: When reset truncates an incomplete 56-sample DSP frame with `N` accepted 8-sample core words, the safe verifiable PA word count is `min(7, max(0, floor((N - 11)/8) + 1))`. No padded-dependent output word may be compared.
 
-## AXI-Lite configuration epochs
+---
 
-AXI-Lite AW and W are independent channels; a register write takes effect only
-after both handshakes and the internal write-fire edge. The register predictor
-uses that edge, not the delayed B response, as write acceptance. Shadow writes,
-COMMIT acceptance, request crossing into the core domain, pending-bank
-observation, and activation on an accepted DPD frame-start transfer are
-distinct events. STATUS reads return the value sampled at the AR handshake;
-RUN_ACTIVE and DRAINING are synchronized views and must be predicted using
-the AXI-Lite sampling edge and the RTL's synchronizer/event priority.
+## 4. Verification Architecture (UVM, RAL, SVA, Formal, and GLS)
 
-The UVM and Python STATUS models derive RUN/Drain expectations independently
-from the DUT `core_tx_active` and `core_draining` status outputs. They use
-accepted AXIS packet/TLAST transactions, AXI-Lite RUN/STOP writes, accepted
-four-plane PA words, and the specified two-beat startup and packet-drain
-contract. A four-AXI-clock settling window covers the RUN/STOP crossing and the
-two-stage return synchronizer. In that transition window, only STATUS bits
-RUN_ACTIVE and DRAINING are masked; BUSY, DONE, ERROR, read response, and
-transaction association remain checked. Stable lifecycle reads compare all
-five defined bits. The core `stop_state` trace is corroborating evidence and
-does not drive the predicted value. Config COMMIT is checked in the order
-write-fire, CDC pending, frame-boundary apply, core ACK, then AXI-Lite
-completion/STATUS. The predictor also checks shadow-register readback, WSTRB
-merges, write response codes, read response codes, and transaction
-association.
+### 4.1 UVM Testbench & Checkers
+- **Environment**: `thermo5_sku_env` with `thermo5_sku_virtual_sequencer`, `thermo5_sku_stateful_lifecycle_vseq`, `thermo5_sku_virtual_sequence`.
+- **RAL & Predictor**: `thermo5_axil_regmodel` (`CONTROL`, `STATUS`, `TAPS`, `IP_ID`, `COEFF_10..COEFF_3C`), `thermo5_axil_reg_adapter`, `thermo5_axil_success_predictor`, and `thermo5_axil_register_predictor` (write-fire acceptance, WSTRB byte-merge, AR read snapshot, `SLVERR`/`DECERR`, W1C, and 4-phase mailbox order).
+- **Scoreboards & Monitors**: `thermo5_pa_scoreboard`, `thermo5_unified_scoreboard`, `thermo5_cdc_core_monitor`, `thermo5_dsp_boundary_monitor`, `thermo5_trace_recorder`, `thermo5_sku_coverage`.
+- **RTL/TB Assertions**: `thermo5_sku_outstanding_guard_sva` (bound to `dut.outstanding_words_q`) plus RTL assertions in `dsm_axis14_to_core8_cdc`, `dsm_interp_x2_centered_cubic_vector`, and `tid32_cartesian_fs4_gt_tx`.
+- **Checker Qualification**: `thermo5_unified_scoreboard_mutation_test.svh` (6 event-boundary faults detected in both SKUs) + `run_v18_pa_sample_qualification.py` (single-bit PA pin mutation detected in both SKUs) + `test_monitor_trace.py` (offline trace oracle mutation).
 
-## Error classification
+### 4.2 Formal Verification Scope (VC Formal)
+- Shared 1-tap DPD payload/metadata hold (`33/33` proven, `3/3` covers) & identity no-clamp (`identity_stages`, `one_tap_v2`).
+- Centered-cubic tail metadata (`tail_meta_{1,3}`) & observational don't-care miter (`cubic_miter_v3` `20/20` proven).
+- Parallel low-power-off (`parallel_lp_{1,3}_v2` `15/15` proven per SKU) & CDC even-residual (`cdc_default` `2/2` proven).
+- AXI-Lite CSR/decoder (`axil_cfg_r17_v2` `3/3` proven), lifecycle word conservation (`lifecycle_{1,3}_v5` `14/14` proven per SKU), and common-reset mailbox (`mailbox_common`).
+- MASH11 adapter (`mash11_protocol_harness` `12/12` proven, `mash11_internal3`), and MASH11 4-plane encoder (`64/64` per-bit codebook proofs).
+- Restart epoch (`v18-restart-epoch` + `restart_fifo_sync` `3/3` proven + `restart_ctrl_cut_v2_1` BMC depth-555 zero-CEX).
 
-Normal regressions require no source protocol violation, no unexpected
-underflow, no loss/duplication/reorder, no four-plane mismatch, no wrong
-configuration epoch, no deadlock, and no unexpected assertion failure.
-Malformed early TLAST, invalid tap count, busy COMMIT, mailbox fault injection,
-and reset during pending configuration belong to separate negative tests with
-explicit expected response/error/recovery checks. They are not included in the
-normal-pass count.
-
-The dynamic Python trace oracle checks global recorder sequence numbers,
-consecutive Reset epochs, accepted source and PA indices, packet/frame
-alignment, config event order, independent STATUS reads, STOP/Drain/Restart
-observations, and four-plane bit-true data. It reports source gap lengths and
-underflow separately. The VCS scoreboard continues to compare the same output
-against the frozen static vector files, providing a static-Golden cross-check
-of the new monitor-derived oracle. Four additional product Reset cases stop
-after 1, 2, 3, and 5 accepted source beats, including partial core words and a
-partial DSP frame; the oracle confirms that no accepted PA word exceeds the
-causal safe-prefix limit. Five residual-state Reset cases and a full
-post-reset replay remain in the same directed regression.
-
-## Phase 0–2 implementation status
-
-Phase A dynamic-oracle closure is implemented and exercised on the Linux
-Generic FIFO product configuration. Focused VCS evidence includes the existing
-two-packet STOP/Drain/Restart sequence, a one-source-clock-cycle gap variant,
-and the Reset Sweep with four partial-frame prefixes and five CDC residual
-resets. All 112 STOP/Restart PA words and all 56 post-reset replay words match
-the frozen static vectors; both traces pass the independent Python oracle with
-zero underflow. The one-cycle gap trace records one gap event / one source
-cycle and zero underflow. Python negative mutations detect a corrupted PA
-word, corrupted STATUS, reordered trace sequence, and Frame Apply before CDC
-Pending. No DUT algorithm or RTL changed, and no code-coverage or Formal
-signoff is claimed.
-
-Phase B adds an active/passive PA sink agent as the sole `PA_READY` owner, a
-Control agent for common reset/direct-core enable, a virtual sequencer, and a
-deterministic AXIL packet RUN/STOP/drain sequence. VCS product tests passed:
-56-word packet smoke (seed 620301), graceful STOP with partial-ready stalls
-(seed 620304), and reset sweep with four partial-DSP-frame plus five CDC
-residual resets (seed 620305). All three had zero PA mismatch, predictor
-mismatch, UVM error/fatal, and underflow. Exact commands and log hashes are in
-[`thermo5-tx-phase-b-evidence.md`](thermo5-tx-phase-b-evidence.md) and its JSON
-manifest. The legacy non-AXIL full-chain bubble test can print PASS while
-counting underflow; its runs are diagnostic only and are not legal product
-regression passes. The minimum runnable Phase C random milestone is now complete as documented
-in `thermo5-tx-phase-c-evidence.md`; full cross closure and random COMMIT/reset
-coverage remain open.
-
-## Phase C minimum random qualification
-
-The first replayable system-random campaign is implemented on source SHA
-`26a9f0482e952f70ed62c438aa9201e626bd103e`. It ran 100 56-word packet seeds
-and 10 112-word long-stream seeds on the frozen AXI-Lite / Generic FIFO TX
-configuration. All 110 VCS UVM runs and all 110 independent Python accepted-
-transaction trace replays passed with exact four-plane PA comparison, zero
-unexpected underflow, and zero predictor/protocol/transaction-count errors.
-URG merged all campaign VDBs; its mixed-hierarchy percentages are exploratory
-and are not DUT-only Raw/Adjusted coverage. The evidence report and SHA-indexed
-JSON/VDB manifest contain exact commands, seeds, observed event bins, metrics,
-and limitations.
-
-This is a minimum runnable Phase C milestone, not completion of all planned
-random dimensions. DPD stayed at the Identity reset image; runtime coefficient
-randomization, COMMIT timing, reset-under-pending-COMMIT, and exact SV cross-bin
-closure remain OPEN. Source gaps were restricted to the 16-beat prefill before
-RUN; source traffic was continuous while RUN was active. See the evidence
-report for exact observed and deferred cross categories.
-
-The core clean-trace replay command is:
-
-```bash
-PYTHONPATH=dv/uvm/refmodel/python python3.12 \
-  dv/uvm/refmodel/python/check_thermo5_monitor_trace.py \
-  runs/stop_restart_trace.jsonl --step 5120 --tidsm-order 2 --max-taps 1
-```
+### 4.3 ASIC Implementation & GLS Correlation
+- **RTL ASIC Smoke**: `integration/tests/tb_thermo5_asic_tx_top.sv` (`make v15-asic-smoke`) on both SKUs.
+- **Zero-Delay Post-DFT Functional GLS**: `asic/gls/` (`4/4` cases per SKU, `9,866` 4-plane words, `0` mismatches).
+- **Coverage Closure**: Approved Plan A scoped waivers (`2026-12-08 09:12 SGT`, [REPORT.md](../evidence/v18-cov100-closure/REPORT.md)) achieve **100.00% Approved Adjusted** across all 4 configurations (`urg -full64 -excl_strict`, 0 errors, 0 warnings), while retaining Raw metrics and the two documented interface/SW obligations (`F012/F038` SoC common-reset, `F005–F010/F024–F029` SW restart contract).
