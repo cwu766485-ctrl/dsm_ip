@@ -80,8 +80,8 @@ predicate/state fix. Both examples use legal public bus traffic, source hashes,
 two simulators and negative controls. Distinguish reconstructed failure
 mechanisms from checking out an entire historical revision.
 
-The runner, testbench and `dsm_ip_axi_top` RTL are on `main`, not on this
-thermo5 branch. Run from the root of a `main` checkout, choosing a new output
+The runner, testbench and `dsm_ip_axi_top` RTL are on `dsm_multi_sku_main`, not on this
+thermo5 branch. Run from the root of a `dsm_multi_sku_main` checkout, choosing a new output
 directory:
 
 ```powershell

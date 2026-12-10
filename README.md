@@ -1,5 +1,35 @@
 # thermo5 Digital Transmitter IP
 
+## At a glance
+
+A synthesizable digital RF transmitter IP (Verilog RTL, AXI-Stream data,
+AXI-Lite control) with two product SKUs, EF1 and pipelined MASH11, and a
+SystemVerilog/UVM verification environment run on Synopsys VCS. The
+repository covers the work from MATLAB bit-true model to a gate-level ASIC
+release: requirements, VPLAN, UVM, formal, coverage closure, GLS and a
+software driver.
+
+| Area | Result |
+| --- | --- |
+| Regression | 39 base cases per SKU, 100 Gate 3 seeds (692,715,520 checked output bits) and 24 lifecycle seeds, 0 mismatches |
+| Coverage | 100% approved adjusted code and group coverage on 4 builds; raw 400/420 functional and 192/210 cross bins, with signed scoped waivers |
+| Formal | 66 VC Formal harnesses; 13 testpoints closed by proof |
+| Traceability | 12 requirements → 36 features → 46 testpoints, each linked to a checker |
+| ASIC GLS | Zero-delay Post-DFT GLS 8/8 PASS, 9,866 four-plane words, 0 mismatches |
+| Software | C driver in UVM via DPI-C: 108/108 VCS runs; found a latched `core_underflow` after a drained restart |
+| DV refactor | V1.9 restructure checked by an 11-gate equivalence script (same RTL, same coverage text, 108 runs equal) |
+
+Open and stated, not hidden: SpyGlass Lint/CDC warning disposition, SoC
+parent common-reset/RDC, and timed SDF GLS need a SoC parent or matched SDFs
+(`V18-SYS-06/07/11`). 10,829 code bins are waived with a written reason.
+
+Start here: [VPLAN](docs/VPLAN.md) ·
+[Completeness audit](docs/verification/v18-audit/COMPLETENESS_AUDIT.md) ·
+[Coverage closure](docs/evidence/v18-cov100-closure/REPORT.md) ·
+[V1.9 driver report](docs/verification/v19-sw/REPORT.md) ·
+[Repository map](docs/ai-native/repository-map.md). The pre-2026-12
+multi-SKU tree is on branch `dsm_multi_sku_main`.
+
 ## V1.9 software-driver verification (branch `dsm_v1.9_sw_driver_dv`)
 
 A portable C reference driver runs inside the UVM environment through DPI-C
@@ -126,7 +156,7 @@ lists current validation and historical evidence limits. Existing `dv`,
 
 This branch contains the thermo5 digital transmitter RTL, its verification
 environment, and the scripts/evidence needed to reproduce its digital checks.
-The full multi-SKU repository remains on `main`; this branch intentionally
+The full multi-SKU repository is preserved on the `dsm_multi_sku_main` branch; this branch intentionally
 excludes unrelated transmitter architectures and board applications.
 
 ## Product RTL and verification

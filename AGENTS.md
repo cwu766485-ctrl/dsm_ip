@@ -106,7 +106,7 @@ use the frontier as a chat transcript.
 ## Navigation and current status
 
 This branch is the thermo5-focused code view. The full multi-SKU source tree is
-preserved on `main`. This branch carries the Thermo5 ASIC and FPGA interface work.
+preserved on the `dsm_multi_sku_main` branch (the pre-2026-12 `main`). This branch carries the Thermo5 ASIC and FPGA interface work.
 
 Read `docs/ai-native/repository-map.md`, `docs/ai-native/design-verification-index.md`, `docs/ai-native/commands.md`, and `docs/exec-plans/active/execution-frontier.md` before work.
 
@@ -121,7 +121,7 @@ Read `docs/ai-native/repository-map.md`, `docs/ai-native/design-verification-ind
   link for evidence paths.
 - Thermo5 verification source of truth: `verification/uvm/sim/thermo5_sku_filelist.f`; directed XSim tests are under `verification/directed/`.
 - ZU15EG thermo5 AXI-Lite OOC routed evidence is positive at 218.75 MHz under the modeled OOC constraints. Parent I/O budgets, system CDC/RDC, and physical board output remain outside that signoff.
-- The `eda.yaml` and DC top for thermo3 are intentionally absent here; use the full `main` branch or the dedicated `thermo3` branch for that design.
+- The `eda.yaml` and DC top for thermo3 are intentionally absent here; use the `dsm_multi_sku_main` branch for that design.
 - `rtl/` is canonical RTL; `verification/directed/` is directed DV; `verification/uvm/` is thermo5 Linux UVM/formal; `syn/` and `fpga/` retain thermo5 integration flows; `models/` retains thermo5 reference models.
 
 Before changes: run `git status`, preserve generated/vendor/PDK content, and update the frontier after each non-trivial flow. Required smoke commands are listed in `docs/ai-native/commands.md`. Never treat unavailable tools or intermediate reports as PASS.

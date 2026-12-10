@@ -32,7 +32,7 @@ bash dv/verif/block/dpd/run_identity_exhaustive_vcs.sh
 bash dv/verif/block/dpd/run_memory_poly_random_vcs.sh
 ```
 
-The broad Poly/LUT/observer test suite is maintained on `main`. The
+The broad Poly/LUT/observer test suite is maintained on `dsm_multi_sku_main`. The
 thermo5-focused block tests cover the retained identity and Memory-Poly
 boundaries; full-chain frozen-SKU bit-true behavior is checked by the MATLAB
 oracle tests under `dv/uvm/` and `dv/verif/subsystem/tx_frontend/`.

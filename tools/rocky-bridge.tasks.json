@@ -31,7 +31,7 @@
       "executable": "bash",
       "arguments": [
         "-lic",
-        "set -e; if [ -z \"${SNPSLMD_LICENSE_FILE:-}\" ]; then echo 'SNPSLMD_LICENSE_FILE=NOT_SET'; exit 3; fi; echo 'SNPSLMD_LICENSE_FILE=SET'; if command -v lmutil >/dev/null 2>&1; then if timeout 10 lmutil lmstat -c \"$SNPSLMD_LICENSE_FILE\" >/dev/null 2>&1; then echo 'LICENSE_SERVER=RESPONDING'; else echo 'LICENSE_SERVER=UNREACHABLE_OR_REJECTED'; exit 4; fi; else echo 'LMUTIL=NOT_FOUND'; exit 5; fi"
+        "set -e; if [ -z \"${SNPSLMD_LICENSE_FILE:-}\" ]; then echo 'SNPSLMD_LICENSE_FILE=NOT_SET'; exit 3; fi; echo 'SNPSLMD_LICENSE_FILE=SET'; if command -v lmutil >/dev/null 2>&1; then if timeout 10 lmutil lmstat -c \"$SNPSLMD_LICENSE_FILE\" >/dev/null 2>&1; then echo 'LICENSE_STATUS=RESPONDING'; else echo 'LICENSE_STATUS=UNREACHABLE_OR_REJECTED'; exit 4; fi; else echo 'LMUTIL=NOT_FOUND'; exit 5; fi"
       ]
     },
     "thermo5-xpm-preflight": {

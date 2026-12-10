@@ -521,6 +521,7 @@ throw "Generated temp files should not be tracked"
 python -m py_compile verification/uvm/sim/run_thermo5_dv_package.py verification/uvm/sim/run_thermo5_gap_closure.py verification/uvm/sim/run_thermo5_fault_detection_vcs.py verification/uvm/sim/package_thermo5_ef2_qualification.py verification/uvm/sim/package_thermo5_linux_signoff.py verification/formal/run_thermo5_scoped_formal.py tools/hw/thermo5_audit_reports.py tools/hw/thermo5_coverage_denominator.py tools/hw/thermo5_long_counter_delta.py
 git diff --check
 PYTHONPATH=verification/uvm/refmodel/python python -m unittest discover -s verification/uvm/refmodel/python/tests -v
+make dv-check PYTHON=python
 test -n "$THERMO5_VECTOR_ROOT"
 mkdir -p runs/uvm_thermo5_i2_d1 runs/uvm_thermo5_payload_20261003 runs/uvm_thermo5_extreme_20261003
 cp -R "$THERMO5_VECTOR_ROOT/base" runs/uvm_thermo5_i2_d1/vectors

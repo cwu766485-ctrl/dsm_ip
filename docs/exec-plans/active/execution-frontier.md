@@ -27,7 +27,7 @@
 - V1.9 slim (`dsm_v1.9_slim`, 2026-12-10, from tag
   `thermo5-v1.9-dv-refactor`): removed 38 unreferenced Vivado run
   directories that `.gitignore` already excluded, retired the DSM IP
-  commit-bug runner and formal hooks whose files only exist on `main`, and
+  commit-bug runner and formal hooks whose files only exist on `dsm_multi_sku_main`, and
   archived the frontier history. Historical evidence documents stay at
   their paths (archive policy and V1.8 manifest hashes).
 - Next action: close the three OPEN V1.8 gates (`V18-SYS-06`, `V18-SYS-07`,

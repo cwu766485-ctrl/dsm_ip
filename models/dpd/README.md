@@ -105,7 +105,7 @@ next action is to identify a PA/observation model from the ADS output, retrain
 the coefficients, and repeat the same pair comparison.
 
 The legacy broad Poly/LUT/observer XSim suite is maintained on the full
-multi-SKU `main` branch, not in this thermo5-focused branch. Here, the retained
+multi-SKU `dsm_multi_sku_main` branch, not in this thermo5-focused branch. Here, the retained
 Memory-Poly unit tests are under `dv/verif/block/dpd/`; the frozen identity-DPD
 configuration is also checked end to end by the thermo5 MATLAB-oracle
 regressions documented in `dv/uvm/sim/README.md`.

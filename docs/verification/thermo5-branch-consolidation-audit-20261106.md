@@ -90,7 +90,7 @@ those formatting-only lines have been cleaned. The added evidence also
 contained machine-specific absolute workspace paths. They have been converted
 to repository-relative paths or generic tool-root variables; VDB identities,
 data, and recorded content hashes are unchanged.
-A marker scan found no private-key, GitHub-token, cloud-key, Slack-token, or
+A marker scan found no private key, GitHub-token, cloud-key, Slack-token, or
 license-value patterns.
 
 ## Worktree, stash, and branch disposition

@@ -2,7 +2,7 @@ name: Thermo5 digital verification
 
 on:
   push:
-    branches: ['thermo5']
+    branches: ['main', 'dsm_vfinal_release', 'thermo5']
   workflow_dispatch:
   pull_request:
     paths:
@@ -25,6 +25,8 @@ jobs:
           git diff --check
       - name: Python thermo5 reference-model tests
         run: PYTHONPATH=verification/uvm/refmodel/python python -m unittest discover -s verification/uvm/refmodel/python/tests -v
+      - name: DV inventory, generated docs, VPLAN traceability and infrastructure tests
+        run: make dv-check PYTHON=python
 
   licensed-dv:
     # Enable only on a trusted licensed runner. No vendor models, vectors,

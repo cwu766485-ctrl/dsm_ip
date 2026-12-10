@@ -1,3 +1,22 @@
+## 2026-12-10 — Make dsm_vfinal_release the default `main`; CI and README entry
+
+- Branch: `dsm_vfinal_release`. RTL, `configs/` and `filelists/` unchanged.
+- The old multi-SKU `main` (8d260da) is preserved as branch
+  `dsm_multi_sku_main` and tag `archive/main-multi-sku-20261015`; `main`
+  is then fast-forwarded to this branch. AGENTS.md, README.md, the
+  commit-bug case study, the formal README, the models/DPD READMEs and the
+  frontier now name `dsm_multi_sku_main` instead of `main`.
+- CI: `thermo5-dv.yml` also runs on pushes to `main` and
+  `dsm_vfinal_release`, and the hosted job now runs `make dv-check`.
+  Two repo-hygiene false positives reworded: a status label in
+  `tools/rocky-bridge.tasks.json` (renamed to `LICENSE_STATUS`, no
+  consumer) and a hyphenated "private key" in the 2026-11-06 branch audit.
+- README: new "At a glance" section with the headline evidence, the three
+  OPEN gates and entry links.
+- Checks: local emulation of the four repo-hygiene checks clean; refmodel
+  unit tests 75/75 OK; `make dv-check` PASS in a clean clone;
+  `git diff --check` clean.
+
 ## 2026-12-10 — Regenerate docs/ai-native maps from the git index
 
 - Branch: `dsm_vfinal_release`. RTL, `configs/` and `filelists/` unchanged.

@@ -111,7 +111,7 @@ FPGA mapping and routed timing are measured.
 The 2026-08-15 VC Formal proof of the multi-SKU `dsm_ip_axi_top` wrapper
 (AXI response stability, software-reset drain, coefficient-bank commit) and
 its harness, filelist and runners are not part of this thermo5 branch: the
-wrapper RTL lives on `main`. Use `main` to rerun or review that proof.
+wrapper RTL lives on `dsm_multi_sku_main`. Use that branch to rerun or review that proof.
 
 ## Boundary
 
