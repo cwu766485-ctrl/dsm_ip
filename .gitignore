@@ -82,8 +82,6 @@ ucli.key
 *.fsm.sch.verilog.xml
 
 # Vivado project/build/package outputs
-ip/build/
-ip/ip_repo/
 *.cache/
 *.hw/
 *.ip_user_files/
@@ -152,13 +150,6 @@ docs/papers/
 *.pdf
 
 # ADS generated workspaces, datasets, and circuit simulation outputs
-ads/**/data/*.csv
-ads/**/data/*.txt
-ads/**/data/*.ds
-ads/**/simulation/
-ads/**/workspace/
-ads/**/*.wrk/
-ads/**/*.log
 de_sim.cfg
 hpeesofsim.cfg
 

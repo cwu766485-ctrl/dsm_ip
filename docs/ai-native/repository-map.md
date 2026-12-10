@@ -38,15 +38,12 @@ Generated from a bounded scan; verify any heuristic before relying on it.
 ## Top-level layout
 
 - `.github/`
-- `ads/`
 - `cksum_dir/`
 - `data/`
 - `docs/`
 - `fpga/`
-- `ip/`
 - `models/`
 - `rtl/`
-- `scripts/`
 - `syn/`
 - `tmp/`
 - `tools/`
@@ -344,8 +341,6 @@ Generated from a bounded scan; verify any heuristic before relying on it.
 ### project guidance / source of truth
 
 - `README.md`
-- `ads/README.md`
-- `ads/low_power_dpa/README.md`
 - `data/README.md`
 - `docs/README.md`
 - `fpga/README.md`
@@ -375,22 +370,6 @@ Generated from a bounded scan; verify any heuristic before relying on it.
 
 ### tool / automation script
 
-- `ads/scripts/analyze_low_power_dpa_spectrum.py`
-- `ads/scripts/analyze_low_power_dpa_tran.py`
-- `ads/scripts/analyze_tsmc40_dpa_spectrum.py`
-- `ads/scripts/analyze_tsmc40_dpa_switch_core.py`
-- `ads/scripts/compare_tsmc40_dpa_candidates.py`
-- `ads/scripts/extract_ads_complex_feedback.py`
-- `ads/scripts/generate_low_power_dpa.py`
-- `ads/scripts/run_generic_dpa_efficiency_screen.py`
-- `ads/scripts/run_generic_dpa_loss_model.py`
-- `ads/scripts/run_low_power_dpa_tran.py`
-- `ads/scripts/run_tsmc40_dpa_25mhz_screen.py`
-- `ads/scripts/run_tsmc40_dpa_driver_deadtime_sweep.py`
-- `ads/scripts/run_tsmc40_dpa_pvt_matrix.py`
-- `ads/scripts/run_tsmc40_dpa_size_sweep.py`
-- `ads/scripts/run_tsmc40_dpa_switch_core.py`
-- `ads/scripts/run_tsmc40_hspice_probe.py`
 - `fpga/zu15eg/baremetal/scripts/build_baremetal_smoke.py`
 - `fpga/zu15eg/ps_linux/dsm_dpd_ps_control.py`
 - `fpga/zu15eg/scripts/analyze_dsm_dpd_repeats.py`
@@ -403,11 +382,6 @@ Generated from a bounded scan; verify any heuristic before relying on it.
 
 ### vendor / external boundary
 
-- `ip/filelist_dsm_ip.f`
-- `ip/package_dpd_observer_bridge.ps1`
-- `ip/package_dpd_observer_bridge.tcl`
-- `ip/package_vivado_ip.ps1`
-- `ip/package_vivado_ip.tcl`
 - `rtl/ip/dsm_ip_core.sv`
 - `rtl/ip/dsm_ip_top.v`
 - `tmp/gt_bert_impl_20260922/gt_ip/impl/ti64_raw_gt14_sfp0_bert.cache/ip/2024.1/a/a/aa0aeb9d0e954299/aa0aeb9d0e954299.xci`

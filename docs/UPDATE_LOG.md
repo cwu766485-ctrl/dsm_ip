@@ -1,3 +1,19 @@
+## 2026-12-10 — Remove stale top-level ip/, scripts/ and ads/
+
+- Branch: `dsm_vfinal_release`. RTL, `configs/` and `filelists/` unchanged.
+- Removed: `ip/README.md` (describes `dsm_ip_axi_top`, which is only on
+  `main`), `scripts/README.md` (describes `.cmd` wrappers that exist on no
+  branch) and `ads/` (three DPA notes whose MATLAB flow and `ads/scripts/`
+  are only on `main`); their `.gitignore`/`.gitattributes` lines and
+  `docs/ai-native/repository-map.md` entries. No script, Make target or CI
+  step used them.
+- Checks: `build_dv_inventory.py --check` up to date;
+  `audit_v18_vplan_traceability.py --check` 0 errors;
+  `check_v19_testpoints.py` PASS; `make v15-infrastructure` 50/50 OK.
+- Limitations: `docs/ai-native/repository-map.md` and `inventory.json`
+  still list many `main`-only paths (189 of 237 and 547 of 609 missing on
+  this branch); no generator exists for them.
+
 ## 2026-12-10 — V1.9 slim: generated outputs, dead hooks, frontier archive
 
 - Branch: `dsm_v1.9_slim` from tag `thermo5-v1.9-dv-refactor` (`5dd1d6f`).
