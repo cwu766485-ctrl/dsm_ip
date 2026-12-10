@@ -345,7 +345,7 @@ Targets parsed from each tracked Makefile. Descriptions come from its `help` tex
 - `dv-check`: Static gates: DV inventory, ai-native maps, V1.8 traceability, V1.9 testpoints, unit tests
 - `dv-regression`: 78-case dual-SKU product base plus supplementary cases (VCS, URG)
 - `dv-random`: Five-family product campaign on the dv-regression builds (DV_SEEDS per family)
-- `dv-sw`: V1.9 C-driver host checks and 136-run DPI-C regression
+- `dv-sw`: V1.9 C-driver host checks and 160-run DPI-C regression
 - `dv-formal`: Scoped production-RTL formal proofs (VC Formal)
 - `dv-checker`: Checker qualification: scoreboard mutation, fault injection, PA sampling
 - `dv-coverage`: Approved V1.8 exclusions in strict URG mode on a dv-regression run

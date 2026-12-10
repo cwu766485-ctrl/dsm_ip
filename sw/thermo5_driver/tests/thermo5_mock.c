@@ -33,6 +33,9 @@ void mock_tick(mock_t *m)
     /* A commit applies only at a frame boundary, i.e. while data runs. */
     if (m->busy && m->active && !m->draining && ++m->commit_count >= m->commit_ticks) {
         memcpy(m->applied, m->mailbox, sizeof(m->applied));
+        if (m->applied_count < 16)
+            m->applied_c1[m->applied_count] = m->applied[1];
+        m->applied_count++;
         m->busy = 0;
         m->done = 1;
         m->commit_count = 0;
@@ -78,6 +81,35 @@ static int do_write(mock_t *m, uint32_t a, uint32_t v)
     return resp;
 }
 
+/* The IP part of a reset: registers, run state, active bank, fault pins. */
+static void reset_ip(mock_t *m)
+{
+    m->taps = 1;
+    memset(m->coeff, 0, sizeof m->coeff);
+    m->coeff[0] = THERMO5_Q14_ONE;
+    m->run = m->active = m->draining = m->busy = m->done = m->error = 0;
+    m->act_count = m->drain_count = m->commit_count = 0;
+    memset(m->mailbox, 0, sizeof m->mailbox);
+    memset(m->applied, 0, sizeof m->applied);
+    m->applied[0] = 1;
+    m->applied[1] = THERMO5_Q14_ONE;
+    if (!m->faults_stuck)
+        m->fault_pins = 0;
+}
+
+/* A mid-call reset before this access; 1 when the access is lost in it. */
+static int reset_now(mock_t *m)
+{
+    if (!m->reset_at || m->accesses + 1 != m->reset_at)
+        return 0;
+    reset_ip(m);
+    m->resets_injected++;
+    if (!m->reset_during)
+        return 0;
+    m->accesses++;
+    return 1;
+}
+
 /* Decide whether this access fails, and how. */
 static int fault_now(mock_t *m, int *landed)
 {
@@ -105,6 +137,8 @@ int mock_write(void *ctx, uint32_t a, uint32_t v)
     int landed;
     m->writes++;
     mock_tick(m);
+    if (reset_now(m))
+        return THERMO5_RESP_DECERR;
     if (fault_now(m, &landed)) {
         if (!landed)
             return THERMO5_RESP_DECERR;
@@ -133,6 +167,10 @@ int mock_read(void *ctx, uint32_t a, uint32_t *v)
     int landed;
     m->reads++;
     mock_tick(m);
+    if (reset_now(m)) {
+        *v = 0xDEADBEEFu;
+        return THERMO5_RESP_DECERR;
+    }
     if (fault_now(m, &landed)) {
         if (landed)
             (void)do_read(m, a, v);

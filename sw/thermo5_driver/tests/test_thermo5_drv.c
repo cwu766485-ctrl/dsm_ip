@@ -284,6 +284,16 @@ static void test_resync(void)
     CHECK(d.last_status & THERMO5_STATUS_RUN_ACTIVE);
     CHECK(d.resyncs == 1);
     CHECK_RC(thermo5_start(&d), THERMO5_E_STATE);    /* no second RUN */
+    /* RUN landed and RUN_ACTIVE is slower than the 15 resync reads: resync
+     * waits for it. */
+    open_dev(&d, 1);
+    m.act_delay = 40;
+    m.fault_at = m.accesses + 2;
+    m.fault_landed = 1;
+    CHECK_RC(thermo5_start(&d), THERMO5_E_BUS);
+    CHECK_RC(thermo5_resync(&d), THERMO5_OK);
+    CHECK(d.state == THERMO5_STATE_RUNNING && m.active && d.last_polls > 1);
+    CHECK(d.last_status & THERMO5_STATUS_RUN_ACTIVE);
     /* The same write lost: still IDLE. */
     open_dev(&d, 1);
     m.fault_at = m.accesses + 2;
@@ -343,31 +353,164 @@ static void test_resync(void)
     CHECK_RC(thermo5_resync(&d), THERMO5_OK);
     CHECK(d.state == THERMO5_STATE_DRAINING);
     CHECK_RC(thermo5_wait_idle(&d), THERMO5_OK);
-    m.done = 1;
-    CHECK_RC(thermo5_resync(&d), THERMO5_OK);
-    CHECK(d.state == THERMO5_STATE_IDLE && !d.commit_pending);
 
-    /* The shadow copy is reloaded from the registers (a landed shadow write
-     * whose response was an error). */
-    m.coeff[3] = 0x55u;            /* C1_IM high word */
-    CHECK_RC(thermo5_resync(&d), THERMO5_OK);
-    CHECK(d.shadow.coeff_hi[THERMO5_C1_IM] == 0x55u);
-    CHECK(d.shadow.taps == 1u);
+    /* A landed shadow write whose response was an error: the word differs
+     * from the driver copy only by the failed write, so resync reloads it. */
+    {
+        const int16_t im[4] = {0x55, 0, 0, 0};
+        m.fault_at = m.accesses + 1;   /* the C1_IM low word */
+        m.fault_landed = 1;
+        CHECK_RC(thermo5_set_coeff(&d, THERMO5_C1_IM, im), THERMO5_E_BUS);
+        CHECK(d.shadow.coeff_lo[THERMO5_C1_IM] == 0u && d.fail_write);
+        CHECK_RC(thermo5_resync(&d), THERMO5_OK);
+        CHECK(d.shadow.coeff_lo[THERMO5_C1_IM] == 0x55u && !d.fail_write);
+        CHECK(d.shadow.taps == 1u);
+    }
     /* A real contract violation stays visible. */
     m.error = 1;
     CHECK_RC(thermo5_resync(&d), THERMO5_E_HW);
     m.error = 0;
     /* Every failed resync read leaves the driver untouched. */
     for (unsigned k = 1; k <= 15; k++) {
-        m.coeff[3] = 0x66u;
-        m.run = 1;
         before = d;
         m.fault_at = m.accesses + k;
         m.fault_landed = (int)(k & 1u);
         CHECK_RC(thermo5_resync(&d), THERMO5_E_BUS);
         CHECK(d.state == before.state && d.resyncs == before.resyncs);
-        CHECK(d.shadow.coeff_hi[THERMO5_C1_IM] == 0x55u);
-        m.run = 0;
+        CHECK(d.shadow.coeff_lo[THERMO5_C1_IM] == 0x55u);
+    }
+
+    /* Differences no failed write explains: the IP lost its state. resync
+     * reports E_LOST and keeps the driver view for thermo5_recover(). */
+    {
+        static const struct { const char *what; int field; } lost[] = {
+            {"shadow word", 0}, {"TAPS", 1}, {"RUN cleared while running", 2},
+            {"RUN set while idle", 3}, {"RUN set while draining", 4},
+            {"pending commit vanished", 5}, {"unrequested BUSY", 6},
+            {"unrequested DONE", 7},
+        };
+        for (unsigned i = 0; i < sizeof lost / sizeof lost[0]; i++) {
+            open_dev(&d, 1);
+            switch (lost[i].field) {
+            case 0: m.coeff[5] = 0x77u; break;
+            case 1: m.taps = 2; break;
+            case 2: CHECK_RC(thermo5_start(&d), THERMO5_OK); m.run = 0; break;
+            case 3: m.run = 1; break;
+            case 4:
+                CHECK_RC(thermo5_start(&d), THERMO5_OK);
+                CHECK_RC(thermo5_stop_request(&d), THERMO5_OK);
+                m.run = 1;
+                break;
+            case 5:
+                CHECK_RC(thermo5_commit_request(&d), THERMO5_OK);
+                m.busy = 0;
+                break;
+            case 6: m.busy = 1; break;
+            default: m.done = 1; break;
+            }
+            before = d;
+            int rc = thermo5_resync(&d);
+            CHECK_RC(rc, THERMO5_E_LOST);
+            if (rc != THERMO5_E_LOST)
+                printf("  resync missed: %s\n", lost[i].what);
+            CHECK(d.state == before.state && d.commit_pending == before.commit_pending);
+        }
+        /* A failed DONE clear explains a DONE without a pending commit. */
+        open_dev(&d, 1);
+        CHECK_RC(thermo5_start(&d), THERMO5_OK);
+        CHECK_RC(thermo5_commit_request(&d), THERMO5_OK);
+        while (!m.done)
+            mock_tick(&m);
+        m.fault_at = m.accesses + 2;
+        m.fault_landed = 0;
+        CHECK_RC(thermo5_commit_wait(&d), THERMO5_E_BUS);
+        CHECK_RC(thermo5_resync(&d), THERMO5_OK);
+        CHECK(d.commit_pending);
+    }
+}
+
+/* thermo5_verify(): a read-only comparison of the hardware with the driver
+ * view; E_LOST on any difference. */
+static void test_verify(void)
+{
+    thermo5_dev_t d;
+
+    /* While running, a reset clears RUN: commit_request refuses before its
+     * COMMIT write (which would set RUN again), and commit_wait fails at
+     * the first poll instead of after the poll budget. */
+    open_dev(&d, 1);
+    CHECK_RC(thermo5_start(&d), THERMO5_OK);
+    m.run = m.active = 0;
+    unsigned before_writes = m.writes;
+    CHECK_RC(thermo5_commit_request(&d), THERMO5_E_LOST);
+    CHECK(m.writes == before_writes && !m.run && !d.commit_pending);
+    open_dev(&d, 1);
+    CHECK_RC(thermo5_start(&d), THERMO5_OK);
+    CHECK_RC(thermo5_commit_request(&d), THERMO5_OK);
+    m.busy = 0;                    /* the commit was reset away */
+    CHECK_RC(thermo5_commit_wait(&d), THERMO5_E_LOST);
+    CHECK(d.last_polls == 1);
+    open_dev(&d, 1);
+    CHECK_RC(thermo5_start(&d), THERMO5_OK);
+    CHECK_RC(thermo5_commit_request(&d), THERMO5_OK);
+    m.run = m.active = 0;          /* RUN_ACTIVE dropped, commit still BUSY */
+    m.commit_ticks = 1000000;
+    CHECK_RC(thermo5_commit_wait(&d), THERMO5_E_LOST);
+    CHECK(d.last_polls == 1);
+
+    memset(&d, 0, sizeof d);
+    d.hal = &hal;
+    CHECK_RC(thermo5_verify(NULL), THERMO5_E_INVAL);
+    CHECK_RC(thermo5_verify(&d), THERMO5_E_STATE);
+    open_dev(&d, 1);
+    unsigned writes = m.writes;
+    CHECK_RC(thermo5_verify(&d), THERMO5_OK);
+    CHECK(m.writes == writes && d.state == THERMO5_STATE_IDLE);
+    m.coeff[0] = 0x1234u;
+    CHECK_RC(thermo5_verify(&d), THERMO5_E_LOST);
+    m.coeff[0] = THERMO5_Q14_ONE;
+    m.taps = 2;
+    CHECK_RC(thermo5_verify(&d), THERMO5_E_LOST);
+    m.taps = 1;
+    m.coeff[11] = 1u;              /* the last coefficient word */
+    CHECK_RC(thermo5_verify(&d), THERMO5_E_LOST);
+    m.coeff[11] = 0u;
+    m.run = 1;                     /* RUN while the driver is idle */
+    CHECK_RC(thermo5_verify(&d), THERMO5_E_LOST);
+    m.run = 0;
+    m.active = 1;                  /* still active while the driver is idle */
+    m.stuck_draining = 1;
+    CHECK_RC(thermo5_verify(&d), THERMO5_E_LOST);
+    open_dev(&d, 1);
+    m.busy = 1;                    /* a commit the driver did not request */
+    CHECK_RC(thermo5_verify(&d), THERMO5_E_LOST);
+    open_dev(&d, 1);
+    CHECK_RC(thermo5_commit_request(&d), THERMO5_OK);
+    CHECK_RC(thermo5_verify(&d), THERMO5_OK);
+    m.busy = 0;                    /* the parked commit was reset away */
+    CHECK_RC(thermo5_verify(&d), THERMO5_E_LOST);
+    open_dev(&d, 1);
+    CHECK_RC(thermo5_start(&d), THERMO5_OK);
+    CHECK_RC(thermo5_verify(&d), THERMO5_OK);
+    m.run = 0;                     /* RUN cleared while running */
+    CHECK_RC(thermo5_verify(&d), THERMO5_E_LOST);
+    m.run = 1;
+    m.active = 0;
+    m.never_active = 1;            /* RUN_ACTIVE dropped */
+    CHECK_RC(thermo5_verify(&d), THERMO5_E_LOST);
+    open_dev(&d, 1);
+    CHECK_RC(thermo5_start(&d), THERMO5_OK);
+    CHECK_RC(thermo5_stop_request(&d), THERMO5_OK);
+    CHECK_RC(thermo5_verify(&d), THERMO5_OK);   /* DRAINING */
+    m.run = 1;
+    CHECK_RC(thermo5_verify(&d), THERMO5_E_LOST);
+    open_dev(&d, 1);
+    m.error = 1;
+    CHECK_RC(thermo5_verify(&d), THERMO5_E_HW);
+    m.error = 0;
+    for (unsigned k = 1; k <= 15; k++) {
+        m.fault_at = m.accesses + k;
+        CHECK_RC(thermo5_verify(&d), THERMO5_E_BUS);
     }
 }
 
@@ -400,18 +543,26 @@ static int sweep_committed(void *ctx, int packet, int which, int16_t c1)
 static const int16_t sweep_start[2] = {13000, 14000};
 static const int16_t sweep_update[2] = {17000, 18000};
 
-static int sweep_run(thermo5_dev_t *d, sweep_host_t *h, tx_report_t *r)
+/* Run packets [first, 2) of the two-packet plan. */
+static int sweep_run_from(thermo5_dev_t *d, sweep_host_t *h, tx_report_t *r, int first,
+                          int reset_image)
 {
     static thermo5_hal_t full;
     const tx_platform_t platform = {
         .ctx = h, .source_ready = sweep_source_ready, .packet_tail = sweep_packet_tail,
         .committed = sweep_committed, .packet_done = NULL, .log = NULL,
     };
-    const tx_plan_t plan = {.packets = 2, .c1_start = sweep_start,
-                            .c1_update = sweep_update, .check_reset_image = 1};
+    const tx_plan_t plan = {.packets = 2 - first, .c1_start = sweep_start + first,
+                            .c1_update = sweep_update + first,
+                            .check_reset_image = reset_image};
     full = mock_hal(&m);
     memset(h, 0, sizeof *h);
     return tx_run(d, &full, &platform, &plan, r);
+}
+
+static int sweep_run(thermo5_dev_t *d, sweep_host_t *h, tx_report_t *r)
+{
+    return sweep_run_from(d, h, r, 0, 1);
 }
 
 /* The run ended as if no bus error had happened. */
@@ -535,6 +686,77 @@ static void test_bus_error_policy(void)
            completed, gave_up);
 }
 
+/* Mid-call reset (guide section 12): the IP is reset just before one access
+ * of a two-packet run, or during it (the access is lost), for every access.
+ * The run must either end bit-exact (the reset changed nothing the
+ * application relies on) or report the reset; then tx_recover and a resume
+ * from the interrupted packet must end bit-exact. A commit of the reset
+ * image (C1 = 1.0, never planned) must never go unreported. */
+static void test_reset_midcall(void)
+{
+    thermo5_dev_t d;
+    sweep_host_t h, hr;
+    tx_report_t r;
+    const tx_platform_t platform = {
+        .ctx = &hr, .source_ready = sweep_source_ready, .packet_tail = sweep_packet_tail,
+        .committed = NULL, .packet_done = NULL, .log = NULL,
+    };
+    unsigned total, harmless = 0, before_wrong = 0, after_wrong = 0, silent = 0;
+    unsigned by_lost = 0, by_timeout = 0, next_call = 0;
+
+    mock_reset(&m);
+    CHECK_RC(sweep_run(&d, &h, &r), TX_OK);
+    total = m.accesses;
+    for (int during = 0; during < 2; during++) {
+        for (unsigned k = 1; k <= total; k++) {
+            unsigned wrong = 0;
+            mock_reset(&m);
+            m.reset_at = k;
+            m.reset_during = during;
+            int status = sweep_run(&d, &h, &r);
+            CHECK(m.resets_injected == 1);
+            for (unsigned i = 0; i < m.applied_count && i < 16; i++)
+                wrong += m.applied_c1[i] == (uint32_t)THERMO5_Q14_ONE;
+            if (status == TX_OK) {
+                /* Nothing reported: nothing wrong may have been applied. */
+                if (wrong || h.mismatches) {
+                    silent++;
+                    printf("  silent reset: k=%u during=%d\n", k, during);
+                }
+                int rc = thermo5_verify(&d);
+                CHECK(rc == THERMO5_OK || rc == THERMO5_E_LOST);
+                if (rc == THERMO5_OK)
+                    harmless++;
+                else
+                    next_call++;  /* inside the last verify, after its compare */
+                continue;
+            }
+            CHECK_RC(status, TX_E_DRIVER);
+            CHECK(r.last_rc == THERMO5_E_LOST || r.last_rc == THERMO5_E_TIMEOUT);
+            by_lost += r.last_rc == THERMO5_E_LOST;
+            by_timeout += r.last_rc == THERMO5_E_TIMEOUT;
+            if (wrong)
+                after_wrong++;
+            else
+                before_wrong++;
+            int done = r.packets_done;
+            CHECK_RC(tx_recover(&d, &platform, &r), TX_OK);
+            CHECK_RC(thermo5_verify(&d), THERMO5_OK);
+            CHECK_RC(sweep_run_from(&d, &h, &r, done, 0), TX_OK);
+            CHECK(h.mismatches == 0 && h.committed == 2 * (2 - done));
+            CHECK_RC(thermo5_verify(&d), THERMO5_OK);
+            CHECK(m.applied[1] == (uint32_t)sweep_update[1]);
+        }
+    }
+    CHECK(silent == 0);
+    CHECK(harmless + before_wrong + after_wrong + next_call == 2 * total);
+    printf("mid-call reset: %u resets (each access, between and during): %u harmless, "
+           "%u reported before any wrong commit, %u reported after a reset-image commit, "
+           "%u seen by the next call, %u silent; reported as E_LOST %u, E_TIMEOUT %u\n",
+           2 * total, harmless, before_wrong, after_wrong, next_call, silent, by_lost,
+           by_timeout);
+}
+
 /* Remaining defensive paths: names, argument checks and unexpected STATUS. */
 static void test_defensive_paths(void)
 {
@@ -543,10 +765,10 @@ static void test_defensive_paths(void)
     const int16_t taps[4] = {1, 0, 0, 0};
     uint32_t s;
 
-    for (int rc = 0; rc >= -9; rc--)
+    for (int rc = 0; rc >= -10; rc--)
         CHECK(thermo5_rc_name(rc)[0] != '\0');
-    CHECK(strcmp(thermo5_rc_name(-8), "E_NOTSUP") == 0);
-    CHECK(strcmp(thermo5_rc_name(-9), "E_UNKNOWN") == 0);
+    CHECK(strcmp(thermo5_rc_name(-9), "E_LOST") == 0);
+    CHECK(strcmp(thermo5_rc_name(-10), "E_UNKNOWN") == 0);
     for (int st = 0; st <= 4; st++)
         CHECK(thermo5_state_name((thermo5_state_t)st)[0] != '\0');
     CHECK(strcmp(thermo5_state_name((thermo5_state_t)4), "UNKNOWN") == 0);
@@ -608,7 +830,7 @@ static void test_defensive_paths(void)
     CHECK_RC(thermo5_start(&d), THERMO5_OK);
     m.active = 0;
     m.never_active = 1;
-    CHECK_RC(thermo5_stop_request(&d), THERMO5_E_HW);
+    CHECK_RC(thermo5_stop_request(&d), THERMO5_E_LOST);
 }
 
 /* Fault pins and recovery (thermo5_get_faults / thermo5_recover). */
@@ -801,7 +1023,9 @@ int main(void)
     test_clear_errors_keeps_done();
     test_bus_fault_sweep();
     test_resync();
+    test_verify();
     test_bus_error_policy();
+    test_reset_midcall();
     test_defensive_paths();
     test_recover();
     test_random_firmware();

@@ -9,6 +9,8 @@ restart_gap: characterization of source gaps right after a drained restart.
 example/recover: the example application (examples/tx_basic.c) on the RTL.
 bus_fault: the example application with lost/landed bus errors, CPU gaps and
 slow handshakes injected in the DPI HAL; every fault must be absorbed.
+reset_midcall: one common reset between two driver accesses; the application
+must report it (or be unaffected), recover and run a strict epoch.
 Misuse family: thermo5_sku_axil_sw_misuse_test runs each software-misuse
 scenario, then requires recovery and a bit-true replay.
 """
@@ -103,6 +105,12 @@ def execute(output, family, sku, seed, binary):
         test, extra = "thermo5_sku_axil_sw_driver_test", ["+SW_BUS_FAULT"]
         marker = (f"THERMO5_SW_DRIVER_LIFECYCLE_PASS source={4*packet} PA={2*words} "
                   "applied=8 epochs=2")
+    elif family == "reset_midcall":
+        # One common reset between two driver accesses (V19-SW-20); the
+        # interrupted epoch is not counted, epoch 1 runs after recovery.
+        test, extra = "thermo5_sku_axil_sw_driver_test", ["+SW_RESET_MIDCALL"]
+        marker = (f"THERMO5_SW_DRIVER_LIFECYCLE_PASS source={2*packet} PA={words} "
+                  "applied=4 epochs=2")
     elif family == "restart_gap":
         # Characterization: legal software, random 1-2 cycle source gaps on the
         # first 8 beats after each drained restart (packet 1).
@@ -186,16 +194,18 @@ def main():
                         help="seeds per SKU for the random_fw family")
     parser.add_argument("--misuse-count", type=int, default=3,
                         help="seeds per misuse kind and SKU")
-    parser.add_argument("--bus-fault-count", type=int, default=8,
+    parser.add_argument("--bus-fault-count", type=int, default=12,
                         help="seeds per SKU for the bus_fault family")
+    parser.add_argument("--reset-count", type=int, default=8,
+                        help="seeds per SKU for the reset_midcall family")
     parser.add_argument("--families", default="legal,random_fw,example,recover,bus_fault,"
-                        "restart_gap," + ",".join(MISUSE))
+                        "reset_midcall,restart_gap," + ",".join(MISUSE))
     parser.add_argument("--seed-start", type=int, default=190000)
     parser.add_argument("--jobs", type=int, default=6)
     args = parser.parse_args()
     families = [f for f in args.families.split(",") if f]
-    unknown = set(families) - {"legal", "random_fw", "example", "recover", "bus_fault", "restart_gap",
-                            *MISUSE}
+    unknown = set(families) - {"legal", "random_fw", "example", "recover", "bus_fault",
+                            "reset_midcall", "restart_gap", *MISUSE}
     if unknown or args.jobs < 1:
         parser.error(f"unknown families {sorted(unknown)} or bad job count")
     output = args.output.resolve()
@@ -209,7 +219,8 @@ def main():
         jobs = []
         for family in families:
             count = {"legal": args.legal_count, "random_fw": args.random_count,
-                     "bus_fault": args.bus_fault_count}.get(family, args.misuse_count)
+                     "bus_fault": args.bus_fault_count,
+                     "reset_midcall": args.reset_count}.get(family, args.misuse_count)
             for seed in range(args.seed_start, args.seed_start + count):
                 for sku in CONFIG:
                     jobs.append(pool.submit(execute, output, family, sku, seed, binaries[sku]))

@@ -49,6 +49,13 @@
   covergroups 100%, `make v19-sw-quality` PASS (mutation 31/31), testpoint
   check 19/19. Tag `thermo5-v1.9-sw-bus-robustness`. The `dv-equivalence`
   software baseline is still stale (see above).
+- Mid-call reset (`dsm_vfinal_release`, 2026-12-10): `THERMO5_E_LOST`,
+  `thermo5_verify`, `RUN_ACTIVE` checks in `commit_request`/`commit_wait`/
+  `stop_request`, reset-aware `resync` (STATUS read last), readbacks after
+  every idle commit and drain in the example. Host: 260 resets, 0
+  unreported (8/140 without readbacks). New `reset_midcall` family 16/16;
+  160/160 V1.9 runs; five V1.9 covergroups 100%; mutation 40/40; testpoint
+  check 20/20. Tag `thermo5-v1.9-sw-reset-midcall`.
 - Next action: close the three OPEN V1.8 gates (`V18-SYS-06`, `V18-SYS-07`,
   `V18-SYS-11`) or record their dispositions. Optional V1.9 follow-ups:
   bound the minimum gap-free window after a restart, and run the driver on a

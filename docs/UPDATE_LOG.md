@@ -1,3 +1,57 @@
+## 2026-12-10 23:20 — Software mid-call reset: E_LOST, thermo5_verify, reset injection
+
+- Branch: `dsm_vfinal_release`; tag `thermo5-v1.9-sw-reset-midcall`. RTL
+  unchanged (`git diff --stat rtl/` empty).
+- Changed:
+  - Driver: `THERMO5_E_LOST`; read-only `thermo5_verify()`; `RUN_ACTIVE`
+    checks in `commit_request`, `commit_wait` and `stop_request`;
+    `commit_wait` reports a vanished pending commit; `thermo5_resync`
+    accepts a difference only when the failed write (`fail_write`,
+    `fail_offset`, `fail_value`) or the last `CONTROL` attempt (`ctl_run`)
+    explains it, and reads `STATUS` last.
+  - Example: `thermo5_verify` after every idle `COMMIT` and every drain
+    (not after the runtime commit: it would delay the stop past `TLAST`).
+  - Mock: reset before or during a chosen access, applied-commit log.
+  - Host test: `test_verify`, `test_reset_midcall`, rewritten
+    `test_resync`; mutation 9 new mutants (40/40).
+  - DPI: one common reset between two driver accesses
+    (`T5_EX_RESET_MIDCALL`), in the configuration window or after the last
+    source beat of the epoch; `EXAMPLE_RECOVER` arg -1 restores the
+    driver's last committed C1; bus-fault cooldown 32 and a forced fault
+    on the parked `COMMIT`.
+  - `thermo5_sw_dpi.svh`: `t5_sv_midcall_reset`, `t5_sv_source_done`,
+    `t5_sv_reset_result`, covergroup `t5_sw_reset_coverage`.
+  - `thermo5_sku_axil_sw_driver_test`: `+SW_RESET_MIDCALL`.
+  - Runner: `reset_midcall` family (8 seeds per SKU); `bus_fault` 12 seeds.
+  - Docs: programming guide §6, §10, §11 and the new §12; REPORT (finding
+    10, limitations); TESTPOINTS `V19-SW-20`; RESULTS_SUMMARY; README;
+    VPLAN §6; regression README; interview notes; frontier; root `dv-help`.
+- Reason: the CSR block has no reset indicator. A reset during `wait_idle`
+  or between a shadow write and an idle `COMMIT` went unreported, and the
+  reset image was applied (8 of 140 host resets).
+- Checks:
+  - `make v19-sw-quality`: 39,359 checks; example, portability, strict
+    warnings PASS; gcov 100% driver lines (393), 93.14% branches taken;
+    valgrind clean; mutation 40/40.
+  - Host mid-call reset: 260 resets, 48 harmless, 199 reported before any
+    wrong commit (195 `E_LOST`, 4 `E_TIMEOUT`), 13 by the next call, 0
+    unreported. Bus-error sweep 260/260 bit-exact.
+  - `make v19-sw-regression V19_SW_OUT=runs/v19_sw_reset_final`: 160/160
+    (`reset_midcall` 16/16: configuration window 2 harmless, 6 `E_LOST`;
+    end of epoch 6 `E_LOST`, 2 next call; `bus_fault` 24/24: 114 lost and
+    106 landed faults, 1,844 gaps). Performance identical to the previous
+    run.
+  - URG merge of 160 runs: `t5_sw_fw_coverage`, `sw_misuse_cg`,
+    `sw_restart_fifo_cg`, `t5_sw_bus_fault_coverage`,
+    `t5_sw_reset_coverage` 100%.
+  - `tools/hw/check_v19_testpoints.py`: 20 testpoints, 0 errors.
+  - V1.8 `run_v18_stateful_lifecycle.py --count 2`: 4/4; `make dv-check` PASS.
+- Limitations: RTL resets only between driver accesses, with no source
+  beat in flight; a reset during a transaction or while data runs is
+  host-only. No readback is possible between the runtime commit and the
+  stop. Detection while idle needs readbacks; a sticky reset bit in the
+  RTL would make it one read.
+
 ## 2026-12-10 — Software bus-error robustness: resync, retry policy, HAL fault injection
 
 - Branch: `dsm_vfinal_release`; tag `thermo5-v1.9-sw-bus-robustness`. RTL

@@ -28,6 +28,10 @@ extern void t5_sv_perf(int packet, int start_ns, int start_polls, int parked_ns,
 extern void t5_sv_bus_slow(int extra_cycles);
 extern void t5_sv_bus_fault(int offset, int is_write, int kind);
 extern void t5_sv_bus_result(int lost, int landed, int gaps, int gap_cycles, int bus_errors);
+extern int t5_sv_midcall_reset(void);
+extern int t5_sv_source_done(void);
+extern void t5_sv_reset_result(int window, int k, int injected, int status, int last_rc,
+                               int next_verify);
 /* DPI-C import called by thermo5_sw_dpi.svh. */
 int t5_sw_run(int scenario, int arg0, int arg1, int arg2, int *result);
 
@@ -47,12 +51,13 @@ int t5_sw_run(int scenario, int arg0, int arg1, int arg2, int *result);
  * TX_BUS_RETRIES retries.
  * --------------------------------------------------------------------- */
 #define T5_INJ_RATE 3u        /* a fault at 1 in 3 eligible accesses */
-#define T5_INJ_COOLDOWN 20u
+#define T5_INJ_COOLDOWN 32u
 #define T5_INJ_GAP_MAX 64u    /* AXI-Lite cycles */
 #define T5_INJ_SLOW 12        /* extra handshake cycles */
 
 static struct {
     int enabled, quiet;
+    int target_commit;        /* force a fault on the first parked COMMIT */
     uint32_t seed;
     unsigned since_fault;
     int lost, landed, gaps, gap_cycles;
@@ -74,6 +79,10 @@ static void inj_start(uint32_t seed)
 {
     inj.enabled = 1;
     inj.seed = seed;
+    /* Directed corner for half the seeds: the cooldown after a drain-verify
+     * fault tends to cover the next parked COMMIT, so force one fault there
+     * (one per run, so the per-step retry bound still holds). */
+    inj.target_commit = (int)((seed >> 4) & 1u);
     inj.since_fault = T5_INJ_COOLDOWN;
     inj.lost = inj.landed = inj.gaps = inj.gap_cycles = 0;
     inj_set_quiet(0);
@@ -85,12 +94,54 @@ static void inj_stop(void)
     inj_set_quiet(0);
 }
 
+/* ---------------------------------------------------------------------
+ * Mid-call reset (V19-SW-20), enabled per example run by
+ * T5_EX_RESET_MIDCALL: one common reset just before driver access k of a
+ * window in which no source beat is in flight (the UVM source agent cannot
+ * hold a beat across a reset):
+ * - window 0, configuration: from thermo5_init to the first source_ready()
+ *   (36 accesses: init 16, shadow write 2, commit 3, verify 15); the source
+ *   starts only at source_ready();
+ * - window 1, end of epoch: accesses after the source delivered its last
+ *   beat (drain polls and the final verify), k in 1..17.
+ * A reset during an access is a bus error plus a reset; the host sweep
+ * covers it.
+ * --------------------------------------------------------------------- */
+static struct {
+    int enabled, window, armed, injected;
+    unsigned k, count;
+} rst;
+
+static void rst_before_access(void)
+{
+    if (!rst.enabled || rst.injected)
+        return;
+    if (!rst.armed && rst.window == 1 && t5_sv_source_done())
+        rst.armed = 1;
+    if (!rst.armed || ++rst.count != rst.k)
+        return;
+    t5_sv_midcall_reset();
+    rst.injected = 1;
+}
+
 /* Before an access: maybe a gap, then 0 (normal), 1 (lost) or 2 (landed). */
 static int inj_before(uint32_t offset, int is_write)
 {
     int kind;
+    rst_before_access();
     if (!inj.enabled || inj.quiet)
         return 0;
+    if (inj.target_commit && is_write && offset == THERMO5_REG_CONTROL) {
+        inj.target_commit = 0;    /* an idle CONTROL write is a COMMIT */
+        inj.since_fault = 0;
+        kind = (inj_rand() & 1u) ? 2 : 1;
+        if (kind == 1)
+            inj.lost++;
+        else
+            inj.landed++;
+        t5_sv_bus_fault((int)offset, is_write, kind);
+        return kind;
+    }
     if (inj_rand() % 4u == 0) {
         const uint32_t cycles = inj_rand() % (T5_INJ_GAP_MAX + 1u);
         t5_sv_wait_cycles((int)cycles);
@@ -519,6 +570,8 @@ typedef struct sim_platform {
 static int sim_source_ready(void *ctx, int packet, int restart)
 {
     (void)ctx;
+    if (rst.enabled && rst.window == 0)
+        rst.armed = 0;            /* the source starts now: window closed */
     if (hook(T5_HOOK_WAIT_CFG_PENDING, 0, 0))
         return 1;
     return packet == 0 && !restart ? hook(T5_HOOK_WAIT_SOURCE_BEATS, 8, 0)
@@ -539,7 +592,10 @@ static int sim_committed(void *ctx, int packet, int which, int16_t c1)
 
 static int sim_packet_done(void *ctx, int packet)
 {
-    return hook(T5_HOOK_CHECK_DRAINED, packet, ((sim_platform_t *)ctx)->record_sticky);
+    /* arg1=2: a mid-call reset restarted the scoreboards; check the drain
+     * state only. */
+    return hook(T5_HOOK_CHECK_DRAINED, packet,
+                rst.injected ? 2 : ((sim_platform_t *)ctx)->record_sticky);
 }
 
 static void sim_log(void *ctx, const char *message)
@@ -571,7 +627,34 @@ static int scenario_example(int pair0, int pair1, int flags)
     sim_ctx.record_sticky = expect_fault;
     if (flags & T5_EX_BUS_FAULTS)
         inj_start((uint32_t)flags >> 8);
+    if (flags & T5_EX_RESET_MIDCALL) {
+        const uint32_t seed = (uint32_t)flags >> 8;
+        rst.enabled = 1;
+        rst.injected = 0;
+        rst.count = 0;
+        rst.window = (int)(seed & 1u);
+        rst.armed = rst.window == 0;
+        /* After the last source beat at least one drain poll and the
+         * 16-read verify remain, so k <= 17 is always reached. */
+        rst.k = 1u + (seed >> 1) % (rst.window == 0 ? 36u : 17u);
+    }
     status = tx_run(&dev, &dpi_hal, &sim_platform, &plan, &example_report);
+    if (rst.enabled) {
+        /* The next driver call after the run: a reset that came after the
+         * run's last comparison shows up here. */
+        const int next = status == TX_OK ? thermo5_verify(&dev) : THERMO5_OK;
+        rst.enabled = 0;
+        t5_sv_reset_result(rst.window, (int)rst.k, rst.injected, status,
+                           example_report.last_rc, next);
+        if (!rst.injected || status == TX_E_PLATFORM)
+            return T5_SC_FAIL_CHECK;
+        if (status == TX_OK)
+            return next == THERMO5_OK || next == THERMO5_E_LOST ? T5_SC_PASS
+                                                                : T5_SC_FAIL_DRIVER;
+        return status == TX_E_DRIVER && (example_report.last_rc == THERMO5_E_LOST ||
+                                         example_report.last_rc == THERMO5_E_TIMEOUT)
+               ? T5_SC_PASS : T5_SC_FAIL_DRIVER;
+    }
     if (inj.enabled) {
         inj_stop();
         t5_sv_bus_result(inj.lost, inj.landed, inj.gaps, inj.gap_cycles,
@@ -602,7 +685,12 @@ static int scenario_example_recover(int c1_expected)
         return T5_SC_FAIL_DRIVER;
     /* Independent of the driver copy: read the shadow register back. */
     EXPECT(hal_read32(0, THERMO5_COEFF_LO(THERMO5_C1_RE), &lo) == THERMO5_RESP_OKAY);
-    EXPECT(lo == (uint32_t)(uint16_t)c1_expected);
+    if (c1_expected < 0)        /* the driver's last committed C1, or 1.0 */
+        EXPECT(lo == (dev.have_committed ? dev.committed.coeff_lo[THERMO5_C1_RE]
+                                         : (uint32_t)THERMO5_Q14_ONE));
+    else
+        EXPECT(lo == (uint32_t)(uint16_t)c1_expected);
+    EXPECT(thermo5_verify(&dev) == THERMO5_OK);
     EXPECT(thermo5_get_faults(&dev, &faults) == THERMO5_OK && faults == 0);
     EXPECT(dev.state == THERMO5_STATE_IDLE && !dev.commit_pending);
     return T5_SC_PASS;

@@ -22,6 +22,14 @@ typedef struct mock {
      * off), lost or landed at random, from the LCG state fault_seed. */
     unsigned fault_rate, faults_injected;
     uint32_t fault_seed;
+    /* Mid-call reset: the IP is reset just before access number reset_at
+     * (registers, run state, active bank, fault pins; knobs and counters
+     * stay). reset_during=1: that access is lost in the reset (DECERR). */
+    unsigned reset_at, resets_injected;
+    int reset_during;
+    /* C1 (tap 0) of every bundle a commit applied, in order. */
+    uint32_t applied_c1[16];
+    unsigned applied_count;
     uint32_t mailbox[13], applied[13];
     unsigned writes, reads;
     /* SoC fault pins (THERMO5_FAULT_*): sticky until mock_common_reset(). */

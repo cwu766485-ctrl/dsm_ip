@@ -13,20 +13,22 @@ every transaction and every output word.
 
 | Item | Result |
 | --- | --- |
-| V1.9 regression (`make v19-sw-regression`) | **136/136** runs, 13 families × 2 SKUs (EF1, MASH11) |
+| V1.9 regression (`make v19-sw-regression`) | **160/160** runs, 14 families × 2 SKUs (EF1, MASH11) |
 | Example application on real RTL (`example`) | 6/6 runs: `examples/tx_basic.c` drives both epochs, bit-true |
 | Fault visibility and recovery (`recover`) | 6/6 runs: real `core_underflow` read by the application, `thermo5_recover`, clean bit-true epoch |
-| Bus-error and timing injection (`bus_fault`) | 16/16 runs: 95 faults (45 lost, 50 landed), 569 CPU gaps, slow handshakes; every fault absorbed, bit-true, real-bus SLVERR/DECERR 0 |
-| Bus-error policy on the host | one fault at each access, lost and landed: 140/140 runs bit-exact (repeating the failed call: 16/140 fail); 2,000 random multi-fault runs, 0 wrong values |
+| Bus-error and timing injection (`bus_fault`) | 24/24 runs: 220 faults (114 lost, 106 landed), 1,844 CPU gaps, slow handshakes; every fault absorbed, bit-true, real-bus SLVERR/DECERR 0 |
+| Bus-error policy on the host | one fault at each access, lost and landed: 260/260 runs bit-exact (repeating the failed call: 16/140 fail); 2,000 random multi-fault runs, 0 wrong values |
+| Mid-call reset (`reset_midcall`) | 16/16 runs: one reset between two driver accesses (configuration window: 2 harmless, 6 `E_LOST`; after the last beat: 6 `E_LOST`, 2 reported by the next call); every reset reported or harmless, then recovery and a strict bit-true epoch |
+| Mid-call reset on the host | a reset before and during each of 130 accesses: 260 resets, 0 unreported, 0 reset-image commits (without the readbacks: 8/140 unreported) |
 | Legal lifecycle through the C driver | 40/40 runs (20 seeds × 2 SKUs), bit-true, no sticky core error |
 | Constrained-random firmware | 20/20 sims (1,322 random calls, each predicted by a C reference model) and 400 host seeds (16,264 calls) |
 | Software-misuse suite | 42/42 runs (7 kinds × 3 seeds × 2 SKUs); every run recovers to a bit-true epoch |
 | Restart-gap characterization | 6/6 runs bit-true; sticky `core_underflow` set in 6/6 (expected, finding 2) |
-| Functional coverage (URG merge of 136 runs) | `t5_sw_fw_coverage` 100%, `sw_misuse_cg` 100%, `sw_restart_fifo_cg` 100%, `t5_sw_bus_fault_coverage` 100% (access class × fault kind 10/10) |
-| Host software quality (`make v19-sw-quality`) | 36,953 checks pass; gcov 100% driver lines, 93.0% branches taken; valgrind 0 errors, 0 leaks (unit test and example); strict warnings clean; bus-fault sweep 39/39; recover restore faults 29/29; mutation 31/31 killed |
+| Functional coverage (URG merge of 160 runs) | `t5_sw_fw_coverage` 100%, `sw_misuse_cg` 100%, `sw_restart_fifo_cg` 100%, `t5_sw_bus_fault_coverage` 100% (access class × fault kind 10/10), `t5_sw_reset_coverage` 100% (window × outcome) |
+| Host software quality (`make v19-sw-quality`) | 39,359 checks pass; gcov 100% driver lines (393), 93.1% branches taken; valgrind 0 errors, 0 leaks (unit test and example); strict warnings clean; bus-fault sweep 39/39; recover restore faults 29/29; mutation 40/40 killed |
 | Portability | public headers self-contained as C99 and C++11, C++ link test, `-m32` unit test and example PASS |
 | Performance | start ≤ 200 ns, runtime commit ≤ 840 ns, drain ≤ 975 ns, ≤ 11 polls (guide §9) |
-| Testpoint check (`tools/hw/check_v19_testpoints.py`) | 19 testpoints, 0 errors |
+| Testpoint check (`tools/hw/check_v19_testpoints.py`) | 20 testpoints, 0 errors |
 | V1.8 non-regression | stateful lifecycle 4/4; `make v15-infrastructure` 50/50 |
 
 ## Findings
@@ -108,8 +110,28 @@ every transaction and every output word.
    `thermo5_resync`, a read-only call that rebuilds state, `commit_pending`
    and the shadow copy. The example retries a step only if the
    resynchronized view shows it did not take effect (guide §11). With it,
-   140/140 single-fault runs end bit-exact. On the RTL, 95 injected faults
-   were all absorbed.
+   140/140 single-fault runs end bit-exact (260/260 with the readbacks of
+   finding 10). On the RTL, every injected fault was absorbed.
+10. **A reset during a call could go unreported (V19-SW-20).** The CSR
+    block has no reset indicator and no readback of the active
+    configuration. A reset during `wait_idle` looked like a normal drain. A
+    reset between a shadow write and an idle `COMMIT` parked the reset
+    image, and the run returned success with C1 = 1.0 applied (8 of 140
+    host resets). `resync` accepted the reset image as the truth. The driver
+    now returns `THERMO5_E_LOST`:
+    - from `commit_request`, `commit_wait` and `stop_request` when
+      `RUN_ACTIVE` dropped while running;
+    - from `commit_wait` when a pending commit vanished;
+    - from `resync` when a difference is not explained by the failed write;
+    - from the new read-only `thermo5_verify`.
+
+    The example reads back after every idle `COMMIT` and every drain.
+    `verify` and `resync` read `STATUS` last. A readback between the
+    runtime commit and the stop was tried and removed: its 15 reads delayed
+    the stop past `TLAST`, and packet 1 ran with packet 0's configuration
+    (the unified scoreboard flagged it). Result on the host: 260 resets, 0
+    unreported. Guide §12 recommends a sticky reset bit for the next RTL
+    revision.
 
 The [programming guide](../../sw/THERMO5_PROGRAMMING_GUIDE.md) documents the
 resulting software and integration rules.
@@ -122,9 +144,9 @@ resulting software and integration rules.
 | Random firmware | `thermo5_fw_random.{h,c}`: seeded call generator, constraint table, independent reference model |
 | Example application | `examples/tx_basic.{h,c}` (public API only; SoC parts as `tx_platform_t` callbacks), `examples/tx_basic_host.c` |
 | Host test | `tests/test_thermo5_drv.c`, `tests/thermo5_mock.{h,c}` (register-level mock with fault pins and common reset, not cycle-accurate), `tests/cxx_api_check.cpp`, `tests/mutate.py` |
-| DPI-C bridge | `verification/uvm/env/thermo5/sw/thermo5_sw_dpi.svh`: HAL exports, testbench hooks, perf probes, firmware and bus-fault covergroups, slow-handshake knob |
-| Firmware scenarios | `sw/thermo5_driver/dpi/thermo5_dpi.c` (scenarios and HAL fault/gap injection) |
-| Tests | `thermo5_sku_axil_sw_driver_test` (`+SW_RANDOM_FW`, `+SW_EXAMPLE`, `+SW_RECOVER`, `+SW_BUS_FAULT`, `+SW_RECORD_UNDERFLOW`, `+SW_SOURCE_GAP_*`), `thermo5_sku_axil_sw_misuse_test` (`+SW_MISUSE=<kind>`) |
+| DPI-C bridge | `verification/uvm/env/thermo5/sw/thermo5_sw_dpi.svh`: HAL exports, testbench hooks, perf probes, firmware, bus-fault and reset covergroups, slow-handshake knob, mid-call reset |
+| Firmware scenarios | `sw/thermo5_driver/dpi/thermo5_dpi.c` (scenarios, HAL fault/gap injection, mid-call reset) |
+| Tests | `thermo5_sku_axil_sw_driver_test` (`+SW_RANDOM_FW`, `+SW_EXAMPLE`, `+SW_RECOVER`, `+SW_BUS_FAULT`, `+SW_RESET_MIDCALL`, `+SW_RECORD_UNDERFLOW`, `+SW_SOURCE_GAP_*`), `thermo5_sku_axil_sw_misuse_test` (`+SW_MISUSE=<kind>`) |
 | Runner and checks | `verification/regression/run_v19_sw_driver.py`, `tools/hw/check_v19_testpoints.py` |
 
 Pass criteria for the legal lifecycle match the V1.8 stateful lifecycle test:
@@ -167,10 +189,10 @@ samples, log hashes and host metrics:
 
 ```bash
 make v19-sw-quality                                 # host: unit, example, portability, gcov, valgrind, warnings, mutation
-make v19-sw-regression V19_SW_OUT=runs/v19_sw_bus_full
-urg -full64 -f <list of runs/v19_sw_bus_full/*/*/*/case.vdb> -dbname merged.vdb -report urg_rep -format text
+make v19-sw-regression V19_SW_OUT=runs/v19_sw_reset_final
+urg -full64 -f <list of runs/v19_sw_reset_final/*/*/*/case.vdb> -dbname merged.vdb -report urg_rep -format text
 python3 tools/hw/check_v19_testpoints.py
-python3 verification/regression/run_v18_stateful_lifecycle.py runs/v19_bus_nonreg_stateful --count 2 --jobs 4
+python3 verification/regression/run_v18_stateful_lifecycle.py runs/v19_reset_nonreg_stateful --count 2 --jobs 4
 make v15-infrastructure
 ```
 
@@ -208,7 +230,12 @@ This is RTL simulation evidence only.
   write: the oracle vectors fix the frame at which the runtime commit
   applies, and a retry there would move it. The host sweep covers those
   accesses (start, runtime commit, stop) for both fault kinds.
-- After a fault, the RTL injection keeps the next 20 accesses clean, so no
+- Mid-call resets on the RTL are injected between two driver accesses, in
+  two windows without a source beat in flight: configuration before the
+  first beat, and after the last beat of an epoch. Resets while data runs,
+  or during an AXI-Lite transaction, are host-only: the UVM source and
+  AXI-Lite agents cannot hold a transfer across a reset.
+- After a fault, the RTL injection keeps the next 32 accesses clean, so no
   step exhausts the four retries there. Retry exhaustion is tested on the
   host only (36 of 2,000 random runs).
 - Portability is checked for x86-64 and 32-bit x86 with gcc/g++ 8.5 only; no

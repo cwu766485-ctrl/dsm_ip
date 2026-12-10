@@ -14,7 +14,10 @@ class thermo5_sku_axil_sw_driver_test extends thermo5_sku_axil_stateful_lifecycl
   // +SW_BUS_FAULT (implies +SW_EXAMPLE): the DPI HAL injects lost and
   // landed bus errors, CPU gaps and slow handshakes (V19-SW-18); the
   // application must absorb every fault and stay bit-true.
-  bit example_mode, recover_mode, bus_fault_mode;
+  // +SW_RESET_MIDCALL (implies +SW_EXAMPLE): one common reset between two
+  // driver accesses of epoch 0 (V19-SW-20); the application must report it
+  // or be unaffected, then thermo5_recover() and a strict epoch 1.
+  bit example_mode, recover_mode, bus_fault_mode, reset_mode;
   int fault_gap_beat=-1;
 
   function new(string name, uvm_component parent);
@@ -77,6 +80,27 @@ class thermo5_sku_axil_sw_driver_test extends thermo5_sku_axil_stateful_lifecycl
     packet_beats=cfg.source_beats/2;
     record=$test$plusargs("SW_RECORD_UNDERFLOW") ? 1 : 0;
     wait(vif.src_rst_n && vif.core_rst_n && env.axil.monitor.vif.aresetn);
+    if (example_mode && (example_flags & T5_EX_RESET_MIDCALL)) begin
+      // The source starts at source_ready() (WAIT_SOURCE_BEATS), so the
+      // configuration window has no beat in flight; a reset reported there
+      // ends the run before the source starts. The interrupted epoch is not
+      // checked as a whole: the reset restarted the scoreboards.
+      t5_sw_source_go=0;
+      t5_sw_example_done=0;
+      fork
+        begin
+          wait(t5_sw_source_go || t5_sw_example_done);
+          if (t5_sw_source_go) make_source(cfg.source_beats,packet_beats).start(env.source.sequencer);
+        end
+        begin
+          t5_sw_call({label," example application"},T5_SC_EXAMPLE,
+                     int'(coefficient[0]|(coefficient[1]<<16)),
+                     int'(coefficient[2]|(coefficient[3]<<16)),example_flags);
+          t5_sw_example_done=1;
+        end
+      join
+      return;
+    end
     if (example_mode) begin
       fork
         make_source(cfg.source_beats,packet_beats).start(env.source.sequencer);
@@ -112,7 +136,8 @@ class thermo5_sku_axil_sw_driver_test extends thermo5_sku_axil_stateful_lifecycl
     read_coefficients();
     recover_mode=$test$plusargs("SW_RECOVER");
     bus_fault_mode=$test$plusargs("SW_BUS_FAULT");
-    example_mode=recover_mode || bus_fault_mode || $test$plusargs("SW_EXAMPLE");
+    reset_mode=$test$plusargs("SW_RESET_MIDCALL");
+    example_mode=recover_mode || bus_fault_mode || reset_mode || $test$plusargs("SW_EXAMPLE");
     fork
       begin
         for (int epoch=0;epoch<2;epoch++) begin
@@ -127,9 +152,23 @@ class thermo5_sku_axil_sw_driver_test extends thermo5_sku_axil_stateful_lifecycl
           end
           // The injection seed comes from the simulation seed.
           if (bus_fault_mode) flags|=T5_EX_BUS_FAULTS|int'(($urandom()&24'hffffff)<<8);
+          // Epoch 1 follows thermo5_recover(): restored bundle, no reset image.
+          if (reset_mode) flags=(epoch==0) ?
+            (T5_EX_RESET_IMAGE|T5_EX_RESET_MIDCALL|int'(($urandom()&24'hffffff)<<8)) : 0;
+          if (reset_mode && epoch==1) t5_sw_applied=0;
           legal_epoch($sformatf("epoch %0d",epoch),0,flags);
-          total_source+=env.scoreboard.source_checked;
-          total_pa+=env.scoreboard.checked;
+          if (!reset_mode || epoch==1) begin
+            total_source+=env.scoreboard.source_checked;
+            total_pa+=env.scoreboard.checked;
+          end
+          if (epoch==0 && reset_mode) begin
+            if (t5_sw_midcall_resets!=1 || t5_sw_reset_injected!=1)
+              `uvm_fatal("SW_RESET_MIDCALL","The mid-call reset was not injected")
+            t5_sw_call("example recover",T5_SC_EXAMPLE_RECOVER,-1);
+            if (vif.underflow!==1'b0 || vif.protocol_error!==1'b0)
+              `uvm_fatal("SW_RECOVER_PINS","Fault pins still set after thermo5_recover()")
+            continue;
+          end
           if (epoch==0 && recover_mode) begin
             if (!t5_sw_obs_underflow || t5_sw_example_fault_packet!=1 ||
                 !(t5_sw_example_faults&1))
@@ -162,19 +201,25 @@ class thermo5_sku_axil_sw_driver_test extends thermo5_sku_axil_stateful_lifecycl
             t5_sw_bus_lost,t5_sw_bus_landed,t5_sw_bus_errors))
         if (example_mode && t5_sw_example_status!=0)
           `uvm_fatal("SW_EXAMPLE","The example application did not finish its last epoch")
-        if (t5_sw_applied!=8 || env.scoreboard.reset_epochs!=1 ||
-            total_source!=2*cfg.source_beats || total_pa!=2*cfg.core_words ||
+        // Reset mode counts epoch 1 only; its resets are the mid-call one and
+        // the one inside thermo5_recover().
+        if (t5_sw_applied!=(reset_mode ? 4 : 8) ||
+            env.scoreboard.reset_epochs!=(reset_mode ? 2 : 1) ||
+            (reset_mode && t5_sw_common_resets!=1) ||
+            total_source!=(reset_mode ? 1 : 2)*cfg.source_beats ||
+            total_pa!=(reset_mode ? 1 : 2)*cfg.core_words ||
             t5_sw_resp_count[2]!=0 || t5_sw_resp_count[3]!=0)
           `uvm_fatal("SW_COUNTS",$sformatf(
             "applied=%0d epochs=%0d source=%0d PA=%0d SLVERR=%0d DECERR=%0d",
             t5_sw_applied,env.scoreboard.reset_epochs,total_source,total_pa,
             t5_sw_resp_count[2],t5_sw_resp_count[3]))
         `uvm_info("SKU_PASS",$sformatf(
-          "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=%0d PA=%0d applied=%0d epochs=2 axil_writes=%0d axil_reads=%0d underflow_seen=%0d fw_calls=%0d example=%0d recoveries=%0d common_resets=%0d bus_lost=%0d bus_landed=%0d bus_gaps=%0d bus_gap_cycles=%0d",
+          "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=%0d PA=%0d applied=%0d epochs=2 axil_writes=%0d axil_reads=%0d underflow_seen=%0d fw_calls=%0d example=%0d recoveries=%0d common_resets=%0d bus_lost=%0d bus_landed=%0d bus_gaps=%0d bus_gap_cycles=%0d midcall_resets=%0d reset_window=%0d reset_k=%0d reset_status=%0d reset_rc=%0d reset_next=%0d",
           total_source,total_pa,t5_sw_applied,t5_sw_axil_writes,t5_sw_axil_reads,
           t5_sw_obs_underflow,t5_sw_fw_cov==null ? 0 : t5_sw_fw_cov.calls,example_mode,
           t5_sw_example_recoveries,t5_sw_common_resets,t5_sw_bus_lost,t5_sw_bus_landed,
-          t5_sw_bus_gaps,t5_sw_bus_gap_cycles),UVM_NONE)
+          t5_sw_bus_gaps,t5_sw_bus_gap_cycles,t5_sw_midcall_resets,t5_sw_reset_window,
+          t5_sw_reset_k,t5_sw_reset_status,t5_sw_reset_rc,t5_sw_reset_next),UVM_NONE)
         if ($test$plusargs("SW_RANDOM_FW") && (t5_sw_fw_cov==null || t5_sw_fw_cov.calls==0))
           `uvm_fatal("SW_RANDOM_FW","Random firmware was enabled but issued no calls")
       end

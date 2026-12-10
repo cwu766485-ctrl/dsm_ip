@@ -27,7 +27,9 @@ typedef enum thermo5_rc {
     THERMO5_E_BUS = -5,      /* AXI SLVERR or DECERR */
     THERMO5_E_NODEV = -6,    /* IP_ID mismatch */
     THERMO5_E_HW = -7,       /* STATUS or a fault pin reports an unexpected value */
-    THERMO5_E_NOTSUP = -8    /* the HAL does not provide an optional hook */
+    THERMO5_E_NOTSUP = -8,   /* the HAL does not provide an optional hook */
+    THERMO5_E_LOST = -9      /* the hardware no longer matches the driver: the
+                              * IP was reset, or another master wrote it */
 } thermo5_rc_t;
 
 typedef enum thermo5_state {
@@ -74,6 +76,10 @@ typedef struct thermo5_dev {
     thermo5_config_t requested;
     int commit_unsure;
     uint32_t resyncs;
+    /* The last write that returned an error, which may have landed. */
+    int fail_write;
+    uint32_t fail_offset, fail_value;
+    int ctl_run;             /* RUN of the last CONTROL write attempted */
 } thermo5_dev_t;
 
 void thermo5_default_opts(thermo5_init_opts_t *opts);
@@ -135,6 +141,15 @@ int thermo5_recover(thermo5_dev_t *dev);
  * set (a real contract violation, not a lost response); THERMO5_E_STATE
  * before a successful thermo5_init. */
 int thermo5_resync(thermo5_dev_t *dev);
+
+/* Check that the hardware still matches the driver view, without changing
+ * anything: CONTROL.RUN and STATUS agree with the driver state, a pending
+ * commit is still BUSY or DONE (and no commit is BUSY otherwise), and TAPS
+ * and the 12 coefficient words equal the driver copy. THERMO5_E_LOST on a
+ * difference: the IP was reset (or another master wrote it) and only
+ * thermo5_recover() restores it. THERMO5_E_HW when STATUS.ERROR is set.
+ * Call it after every COMMIT and after every drain (guide section 12). */
+int thermo5_verify(thermo5_dev_t *dev);
 
 #ifdef __cplusplus
 }

@@ -9,7 +9,7 @@ frozen (`c4033e0`); V1.8 signoff stays on `dsm_v1.8_dv_consolidation`.
 flowchart LR
   subgraph C["C side (sw/thermo5_driver)"]
     APP["Example app tx_basic.c<br/>(written from the guide)"] --> DRV
-    FW["Firmware scenarios<br/>legal / misuse / random"] --> DRV["thermo5_drv<br/>state machine + contract guards<br/>get_faults / recover / resync"]
+    FW["Firmware scenarios<br/>legal / misuse / random"] --> DRV["thermo5_drv<br/>state machine + contract guards<br/>get_faults / recover / resync / verify"]
     RND["Constrained-random calls"] --> DRV
     MDL["Reference model<br/>predicts rc, bus traffic, state"] -.checks.-> RND
     DRV --> HAL["HAL: write32 / read32 / wait<br/>+ read_faults / common_reset<br/>(+ bus-fault / gap injection)"]
@@ -23,16 +23,17 @@ flowchart LR
   HAL -. "fault pins, common reset" .-> DUT
 ```
 
-**Seven layers of evidence**
+**Eight layers of evidence**
 
 | Layer | Result |
 | --- | --- |
 | Legal lifecycle (2 epochs, 4 commits, reset during parked commit) | 40/40 runs, bit-true, both SKUs |
 | Misuse: A hardware rejects, C driver guards, B undefined sequences | 42/42 runs; every B case recovers to a bit-true epoch |
 | Constrained-random firmware with a C reference model | 20/20 sims + 400 host seeds; call x phase x rc coverage 100% |
-| Software quality | 100% driver line coverage (gcov), valgrind clean, strict warnings clean, 31/31 mutants killed |
+| Software quality | 100% driver line coverage (gcov), valgrind clean, strict warnings clean, 40/40 mutants killed |
 | Usability: example app, C++/32-bit portability, fault visibility and recovery | example 6/6 and recover 6/6 sims on real RTL; host example, C++ link and `-m32` PASS |
-| Bus errors: lost/landed faults, CPU gaps, slow handshakes | host: one fault at every access, 140/140 bit-exact (naive retry 16/140 fail); RTL: 16/16 sims, 95 faults absorbed |
+| Bus errors: lost/landed faults, CPU gaps, slow handshakes | host: one fault at every access, 260/260 bit-exact (naive retry 16/140 fail); RTL: 24/24 sims, 220 faults absorbed |
+| Mid-call resets | host: a reset at every access, 0/260 unreported (8/140 without readbacks); RTL: 16/16 sims, reported or harmless, then a bit-true epoch |
 | Performance | commit apply, drain and poll counts measured; timeouts derived (guide section 9) |
 
 **Three findings worth telling**
@@ -78,10 +79,24 @@ said IDLE, so a second `start` got `E_BUSY`. The fix is
 `thermo5_resync()`. It only reads, and it rebuilds the driver view from
 `STATUS`, `CONTROL` and the shadow bank. The application then retries a step
 only if that view shows it did not take effect. Result: 140/140 bit-exact.
-On the RTL, the DPI HAL injected 95 faults, 569 CPU gaps and slow handshakes
-across 16 sims, and every one was absorbed bit-true. I kept one honest
+On the RTL, the DPI HAL injected 220 faults, 1,844 CPU gaps and slow
+handshakes across 24 sims, and every one was absorbed bit-true. I kept one honest
 limit: injection pauses between `RUN` and stop, because the oracle fixes the
 frame of the runtime commit. The host sweep covers that window.
+
+**Then I reset it in the middle of a call.** The CSR block has no reset
+flag, so a reset during `wait_idle` just looked like a finished drain, and a
+reset between a shadow write and an idle `COMMIT` parked the reset image:
+the run reported success with the wrong C1 (8 of 140 host resets). The fix
+is a new code, `THERMO5_E_LOST`. While running, a reset clears `RUN`, which
+the driver already reads, so that part costs no extra access. While idle,
+only a readback works, so the application verifies after every idle commit
+and every drain, reading `STATUS` last. One more readback, after the runtime
+commit, was tried and removed: it pushed the stop past `TLAST`. The unified
+scoreboard flagged that within one smoke run. Result: 0 of 260 resets
+unreported. On the RTL I reset between driver accesses in the two windows
+the UVM agents can survive. The honest recommendation is hardware: a sticky
+"reset seen" bit would make detection one read.
 
 **V1.8 waived bins.** The V1.8 restart-FIFO partial/full bins are
 unreachable in legal use (sampling requires idle, and idle implies an empty

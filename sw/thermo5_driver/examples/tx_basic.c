@@ -42,12 +42,13 @@ static int check_faults(thermo5_dev_t *dev, const tx_platform_t *platform,
 /* The driver steps of tx_run(). Each one either is idempotent (init and
  * shadow writes) or has a hardware-visible result that thermo5_resync()
  * can see, so a bus error never leaves the run in an unknown state. */
-enum tx_step { ST_INIT, ST_COEFF, ST_COMMIT, ST_START, ST_COMMIT_WAIT, ST_STOP, ST_WAIT_IDLE };
+enum tx_step { ST_INIT, ST_COEFF, ST_COMMIT, ST_START, ST_COMMIT_WAIT, ST_STOP, ST_WAIT_IDLE,
+                ST_VERIFY };
 
 static const char *const step_name[] = {
     "thermo5_init(dev, hal, &opts)", "thermo5_set_coeff_tap0(dev, THERMO5_C1_RE, c1)",
     "thermo5_commit_request(dev)", "thermo5_start(dev)", "thermo5_commit_wait(dev)",
-    "thermo5_stop_request(dev)", "thermo5_wait_idle(dev)",
+    "thermo5_stop_request(dev)", "thermo5_wait_idle(dev)", "thermo5_verify(dev)",
 };
 
 typedef struct tx_ctx {
@@ -68,6 +69,7 @@ static int attempt(const tx_ctx_t *c, enum tx_step step, int16_t c1)
     case ST_COMMIT_WAIT: return thermo5_commit_wait(c->dev);
     case ST_STOP: return thermo5_stop_request(c->dev);
     case ST_WAIT_IDLE: return thermo5_wait_idle(c->dev);
+    case ST_VERIFY: return thermo5_verify(c->dev);
     }
     return THERMO5_E_INVAL;
 }
@@ -84,7 +86,8 @@ static int took_effect(const thermo5_dev_t *dev, enum tx_step step)
     case ST_STOP: return dev->state != THERMO5_STATE_RUNNING;
     case ST_WAIT_IDLE: return dev->state == THERMO5_STATE_IDLE;
     case ST_INIT:
-    case ST_COEFF: return 0; /* idempotent: just repeat them */
+    case ST_COEFF:
+    case ST_VERIFY: return 0; /* idempotent: just repeat them */
     }
     return 0;
 }
@@ -96,7 +99,8 @@ static int step(const tx_ctx_t *c, enum tx_step st, int16_t c1)
     say(c->platform, step_name[st], rc);
     for (int retry = 0; rc == THERMO5_E_BUS && retry < TX_BUS_RETRIES; retry++) {
         c->report->bus_errors++;
-        if (st != ST_INIT) {
+        /* init and verify only read: nothing can have landed, repeat them. */
+        if (st != ST_INIT && st != ST_VERIFY) {
             rc = thermo5_resync(c->dev);
             say(c->platform, "thermo5_resync(dev)", rc);
             if (rc == THERMO5_E_BUS)
@@ -146,6 +150,9 @@ int tx_run(thermo5_dev_t *dev, const thermo5_hal_t *hal, const tx_platform_t *pl
          * parks and applies at the first frame after RUN. */
         DRV(ST_COEFF, plan->c1_start[p]);
         DRV(ST_COMMIT, 0);
+        /* Section 12: a reset between the shadow write and COMMIT would park
+         * the reset image; the readback after COMMIT shows it. */
+        DRV(ST_VERIFY, 0);
         /* Sections 5 and 8: the source must be ready before RUN. */
         PLAT(platform->source_ready(platform->ctx, p, restart));
         DRV(ST_START, 0);
@@ -157,6 +164,9 @@ int tx_run(thermo5_dev_t *dev, const thermo5_hal_t *hal, const tx_platform_t *pl
         DRV(ST_COEFF, plan->c1_update[p]);
         DRV(ST_COMMIT, 0);
         DRV(ST_COMMIT_WAIT, 0);
+        /* No readback here: the stop must be issued before TLAST, and while
+         * running a reset is already visible (RUN_ACTIVE drops; checked by
+         * commit_request, commit_wait and stop_request). */
         if (platform->committed)
             PLAT(platform->committed(platform->ctx, p, 1, plan->c1_update[p]));
 
@@ -164,6 +174,9 @@ int tx_run(thermo5_dev_t *dev, const thermo5_hal_t *hal, const tx_platform_t *pl
         PLAT(platform->packet_tail(platform->ctx, p));
         DRV(ST_STOP, 0);
         DRV(ST_WAIT_IDLE, 0);
+        /* Section 12: a reset makes the device look idle; only the
+         * configuration readback shows it. */
+        DRV(ST_VERIFY, 0);
         restart = 1;
         if (platform->packet_done)
             PLAT(platform->packet_done(platform->ctx, p));

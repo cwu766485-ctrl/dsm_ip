@@ -6,8 +6,15 @@
 static int t5_write(thermo5_dev_t *dev, uint32_t offset, uint32_t value)
 {
     dev->bus_writes++;
+    if (offset == THERMO5_REG_CONTROL)
+        dev->ctl_run = (value & THERMO5_CONTROL_RUN) != 0;
     dev->last_resp = dev->hal->write32(dev->hal->ctx, offset, value);
-    return dev->last_resp == THERMO5_RESP_OKAY ? THERMO5_OK : THERMO5_E_BUS;
+    if (dev->last_resp == THERMO5_RESP_OKAY)
+        return THERMO5_OK;
+    dev->fail_write = 1;          /* thermo5_resync() may find it landed */
+    dev->fail_offset = offset;
+    dev->fail_value = value;
+    return THERMO5_E_BUS;
 }
 
 static int t5_read(thermo5_dev_t *dev, uint32_t offset, uint32_t *value)
@@ -66,6 +73,7 @@ const char *thermo5_rc_name(int rc)
     case THERMO5_E_NODEV: return "E_NODEV";
     case THERMO5_E_HW: return "E_HW";
     case THERMO5_E_NOTSUP: return "E_NOTSUP";
+    case THERMO5_E_LOST: return "E_LOST";
     default: return "E_UNKNOWN";
     }
 }
@@ -110,6 +118,8 @@ int thermo5_init(thermo5_dev_t *dev, const thermo5_hal_t *hal,
     dev->last_polls = 0;
     dev->have_committed = 0;
     dev->commit_unsure = 0;
+    dev->fail_write = 0;
+    dev->ctl_run = 0;
     dev->recoveries = 0;
     dev->resyncs = 0;
 
@@ -211,6 +221,10 @@ int thermo5_commit_request(thermo5_dev_t *dev)
         return rc;
     if (dev->last_status & THERMO5_STATUS_BUSY)
         return t5_reject(dev, THERMO5_E_BUSY); /* hardware would SLVERR */
+    /* A reset clears RUN: writing RUN|COMMIT now would restart the device
+     * without the source protocol. */
+    if (dev->state == THERMO5_STATE_RUNNING && !(dev->last_status & THERMO5_STATUS_RUN_ACTIVE))
+        return THERMO5_E_LOST;
     if ((rc = t5_read(dev, THERMO5_REG_TAPS, &taps)) != THERMO5_OK)
         return rc;
     if (taps < 1 || taps > dev->max_taps)
@@ -252,6 +266,12 @@ int thermo5_commit_wait(thermo5_dev_t *dev)
             return rc;
         if (dev->last_status & THERMO5_STATUS_ERROR)
             return THERMO5_E_HW;
+        /* BUSY is set by the COMMIT write itself and DONE stays until it is
+         * cleared here, so neither bit means the commit was reset away; a
+         * reset also drops RUN_ACTIVE. Fail now instead of timing out. */
+        if (!(dev->last_status & (THERMO5_STATUS_BUSY | THERMO5_STATUS_DONE)) ||
+            !(dev->last_status & THERMO5_STATUS_RUN_ACTIVE))
+            return THERMO5_E_LOST;
         if (!(dev->last_status & THERMO5_STATUS_BUSY) &&
             (dev->last_status & THERMO5_STATUS_DONE)) {
             dev->commit_pending = 0;
@@ -294,7 +314,7 @@ int thermo5_stop_request(thermo5_dev_t *dev)
     if ((rc = t5_read(dev, THERMO5_REG_STATUS, &dev->last_status)) != THERMO5_OK)
         return rc;
     if (!(dev->last_status & THERMO5_STATUS_RUN_ACTIVE))
-        return THERMO5_E_HW;
+        return THERMO5_E_LOST;   /* RUN was cleared behind the driver: reset */
     if ((rc = t5_write(dev, THERMO5_REG_CONTROL, 0u)) != THERMO5_OK)
         return rc;
     dev->state = THERMO5_STATE_DRAINING;
@@ -399,6 +419,75 @@ int thermo5_recover(thermo5_dev_t *dev)
     return THERMO5_OK;
 }
 
+/* Read TAPS, the coefficient words, CONTROL and STATUS into locals. The run
+ * and commit state come last: a reset during the call clears them, so it is
+ * seen even after the words it no longer changes. */
+static int t5_read_view(thermo5_dev_t *dev, uint32_t *status, uint32_t *control,
+                        thermo5_config_t *shadow)
+{
+    int rc;
+    if ((rc = t5_read(dev, THERMO5_REG_TAPS, &shadow->taps)) != THERMO5_OK)
+        return rc;
+    for (int i = 0; i < THERMO5_COEFF_COUNT; i++)
+        if ((rc = t5_read(dev, THERMO5_COEFF_LO(i), &shadow->coeff_lo[i])) != THERMO5_OK ||
+            (rc = t5_read(dev, THERMO5_COEFF_HI(i), &shadow->coeff_hi[i])) != THERMO5_OK)
+            return rc;
+    if ((rc = t5_read(dev, THERMO5_REG_CONTROL, control)) != THERMO5_OK ||
+        (rc = t5_read(dev, THERMO5_REG_STATUS, status)) != THERMO5_OK)
+        return rc;
+    return THERMO5_OK;
+}
+
+/* A register differs from the driver copy only because the failed write
+ * landed. */
+static int t5_landed(const thermo5_dev_t *dev, uint32_t offset, uint32_t hw)
+{
+    const uint32_t mask = offset == THERMO5_REG_TAPS ? THERMO5_TAPS_MASK : 0xffffffffu;
+    return dev->fail_write && dev->fail_offset == offset && (dev->fail_value & mask) == hw;
+}
+
+/* After an errored access, every difference between the hardware and the
+ * driver view must be explained by the failed write (or by an unsure
+ * COMMIT). Anything else means the IP lost its state. */
+static int t5_explained(const thermo5_dev_t *dev, uint32_t status, uint32_t control,
+                        const thermo5_config_t *hw)
+{
+    const int run = (control & THERMO5_CONTROL_RUN) != 0;
+    const int busy = (status & THERMO5_STATUS_BUSY) != 0;
+    const int done = (status & THERMO5_STATUS_DONE) != 0;
+
+    if (hw->taps != dev->shadow.taps && !t5_landed(dev, THERMO5_REG_TAPS, hw->taps))
+        return 0;
+    for (int i = 0; i < THERMO5_COEFF_COUNT; i++)
+        if ((hw->coeff_lo[i] != dev->shadow.coeff_lo[i] &&
+             !t5_landed(dev, THERMO5_COEFF_LO(i), hw->coeff_lo[i])) ||
+            (hw->coeff_hi[i] != dev->shadow.coeff_hi[i] &&
+             !t5_landed(dev, THERMO5_COEFF_HI(i), hw->coeff_hi[i])))
+            return 0;
+    /* RUN must be what the driver state implies, or what the last CONTROL
+     * write asked for (a start whose poll failed, a stop whose response
+     * failed). A reset clears RUN while both say 1. */
+    if (run != (dev->state == THERMO5_STATE_RUNNING) && run != dev->ctl_run)
+        return 0;
+    if (dev->commit_pending && !busy && !done)
+        return 0;                 /* the pending commit vanished */
+    if (!dev->commit_pending && !dev->commit_unsure &&
+        (busy || (done && !(dev->fail_write && dev->fail_offset == THERMO5_REG_STATUS &&
+                            (dev->fail_value & THERMO5_STATUS_DONE)))))
+        return 0;                 /* a commit the driver never requested */
+    return 1;
+}
+
+static int t5_same_config(const thermo5_config_t *a, const thermo5_config_t *b)
+{
+    if (a->taps != b->taps)
+        return 0;
+    for (int i = 0; i < THERMO5_COEFF_COUNT; i++)
+        if (a->coeff_lo[i] != b->coeff_lo[i] || a->coeff_hi[i] != b->coeff_hi[i])
+            return 0;
+    return 1;
+}
+
 int thermo5_resync(thermo5_dev_t *dev)
 {
     thermo5_config_t shadow;
@@ -411,14 +500,11 @@ int thermo5_resync(thermo5_dev_t *dev)
         return t5_reject(dev, THERMO5_E_STATE); /* retry thermo5_init instead */
     /* Read everything first: a failed read changes nothing, so the call can
      * simply be repeated. */
-    if ((rc = t5_read(dev, THERMO5_REG_STATUS, &status)) != THERMO5_OK ||
-        (rc = t5_read(dev, THERMO5_REG_CONTROL, &control)) != THERMO5_OK ||
-        (rc = t5_read(dev, THERMO5_REG_TAPS, &shadow.taps)) != THERMO5_OK)
+    if ((rc = t5_read_view(dev, &status, &control, &shadow)) != THERMO5_OK)
         return rc;
-    for (int i = 0; i < THERMO5_COEFF_COUNT; i++)
-        if ((rc = t5_read(dev, THERMO5_COEFF_LO(i), &shadow.coeff_lo[i])) != THERMO5_OK ||
-            (rc = t5_read(dev, THERMO5_COEFF_HI(i), &shadow.coeff_hi[i])) != THERMO5_OK)
-            return rc;
+    dev->last_status = status;
+    if (!t5_explained(dev, status, control, &shadow))
+        return THERMO5_E_LOST;   /* a reset, not a lost response */
     if (control & THERMO5_CONTROL_RUN) {
         /* RUN reached the registers; wait for RUN_ACTIVE as start() does. */
         if (!(status & THERMO5_STATUS_RUN_ACTIVE)) {
@@ -440,6 +526,7 @@ int thermo5_resync(thermo5_dev_t *dev)
         dev->have_committed = 1;
     }
     dev->commit_unsure = 0;
+    dev->fail_write = 0;
     /* A DONE that is not yet cleared still needs commit_wait() while
      * running; while stopped, commit_request() clears it. */
     dev->commit_pending = (status & THERMO5_STATUS_BUSY) ||
@@ -447,5 +534,41 @@ int thermo5_resync(thermo5_dev_t *dev)
     dev->shadow = shadow;
     dev->last_status = status;
     dev->resyncs++;
+    return (status & THERMO5_STATUS_ERROR) ? THERMO5_E_HW : THERMO5_OK;
+}
+
+int thermo5_verify(thermo5_dev_t *dev)
+{
+    thermo5_config_t shadow;
+    uint32_t status, control;
+    int rc, same;
+
+    if (!dev || !dev->hal)
+        return THERMO5_E_INVAL;
+    if (dev->state == THERMO5_STATE_UNINIT)
+        return t5_reject(dev, THERMO5_E_STATE);
+    if ((rc = t5_read_view(dev, &status, &control, &shadow)) != THERMO5_OK)
+        return rc;
+    dev->last_status = status;
+    switch (dev->state) {
+    case THERMO5_STATE_RUNNING:
+        same = (control & THERMO5_CONTROL_RUN) && (status & THERMO5_STATUS_RUN_ACTIVE);
+        break;
+    case THERMO5_STATE_DRAINING:
+        same = !(control & THERMO5_CONTROL_RUN);
+        break;
+    case THERMO5_STATE_IDLE:
+    case THERMO5_STATE_UNINIT:
+    default:
+        same = !(control & THERMO5_CONTROL_RUN) && !(status & T5_IDLE_MASK);
+        break;
+    }
+    if (dev->commit_pending)
+        same = same && (status & (THERMO5_STATUS_BUSY | THERMO5_STATUS_DONE));
+    else
+        same = same && !(status & THERMO5_STATUS_BUSY);
+    same = same && t5_same_config(&shadow, &dev->shadow);
+    if (!same)
+        return THERMO5_E_LOST;
     return (status & THERMO5_STATUS_ERROR) ? THERMO5_E_HW : THERMO5_OK;
 }

@@ -9,7 +9,8 @@
 
 localparam int T5_SC_INIT=0, T5_SC_PACKET=1, T5_SC_PARK=2, T5_SC_MISUSE=3,
                T5_SC_FW_SEED=4, T5_SC_EXAMPLE=5, T5_SC_EXAMPLE_RECOVER=6;
-localparam int T5_EX_RESET_IMAGE=1, T5_EX_EXPECT_FAULT=2, T5_EX_BUS_FAULTS=4;
+localparam int T5_EX_RESET_IMAGE=1, T5_EX_EXPECT_FAULT=2, T5_EX_BUS_FAULTS=4,
+               T5_EX_RESET_MIDCALL=8;
 localparam int T5_HOOK_WAIT_SOURCE_BEATS=0, T5_HOOK_WAIT_CFG_PENDING=1,
                T5_HOOK_WAIT_CORE_RANDOM=2, T5_HOOK_CHECK_DRAINED_RESTART=3,
                T5_HOOK_CHECK_COMMIT=4, T5_HOOK_WAIT_PACKET_TAIL=5,
@@ -94,6 +95,67 @@ function automatic void t5_sv_bus_result(input int lost, input int landed, input
   t5_sw_bus_runs++;
   `uvm_info("SW_BUS_RESULT",$sformatf("lost=%0d landed=%0d gaps=%0d gap_cycles=%0d bus_errors=%0d",
     lost,landed,gaps,gap_cycles,bus_errors),UVM_LOW)
+endfunction
+
+// Mid-call reset (V19-SW-20, thermo5_dpi.c): a common reset between two
+// driver accesses, the source start deferred to source_ready() so no beat
+// is in flight, and the outcome per run.
+int unsigned t5_sw_midcall_resets;
+bit t5_sw_source_go, t5_sw_example_done;
+int t5_sw_reset_window=-1, t5_sw_reset_k, t5_sw_reset_injected, t5_sw_reset_status,
+    t5_sw_reset_rc, t5_sw_reset_next;
+
+class t5_sw_reset_coverage;
+  int window, outcome;
+  covergroup cg;
+    option.per_instance=1;
+    window_cp: coverpoint window { bins configuration={0}; bins end_of_epoch={1}; }
+    // E_TIMEOUT comes only from a reset during start's RUN_ACTIVE poll,
+    // which neither window reaches (host sweep only).
+    outcome_cp: coverpoint outcome {
+      bins harmless={0}; bins reported_lost={1}; illegal_bins reported_timeout={2};
+      bins next_call={3}; }
+    window_x_outcome: cross window_cp, outcome_cp {
+      // A reset in the configuration window is read back by the verify
+      // after COMMIT (STATUS last), so it is never left for a next call.
+      ignore_bins cfg_next=binsof(window_cp) intersect {0} && binsof(outcome_cp) intersect {3};
+      // At the end of the epoch C1 differs from the reset image, so a reset
+      // is never harmless there.
+      ignore_bins end_harmless=binsof(window_cp) intersect {1} && binsof(outcome_cp) intersect {0};
+      }
+  endgroup
+  function new();
+    cg=new();
+  endfunction
+endclass
+t5_sw_reset_coverage t5_sw_reset_cov;
+
+task automatic t5_sv_midcall_reset();
+  t5_sw_env.control.reset_both(0,1'($urandom_range(0,1)));
+  wait(t5_sw_vif.src_rst_n && t5_sw_vif.core_rst_n && t5_sw_env.axil.monitor.vif.aresetn);
+  repeat(4) @(posedge t5_sw_env.axil.monitor.vif.aclk);
+  t5_sw_midcall_resets++;
+  `uvm_info("SW_MIDCALL_RESET",$sformatf("common reset between driver accesses at %0t",$time),UVM_LOW)
+endtask
+
+function automatic int t5_sv_source_done();
+  return t5_sw_env.source.monitor.accepted_beats>=2*t5_sw_packet_beats;
+endfunction
+
+function automatic void t5_sv_reset_result(input int window, input int k, input int injected,
+    input int status, input int last_rc, input int next_verify);
+  t5_sw_reset_window=window;
+  t5_sw_reset_k=k;
+  t5_sw_reset_injected=injected;
+  t5_sw_reset_status=status;
+  t5_sw_reset_rc=last_rc;
+  t5_sw_reset_next=next_verify;
+  if (t5_sw_reset_cov==null) t5_sw_reset_cov=new();
+  t5_sw_reset_cov.window=window;
+  t5_sw_reset_cov.outcome=(status!=0) ? ((last_rc==-4) ? 2 : 1) : ((next_verify!=0) ? 3 : 0);
+  t5_sw_reset_cov.cg.sample();
+  `uvm_info("SW_RESET_RESULT",$sformatf("window=%0d k=%0d injected=%0d status=%0d last_rc=%0d next_verify=%0d outcome=%0d",
+    window,k,injected,status,last_rc,next_verify,t5_sw_reset_cov.outcome),UVM_LOW)
 endfunction
 
 task automatic t5_sv_write32(input int offset, input int value, output int resp);
@@ -250,8 +312,10 @@ task automatic t5_sv_tb_hook(input int kind, input int arg0, input int arg1,
   status=0;
   beat_start=arg0*t5_sw_packet_beats;
   case (kind)
-    T5_HOOK_WAIT_SOURCE_BEATS:
+    T5_HOOK_WAIT_SOURCE_BEATS: begin
+      t5_sw_source_go=1;          // a deferred source starts here
       wait(t5_sw_env.source.monitor.accepted_beats>=arg0);
+    end
     T5_HOOK_WAIT_CFG_PENDING: begin
       for (int n=0;n<4000 && !t5_sw_vif.cfg_pending_valid;n++) @(posedge t5_sw_vif.core_clk);
       if (!t5_sw_vif.cfg_pending_valid) begin
@@ -287,6 +351,17 @@ task automatic t5_sv_tb_hook(input int kind, input int arg0, input int arg1,
     T5_HOOK_CHECK_DRAINED: begin
       // arg1=1 (characterization only): a sticky underflow is recorded
       // instead of failing; every other condition is still required.
+      // arg1=2: a mid-call reset restarted the scoreboards; only the drain
+      // state and the X-free, clear diagnostics are checked.
+      if (arg1==2) begin
+        if (!t5_sw_vif.gearbox_empty || !t5_sw_vif.fifo_generic_pointers_equal ||
+            t5_sw_vif.underflow!==1'b0 || t5_sw_vif.protocol_error!==1'b0) begin
+          `uvm_error("SW_DRAIN",$sformatf("Not drained after a mid-call reset: gearbox_empty=%b fifo_equal=%b underflow=%b protocol_error=%b",
+            t5_sw_vif.gearbox_empty,t5_sw_vif.fifo_generic_pointers_equal,
+            t5_sw_vif.underflow,t5_sw_vif.protocol_error))
+          status=1;
+        end
+      end else begin
       if (arg1) t5_sw_obs_underflow|=(t5_sw_vif.underflow===1'b1);
       if (t5_sw_env.source.monitor.accepted_beats!=(arg0+1)*t5_sw_packet_beats ||
           t5_sw_env.scoreboard.checked!=(arg0+1)*t5_sw_packet_beats*7/4 ||
@@ -299,6 +374,7 @@ task automatic t5_sv_tb_hook(input int kind, input int arg0, input int arg1,
           t5_sw_vif.gearbox_empty,t5_sw_vif.fifo_generic_pointers_equal,
           t5_sw_vif.underflow,t5_sw_vif.protocol_error))
         status=1;
+      end
       end
     end
     T5_HOOK_CHECK_QUIET: begin
@@ -368,6 +444,9 @@ export "DPI-C" function t5_sv_example_result;
 export "DPI-C" function t5_sv_bus_slow;
 export "DPI-C" function t5_sv_bus_fault;
 export "DPI-C" function t5_sv_bus_result;
+export "DPI-C" task t5_sv_midcall_reset;
+export "DPI-C" function t5_sv_source_done;
+export "DPI-C" function t5_sv_reset_result;
 import "DPI-C" context task t5_sw_run(input int scenario, input int arg0,
                                       input int arg1, input int arg2,
                                       output int result);

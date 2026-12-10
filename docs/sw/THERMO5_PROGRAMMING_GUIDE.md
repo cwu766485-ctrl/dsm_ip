@@ -103,7 +103,8 @@ Bus responses:
 | `thermo5_wait_idle` / `thermo5_stop` | DRAINING or IDLE | polls until idle |
 | `thermo5_read_status` / `thermo5_clear_errors` | after init | `STATUS` read, `ERROR` W1C |
 | `thermo5_get_faults` | after init | SoC fault pins as `THERMO5_FAULT_*` bits; `E_NOTSUP` without the `read_faults` hook |
-| `thermo5_resync` | after a successful init | after `E_BUS`: reads `STATUS`, `CONTROL`, `TAPS` and the 12 coefficient words and rebuilds the driver state, `commit_pending` and the shadow copy (section 11). Read-only; `E_HW` if `STATUS.ERROR` is set |
+| `thermo5_resync` | after a successful init | after `E_BUS`: reads `TAPS`, the 12 coefficient words, `CONTROL` and `STATUS` and rebuilds the driver state, `commit_pending` and the shadow copy (section 11). Read-only. `E_LOST` if a difference is not explained by the failed write (a reset, section 12); `E_HW` if `STATUS.ERROR` is set |
+| `thermo5_verify` | after a successful init | read-only check that `CONTROL`, `STATUS`, `TAPS` and the coefficient words still match the driver view; `E_LOST` on a difference (section 12) |
 | `thermo5_recover` | any, after an init call (even a failed one) | common reset, re-init with the reset-image check, fault pins must be clear, then `TAPS` and all coefficient words restored to the last committed bundle. The driver ends IDLE with no commit pending; call `commit_request` and `start` to resume. `E_NOTSUP` without the `common_reset` hook |
 
 Calls made in a forbidden state return `THERMO5_E_STATE` and issue **no bus
@@ -112,7 +113,12 @@ busy, nothing written), `E_TIMEOUT`, `E_BUS` (SLVERR/DECERR, see
 `dev->last_resp`; the failed access may or may not have taken effect, so
 call `thermo5_resync`, section 11), `E_NODEV` (wrong `IP_ID`), `E_HW` (unexpected `STATUS`,
 fault pins still set after a reset, or a failed reset hook), `E_NOTSUP`
-(optional HAL hook missing).
+(optional HAL hook missing), `E_LOST` (the hardware no longer matches the
+driver: the IP was reset or another master wrote it; only `thermo5_recover`
+helps, section 12). While running, `commit_request`, `commit_wait` and
+`stop_request` return `E_LOST` when `RUN_ACTIVE` has dropped, and
+`commit_wait` also when a pending commit vanished (neither `BUSY` nor
+`DONE`).
 The driver also refuses `commit_request` while DRAINING. This is a driver
 policy, not a SPEC rule.
 
@@ -253,6 +259,7 @@ stop. The same application code runs in three places:
 | UVM | real RTL through the AXI-Lite agent, both SKUs (`example` family) | `+SW_EXAMPLE` |
 | UVM | real `core_underflow`, recovery, clean epoch (`recover` family) | `+SW_RECOVER` |
 | UVM | bus errors, CPU gaps and slow handshakes injected in the HAL (`bus_fault` family, section 11) | `+SW_BUS_FAULT` |
+| UVM | one common reset between two driver accesses (`reset_midcall` family, section 12) | `+SW_RESET_MIDCALL` |
 
 Writing the application against this guide exposed these gaps. All are now
 fixed in the driver or in this guide:
@@ -267,6 +274,7 @@ fixed in the driver or in this guide:
 | Coefficient word order and partial-write behavior were unspecified | section 2 |
 | Adding HAL members breaks positional initializers under `-Wextra` | designated initializers recommended (section 6) |
 | A bus error (`E_BUS`) left the driver out of step with the hardware; repeating the call failed in 16 of 140 single-fault runs | `thermo5_resync` and the retry policy of section 11 |
+| A reset during a call went unreported: `wait_idle` saw an idle device, `resync` accepted the reset image, a parked commit applied it | `E_LOST`, `thermo5_verify`, reset-aware `resync` and two readbacks per packet (section 12) |
 
 ## 11. Bus errors
 
@@ -301,7 +309,7 @@ with lost faults and 10 of 70 with landed faults.
    | `thermo5_commit_wait` | `!dev->commit_pending` |
    | `thermo5_stop_request` | `dev->state != THERMO5_STATE_RUNNING` |
    | `thermo5_wait_idle` | `dev->state == THERMO5_STATE_IDLE` |
-   | `thermo5_init`, shadow writes | never assumed: repeat them (idempotent) |
+   | `thermo5_init`, shadow writes, `thermo5_verify` | never assumed: repeat them (idempotent; init and verify only read, so they are repeated without a resync) |
 
    The table assumes the application's own order: no commit pending before
    `commit_request`, the device running before `stop_request`.
@@ -318,8 +326,8 @@ as committed. A `DONE` that is still set while running counts as pending, so
 SLVERR from a contract violation, not a lost response.
 
 **Evidence.** The host unit test runs the two-packet example with one fault
-at each access, lost and landed (140 runs), and 2,000 runs with random
-faults at 1 in 40 accesses. Every single-fault run ends bit-exact, with one
+at each of its 130 accesses, lost and landed (260 runs), and 2,000 runs with
+random faults at 1 in 40 accesses. Every single-fault run ends bit-exact, with one
 absorbed error. Each random run either ends bit-exact or stops with `E_BUS`
 after four retries; none ends with wrong coefficients. On the RTL, the
 `bus_fault` family injects lost and landed faults, gaps of up to 64 cycles
@@ -329,3 +337,64 @@ bit-true. The RTL injection pauses from the `RUN=1` write until the stop
 write, because the oracle vectors fix the frame at which the runtime commit
 applies and a retry would move it. That pause is a test-bench limit; the
 host sweep covers those accesses.
+
+## 12. Resets during a call
+
+A reset can reach the IP while a driver call is in progress: a watchdog,
+another master that owns the reset controller, or a power-domain event. The
+CSR block has no reset indicator and no readback of the active
+configuration. Software can only see that the registers went back to the
+reset image (`RUN=0`, `TAPS=1`, C1 tap 0 = 1.0, all other words 0,
+`STATUS=0`).
+
+What a reset looks like to each call, and what the driver now does:
+
+| Reset during | Without a check | Driver behavior |
+| --- | --- | --- |
+| `start`, after `RUN=1` | `RUN_ACTIVE` never comes | `E_TIMEOUT` after the poll budget |
+| `commit_wait` | `BUSY` and `DONE` both 0: it would poll until the budget runs out | `E_LOST` at the first poll |
+| `commit_request` while running | its `COMMIT` write would set `RUN` again without the source protocol | `E_LOST` before the write (`RUN_ACTIVE` is 0) |
+| `stop_request` | `RUN_ACTIVE` is 0 | `E_LOST` |
+| `wait_idle` | the device looks idle: **success** | only a readback shows it (`thermo5_verify`) |
+| shadow writes or an idle `commit_request` | the commit parks the reset image for the words written before the reset: **wrong configuration, no error** | only a readback after `COMMIT` shows it |
+| an access (the access errors too) | `resync` would accept the reset image as the truth | `resync` returns `E_LOST`: every difference must be explained by the failed write |
+
+**Policy** (as in `examples/tx_basic.c`):
+
+1. Call `thermo5_verify` after every idle `commit_request` (the parked
+   bundle is snapshotted at `COMMIT`; if the readback still matches, no reset
+   came between the shadow writes and the snapshot) and after every drain.
+   `verify` and `resync` read `STATUS` last, so a reset during the call
+   itself still shows as a vanished commit or a cleared `RUN`.
+2. Do not read back between the runtime commit and the stop: the stop must
+   come before `TLAST` (section 5). While running, a reset clears `RUN`, and
+   `commit_request`, `commit_wait` and `stop_request` already check
+   `RUN_ACTIVE`.
+3. On `E_LOST` (or `E_TIMEOUT`), call `thermo5_recover` and restart the
+   interrupted packet.
+
+A reset after the last readback of a run cannot be seen inside that run;
+the next driver call sees it. If the configuration equals the reset image,
+a reset changes nothing the application relies on.
+
+**Evidence.** The host unit test resets the IP before each of the 130
+accesses of a two-packet run, and during each access (the access then
+errors too): 260 resets. 48 were harmless (the run ended bit-exact), 199
+were reported before any wrong commit (195 `E_LOST`, 4 `E_TIMEOUT`), and 13
+came after the run's last comparison and were seen by the next call. None
+went unreported, and no commit of the reset image happened. After every
+reported reset, `tx_recover` and a restart of the interrupted packet ended
+bit-exact. Without the two readbacks, 8 of 140 resets went unreported, all
+between a shadow write and the idle `COMMIT`: the parked commit applied
+C1 = 1.0 instead of the planned value, and the run returned success. On
+the RTL, the `reset_midcall` family resets the IP between two driver
+accesses, in the configuration window before the first source beat or after
+the last source beat of an epoch. The application reports the reset or is
+unaffected, recovers, and runs a strict, bit-true epoch. A reset during an
+AXI-Lite transaction is not run on the RTL, because the UVM agent cannot
+complete a transaction across a reset; the host sweep covers it as a bus
+error plus a reset.
+
+**Hardware note.** A sticky "reset seen" bit in `STATUS`, or a readback of
+the active configuration, would let software detect every reset with one
+read. Neither exists in the frozen RTL (`c4033e0`).
