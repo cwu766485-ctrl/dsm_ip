@@ -16,12 +16,14 @@
   `dsm_v1.8_dv_consolidation`. No RTL guard for RUN during DRAINING: the
   frozen RTL stays unchanged and the driver enforces the contract. Any RTL
   fix needs explicit approval and its own branch.
-- V1.9 DV refactor (`dsm_v1.9_dv_refactor`, 2026-12-10): Phase 0
-  inventory, Phase A de-duplication and Phase B (legacy retirement, four
-  evidence-only tests in `run_supplementary_cases.py`) pass the product
-  URG, supplementary, software and RTL-freeze gates against `13df631`.
-  Next: Phase C, move `uvm/formal` to `verification/formal` with a reverse
-  link. [Plan](v19-dv-refactor-plan.md)
+- V1.9 DV refactor (`dsm_v1.9_dv_refactor`, 2026-12-10): Phases 0, A,
+  B, C (formal moved to `verification/formal`), D1/D3 and E (`dv-*` Make
+  targets) are done. At `23ea526` all eleven gates pass against `13df631`,
+  including strict URG with the approved exclusions, GLS on both SKUs,
+  checker mutation and representative formal reruns. The fault-detection
+  runner was fixed (stale mutant paths). Open: owner decision on D4 agent
+  renames (files have uncommitted owner edits) and on the
+  `thermo5-v1.9-dv-refactor` tag. [Plan](v19-dv-refactor-plan.md)
 - Next action: close the three OPEN V1.8 gates (`V18-SYS-06`, `V18-SYS-07`,
   `V18-SYS-11`) or record their dispositions. Optional V1.9 follow-ups:
   bound the minimum gap-free window after a restart, and run the driver on a

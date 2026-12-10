@@ -25,11 +25,11 @@ in a clean worktree, so uncommitted edits cannot leak into the evidence.
 | 3 Test list | Same test names, seeds, plusargs and expected results | `cases.json` comparison in `compare_product_runs.py` |
 | 4 Regression | Same vector hashes and outcomes per case | `compare_product_runs.py` |
 | 5 Raw coverage | Native URG hierarchy, module, group, bin and assertion text identical after path normalization | `compare_product_runs.py` |
-| 6 Adjusted coverage | Strict URG with `approved_el/*` stays 100% in all four scopes | V1.8 cov100 flow, rerun at Phase 5 |
-| 7 Formal | Every harness referenced by a retained waiver still resolves and reruns | Phase 5 replay of the waiver-backed jobs |
+| 6 Adjusted coverage | Strict URG with `approved_el/*` on baseline and candidate: rc=0, no warnings, adjusted text equal in all four scopes | `tools/dv/check_adjusted_coverage.py` |
+| 7 Formal | Every harness referenced by a retained waiver still resolves; representative jobs give the same results on both revisions | VC Formal reruns (Phase 5) |
 | 8 Checker mutation | All mutation classes still detected | `thermo5-unified-scoreboard-mutation-vcs`, fault-detection runner |
 | 9 V1.9 software | 108/108 runs equal per case (status, stimulus, SKU_PASS payload, performance) | `tools/dv/compare_sw_runs.py` |
-| 10 GLS | Shared TB still compiles for GLS | `make v18-gls` with the local cell model (Phase 5) |
+| 10 GLS | GLS results equal on both revisions | `make v18-gls` with the local cell model (Phase 5) |
 | 11 RTL freeze | No diff under `rtl/`, `configs/`, `filelists/` | `git diff` in the equivalence script |
 
 Baseline recorded 2026-12-10 at `13df631`:
@@ -87,7 +87,8 @@ equivalence gate before the next phase starts.
   `verification/inventory/DV_FILE_INVENTORY.csv` (447 paths, live callers
   apart from documentation references) and `DV_TEST_INVENTORY.csv` (52 UVM
   test classes, runners, base inventory, V1.8/V1.9 testpoints).
-- `tools/dv/run_refactor_equivalence.sh` runs Gates 1, 4/5, 9 and 11.
+- `tools/dv/run_refactor_equivalence.sh` runs Gates 1, 4/5, 9 and 11
+  (Gates 3b and 6 were added in Phases B and E).
 - Every `proposed_action` in the inventory is a proposal for review, not
   an approval.
 
@@ -144,44 +145,69 @@ Pre-existing broken references found, not caused by the move:
 `run_commit_bug_repro.py` names `dsm_formal_filelist.f`; neither file
 exists at the baseline.
 
-Remaining Phase C work:
+Remaining Phase C items, decided:
 
-- `verification/uvm/formal` to `verification/formal`, with a reverse link.
 - `verification/uvm/refmodel` stays in place (owner decision 2026-12-10).
   It is an offline Python golden model, not compiled into UVM; moving it
   would add a link and touch 475 references for little readability gain.
   `verification/README.md` states its role instead.
-- Split simulator infrastructure in `verification/uvm/sim/` from
-  regression runners. Move runners into `verification/regression/`.
-- Record every move in `physical-migration-map.json` under
-  `v19_dv_refactor`, so the URG comparison normalizes the paths.
+- The runners in `verification/uvm/sim/` stay where they are. Moving them
+  to `verification/regression/` would touch about 150 references or add
+  25 links, and most of them are not exercised by the equivalence gates,
+  so a move could break a runner without any gate noticing. The root
+  `dv-*` targets (Phase E) give one front door instead.
+- Every move is recorded in `physical-migration-map.json` under
+  `v19_dv_refactor`.
 
 ### Phase D: split and merge code
 
-- Split `tests/thermo5/base/thermo5_sku_axil_config_test.svh` (742 lines,
-  eight classes) into one base-test file and one file per test class.
-- Move shared AXI-Lite access, reset, drain and timeout tasks from tests
-  into sequences or the base test. Merge code, not scenarios: each reset
-  corner keeps its own test or parameter set.
-- Merge the repeated compile/run/log-check/URG code of the regression
-  runners into one helper module.
-- Rename component files by function (for example
-  `thermo5_source_agent` to `thermo5_axis_agent`). Test class names keep
-  their current names.
+- D1 done (`8d391d8`): `tests/thermo5/base/thermo5_sku_axil_config_test.svh`
+  (742 lines, eight classes) is split into
+  `base/thermo5_sku_axil_base_test.svh`, the config test, and one file per
+  test class under `datapath/`, `flow_control/` and `reset/`. The package
+  includes them at the old position, in the old order.
+- D2 not done. The shared AXI-Lite access sequence already exists; the
+  remaining per-test tasks differ on purpose (response delays, reset
+  timing), and merging them would merge scenarios, which this plan forbids.
+- D3 done (`9447794`): `verification/regression/thermo5_regression_lib.py`
+  holds the shared constants and the compile, run, digest, vector and
+  build helpers, moved verbatim. The runners import it; the two modules
+  that other scripts import from keep re-exporting the names.
+- D4 (agent and component renames) is on hold: the owner has uncommitted
+  edits in those files. It needs an owner decision before it starts.
 
 ### Phase E: unified entry points
 
-Root `make` targets wrap the existing runners: `dv-smoke`, `dv-directed`,
-`dv-random`, `dv-formal`, `dv-checker`, `dv-coverage`, `dv-sw`,
-`dv-signoff`. Version-named targets (`v15-*`, `v18-*`, `v19-*`) remain as
-aliases until the documents stop citing them.
+Done (`23ea526`). The root Makefile has `dv-help`, `dv-check`,
+`dv-regression`, `dv-random`, `dv-sw`, `dv-formal`, `dv-checker`,
+`dv-coverage`, `dv-equivalence` and `dv-signoff`. They wrap the existing
+runners; version-named targets (`v15-*`, `v18-*`, `v19-*`) remain as
+aliases until the documents stop citing them. `verification/README.md`
+lists them. `tools/dv/check_adjusted_coverage.py` adds Gate 6 to the
+equivalence script.
+
+The same commit fixes `run_thermo5_fault_detection_vcs.py`: both mutant
+source paths still named the pre-move `rtl/frontend/` and
+`rtl/tx_bandpass_if/` locations, so the filelist substitution never
+matched, both mutants ran unmutated RTL, and the runner failed with both
+mutants SURVIVED at the V1.9 baseline as well. The paths now name
+`rtl/datapath/...`, and the substitution is line-exact and raises
+`MUTANT_NOT_APPLIED` when it does not match exactly one filelist entry.
 
 ### Phase 5: signoff
 
-Run all eleven gates, including strict URG with the approved exclusion
-files, the waiver-backed formal replays, checker mutation and GLS. Tag
-`thermo5-v1.9-dv-refactor`. Record the results in `docs/UPDATE_LOG.md`
-and the execution frontier.
+Done on `23ea526` against `13df631` (2026-12-10):
+
+| Gate | Result |
+| --- | --- |
+| 1, 4/5, 3b, 6, 9, 11 | `run_refactor_equivalence.sh` PASS: 78/78 product cases, native URG text equal; 8/8 supplementary; strict URG rc=0 with 0 errors and 0 warnings, adjusted text equal in four scopes; 108/108 software runs equal; RTL unchanged |
+| 7 | Waiver harnesses all resolve; 66 harness `.sv` files byte-identical. VC Formal: tail metadata `properties.txt` byte-identical; AXI-Lite config coverage verdicts equal (witness depth of one cover varies 2/4 between repeated baseline runs); mailbox-reset and outstanding equal (Phase C) |
+| 8 | Scoreboard mutation PASS; PA sample qualification rc=0; fault detection baseline PASS, both mutants DETECTED after the path fix |
+| 10 | `make v18-gls`, zero-delay, both SKUs: 8/8 PASS on both revisions; hashes equal; VCDs equal apart from `$date` |
+
+The cov100 formal jobs were ad hoc runs without a replay entry point, so
+Gate 7 reruns representative jobs rather than every job. The tag
+`thermo5-v1.9-dv-refactor` waits for an owner decision.
 
 ## Owner decisions (2026-12-10)
 

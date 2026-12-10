@@ -1,3 +1,50 @@
+## 2026-12-10 — V1.9 DV refactor: Phases C, D, E and Phase 5 signoff
+
+- Branch: `dsm_v1.9_dv_refactor`, commits `eae8001` (C), `8d391d8` (D1),
+  `9447794` (D3), `23ea526` (E). RTL, `configs/` and `filelists/` unchanged.
+- Phase C: `verification/uvm/formal` moved to `verification/formal`; the old
+  path is a link to `../formal`. Python runners use `parents[2]`; the 19 Tcl
+  runners search upward for the checkout root, because VC Formal's Tcl does
+  not resolve links. Live callers use the new path; `tools/hw` keeps the
+  `dv/uvm/formal/...` hash keys. All 66 harness `.sv` files are byte-identical
+  renames; the runner edits change paths only.
+- Phase D: the 742-line AXI-Lite config test file is split into a base test
+  and one file per test class (package include order unchanged); shared
+  runner code moved verbatim into `verification/regression/thermo5_regression_lib.py`.
+  D2 (merging per-test tasks) not done: the differences are intentional.
+  D4 (agent renames) is on hold for an owner decision.
+- Phase E: root `dv-*` Make targets; `tools/dv/check_adjusted_coverage.py`
+  (Gate 6, strict URG with the approved V1.8 exclusions); the
+  fault-detection runner's mutant paths now name `rtl/datapath/...` and an
+  unmatched substitution raises `MUTANT_NOT_APPLIED`. Before the fix both
+  mutants ran unmutated RTL and SURVIVED at the `13df631` baseline too.
+- Checks on `23ea526` against baseline `13df631`:
+  - `tools/dv/run_refactor_equivalence.sh runs/v19_refactor_baseline
+    runs/v19_refactor_final_23ea526 23ea526`: PASS. Gate 11 RTL freeze;
+    Gate 1 inventory, traceability and testpoints; Gate 4/5 78/78 cases with
+    native URG text equal in four scopes; Gate 3b 8/8; Gate 6 strict URG
+    rc=0, 0 errors, 0 warnings, adjusted text equal in four scopes; Gate 9
+    108/108 equal.
+  - Gate 8: unified scoreboard mutation PASS; PA sample qualification rc=0;
+    fault detection baseline PASS, `late_gain` and `plane_swap` DETECTED.
+  - Gate 10: `make v18-gls` (VCS V-2023.12-SP1, zero-delay, local TSMC28
+    RVT cell model, frozen V1.7 handoff) on both revisions: EF1 and MASH11
+    config/starvation/reset_stream/scan_switch 8/8 PASS; netlist, cell model,
+    TB, test and vector hashes equal; VCDs equal apart from `$date`.
+  - Gate 7: every harness module cited by the cov100 formal waivers resolves
+    under `verification/formal`. VC Formal V-2023.12-SP2 reruns on both
+    revisions: frontend tail metadata `properties.txt` byte-identical
+    (4 proven, 4 covered, 4 uncoverable); AXI-Lite config coverage
+    verdicts equal (5 proven, 2 covered, 4 uncoverable). One cover's witness
+    depth varies 2 or 4 between repeated baseline runs (engine race).
+    Mailbox-reset and outstanding jobs were compared in Phase C.
+- Limitations: the cov100 waiver formal jobs were ad hoc runs without a
+  replay entry point, so Gate 7 reruns representative jobs, not all of
+  them. Pre-existing, unchanged: refmodel unit test
+  `test_centered_mash11_product_oracle_uses_weighted_pa_planes` fails
+  (1/74); `make formal-check-tools` and `run_commit_bug_repro.py` name
+  files that do not exist; the outstanding FPV is INCONCLUSIVE.
+
 ## 2026-12-10 — V1.9 DV refactor: Phase B retire historical runners, run evidence-only tests
 
 - Branch: `dsm_v1.9_dv_refactor`. RTL, `configs/` and `filelists/` unchanged.
