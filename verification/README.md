@@ -1,5 +1,21 @@
 # Thermo5 Verification
 
+Run everything from the repository root with the unified targets
+(`make dv-help` lists them):
+
+| Target | What it runs |
+| --- | --- |
+| `make dv-check` | DV inventory, V1.8 traceability audit, V1.9 testpoints, infrastructure unit tests |
+| `make dv-regression` | 78-case EF1/MASH11 product base (Parallel and AXI-Lite) plus supplementary cases |
+| `make dv-random DV_OUT=<dv-regression output>` | Five-family constrained-random campaign on the same builds |
+| `make dv-sw` | V1.9 C-driver quality gate and 108-run DPI-C regression |
+| `make dv-formal` | Scoped production-RTL formal proofs |
+| `make dv-checker` | Scoreboard mutation, fault injection and PA sample qualification |
+| `make dv-coverage DV_OUT=<dv-regression output>` | Approved V1.8 exclusions in strict URG mode |
+| `make dv-signoff` | check, regression, coverage, software and checker gates |
+| `make dv-equivalence` | Refactor gate against `DV_BASELINE` |
+
+
 - [Product regression](regression/README.md) runs EF1 and Pipelined MASH11
   in separate Parallel and AXI-Lite builds.
 - [UVM](uvm/README.md) provides agents, sequences, RAL, monitors, scoreboards

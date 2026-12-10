@@ -51,3 +51,72 @@ v19-sw-quality:
 
 v19-sw-regression: v19-sw-unit
 	$(PYTHON) verification/regression/run_v19_sw_driver.py "$(V19_SW_OUT)"
+
+# ---------------------------------------------------------------------------
+# V1.9 unified DV entry points. Each target wraps an existing runner; the
+# version-named targets above stay as aliases for documents that cite them.
+# Output goes to DV_OUT (a new directory under runs/ by default).
+DV_OUT ?= runs/dv_$(shell date +%Y%m%d_%H%M%S)
+DV_BASELINE ?= runs/v19_refactor_baseline
+DV_REV ?= HEAD
+URG ?= $(if $(VCS_HOME),$(VCS_HOME)/bin/urg,urg)
+
+.PHONY: dv-help dv-check dv-regression dv-random dv-sw dv-formal dv-checker \
+	dv-coverage dv-equivalence dv-signoff
+
+dv-help:
+	@echo "make dv-check        Static gates: DV inventory, V1.8 traceability, V1.9 testpoints, unit tests"
+	@echo "make dv-regression   78-case dual-SKU product base plus supplementary cases (VCS, URG)"
+	@echo "make dv-random       Five-family product campaign on the dv-regression builds (DV_SEEDS per family)"
+	@echo "make dv-sw           V1.9 C-driver host checks and 108-run DPI-C regression"
+	@echo "make dv-formal       Scoped production-RTL formal proofs (VC Formal)"
+	@echo "make dv-checker      Checker qualification: scoreboard mutation, fault injection, PA sampling"
+	@echo "make dv-coverage     Approved V1.8 exclusions in strict URG mode on a dv-regression run"
+	@echo "make dv-equivalence  Refactor gate against DV_BASELINE for DV_REV"
+	@echo "make dv-signoff      dv-check, dv-regression, dv-coverage, dv-sw and dv-checker"
+
+dv-check:
+	$(PYTHON) tools/dv/build_dv_inventory.py --check
+	$(PYTHON) tools/hw/audit_v18_vplan_traceability.py --check --no-write
+	$(PYTHON) tools/hw/check_v19_testpoints.py
+	$(MAKE) --no-print-directory v15-infrastructure
+
+dv-regression:
+	@mkdir -p "$(DV_OUT)"
+	$(PYTHON) verification/regression/run_v18_product_refresh.py "$(abspath $(DV_OUT))/base"
+	cd verification/regression && $(PYTHON) run_supplementary_cases.py "$(abspath $(DV_OUT))/supplementary" \
+		--build-root "$(abspath $(DV_OUT))/base" --urg "$(URG)"
+
+DV_SEEDS ?= 5
+dv-random:
+	@test -d "$(DV_OUT)/base" || { echo "ERROR: set DV_OUT to a dv-regression output"; exit 2; }
+	$(PYTHON) verification/regression/run_product_scenarios.py "$(abspath $(DV_OUT))/campaign" \
+		--build-root "$(abspath $(DV_OUT))/base" --seeds-per-family $(DV_SEEDS) --jobs 8
+
+dv-sw: v19-sw-quality
+	$(PYTHON) verification/regression/run_v19_sw_driver.py "$(abspath $(DV_OUT))/sw"
+
+dv-formal:
+	@mkdir -p "$(DV_OUT)"
+	$(PYTHON) verification/formal/run_thermo5_scoped_formal.py --out-dir "$(abspath $(DV_OUT))/formal"
+
+dv-checker:
+	@mkdir -p "$(DV_OUT)"
+	$(MAKE) -C verification/uvm/sim thermo5-unified-scoreboard-mutation-vcs PYTHON=$(PYTHON) \
+		THERMO5_OUT="$(abspath $(DV_OUT))/checker/mutation"
+	$(PYTHON) verification/uvm/sim/run_thermo5_fault_detection_vcs.py --out-dir "$(abspath $(DV_OUT))/checker/fault"
+	$(PYTHON) verification/regression/run_v18_pa_sample_qualification.py "$(abspath $(DV_OUT))/checker/pa_sample"
+
+dv-coverage:
+	@test -d "$(DV_OUT)/base" || { echo "ERROR: set DV_OUT to a dv-regression output"; exit 2; }
+	$(PYTHON) tools/dv/check_adjusted_coverage.py "$(DV_BASELINE)/base" "$(DV_OUT)/base" \
+		"$(DV_OUT)/coverage" --urg "$(URG)"
+
+dv-equivalence:
+	tools/dv/run_refactor_equivalence.sh "$(DV_BASELINE)" "$(DV_OUT)" "$(DV_REV)"
+
+dv-signoff: dv-check
+	$(MAKE) --no-print-directory dv-regression DV_OUT="$(DV_OUT)"
+	$(MAKE) --no-print-directory dv-coverage DV_OUT="$(DV_OUT)"
+	$(MAKE) --no-print-directory dv-sw DV_OUT="$(DV_OUT)"
+	$(MAKE) --no-print-directory dv-checker DV_OUT="$(DV_OUT)"

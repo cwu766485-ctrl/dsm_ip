@@ -18,13 +18,13 @@ FILELIST = ROOT / "dv/uvm/sim/thermo5_sku_filelist.f"
 VECTORS = ROOT / "runs/uvm_thermo5_i2_d1/vectors"
 MUTANTS = {
     "plane_swap": (
-        "rtl/tx_bandpass_if/tid32_thermo5_fs4_multipa_tx.sv",
+        "rtl/datapath/ti_duc/tid32_thermo5_fs4_multipa_tx.sv",
         ".gt_ready(common_ready), .gt_data(pa_data[b])\n        );\n      end else begin : g_bad_order",
         ".gt_ready(common_ready), .gt_data(pa_data[3-b])\n        );\n      end else begin : g_bad_order",
         "UVM_FATAL.*\\[BITTRUE\\]",
     ),
     "late_gain": (
-        "rtl/frontend/dsm_frame_gain_vector.sv",
+        "rtl/datapath/dsm_frame_gain_vector.sv",
         "s0_gain <= in_frame_start ? in_frame_gain : active_gain;",
         "s0_gain <= active_gain;",
         "UVM_FATAL.*\\[BITTRUE\\]",
@@ -102,7 +102,13 @@ def main() -> int:
             source_map[name] = {"source": rel, "source_sha256": sha(original),
                                 "mutant_sha256": sha(mutated), "anchor": old,
                                 "replacement": new, "expected_failure_regex": expected}
-            filelist = filelist.replace(rel, str(mutated.relative_to(ROOT)).replace("\\", "/"))
+            # The mutant must replace exactly the compiled source line; a path that
+            # is not in the filelist would leave the RTL unmutated and "survive".
+            lines = filelist.splitlines()
+            if lines.count(rel) != 1:
+                raise RuntimeError(f"MUTANT_NOT_APPLIED: {rel} is not a single filelist entry")
+            filelist = "\n".join(str(mutated.relative_to(ROOT)).replace("\\", "/") if line == rel else line
+                                 for line in lines) + "\n"
         fl = case / "filelist.f"
         fl.write_text(filelist, encoding="utf-8", newline="\n")
         bin_dir = case / "csrc"

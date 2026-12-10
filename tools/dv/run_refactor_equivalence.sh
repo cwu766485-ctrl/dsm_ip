@@ -8,6 +8,7 @@
 #   Gate 1  structural: inventory check, V1.8 traceability audit, V1.9 testpoints
 #   Gate 4/5 product: 78-case native regression + per-bin URG text comparison
 #   Gate 3b  supplementary: product tests outside the base, on the same builds
+#   Gate 6   approved V1.8 exclusions in strict URG mode, adjusted text equal
 #   Gate 9  software: 108-case V1.9 driver regression + per-case comparison
 #   Gate 11 RTL freeze: no change under rtl/, configs/ or filelists/ vs baseline rev
 # <baseline_dir> must hold base/ and sw/ produced by the same runners at the
@@ -41,7 +42,7 @@ fi
 
 echo "== Gate 1: structure"
 (cd "$wt" && "$python" tools/dv/build_dv_inventory.py --check \
-  && "$python" tools/hw/audit_v18_vplan_traceability.py --check \
+  && "$python" tools/hw/audit_v18_vplan_traceability.py --check --no-write \
   && "$python" tools/hw/check_v19_testpoints.py) > "$out/gate1.log" 2>&1 \
   && echo "PASS" || { echo "FAIL (see $out/gate1.log)"; status=1; }
 git -C "$wt" checkout -- docs/verification/v18-audit/COMPLETENESS_AUDIT.json 2>/dev/null || true
@@ -60,6 +61,12 @@ if [ -f "$wt/verification/regression/run_supplementary_cases.py" ]; then
     && echo "PASS $(grep -c '^PASS' "$out/supplementary.console") cases" \
     || { echo "FAIL (see $out/supplementary.console)"; status=1; }
 fi
+
+echo "== Gate 6: approved exclusions in strict mode"
+"$python" "$root/tools/dv/check_adjusted_coverage.py" "$baseline/base" "$out/base" "$out/gate6" \
+  --urg "${VCS_HOME:+$VCS_HOME/bin/}urg" > "$out/gate6.console" 2>&1 \
+  && echo "PASS strict URG, adjusted text equal in four scopes" \
+  || { echo "FAIL (see $out/gate6.console)"; status=1; }
 
 echo "== Gate 9: V1.9 software regression"
 (cd "$wt" && "$python" verification/regression/run_v19_sw_driver.py "$out/sw") \
