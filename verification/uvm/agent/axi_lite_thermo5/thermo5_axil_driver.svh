@@ -17,8 +17,10 @@ class thermo5_axil_driver extends uvm_driver #(thermo5_axil_item);
     wait (vif.aresetn === 1'b1);
     forever begin
       seq_item_port.get_next_item(req);
+
       if (req.is_write) drive_write(req);
       else drive_read(req);
+
       seq_item_port.item_done();
     end
   endtask

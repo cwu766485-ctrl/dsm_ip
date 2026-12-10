@@ -1,5 +1,6 @@
 class thermo5_pa_monitor extends uvm_component;
   `uvm_component_utils(thermo5_pa_monitor)
+
   virtual thermo5_sku_if vif;
   uvm_analysis_port#(thermo5_pa_word) ap;
   bit stalled = 0;
@@ -15,15 +16,19 @@ class thermo5_pa_monitor extends uvm_component;
   string trace_path;
   bit qualify_sample_bit_flip;
   bit sample_fault_injected;
+
   function new(string name, uvm_component parent);
     super.new(name,parent); ap=new("ap",this);
   endfunction
+
   function void build_phase(uvm_phase phase);
     super.build_phase(phase);
+
     if (!uvm_config_db#(virtual thermo5_sku_if)::get(this,"","vif",vif) ||
         !uvm_config_db#(thermo5_sku_config)::get(this,"","cfg",cfg))
       `uvm_fatal("NOVIF","thermo5 monitor interface is missing")
     qualify_sample_bit_flip=$test$plusargs("THERMO5_PA_SAMPLE_BIT_FLIP");
+
     if ($value$plusargs("PA_TRACE_FILE=%s",trace_path)) begin
       trace_fd=$fopen(trace_path,"w");
       if (trace_fd==0)
@@ -31,6 +36,7 @@ class thermo5_pa_monitor extends uvm_component;
       $fdisplay(trace_fd,"time_ps,epoch,word_index,plane0,plane1,plane2,plane3");
     end
   endfunction
+
   task run_phase(uvm_phase phase);
     thermo5_pa_word tr;
     logic [63:0] sampled_plane[4];
@@ -86,8 +92,10 @@ class thermo5_pa_monitor extends uvm_component;
       end
     end
   endtask
+
   function void final_phase(uvm_phase phase);
     super.final_phase(phase);
     if (trace_fd!=0) $fclose(trace_fd);
   endfunction
+
 endclass

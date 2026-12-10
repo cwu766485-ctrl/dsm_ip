@@ -1,36 +1,49 @@
 class thermo5_pa_scoreboard extends uvm_component;
   `uvm_component_utils(thermo5_pa_scoreboard)
+
   uvm_analysis_imp_src#(thermo5_source_item,thermo5_pa_scoreboard) source_imp;
   uvm_analysis_imp_pa#(thermo5_pa_word,thermo5_pa_scoreboard) pa_imp;
+
   virtual thermo5_sku_if vif;
   thermo5_sku_config cfg;
   logic [63:0] expected[4][];
   logic [63:0] loaded_plane[];
   logic [15:0] i_mem[], q_mem[], frame_mem[], gain_mem[];
   int checked, source_checked, reset_epochs;
+
   function new(string name, uvm_component parent);
     super.new(name,parent);
     source_imp=new("source_imp",this);
     pa_imp=new("pa_imp",this);
   endfunction
+
   function void build_phase(uvm_phase phase);
     super.build_phase(phase);
     if (!uvm_config_db#(virtual thermo5_sku_if)::get(this,"","vif",vif) ||
         !uvm_config_db#(thermo5_sku_config)::get(this,"","cfg",cfg))
       `uvm_fatal("NOCFG","Scoreboard requires vif and SKU configuration")
-    i_mem=new[cfg.core_words*8]; q_mem=new[cfg.core_words*8];
-    frame_mem=new[cfg.core_words]; gain_mem=new[cfg.core_words];
+
+    i_mem=new[cfg.core_words*8];
+    q_mem=new[cfg.core_words*8];
+
+    frame_mem=new[cfg.core_words];
+    gain_mem=new[cfg.core_words];
+
     loaded_plane=new[cfg.core_words];
+
     $readmemh({cfg.vector_dir,"/tid32_thermo5_frontend_i.mem"},i_mem);
     $readmemh({cfg.vector_dir,"/tid32_thermo5_frontend_q.mem"},q_mem);
     $readmemh({cfg.vector_dir,"/tid32_thermo5_frontend_frame_start.mem"},frame_mem);
     $readmemh({cfg.vector_dir,"/tid32_thermo5_frontend_frame_gain.mem"},gain_mem);
+
     for (int p=0;p<4;p++) begin
       expected[p]=new[cfg.core_words];
       $readmemh($sformatf("%s/tid32_thermo5_frontend_pa%0d.mem",cfg.vector_dir,p),loaded_plane);
-      for (int w=0;w<cfg.core_words;w++) expected[p][w]=loaded_plane[w];
+      for (int w=0;w<cfg.core_words;w++)
+        expected[p][w]=loaded_plane[w];
     end
   endfunction
+
   task run_phase(uvm_phase phase);
     forever begin
       @(negedge vif.core_rst_n);
@@ -39,6 +52,7 @@ class thermo5_pa_scoreboard extends uvm_component;
       reset_epochs++;
     end
   endtask
+
   function void write_src(thermo5_source_item tr);
     int sample, core_word;
     bit expected_start;
@@ -59,6 +73,7 @@ class thermo5_pa_scoreboard extends uvm_component;
     end
     source_checked++;
   endfunction
+
   function void write_pa(thermo5_pa_word tr);
     if (!cfg.expect_pa) return;
     if (checked>=cfg.core_words) `uvm_fatal("EXTRA_WORD","Unexpected extra output word")
@@ -68,4 +83,5 @@ class thermo5_pa_scoreboard extends uvm_component;
                    reset_epochs,checked,p,tr.plane[p],expected[p][checked]))
     checked++;
   endfunction
+
 endclass
