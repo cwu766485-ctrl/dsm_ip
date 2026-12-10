@@ -51,7 +51,7 @@ Sections between `GENERATED` markers are rebuilt from tracked files by
 | `matlab/` | link to `models/` | Link to models/ kept for recorded evidence paths |
 | `models/` | 27 | MATLAB fixed-point and bit-true reference models and vector generators |
 | `rtl/` | 41 | Canonical synthesizable RTL |
-| `sw/` | 12 | V1.9 C reference driver and its host checks |
+| `sw/` | 18 | V1.9 C reference driver and its host checks |
 | `syn/` | 50 | FPGA OOC synthesis/implementation scripts, constraints and cited reports |
 | `tests/` | 1 | Repository infrastructure tests (make v15-infrastructure) |
 | `tools/` | 52 | DV, hardware-evidence and EDA automation scripts |
@@ -97,7 +97,7 @@ Links inside the tree: `asic/dc` -> `synthesis`, `asic/fm` -> `lec`, `asic/gls/a
 - **project artifact** (19): `fpga/zu15eg` 3, `syn/rtl` 3, `verification/inventory` 2, `.gitattributes` 1, `.gitignore` 1, `LICENSE` 1, `asic/constraints` 1, `asic/power` 1, ...
 - **project manifest** (4): `.github/workflows` 2, `configs/sku` 2
 - **reference model** (27): `models/tx_bandpass_if` 14, `models/cartesian_dsm` 8, `models` 1, `models/bittrue` 1, `models/dpd` 1, `models/models` 1, `models/tx_analog_iq` 1
-- **software** (11): `sw/thermo5_driver` 11
+- **software** (17): `sw/thermo5_driver` 17
 - **tool / automation script** (53): `tools/hw` 45, `tools/dv` 5, `tests/infrastructure` 1, `tools` 1, `tools/eda` 1
 - **verification source** (367): `verification/uvm` 172, `verification/formal` 124, `verification/directed` 46, `verification/regression` 19, `integration/tests` 3, `asic/gls` 2, `integration/rf_stub` 1
 <!-- END GENERATED: roles -->

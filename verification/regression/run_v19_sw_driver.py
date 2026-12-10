@@ -84,6 +84,17 @@ def execute(output, family, sku, seed, binary):
         test, extra = "thermo5_sku_axil_sw_driver_test", ["+SW_RANDOM_FW"]
         marker = (f"THERMO5_SW_DRIVER_LIFECYCLE_PASS source={4*packet} PA={2*words} "
                   "applied=8 epochs=2")
+    elif family == "example":
+        # examples/tx_basic.c drives both epochs (doc-driven application).
+        test, extra = "thermo5_sku_axil_sw_driver_test", ["+SW_EXAMPLE"]
+        marker = (f"THERMO5_SW_DRIVER_LIFECYCLE_PASS source={4*packet} PA={2*words} "
+                  "applied=8 epochs=2")
+    elif family == "recover":
+        # A real core_underflow after a drained restart; the application reads
+        # the fault pin, calls thermo5_recover() and runs a clean epoch.
+        test, extra = "thermo5_sku_axil_sw_driver_test", ["+SW_RECOVER"]
+        marker = (f"THERMO5_SW_DRIVER_LIFECYCLE_PASS source={4*packet} PA={2*words} "
+                  "applied=8 epochs=2")
     elif family == "restart_gap":
         # Characterization: legal software, random 1-2 cycle source gaps on the
         # first 8 beats after each drained restart (packet 1).
@@ -167,12 +178,12 @@ def main():
                         help="seeds per SKU for the random_fw family")
     parser.add_argument("--misuse-count", type=int, default=3,
                         help="seeds per misuse kind and SKU")
-    parser.add_argument("--families", default="legal,random_fw,restart_gap," + ",".join(MISUSE))
+    parser.add_argument("--families", default="legal,random_fw,example,recover,restart_gap," + ",".join(MISUSE))
     parser.add_argument("--seed-start", type=int, default=190000)
     parser.add_argument("--jobs", type=int, default=6)
     args = parser.parse_args()
     families = [f for f in args.families.split(",") if f]
-    unknown = set(families) - {"legal", "random_fw", "restart_gap", *MISUSE}
+    unknown = set(families) - {"legal", "random_fw", "example", "recover", "restart_gap", *MISUSE}
     if unknown or args.jobs < 1:
         parser.error(f"unknown families {sorted(unknown)} or bad job count")
     output = args.output.resolve()

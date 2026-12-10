@@ -6,6 +6,13 @@ class thermo5_sku_axil_sw_driver_test extends thermo5_sku_axil_stateful_lifecycl
   `uvm_component_utils(thermo5_sku_axil_sw_driver_test)
 
   int unsigned coefficient[4];
+  // +SW_EXAMPLE: the example application (examples/tx_basic.c) drives each
+  // epoch. +SW_RECOVER (implies +SW_EXAMPLE): a fixed source gap after the
+  // packet-1 restart of epoch 0 raises core_underflow; the application must
+  // see the fault pin, recover through thermo5_recover() and run epoch 1
+  // bit-true with no sticky error.
+  bit example_mode, recover_mode;
+  int fault_gap_beat=-1;
 
   function new(string name, uvm_component parent);
     super.new(name,parent);
@@ -49,6 +56,10 @@ class thermo5_sku_axil_sw_driver_test extends thermo5_sku_axil_stateful_lifecycl
     void'($value$plusargs("SW_SOURCE_GAP_MAX=%d",source_sequence.random_gap_max_cycles));
     void'($value$plusargs("SW_SOURCE_GAP_FIRST=%d",source_sequence.random_gap_first_beat));
     void'($value$plusargs("SW_SOURCE_GAP_LIMIT=%d",source_sequence.random_gap_limit_beats));
+    if (fault_gap_beat>=0) begin
+      source_sequence.gap_before_beat=fault_gap_beat;
+      source_sequence.gap_cycles=6;
+    end
     return source_sequence;
   endfunction
 
@@ -57,12 +68,22 @@ class thermo5_sku_axil_sw_driver_test extends thermo5_sku_axil_stateful_lifecycl
   // a stop), so packet 0 also uses the drained-restart flow.
   // +SW_RECORD_UNDERFLOW (characterization runs only): record a sticky
   // core_underflow instead of failing; every other check still applies.
-  task legal_epoch(string label, bit restart_first=0);
+  task legal_epoch(string label, bit restart_first=0, int example_flags=0);
     int unsigned packet_beats;
     int record;
     packet_beats=cfg.source_beats/2;
     record=$test$plusargs("SW_RECORD_UNDERFLOW") ? 1 : 0;
     wait(vif.src_rst_n && vif.core_rst_n && env.axil.monitor.vif.aresetn);
+    if (example_mode) begin
+      fork
+        make_source(cfg.source_beats,packet_beats).start(env.source.sequencer);
+        t5_sw_call({label," example application"},T5_SC_EXAMPLE,
+                   int'(coefficient[0]|(coefficient[1]<<16)),
+                   int'(coefficient[2]|(coefficient[3]<<16)),example_flags);
+      join
+      check_epoch_clean(packet_beats);
+      return;
+    end
     t5_sw_call({label," init"},T5_SC_INIT);
     // +SW_RANDOM_FW: constrained-random driver calls around the legal flow,
     // seeded from the simulation seed so each run is reproducible.
@@ -86,13 +107,33 @@ class thermo5_sku_axil_sw_driver_test extends thermo5_sku_axil_stateful_lifecycl
     bind_bridge();
     packet_beats=cfg.source_beats/2;
     read_coefficients();
+    recover_mode=$test$plusargs("SW_RECOVER");
+    example_mode=recover_mode || $test$plusargs("SW_EXAMPLE");
     fork
       begin
         for (int epoch=0;epoch<2;epoch++) begin
-          legal_epoch($sformatf("epoch %0d",epoch));
+          int flags;
+          flags=T5_EX_RESET_IMAGE;
+          if (recover_mode) begin
+            // Epoch 0: gap after the drained restart's 2-beat prefill.
+            // Epoch 1 follows thermo5_recover(), which restored the last
+            // committed bundle, so the reset image is not expected.
+            fault_gap_beat=(epoch==0) ? int'(packet_beats)+4 : -1;
+            flags=(epoch==0) ? (T5_EX_RESET_IMAGE|T5_EX_EXPECT_FAULT) : 0;
+          end
+          legal_epoch($sformatf("epoch %0d",epoch),0,flags);
           total_source+=env.scoreboard.source_checked;
           total_pa+=env.scoreboard.checked;
-          if (epoch==0) begin
+          if (epoch==0 && recover_mode) begin
+            if (!t5_sw_obs_underflow || t5_sw_example_fault_packet!=1 ||
+                !(t5_sw_example_faults&1))
+              `uvm_fatal("SW_RECOVER_FAULT",$sformatf(
+                "Expected core_underflow after packet 1: pin=%0d faults=0x%0h fault_packet=%0d",
+                t5_sw_obs_underflow,t5_sw_example_faults,t5_sw_example_fault_packet))
+            t5_sw_call("example recover",T5_SC_EXAMPLE_RECOVER,int'(coefficient[3]));
+            if (vif.underflow!==1'b0 || vif.protocol_error!==1'b0)
+              `uvm_fatal("SW_RECOVER_PINS","Fault pins still set after thermo5_recover()")
+          end else if (epoch==0) begin
             // Reset while a driver-issued commit is parked, then require a
             // clean reset image (checked by the driver) and bit-true replay.
             t5_sw_call("park commit",T5_SC_PARK,16384);
@@ -103,6 +144,13 @@ class thermo5_sku_axil_sw_driver_test extends thermo5_sku_axil_stateful_lifecycl
             env.control.reset_both(0,1'($urandom_range(0,1)));
           end
         end
+        if (recover_mode && (t5_sw_common_resets!=1 || t5_sw_example_recoveries!=1 ||
+                             t5_sw_example_status!=0))
+          `uvm_fatal("SW_RECOVER_COUNTS",$sformatf(
+            "common_resets=%0d recoveries=%0d final example status=%0d",
+            t5_sw_common_resets,t5_sw_example_recoveries,t5_sw_example_status))
+        if (example_mode && t5_sw_example_status!=0)
+          `uvm_fatal("SW_EXAMPLE","The example application did not finish its last epoch")
         if (t5_sw_applied!=8 || env.scoreboard.reset_epochs!=1 ||
             total_source!=2*cfg.source_beats || total_pa!=2*cfg.core_words ||
             t5_sw_resp_count[2]!=0 || t5_sw_resp_count[3]!=0)
@@ -111,9 +159,10 @@ class thermo5_sku_axil_sw_driver_test extends thermo5_sku_axil_stateful_lifecycl
             t5_sw_applied,env.scoreboard.reset_epochs,total_source,total_pa,
             t5_sw_resp_count[2],t5_sw_resp_count[3]))
         `uvm_info("SKU_PASS",$sformatf(
-          "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=%0d PA=%0d applied=%0d epochs=2 axil_writes=%0d axil_reads=%0d underflow_seen=%0d fw_calls=%0d",
+          "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=%0d PA=%0d applied=%0d epochs=2 axil_writes=%0d axil_reads=%0d underflow_seen=%0d fw_calls=%0d example=%0d recoveries=%0d common_resets=%0d",
           total_source,total_pa,t5_sw_applied,t5_sw_axil_writes,t5_sw_axil_reads,
-          t5_sw_obs_underflow,t5_sw_fw_cov==null ? 0 : t5_sw_fw_cov.calls),UVM_NONE)
+          t5_sw_obs_underflow,t5_sw_fw_cov==null ? 0 : t5_sw_fw_cov.calls,example_mode,
+          t5_sw_example_recoveries,t5_sw_common_resets),UVM_NONE)
         if ($test$plusargs("SW_RANDOM_FW") && (t5_sw_fw_cov==null || t5_sw_fw_cov.calls==0))
           `uvm_fatal("SW_RANDOM_FW","Random firmware was enabled but issued no calls")
       end

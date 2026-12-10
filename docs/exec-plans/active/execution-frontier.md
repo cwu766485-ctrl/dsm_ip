@@ -30,6 +30,16 @@
   commit-bug runner and formal hooks whose files only exist on `dsm_multi_sku_main`, and
   archived the frontier history. Historical evidence documents stay at
   their paths (archive policy and V1.8 manifest hashes).
+- Software usability (`dsm_vfinal_release`, 2026-12-10): example application
+  written from the programming guide (`sw/thermo5_driver/examples/`),
+  `thermo5_get_faults` / `thermo5_recover` with optional HAL hooks,
+  `extern "C"` guards, C++ and `-m32` checks. 120/120 V1.9 runs (new
+  `example` and `recover` families 6/6 each), covergroups 100%,
+  `make v19-sw-quality` PASS (mutation 23/23), testpoint check 17/17, V1.8
+  stateful 4/4, `make v15-infrastructure` 50/50. Tag
+  `thermo5-v1.9-sw-usability`. The `dv-equivalence` software baseline
+  predates this behavior change (new families, extended pass line);
+  regenerate `runs/v19_refactor_baseline` before using that gate.
 - Next action: close the three OPEN V1.8 gates (`V18-SYS-06`, `V18-SYS-07`,
   `V18-SYS-11`) or record their dispositions. Optional V1.9 follow-ups:
   bound the minimum gap-free window after a restart, and run the driver on a

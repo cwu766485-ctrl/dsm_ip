@@ -14,8 +14,11 @@ follow [SPEC.md §3](../SPEC.md#3-axi4-lite-csr-map--software-contracts).
   driver enforces the contract (section 6).
 - Every write to `CONTROL` sets `RUN` from bit 0. A `COMMIT` request must
   carry the current `RUN` value, or it will also stop the transmitter.
-- `core_underflow` and `core_protocol_error` are SoC-level pins, not
-  `STATUS` bits. Software cannot read or clear them; only reset clears them.
+- `core_underflow` and `core_protocol_error` (and `rf_stream_fault` on the
+  ASIC top) are SoC-level pins, not `STATUS` bits. Only the common reset
+  clears them. Software can see them only if the SoC routes them to a
+  readable register; the driver reads them through the optional
+  `read_faults` HAL hook (section 6).
 
 ## 2. Registers
 
@@ -30,6 +33,16 @@ follow [SPEC.md §3](../SPEC.md#3-axi4-lite-csr-map--software-contracts).
 Each 64-bit coefficient register packs four signed Q2.14 taps; tap *k* is
 bits `[16k+15:16k]`. Product builds use tap 0 only, so write the Q2.14 value
 to bits `[15:0]` of the low word and zero elsewhere. Unity gain is `0x4000`.
+
+Word order and atomicity: the low word (`+0`) and the high word (`+4`) are
+independent 32-bit shadow words. Nothing reaches the datapath until `COMMIT`,
+which copies the whole shadow bank (`TAPS` and all twelve coefficient words)
+into the mailbox in one write. Writing low or high first therefore makes no
+difference, and shadow writes while `BUSY=1` do not change the pending
+commit. If only one half was written (for example after a bus error), the
+register holds a mixed value until it is written again; rewrite it before the
+next commit. Use 32-bit accesses: the register layout does not depend on CPU
+endianness.
 
 Bus responses:
 
@@ -89,19 +102,40 @@ Bus responses:
 | `thermo5_stop_request` | RUNNING | `RUN=0`, enters DRAINING |
 | `thermo5_wait_idle` / `thermo5_stop` | DRAINING or IDLE | polls until idle |
 | `thermo5_read_status` / `thermo5_clear_errors` | after init | `STATUS` read, `ERROR` W1C |
+| `thermo5_get_faults` | after init | SoC fault pins as `THERMO5_FAULT_*` bits; `E_NOTSUP` without the `read_faults` hook |
+| `thermo5_recover` | any, after an init call (even a failed one) | common reset, re-init with the reset-image check, fault pins must be clear, then `TAPS` and all coefficient words restored to the last committed bundle. The driver ends IDLE with no commit pending; call `commit_request` and `start` to resume. `E_NOTSUP` without the `common_reset` hook |
 
 Calls made in a forbidden state return `THERMO5_E_STATE` and issue **no bus
 access**. Other return codes: `E_INVAL` (bad argument), `E_BUSY` (hardware
 busy, nothing written), `E_TIMEOUT`, `E_BUS` (SLVERR/DECERR, see
-`dev->last_resp`), `E_NODEV` (wrong `IP_ID`), `E_HW` (unexpected `STATUS`).
+`dev->last_resp`), `E_NODEV` (wrong `IP_ID`), `E_HW` (unexpected `STATUS`,
+fault pins still set after a reset, or a failed reset hook), `E_NOTSUP`
+(optional HAL hook missing).
 The driver also refuses `commit_request` while DRAINING. This is a driver
 policy, not a SPEC rule.
 
-**Porting:** implement `thermo5_hal_t` (`write32` and `read32` returning the
-AXI response, `wait_cycles` for polling gaps). On a CPU, map them to volatile
-MMIO accesses and to your bus-fault handler. The UVM build maps them to
-DPI-C tasks
+**Porting:** implement `thermo5_hal_t`:
+
+| Member | Required | Map to |
+| --- | --- | --- |
+| `write32`, `read32` | yes | 32-bit volatile MMIO accesses; return the AXI response from your bus-fault handler |
+| `wait_cycles` | recommended | a delay between `STATUS` polls |
+| `read_faults` | optional | a GPIO or interrupt-status register that latches `core_underflow`, `core_protocol_error`, `rf_stream_fault` |
+| `common_reset` | optional | the SoC reset controller: assert and release the three Thermo5 resets together |
+
+Initialize the structure with designated initializers
+(`.write32 = my_write32, ...`). The optional hooks were added at the end of
+the structure; positional initializers still compile, but `-Wextra` warns
+about the missing members. The headers have `extern "C"` guards and compile
+on their own as C99 and C++11, and the driver builds and passes its tests as
+a 32-bit program (`make -C sw/thermo5_driver portability`). The UVM build
+maps the HAL to DPI-C tasks
 ([`thermo5_sw_dpi.svh`](../../verification/uvm/env/thermo5/sw/thermo5_sw_dpi.svh)).
+
+Re-initializing is allowed: `thermo5_init` on an idle device reads the shadow
+bank back into the driver copy. Ask for the reset-image check only right
+after a reset; after `thermo5_recover` the shadow bank holds the restored
+bundle, not the reset image.
 
 ## 7. Behavior after contract violations
 
@@ -113,8 +147,9 @@ These results come from the V1.9 misuse suite. They describe the frozen RTL
 | `RUN=1` then `RUN=0` before `RUN_ACTIVE` | `STATUS` shows `RUN_ACTIVE` and `DRAINING` for at most one poll, then returns to idle within 2 polls | Either a common reset, or the normal drained-restart flow: with a gapless source the next transmission is bit-true and `core_underflow` stays clear. |
 | `RUN=1` while `DRAINING` (packet open, PA back-pressured), ingress FIFO empty, partial or full | The device does not return to idle. `core_underflow` sets when the FIFO is empty or partial, because the source has already stopped when `RUN` is reasserted. | Common reset. The historical reproducer also shows four-plane data errors for this sequence. |
 
-After a contract violation that leaves the device active, apply the common
-reset, run `thermo5_init`, and reprogram the configuration.
+After a contract violation that leaves the device active, call
+`thermo5_recover` (or apply the common reset, run `thermo5_init`, and
+reprogram the configuration by hand).
 
 An earlier V1.9 draft attributed a sticky `core_underflow` to the
 `RUN`/`RUN=0` toggle itself. A controlled experiment showed that the
@@ -130,7 +165,8 @@ source rate equals the core consumption rate. If the source inserts any
 idle cycle (`TVALID=0`) during the first beats after `RUN`, the ingress FIFO
 runs empty and the core latches the sticky `core_underflow` pin. On the ASIC
 top this also latches `rf_stream_fault` (RF output muted) until reset.
-Software cannot see or clear either pin.
+Software cannot clear either pin; it can read them only through the SoC
+(`thermo5_get_faults`).
 
 Evidence (V19-SW-11, `restart_gap` family): legal driver calls, random
 1–2 cycle source gaps on the first 8 beats after the restart, underflow set
@@ -143,9 +179,17 @@ Rules for the SoC integrator:
    `RUN=1` after a drained restart, and keep `TVALID` high without gaps for at
    least the first packet quantum (32 beats).
 2. If the source cannot guarantee this, treat a restart as a full
-   reinitialization: common reset, `thermo5_init`, configuration.
-3. Monitor `core_underflow` / `rf_stream_fault` at the SoC level. They are
-   the only indication of this failure.
+   reinitialization: `thermo5_recover`, then commit and start.
+3. Route `core_underflow` / `rf_stream_fault` to a register the CPU can read
+   and implement the `read_faults` hook. Call `thermo5_get_faults` after every
+   stop (and periodically while running). They are the only indication of
+   this failure.
+
+Verified end to end (V19-SW-17, `recover` family): a source gap after the
+packet-1 restart raises `core_underflow` on the real RTL. The example
+application sees it through `thermo5_get_faults`, calls `thermo5_recover`
+(common reset, fault pins clear, last committed C1 read back from the shadow
+register), and the next epoch is bit-true with no sticky error.
 
 The first start after reset differs: the ingress is open before `RUN`, so
 the source can fill the 16-beat FIFO before software writes `RUN=1`. The
@@ -190,3 +234,32 @@ for bring-up. A product port should use the budgets above, so that a stuck
 device is reported quickly. A timeout is reported as `THERMO5_E_TIMEOUT`.
 The driver state stays where it was (for example DRAINING), and the safe
 recovery is the common reset.
+
+## 10. Example application
+
+[`sw/thermo5_driver/examples/tx_basic.c`](../../sw/thermo5_driver/examples/tx_basic.c)
+was written from this guide and the public API only. It covers bring-up,
+configuration, a parked and a runtime commit per packet, graceful stop,
+drained restart, fault checks after every stop and recovery
+(`tx_recover`). The SoC-specific parts are callbacks in `tx_platform_t`:
+`source_ready` before every `RUN=1` (section 8) and `packet_tail` before the
+stop. The same application code runs in three places:
+
+| Build | Platform | Command |
+| --- | --- | --- |
+| Host | register-level mock; a fault pin is injected after packet 1, then recovery and resume | `make -C sw/thermo5_driver example` |
+| UVM | real RTL through the AXI-Lite agent, both SKUs (`example` family) | `+SW_EXAMPLE` |
+| UVM | real `core_underflow`, recovery, clean epoch (`recover` family) | `+SW_RECOVER` |
+
+Writing the application against this guide exposed these gaps. All are now
+fixed in the driver or in this guide:
+
+| Gap found while writing the example | Resolution |
+| --- | --- |
+| Software had no way to learn that `core_underflow` / `rf_stream_fault` fired | `read_faults` HAL hook and `thermo5_get_faults` (sections 6 and 8) |
+| Section 8 said "treat a restart as a full reinitialization", but there was no call for it, and the configuration had to be rebuilt by hand | `thermo5_recover` restores the last committed bundle |
+| Recovery after `E_TIMEOUT` or a failed `thermo5_init` (device not idle) was undocumented | `thermo5_recover` works from any state after an init call |
+| Re-initialization and the reset-image check after a recovery were unspecified | section 6, porting note |
+| C++ applications could not include the headers (no `extern "C"`) | guards added; C++ link test |
+| Coefficient word order and partial-write behavior were unspecified | section 2 |
+| Adding HAL members breaks positional initializers under `-Wextra` | designated initializers recommended (section 6) |

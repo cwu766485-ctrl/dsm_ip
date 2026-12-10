@@ -63,6 +63,23 @@ MUTANTS = [
     ("start: does not wait for RUN_ACTIVE",
      "rc = t5_poll(dev, THERMO5_STATUS_RUN_ACTIVE, THERMO5_STATUS_RUN_ACTIVE);",
      "rc = THERMO5_OK;"),
+    ("recover: does not restore the committed bundle",
+     "    if (!have_committed)\n        return THERMO5_OK;    /* nothing committed yet",
+     "    if (1)\n        return THERMO5_OK;    /* nothing committed yet"),
+    ("recover: fault pins not checked after the reset",
+     "        if (faults)\n            return THERMO5_E_HW; /* the reset did not clear",
+     "        if (0)\n            return THERMO5_E_HW; /* the reset did not clear"),
+    ("recover: restores the uncommitted shadow instead",
+     "    committed = dev->committed;\n", "    committed = dev->shadow;\n"),
+    ("recover: loses the caller's reset-image choice",
+     "    dev->opts.require_reset_image = image_check; /* keep the caller's choice */\n", ""),
+    ("commit_request: committed bundle not recorded",
+     "    dev->committed = dev->shadow;\n    dev->have_committed = 1;\n", ""),
+    ("set_coeff: driver copy not updated",
+     "    dev->shadow.coeff_lo[index] = lo;\n", ""),
+    ("get_faults: hook result ignored",
+     "return dev->hal->read_faults(dev->hal->ctx, faults) == 0 ? THERMO5_OK : THERMO5_E_BUS;",
+     "(void)dev->hal->read_faults(dev->hal->ctx, faults);\n    return THERMO5_OK;"),
     ("poll: timeout never reported",
      "    return THERMO5_E_TIMEOUT;\n}\n\nvoid thermo5_default_opts",
      "    return THERMO5_OK;\n}\n\nvoid thermo5_default_opts"),
@@ -84,8 +101,9 @@ def main():
             (tmp / "thermo5_drv.c").write_text(source.replace(old, new))
             exe = tmp / "t"
             build = subprocess.run(
-                [args.cc, "-std=c99", "-O1", "-w", f"-I{HERE}",
+                [args.cc, "-std=c99", "-O1", "-w", f"-I{HERE}", f"-I{HERE / 'tests'}",
                  str(tmp / "thermo5_drv.c"), str(HERE / "thermo5_fw_random.c"),
+                 str(HERE / "tests" / "thermo5_mock.c"),
                  str(HERE / "tests" / "test_thermo5_drv.c"), "-o", str(exe)],
                 capture_output=True, text=True)
             if build.returncode:

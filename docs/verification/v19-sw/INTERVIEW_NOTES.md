@@ -8,10 +8,11 @@ frozen (`c4033e0`); V1.8 signoff stays on `dsm_v1.8_dv_consolidation`.
 ```mermaid
 flowchart LR
   subgraph C["C side (sw/thermo5_driver)"]
-    FW["Firmware scenarios<br/>legal / misuse / random"] --> DRV["thermo5_drv<br/>state machine + contract guards"]
+    APP["Example app tx_basic.c<br/>(written from the guide)"] --> DRV
+    FW["Firmware scenarios<br/>legal / misuse / random"] --> DRV["thermo5_drv<br/>state machine + contract guards<br/>get_faults / recover"]
     RND["Constrained-random calls"] --> DRV
     MDL["Reference model<br/>predicts rc, bus traffic, state"] -.checks.-> RND
-    DRV --> HAL["HAL: write32 / read32 / wait"]
+    DRV --> HAL["HAL: write32 / read32 / wait<br/>+ read_faults / common_reset"]
   end
   HAL -- "DPI-C export tasks" --> AGT["UVM AXI-Lite agent"]
   AGT --> DUT["Thermo5 DUT<br/>(EF1 / MASH11)"]
@@ -19,16 +20,18 @@ flowchart LR
   DUT --> SB["PA + unified scoreboards<br/>(bit-true vs Python oracle)"]
   AGT --> RP["Register predictor + RAL"]
   FW -. "tb hooks: sync + checks only" .-> SB
+  HAL -. "fault pins, common reset" .-> DUT
 ```
 
-**Five layers of evidence**
+**Six layers of evidence**
 
 | Layer | Result |
 | --- | --- |
 | Legal lifecycle (2 epochs, 4 commits, reset during parked commit) | 40/40 runs, bit-true, both SKUs |
 | Misuse: A hardware rejects, C driver guards, B undefined sequences | 42/42 runs; every B case recovers to a bit-true epoch |
 | Constrained-random firmware with a C reference model | 20/20 sims + 400 host seeds; call x phase x rc coverage 100% |
-| Software quality | 100% driver line coverage (gcov), valgrind clean, strict warnings clean, 16/16 mutants killed |
+| Software quality | 100% driver line coverage (gcov), valgrind clean, strict warnings clean, 23/23 mutants killed |
+| Usability: example app, C++/32-bit portability, fault visibility and recovery | example 6/6 and recover 6/6 sims on real RTL; host example, C++ link and `-m32` PASS |
 | Performance | commit apply, drain and poll counts measured; timeouts derived (guide section 9) |
 
 **Three findings worth telling**
@@ -48,6 +51,22 @@ flowchart LR
    runtime commit; the unified scoreboard caught it at word 420. Fixing the
    constraint (and tightening the host check that missed it) is the lesson:
    the checker has to see every word the mailbox can carry.
+
+**Then I used it like a customer would (usability follow-up).** I wrote an
+example application from the programming guide alone. Every place I got
+stuck became a fix:
+
+- Software could not see `core_underflow`. Added an optional `read_faults`
+  HAL hook and `thermo5_get_faults()`.
+- "Reinitialize" had no API. Added `thermo5_recover()`: common reset,
+  re-init, fault pins must clear, last committed bundle restored.
+- No `extern "C"`. Headers now compile on their own as C99 and C++11, a C++
+  program links against them, and the tests pass with `-m32`.
+- Coefficient word order and partial writes were undocumented.
+
+The same `tx_basic.c` runs on the host mock and on the real RTL in UVM. In
+the `recover` family a real underflow is detected by the application,
+recovered, and followed by a bit-true epoch.
 
 **V1.8 waived bins.** The V1.8 restart-FIFO partial/full bins are
 unreachable in legal use (sampling requires idle, and idle implies an empty

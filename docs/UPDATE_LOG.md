@@ -1,3 +1,57 @@
+## 2026-12-10 — Software usability: example application, fault read-out, recovery, portability
+
+- Branch: `dsm_vfinal_release`; tag `thermo5-v1.9-sw-usability`. RTL
+  unchanged (`git diff --stat rtl/` empty).
+- Added:
+  - `sw/thermo5_driver/examples/tx_basic.{h,c}`: application written from
+    the programming guide and the public API only.
+  - `sw/thermo5_driver/examples/tx_basic_host.c`: host build on the mock.
+  - `sw/thermo5_driver/tests/thermo5_mock.{h,c}`: the mock moved out of the
+    unit test, plus fault pins and a common reset.
+  - `sw/thermo5_driver/tests/cxx_api_check.cpp`.
+- Changed:
+  - Driver: optional HAL hooks `read_faults` and `common_reset`;
+    `thermo5_get_faults` and `thermo5_recover`; new return code
+    `THERMO5_E_NOTSUP`; a driver copy of the shadow bank and of the last
+    committed bundle; init now always reads the shadow bank; `extern "C"`
+    guards.
+  - Host test: recovery tests, including a restore bus-fault sweep.
+  - Mutation script: 7 new mutants.
+  - `sw/thermo5_driver/Makefile`: `example` and `portability` targets;
+    `quality` now runs them.
+  - DPI scenarios `T5_SC_EXAMPLE` and `T5_SC_EXAMPLE_RECOVER`, the HAL hooks
+    and the testbench platform callbacks.
+  - `thermo5_sw_dpi.svh`: fault-pin and common-reset exports.
+  - `thermo5_sku_axil_sw_driver_test`: `+SW_EXAMPLE` and `+SW_RECOVER`.
+  - Runner: `example` and `recover` families.
+  - `verification/uvm/sim/Makefile`: compiles the example.
+  - Docs: programming guide §1, §2, §6, §7, §8 and the new §10; REPORT;
+    TESTPOINTS `V19-SW-15..17`; RESULTS_SUMMARY; README; VPLAN §6;
+    regression README; interview notes; frontier.
+- Reason: verify the IP from a firmware engineer's point of view. Writing
+  the example from the guide alone exposed these gaps:
+  - no way to read `core_underflow`;
+  - no recovery call;
+  - no C++ linkage;
+  - unspecified coefficient word order.
+- Checks:
+  - `make v19-sw-quality`: 32,390 checks; example PASS; portability PASS
+    (C99 and C++11 headers, C++ link, `-m32`); strict warnings clean; gcov
+    100% driver lines; valgrind clean; mutation 23/23.
+  - `make v19-sw-regression V19_SW_OUT=runs/v19_sw_usability_full`:
+    120/120.
+  - URG merge of 120 runs: V1.9 covergroups 100%.
+  - `python3 tools/hw/check_v19_testpoints.py`: 17 testpoints, 0 errors.
+  - `run_v18_stateful_lifecycle.py --count 2`: 4/4.
+  - `make v15-infrastructure`: 50/50.
+  - `make dv-check` and `git diff --check`: see the commit.
+- Remaining limitations:
+  - The fault pins and the common reset are modeled by the testbench.
+  - Portability is checked only for x86-64 and 32-bit x86 with gcc 8.5;
+    there is no embedded cross compiler.
+  - The `dv-equivalence` software baseline must be regenerated, because the
+    families and the pass line changed.
+
 ## 2026-12-10 — Make dsm_vfinal_release the default `main`; CI and README entry
 
 - Branch: `dsm_vfinal_release`. RTL, `configs/` and `filelists/` unchanged.

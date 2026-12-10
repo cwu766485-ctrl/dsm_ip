@@ -94,13 +94,15 @@ and runs these families on each SKU:
 | --- | --- | --- |
 | `legal` | 20 | C-driver lifecycle; also the performance samples |
 | `random_fw` | 10 | constrained-random driver calls checked by a C reference model |
+| `example` | 3 | the example application (`examples/tx_basic.c`) drives both epochs |
+| `recover` | 3 | real `core_underflow`, fault read through the HAL, `thermo5_recover`, clean epoch |
 | `restart_gap` | 3 | characterization: source gaps right after a drained restart |
 | `hw_rejects`, `driver_guards` | 3 each | A and C misuse classes |
 | `raw_run_toggle`, `raw_run_toggle_noreset` | 3 each | STOP before RUN_ACTIVE, with and without reset |
 | `raw_restart_empty`, `raw_restart_partial`, `raw_restart_full` | 3 each | RUN during DRAINING at three ingress FIFO levels |
 
 ```bash
-make v19-sw-quality                                   # host: unit, gcov, valgrind, warnings, mutation
+make v19-sw-quality                                   # host: unit, example, portability, gcov, valgrind, warnings, mutation
 make v19-sw-regression V19_SW_OUT=runs/v19_sw_driver_final
 python3 tools/hw/check_v19_testpoints.py              # testpoints vs evidence
 ```

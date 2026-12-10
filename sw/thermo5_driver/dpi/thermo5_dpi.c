@@ -8,6 +8,7 @@
 #include "thermo5_drv.h"
 #include "thermo5_dpi_scenarios.h"
 #include "thermo5_fw_random.h"
+#include "tx_basic.h"
 
 /* SystemVerilog exports. Exported tasks return the DPI disable status. */
 extern int t5_sv_write32(int offset, int value, int *resp);
@@ -15,6 +16,10 @@ extern int t5_sv_read32(int offset, int *value, int *resp);
 extern int t5_sv_wait_cycles(int cycles);
 extern int t5_sv_tb_hook(int kind, int arg0, int arg1, int *status);
 extern void t5_sv_log(const char *message);
+extern int t5_sv_read_faults(int *faults);
+extern int t5_sv_common_reset(int *status);
+extern void t5_sv_example_result(int status, int packets_done, int faults, int fault_packet,
+                                 int recoveries);
 extern void t5_sv_fw_op(int op, int phase, int rc);
 extern int t5_sv_time_ns(void);
 extern void t5_sv_perf(int packet, int start_ns, int start_polls, int parked_ns,
@@ -46,7 +51,29 @@ static void hal_wait_cycles(void *ctx, uint32_t cycles)
     t5_sv_wait_cycles((int)cycles);
 }
 
-static const thermo5_hal_t dpi_hal = {0, hal_write32, hal_read32, hal_wait_cycles};
+/* Optional HAL hooks: the SoC fault pins and the common reset, both
+ * implemented by the testbench (thermo5_sw_dpi.svh). */
+static int hal_read_faults(void *ctx, uint32_t *faults)
+{
+    int value = 0, status;
+    (void)ctx;
+    status = t5_sv_read_faults(&value);
+    *faults = (uint32_t)value;
+    return status;
+}
+
+static int hal_common_reset(void *ctx)
+{
+    int status = 1;
+    (void)ctx;
+    t5_sv_common_reset(&status);
+    return status;
+}
+
+static const thermo5_hal_t dpi_hal = {.ctx = 0, .write32 = hal_write32, .read32 = hal_read32,
+                                     .wait_cycles = hal_wait_cycles,
+                                     .read_faults = hal_read_faults,
+                                     .common_reset = hal_common_reset};
 static thermo5_dev_t dev;
 static t5_fw_model_t fw;
 static int fw_enabled;
@@ -384,6 +411,98 @@ static int misuse_raw_restart(int c_parked, int fifo_target)
     return T5_SC_PASS;
 }
 
+/* ---------------------------------------------------------------------
+ * Example application (examples/tx_basic.c) on the real RTL. The platform
+ * callbacks are the simulation's view of the SoC: they synchronize with the
+ * stream source and run the scoreboard-side checks. The application code is
+ * the same as in the host build.
+ * --------------------------------------------------------------------- */
+typedef struct sim_platform {
+    int record_sticky;
+} sim_platform_t;
+
+static int sim_source_ready(void *ctx, int packet, int restart)
+{
+    (void)ctx;
+    if (hook(T5_HOOK_WAIT_CFG_PENDING, 0, 0))
+        return 1;
+    return packet == 0 && !restart ? hook(T5_HOOK_WAIT_SOURCE_BEATS, 8, 0)
+                                   : hook(T5_HOOK_CHECK_DRAINED_RESTART, packet, 0);
+}
+
+static int sim_packet_tail(void *ctx, int packet)
+{
+    (void)ctx;
+    return hook(T5_HOOK_WAIT_PACKET_TAIL, packet, 24);
+}
+
+static int sim_committed(void *ctx, int packet, int which, int16_t c1)
+{
+    (void)ctx;
+    return hook(T5_HOOK_CHECK_COMMIT, 2 * packet + 1 + which, c1);
+}
+
+static int sim_packet_done(void *ctx, int packet)
+{
+    return hook(T5_HOOK_CHECK_DRAINED, packet, ((sim_platform_t *)ctx)->record_sticky);
+}
+
+static void sim_log(void *ctx, const char *message)
+{
+    (void)ctx;
+    t5_sv_log(message);
+}
+
+static sim_platform_t sim_ctx;
+static const tx_platform_t sim_platform = {
+    .ctx = &sim_ctx, .source_ready = sim_source_ready, .packet_tail = sim_packet_tail,
+    .committed = sim_committed, .packet_done = sim_packet_done, .log = sim_log,
+};
+static tx_report_t example_report;
+
+static int scenario_example(int pair0, int pair1, int flags)
+{
+    const int16_t start[2] = {(int16_t)(pair0 & 0xffff), (int16_t)(pair1 & 0xffff)};
+    const int16_t update[2] = {(int16_t)((pair0 >> 16) & 0xffff),
+                               (int16_t)((pair1 >> 16) & 0xffff)};
+    const tx_plan_t plan = {.packets = 2, .c1_start = start, .c1_update = update,
+                            .check_reset_image = flags & T5_EX_RESET_IMAGE};
+    const int expect_fault = (flags & T5_EX_EXPECT_FAULT) != 0;
+    int status;
+
+    fw_enabled = 0;
+    /* With an expected fault the drain check records the sticky underflow;
+     * every other drain condition is still enforced. */
+    sim_ctx.record_sticky = expect_fault;
+    status = tx_run(&dev, &dpi_hal, &sim_platform, &plan, &example_report);
+    t5_sv_example_result(status, example_report.packets_done, (int)example_report.faults,
+                         example_report.fault_packet, (int)dev.recoveries);
+    if (status == TX_E_PLATFORM)
+        return T5_SC_FAIL_CHECK;
+    if (expect_fault)
+        return status == TX_E_FAULT && example_report.fault_packet == 1 &&
+               (example_report.faults & THERMO5_FAULT_CORE_UNDERFLOW)
+               ? T5_SC_PASS : T5_SC_FAIL_CHECK;
+    return status == TX_OK && example_report.packets_done == 2 ? T5_SC_PASS
+                                                               : T5_SC_FAIL_DRIVER;
+}
+
+static int scenario_example_recover(int c1_expected)
+{
+    uint32_t lo = 0, faults = 0;
+    int status = tx_recover(&dev, &sim_platform, &example_report);
+    t5_sv_example_result(status, example_report.packets_done, (int)example_report.faults,
+                         example_report.fault_packet, (int)dev.recoveries);
+    if (status != TX_OK)
+        return T5_SC_FAIL_DRIVER;
+    /* Independent of the driver copy: read the shadow register back. */
+    EXPECT(hal_read32(0, THERMO5_COEFF_LO(THERMO5_C1_RE), &lo) == THERMO5_RESP_OKAY);
+    EXPECT(lo == (uint32_t)(uint16_t)c1_expected);
+    EXPECT(thermo5_get_faults(&dev, &faults) == THERMO5_OK && faults == 0);
+    EXPECT(dev.state == THERMO5_STATE_IDLE && !dev.commit_pending);
+    return T5_SC_PASS;
+}
+
 static int scenario_misuse(int kind_index, int arg1, int arg2)
 {
     switch (kind_index & 0xff) {
@@ -403,6 +522,8 @@ int t5_sw_run(int scenario, int arg0, int arg1, int arg2, int *result)
     case T5_SC_PARK: *result = scenario_park(arg0); break;
     case T5_SC_MISUSE: *result = scenario_misuse(arg0, arg1, arg2); break;
     case T5_SC_FW_SEED: *result = scenario_fw_seed(arg0); break;
+    case T5_SC_EXAMPLE: *result = scenario_example(arg0, arg1, arg2); break;
+    case T5_SC_EXAMPLE_RECOVER: *result = scenario_example_recover(arg0); break;
     default: *result = T5_SC_FAIL_ARG; break;
     }
     return 0;

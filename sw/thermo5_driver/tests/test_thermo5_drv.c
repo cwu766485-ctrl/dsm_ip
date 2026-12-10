@@ -1,126 +1,11 @@
-/* Host unit test for the Thermo5 driver. The mock follows the CSR behavior of
- * rtl/interface/axi_lite/thermo5_dpd_axi_lite_cfg.sv at the register level:
- * CONTROL writes overwrite RUN, COMMIT returns SLVERR while BUSY or with an
- * illegal TAPS value and then sets ERROR, IP_ID and unmapped writes return
- * DECERR, DONE/ERROR are W1C. Time advances by one tick per bus access plus
- * the HAL wait cycles. It is not a cycle-accurate model. */
+/* Host unit test for the Thermo5 driver against the register-level mock in
+ * thermo5_mock.c. */
 #include <stdio.h>
 #include <string.h>
 #include "thermo5_drv.h"
 #include "thermo5_fw_random.h"
+#include "thermo5_mock.h"
 
-typedef struct mock {
-    uint32_t taps, coeff[12], id;
-    int run, active, draining, busy, done, error;
-    int act_delay, drain_ticks, commit_ticks;
-    int act_count, drain_count, commit_count;
-    int stuck_draining, never_active, inject_write_resp;
-    unsigned fault_at, accesses;  /* DECERR on access number fault_at (1-based) */
-    uint32_t mailbox[13], applied[13];
-    unsigned writes, reads;
-} mock_t;
-
-static void mock_reset(mock_t *m)
-{
-    memset(m, 0, sizeof(*m));
-    m->taps = 1;
-    m->coeff[0] = THERMO5_Q14_ONE;
-    m->id = THERMO5_IP_ID_VALUE;
-    m->act_delay = 3;
-    m->drain_ticks = 20;
-    m->commit_ticks = 6;
-    m->applied[1] = THERMO5_Q14_ONE;
-    m->applied[0] = 1;
-}
-
-static void mock_tick(mock_t *m)
-{
-    if (m->run && !m->active && !m->never_active && ++m->act_count >= m->act_delay) {
-        m->active = 1;
-        m->act_count = 0;
-    }
-    if (!m->run && m->active) {
-        m->draining = 1;
-        if (!m->stuck_draining && ++m->drain_count >= m->drain_ticks) {
-            m->active = m->draining = 0;
-            m->drain_count = 0;
-        }
-    }
-    /* A commit applies only at a frame boundary, i.e. while data runs. */
-    if (m->busy && m->active && !m->draining && ++m->commit_count >= m->commit_ticks) {
-        memcpy(m->applied, m->mailbox, sizeof(m->applied));
-        m->busy = 0;
-        m->done = 1;
-        m->commit_count = 0;
-    }
-}
-
-static uint32_t mock_status(const mock_t *m)
-{
-    return (uint32_t)(m->busy | m->done << 1 | m->error << 2 |
-                      m->active << 3 | m->draining << 4);
-}
-
-static int mock_write(void *ctx, uint32_t a, uint32_t v)
-{
-    mock_t *m = ctx;
-    int resp = THERMO5_RESP_OKAY;
-    m->writes++;
-    mock_tick(m);
-    if (++m->accesses == m->fault_at)
-        return THERMO5_RESP_DECERR;
-    if (m->inject_write_resp) {
-        resp = m->inject_write_resp;
-        m->inject_write_resp = 0;
-        return resp;
-    }
-    if (a == THERMO5_REG_CONTROL) {
-        if ((v & THERMO5_CONTROL_COMMIT) && (m->busy || m->taps < 1 || m->taps > 1)) {
-            m->error = 1;
-            return THERMO5_RESP_SLVERR;
-        }
-        m->run = (int)(v & THERMO5_CONTROL_RUN);
-        if (v & THERMO5_CONTROL_COMMIT) {
-            m->mailbox[0] = m->taps;
-            memcpy(&m->mailbox[1], m->coeff, sizeof(m->coeff));
-            m->busy = 1;
-            m->done = 0;
-        }
-    } else if (a == THERMO5_REG_STATUS) {
-        if (v & THERMO5_STATUS_DONE) m->done = 0;
-        if (v & THERMO5_STATUS_ERROR) m->error = 0;
-    } else if (a == THERMO5_REG_TAPS) {
-        m->taps = v & THERMO5_TAPS_MASK;
-    } else if (a >= THERMO5_REG_COEFF && a <= 0x3C && !(a & 3)) {
-        m->coeff[(a - THERMO5_REG_COEFF) / 4] = v;
-    } else {
-        resp = THERMO5_RESP_DECERR; /* includes the read-only IP_ID */
-    }
-    return resp;
-}
-
-static int mock_read(void *ctx, uint32_t a, uint32_t *v)
-{
-    mock_t *m = ctx;
-    m->reads++;
-    mock_tick(m);
-    *v = 0;
-    if (++m->accesses == m->fault_at)
-        return THERMO5_RESP_DECERR;
-    if (a == THERMO5_REG_CONTROL) *v = (uint32_t)m->run;
-    else if (a == THERMO5_REG_STATUS) *v = mock_status(m);
-    else if (a == THERMO5_REG_TAPS) *v = m->taps;
-    else if (a == THERMO5_REG_IP_ID) *v = m->id;
-    else if (a >= THERMO5_REG_COEFF && a <= 0x3C && !(a & 3))
-        *v = m->coeff[(a - THERMO5_REG_COEFF) / 4];
-    else return THERMO5_RESP_DECERR;
-    return THERMO5_RESP_OKAY;
-}
-
-static void mock_wait(void *ctx, uint32_t cycles)
-{
-    while (cycles--) mock_tick(ctx);
-}
 
 static int failures, checks;
 #define CHECK(cond) do { checks++; if (!(cond)) { failures++; \
@@ -130,7 +15,8 @@ static int failures, checks;
     __LINE__, #expr, thermo5_rc_name(rc_), thermo5_rc_name(want)); } } while (0)
 
 static mock_t m;
-static thermo5_hal_t hal = {&m, mock_write, mock_read, mock_wait};
+static thermo5_hal_t hal = {.ctx = &m, .write32 = mock_write, .read32 = mock_read,
+                            .wait_cycles = mock_wait};
 
 static void open_dev(thermo5_dev_t *d, int reset_image)
 {
@@ -381,9 +267,10 @@ static void test_defensive_paths(void)
     const int16_t taps[4] = {1, 0, 0, 0};
     uint32_t s;
 
-    for (int rc = 0; rc >= -8; rc--)
+    for (int rc = 0; rc >= -9; rc--)
         CHECK(thermo5_rc_name(rc)[0] != '\0');
-    CHECK(strcmp(thermo5_rc_name(-8), "E_UNKNOWN") == 0);
+    CHECK(strcmp(thermo5_rc_name(-8), "E_NOTSUP") == 0);
+    CHECK(strcmp(thermo5_rc_name(-9), "E_UNKNOWN") == 0);
     for (int st = 0; st <= 4; st++)
         CHECK(thermo5_state_name((thermo5_state_t)st)[0] != '\0');
     CHECK(strcmp(thermo5_state_name((thermo5_state_t)4), "UNKNOWN") == 0);
@@ -446,6 +333,109 @@ static void test_defensive_paths(void)
     m.active = 0;
     m.never_active = 1;
     CHECK_RC(thermo5_stop_request(&d), THERMO5_E_HW);
+}
+
+/* Fault pins and recovery (thermo5_get_faults / thermo5_recover). */
+static void test_recover(void)
+{
+    thermo5_dev_t d;
+    thermo5_init_opts_t o;
+    thermo5_hal_t full;
+    uint32_t f = 0;
+    const int16_t c3[4] = {-200, 0, 0, 0};
+
+    thermo5_default_opts(&o);
+    o.poll_limit = 200;
+    mock_reset(&m);
+    full = mock_hal(&m);
+    CHECK_RC(thermo5_init(&d, &full, &o), THERMO5_OK);
+    CHECK(d.shadow.taps == 1 && d.shadow.coeff_lo[THERMO5_C1_RE] == THERMO5_Q14_ONE);
+    /* Recovery before any commit keeps the reset image. */
+    CHECK_RC(thermo5_recover(&d), THERMO5_OK);
+    CHECK(m.common_resets == 1 && d.recoveries == 1 && !d.have_committed);
+    CHECK(m.coeff[0] == THERMO5_Q14_ONE && d.bus_writes == 0);
+
+    /* Commit a bundle, run, then a fault pin rises while RUNNING. */
+    CHECK_RC(thermo5_set_coeff_tap0(&d, THERMO5_C1_RE, 12345), THERMO5_OK);
+    CHECK_RC(thermo5_set_coeff(&d, THERMO5_C3_RE, c3), THERMO5_OK);
+    CHECK_RC(thermo5_commit_request(&d), THERMO5_OK);
+    CHECK_RC(thermo5_start(&d), THERMO5_OK);
+    CHECK_RC(thermo5_commit_wait(&d), THERMO5_OK);
+    CHECK_RC(thermo5_set_coeff_tap0(&d, THERMO5_C1_RE, 999), THERMO5_OK); /* not committed */
+    CHECK_RC(thermo5_get_faults(&d, &f), THERMO5_OK);
+    CHECK(f == 0);
+    m.fault_pins = THERMO5_FAULT_CORE_UNDERFLOW;
+    CHECK_RC(thermo5_get_faults(&d, &f), THERMO5_OK);
+    CHECK(f == THERMO5_FAULT_CORE_UNDERFLOW);
+    CHECK_RC(thermo5_recover(&d), THERMO5_OK);
+    CHECK(m.common_resets == 2 && d.recoveries == 2 && m.fault_pins == 0);
+    CHECK(d.state == THERMO5_STATE_IDLE && !d.commit_pending && !m.run && !m.busy);
+    /* The last committed bundle is back in the shadow bank, not the
+     * uncommitted 999, and nothing was committed by recover(). */
+    CHECK(m.coeff[0] == 12345 && m.coeff[4] == 0xFF38u && m.taps == 1);
+    CHECK(d.shadow.coeff_lo[THERMO5_C1_RE] == 12345 && d.have_committed);
+    CHECK(m.applied[1] == THERMO5_Q14_ONE);
+    CHECK_RC(thermo5_commit_request(&d), THERMO5_OK);
+    CHECK_RC(thermo5_start(&d), THERMO5_OK);
+    CHECK_RC(thermo5_commit_wait(&d), THERMO5_OK);
+    CHECK(m.applied[1] == 12345 && m.applied[5] == 0xFF38u);
+    CHECK(d.opts.require_reset_image == 0);
+
+    /* Recovery from a stuck drain (timeout) and from a failed init. */
+    m.stuck_draining = 1;
+    CHECK_RC(thermo5_stop(&d), THERMO5_E_TIMEOUT);
+    CHECK_RC(thermo5_recover(&d), THERMO5_OK);
+    CHECK(d.state == THERMO5_STATE_IDLE && !m.draining);
+    m.busy = 1;
+    CHECK_RC(thermo5_init(&d, &full, &o), THERMO5_E_HW);
+    CHECK_RC(thermo5_recover(&d), THERMO5_OK);
+    CHECK(d.state == THERMO5_STATE_IDLE);
+
+    /* Failures: pins that survive the reset, a reset that fails, a fault
+     * hook that fails, and bus faults during the restore writes. */
+    CHECK_RC(thermo5_set_coeff_tap0(&d, THERMO5_C1_RE, 4321), THERMO5_OK);
+    CHECK_RC(thermo5_commit_request(&d), THERMO5_OK);
+    m.fault_pins = THERMO5_FAULT_RF_STREAM;
+    m.faults_stuck = 1;
+    CHECK_RC(thermo5_recover(&d), THERMO5_E_HW);
+    m.faults_stuck = 0;
+    m.fault_pins = 0;
+    m.faults_read_fails = 1;
+    CHECK_RC(thermo5_get_faults(&d, &f), THERMO5_E_BUS);
+    CHECK_RC(thermo5_recover(&d), THERMO5_E_BUS);
+    m.faults_read_fails = 0;
+    m.reset_fails = 1;
+    CHECK_RC(thermo5_recover(&d), THERMO5_E_HW);
+    m.reset_fails = 0;
+    CHECK_RC(thermo5_recover(&d), THERMO5_OK);
+    CHECK(m.coeff[0] == 4321);
+    unsigned total;
+    m.fault_at = 0;
+    m.accesses = 0;
+    CHECK_RC(thermo5_recover(&d), THERMO5_OK);
+    total = m.accesses;             /* accesses after the reset */
+    for (unsigned k = 1; k <= total; k++) {
+        m.fault_at = k;
+        CHECK_RC(thermo5_recover(&d), THERMO5_E_BUS);
+        m.fault_at = 0;
+        CHECK_RC(thermo5_recover(&d), THERMO5_OK);
+        CHECK(m.coeff[0] == 4321);
+    }
+
+    /* Optional hooks absent, and recover before any init. */
+    thermo5_hal_t bare = {.ctx = &m, .write32 = mock_write, .read32 = mock_read,
+                          .wait_cycles = mock_wait};
+    open_dev(&d, 0);
+    d.hal = &bare;
+    CHECK_RC(thermo5_get_faults(&d, &f), THERMO5_E_NOTSUP);
+    CHECK_RC(thermo5_recover(&d), THERMO5_E_NOTSUP);
+    CHECK_RC(thermo5_get_faults(NULL, &f), THERMO5_E_INVAL);
+    CHECK_RC(thermo5_recover(NULL), THERMO5_E_INVAL);
+    thermo5_dev_t u;
+    memset(&u, 0, sizeof(u));
+    u.hal = &full;
+    CHECK_RC(thermo5_recover(&u), THERMO5_E_STATE);
+    printf("recover: %u restore bus faults reported as E_BUS\n", total);
 }
 
 /* Constrained-random firmware: random API calls at every lifecycle point,
@@ -535,6 +525,7 @@ int main(void)
     test_clear_errors_keeps_done();
     test_bus_fault_sweep();
     test_defensive_paths();
+    test_recover();
     test_random_firmware();
     printf("%s: %d checks, %d failures\n", failures ? "FAIL" : "PASS", checks, failures);
     return failures != 0;

@@ -65,6 +65,7 @@ const char *thermo5_rc_name(int rc)
     case THERMO5_E_BUS: return "E_BUS";
     case THERMO5_E_NODEV: return "E_NODEV";
     case THERMO5_E_HW: return "E_HW";
+    case THERMO5_E_NOTSUP: return "E_NOTSUP";
     default: return "E_UNKNOWN";
     }
 }
@@ -97,6 +98,7 @@ int thermo5_init(thermo5_dev_t *dev, const thermo5_hal_t *hal,
         return THERMO5_E_INVAL;
 
     dev->hal = hal;
+    dev->opts = *opts;       /* kept for thermo5_recover() */
     dev->state = THERMO5_STATE_UNINIT;
     dev->max_taps = opts->max_taps;
     dev->poll_limit = opts->poll_limit;
@@ -106,6 +108,8 @@ int thermo5_init(thermo5_dev_t *dev, const thermo5_hal_t *hal,
     dev->last_resp = THERMO5_RESP_OKAY;
     dev->bus_writes = dev->bus_reads = dev->rejected_calls = 0;
     dev->last_polls = 0;
+    dev->have_committed = 0;
+    dev->recoveries = 0;
 
     if ((rc = t5_read(dev, THERMO5_REG_IP_ID, &value)) != THERMO5_OK)
         return rc;
@@ -120,21 +124,23 @@ int thermo5_init(thermo5_dev_t *dev, const thermo5_hal_t *hal,
     if (value & THERMO5_CONTROL_RUN)
         return THERMO5_E_HW;
 
+    /* Read the shadow bank, so the driver copy matches the hardware. */
+    if ((rc = t5_read(dev, THERMO5_REG_TAPS, &dev->shadow.taps)) != THERMO5_OK)
+        return rc;
+    for (int i = 0; i < THERMO5_COEFF_COUNT; i++)
+        if ((rc = t5_read(dev, THERMO5_COEFF_LO(i), &dev->shadow.coeff_lo[i])) != THERMO5_OK ||
+            (rc = t5_read(dev, THERMO5_COEFF_HI(i), &dev->shadow.coeff_hi[i])) != THERMO5_OK)
+            return rc;
+
     if (opts->require_reset_image) {
         if (dev->last_status != 0)
             return THERMO5_E_HW;
-        if ((rc = t5_read(dev, THERMO5_REG_TAPS, &value)) != THERMO5_OK)
-            return rc;
-        if (value != 1u)
+        if (dev->shadow.taps != 1u)
             return THERMO5_E_HW;
-        for (int i = 0; i < THERMO5_COEFF_COUNT; i++) {
-            uint32_t lo, hi;
-            if ((rc = t5_read(dev, THERMO5_COEFF_LO(i), &lo)) != THERMO5_OK ||
-                (rc = t5_read(dev, THERMO5_COEFF_HI(i), &hi)) != THERMO5_OK)
-                return rc;
-            if (lo != (i == THERMO5_C1_RE ? (uint32_t)THERMO5_Q14_ONE : 0u) || hi != 0u)
+        for (int i = 0; i < THERMO5_COEFF_COUNT; i++)
+            if (dev->shadow.coeff_lo[i] != (i == THERMO5_C1_RE ? (uint32_t)THERMO5_Q14_ONE : 0u) ||
+                dev->shadow.coeff_hi[i] != 0u)
                 return THERMO5_E_HW;
-        }
     }
     dev->state = THERMO5_STATE_IDLE;
     return THERMO5_OK;
@@ -146,7 +152,10 @@ int thermo5_set_taps(thermo5_dev_t *dev, uint32_t active_taps)
         return dev ? t5_reject(dev, THERMO5_E_STATE) : THERMO5_E_INVAL;
     if (active_taps < 1 || active_taps > dev->max_taps)
         return t5_reject(dev, THERMO5_E_INVAL);
-    return t5_write(dev, THERMO5_REG_TAPS, active_taps);
+    int rc = t5_write(dev, THERMO5_REG_TAPS, active_taps);
+    if (rc == THERMO5_OK)
+        dev->shadow.taps = active_taps;
+    return rc;
 }
 
 int thermo5_set_coeff(thermo5_dev_t *dev, enum thermo5_coeff_index index,
@@ -164,9 +173,17 @@ int thermo5_set_coeff(thermo5_dev_t *dev, enum thermo5_coeff_index index,
             return t5_reject(dev, THERMO5_E_INVAL); /* tap not elaborated */
     lo = (uint32_t)(uint16_t)taps[0] | ((uint32_t)(uint16_t)taps[1] << 16);
     hi = (uint32_t)(uint16_t)taps[2] | ((uint32_t)(uint16_t)taps[3] << 16);
+    /* The two halves are independent shadow words; the mailbox copies the
+     * whole bank only at COMMIT, so the write order does not matter. If the
+     * second write fails, the register holds a mixed value: write it again
+     * before the next commit. */
     if ((rc = t5_write(dev, THERMO5_COEFF_LO(index), lo)) != THERMO5_OK)
         return rc;
-    return t5_write(dev, THERMO5_COEFF_HI(index), hi);
+    dev->shadow.coeff_lo[index] = lo;
+    if ((rc = t5_write(dev, THERMO5_COEFF_HI(index), hi)) != THERMO5_OK)
+        return rc;
+    dev->shadow.coeff_hi[index] = hi;
+    return THERMO5_OK;
 }
 
 int thermo5_set_coeff_tap0(thermo5_dev_t *dev, enum thermo5_coeff_index index,
@@ -205,6 +222,9 @@ int thermo5_commit_request(thermo5_dev_t *dev)
     if (rc != THERMO5_OK)
         return rc; /* STATUS.ERROR stays set for thermo5_clear_errors() */
     dev->commit_pending = 1;
+    dev->shadow.taps = taps; /* as read back: TAPS may have been written raw */
+    dev->committed = dev->shadow;
+    dev->have_committed = 1;
     return THERMO5_OK;
 }
 
@@ -307,4 +327,66 @@ int thermo5_clear_errors(thermo5_dev_t *dev)
     if (!dev || !dev->hal)
         return THERMO5_E_INVAL;
     return t5_write(dev, THERMO5_REG_STATUS, THERMO5_STATUS_ERROR);
+}
+
+int thermo5_get_faults(thermo5_dev_t *dev, uint32_t *faults)
+{
+    if (!dev || !faults || !dev->hal)
+        return THERMO5_E_INVAL;
+    if (!dev->hal->read_faults)
+        return THERMO5_E_NOTSUP;
+    *faults = 0;
+    return dev->hal->read_faults(dev->hal->ctx, faults) == 0 ? THERMO5_OK : THERMO5_E_BUS;
+}
+
+int thermo5_recover(thermo5_dev_t *dev)
+{
+    thermo5_config_t committed;
+    thermo5_init_opts_t opts;
+    uint32_t faults = 0, recoveries;
+    int have_committed, image_check, rc;
+
+    if (!dev || !dev->hal)
+        return THERMO5_E_INVAL;
+    if (dev->opts.poll_limit == 0)
+        return THERMO5_E_STATE; /* thermo5_init was never called */
+    if (!dev->hal->common_reset)
+        return THERMO5_E_NOTSUP;
+    committed = dev->committed;
+    have_committed = dev->have_committed;
+    recoveries = dev->recoveries;
+    opts = dev->opts;
+    image_check = opts.require_reset_image;
+    /* After the reset the registers hold the documented reset image. */
+    opts.require_reset_image = 1;
+
+    if (dev->hal->common_reset(dev->hal->ctx) != 0)
+        return THERMO5_E_HW;
+    rc = thermo5_init(dev, dev->hal, &opts);
+    dev->opts.require_reset_image = image_check; /* keep the caller's choice */
+    dev->recoveries = recoveries + 1;
+    dev->committed = committed;
+    dev->have_committed = have_committed;
+    if (rc != THERMO5_OK)
+        return rc;
+    if (dev->hal->read_faults) {
+        if (dev->hal->read_faults(dev->hal->ctx, &faults) != 0)
+            return THERMO5_E_BUS;
+        if (faults)
+            return THERMO5_E_HW; /* the reset did not clear the fault pins */
+    }
+    if (!have_committed)
+        return THERMO5_OK;    /* nothing committed yet: keep the reset image */
+    if ((rc = t5_write(dev, THERMO5_REG_TAPS, committed.taps)) != THERMO5_OK)
+        return rc;
+    dev->shadow.taps = committed.taps;
+    for (int i = 0; i < THERMO5_COEFF_COUNT; i++) {
+        if ((rc = t5_write(dev, THERMO5_COEFF_LO(i), committed.coeff_lo[i])) != THERMO5_OK)
+            return rc;
+        dev->shadow.coeff_lo[i] = committed.coeff_lo[i];
+        if ((rc = t5_write(dev, THERMO5_COEFF_HI(i), committed.coeff_hi[i])) != THERMO5_OK)
+            return rc;
+        dev->shadow.coeff_hi[i] = committed.coeff_hi[i];
+    }
+    return THERMO5_OK;
 }

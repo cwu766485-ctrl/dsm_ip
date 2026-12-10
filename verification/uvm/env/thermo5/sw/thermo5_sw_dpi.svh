@@ -8,7 +8,8 @@
 // Hook and scenario numbers must match sw/thermo5_driver/dpi/thermo5_dpi_scenarios.h.
 
 localparam int T5_SC_INIT=0, T5_SC_PACKET=1, T5_SC_PARK=2, T5_SC_MISUSE=3,
-               T5_SC_FW_SEED=4;
+               T5_SC_FW_SEED=4, T5_SC_EXAMPLE=5, T5_SC_EXAMPLE_RECOVER=6;
+localparam int T5_EX_RESET_IMAGE=1, T5_EX_EXPECT_FAULT=2;
 localparam int T5_HOOK_WAIT_SOURCE_BEATS=0, T5_HOOK_WAIT_CFG_PENDING=1,
                T5_HOOK_WAIT_CORE_RANDOM=2, T5_HOOK_CHECK_DRAINED_RESTART=3,
                T5_HOOK_CHECK_COMMIT=4, T5_HOOK_WAIT_PACKET_TAIL=5,
@@ -147,6 +148,41 @@ function automatic void t5_sv_perf(input int packet, input int start_ns,
     drain_ns,drain_polls),UVM_LOW)
 endfunction
 
+// Optional HAL hooks (thermo5_hal_t.read_faults / common_reset): the SoC
+// fault pins and the common reset of all three domains, as the example
+// application and thermo5_recover() use them.
+int unsigned t5_sw_common_resets;
+int t5_sw_example_status=-1, t5_sw_example_packets, t5_sw_example_faults,
+    t5_sw_example_fault_packet, t5_sw_example_recoveries;
+
+function automatic int t5_sv_read_faults(output int faults);
+  faults=0;
+  if ($isunknown(t5_sw_vif.underflow) || $isunknown(t5_sw_vif.protocol_error))
+    return 1;
+  faults=int'({t5_sw_vif.protocol_error,t5_sw_vif.underflow});
+  return 0;
+endfunction
+
+task automatic t5_sv_common_reset(output int status);
+  t5_sw_env.control.reset_both(0,1'($urandom_range(0,1)));
+  wait(t5_sw_vif.src_rst_n && t5_sw_vif.core_rst_n && t5_sw_env.axil.monitor.vif.aresetn);
+  repeat(4) @(posedge t5_sw_env.axil.monitor.vif.aclk);
+  t5_sw_common_resets++;
+  status=0;
+endtask
+
+function automatic void t5_sv_example_result(input int status, input int packets_done,
+    input int faults, input int fault_packet, input int recoveries);
+  t5_sw_example_status=status;
+  t5_sw_example_packets=packets_done;
+  t5_sw_example_faults=faults;
+  t5_sw_example_fault_packet=fault_packet;
+  // thermo5_init() restarts the driver statistics, so keep the maximum.
+  if (recoveries>t5_sw_example_recoveries) t5_sw_example_recoveries=recoveries;
+  `uvm_info("SW_EXAMPLE",$sformatf("status=%0d packets_done=%0d faults=0x%0h fault_packet=%0d recoveries=%0d",
+    status,packets_done,faults,fault_packet,recoveries),UVM_LOW)
+endfunction
+
 function automatic void t5_sv_log(input string message);
   `uvm_info("SW_DRIVER",message,UVM_MEDIUM)
 endfunction
@@ -273,6 +309,9 @@ export "DPI-C" function t5_sv_outcome;
 export "DPI-C" function t5_sv_fw_op;
 export "DPI-C" function t5_sv_time_ns;
 export "DPI-C" function t5_sv_perf;
+export "DPI-C" function t5_sv_read_faults;
+export "DPI-C" task t5_sv_common_reset;
+export "DPI-C" function t5_sv_example_result;
 import "DPI-C" context task t5_sw_run(input int scenario, input int arg0,
                                       input int arg1, input int arg2,
                                       output int result);

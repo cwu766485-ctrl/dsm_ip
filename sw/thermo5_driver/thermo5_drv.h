@@ -14,6 +14,10 @@
 #include "thermo5_hal.h"
 #include "thermo5_regs.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 typedef enum thermo5_rc {
     THERMO5_OK = 0,
     THERMO5_E_INVAL = -1,    /* argument outside the legal range */
@@ -22,7 +26,8 @@ typedef enum thermo5_rc {
     THERMO5_E_TIMEOUT = -4,  /* poll limit reached */
     THERMO5_E_BUS = -5,      /* AXI SLVERR or DECERR */
     THERMO5_E_NODEV = -6,    /* IP_ID mismatch */
-    THERMO5_E_HW = -7        /* STATUS reports an unexpected value */
+    THERMO5_E_HW = -7,       /* STATUS or a fault pin reports an unexpected value */
+    THERMO5_E_NOTSUP = -8    /* the HAL does not provide an optional hook */
 } thermo5_rc_t;
 
 typedef enum thermo5_state {
@@ -31,6 +36,19 @@ typedef enum thermo5_state {
     THERMO5_STATE_RUNNING,   /* RUN=1 and RUN_ACTIVE observed */
     THERMO5_STATE_DRAINING   /* RUN=0 written, idle not yet observed */
 } thermo5_state_t;
+
+typedef struct thermo5_init_opts {
+    uint32_t max_taps;
+    uint32_t poll_limit;
+    uint32_t poll_gap;
+    int require_reset_image; /* also check the documented reset values */
+} thermo5_init_opts_t;
+
+/* One configuration bundle as written to the shadow registers. */
+typedef struct thermo5_config {
+    uint32_t taps;
+    uint32_t coeff_lo[THERMO5_COEFF_COUNT], coeff_hi[THERMO5_COEFF_COUNT];
+} thermo5_config_t;
 
 typedef struct thermo5_dev {
     const thermo5_hal_t *hal;
@@ -44,14 +62,14 @@ typedef struct thermo5_dev {
     /* Statistics, used by tests to prove that guarded calls stay silent. */
     uint32_t bus_writes, bus_reads, rejected_calls;
     uint32_t last_polls;     /* STATUS reads used by the last polling call */
+    /* Driver copies used by thermo5_recover(). shadow follows every
+     * successful shadow write; committed is the bundle of the last accepted
+     * commit_request (parked or applied). */
+    thermo5_init_opts_t opts;
+    thermo5_config_t shadow, committed;
+    int have_committed;
+    uint32_t recoveries;
 } thermo5_dev_t;
-
-typedef struct thermo5_init_opts {
-    uint32_t max_taps;
-    uint32_t poll_limit;
-    uint32_t poll_gap;
-    int require_reset_image; /* also check the documented reset values */
-} thermo5_init_opts_t;
 
 void thermo5_default_opts(thermo5_init_opts_t *opts);
 const char *thermo5_rc_name(int rc);
@@ -85,5 +103,24 @@ int thermo5_stop(thermo5_dev_t *dev);
 
 int thermo5_read_status(thermo5_dev_t *dev, uint32_t *status);
 int thermo5_clear_errors(thermo5_dev_t *dev);
+
+/* Read the SoC fault pins (THERMO5_FAULT_*) through hal->read_faults.
+ * THERMO5_E_NOTSUP if the HAL has no such hook. A set bit means the RF
+ * output may be muted or corrupt; only thermo5_recover() clears it. */
+int thermo5_get_faults(thermo5_dev_t *dev, uint32_t *faults);
+
+/* Recover from any state, including after a contract violation, a timeout
+ * or a fault pin: common reset (hal->common_reset), thermo5_init with the
+ * options of the last init, check that the fault pins are clear (when
+ * hal->read_faults exists), then rewrite TAPS and all coefficient words
+ * with the last committed bundle. On success the driver is IDLE with no
+ * commit pending; call thermo5_commit_request() and thermo5_start() to
+ * resume. Requires a previous thermo5_init call (even a failed one) and
+ * hal->common_reset (THERMO5_E_NOTSUP otherwise). */
+int thermo5_recover(thermo5_dev_t *dev);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

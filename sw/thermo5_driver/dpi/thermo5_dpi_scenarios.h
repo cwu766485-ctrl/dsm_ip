@@ -8,7 +8,16 @@ enum t5_scenario {
     T5_SC_PACKET = 1,
     T5_SC_PARK = 2,
     T5_SC_MISUSE = 3,
-    T5_SC_FW_SEED = 4      /* arg0: seed; enables constrained-random firmware */
+    T5_SC_FW_SEED = 4,     /* arg0: seed; enables constrained-random firmware */
+    T5_SC_EXAMPLE = 5,     /* examples/tx_basic.c, two packets; see T5_EX_* */
+    T5_SC_EXAMPLE_RECOVER = 6 /* tx_recover(); arg0: expected restored C1 */
+};
+
+/* T5_SC_EXAMPLE: arg0 = c_start0 | c_update0 << 16, arg1 = c_start1 |
+ * c_update1 << 16, arg2 = flags. */
+enum t5_example_flags {
+    T5_EX_RESET_IMAGE = 1, /* tx_plan.check_reset_image */
+    T5_EX_EXPECT_FAULT = 2 /* the run must stop with a fault after packet 1 */
 };
 
 enum t5_scenario_result {

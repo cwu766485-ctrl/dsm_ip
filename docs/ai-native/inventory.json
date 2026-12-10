@@ -1,7 +1,7 @@
 {
  "generator": "tools/dv/build_ai_native_docs.py",
  "source": "git index (tracked files only)",
- "file_count": 1429,
+ "file_count": 1435,
  "links": {
   "asic/dc": "synthesis",
   "asic/fm": "lec",
@@ -62,7 +62,7 @@
   "integration": 4,
   "models": 27,
   "rtl": 41,
-  "sw": 12,
+  "sw": 18,
   "syn": 50,
   "tests": 1,
   "tools": 52,
@@ -357,6 +357,8 @@
   ],
   "sw/thermo5_driver/Makefile": [
    "test",
+   "example",
+   "portability",
    "strict",
    "coverage",
    "memcheck",
@@ -710,9 +712,9 @@
    }
   },
   "software": {
-   "count": 11,
+   "count": 17,
    "directories": {
-    "sw/thermo5_driver": 11
+    "sw/thermo5_driver": 17
    }
   },
   "tool / automation script": {
