@@ -94,20 +94,27 @@ module tid32_mash11_weighted_pa_tx #(
     end
   endfunction
 
-  function automatic logic signed [ACC_W-1:0] limit_acc(
-    input logic signed [ACC_W:0] value
-  );
-    if (SATURATE) begin
+  // Accumulator limiting is selected at elaboration: SATURATE=1 clamps to
+  // [V_MIN, V_MAX]; SATURATE=0 wraps in two's complement. Only the selected
+  // form is elaborated, so a fixed product configuration has no dead arm.
+  if (SATURATE) begin : g_limit
+    function automatic logic signed [ACC_W-1:0] limit_acc(
+      input logic signed [ACC_W:0] value
+    );
       if (value > $signed({V_MAX[ACC_W-1], V_MAX}))
         limit_acc = V_MAX;
       else if (value < $signed({V_MIN[ACC_W-1], V_MIN}))
         limit_acc = V_MIN;
       else
         limit_acc = value[ACC_W-1:0];
-    end else begin
+    endfunction
+  end else begin : g_limit
+    function automatic logic signed [ACC_W-1:0] limit_acc(
+      input logic signed [ACC_W:0] value
+    );
       limit_acc = value[ACC_W-1:0];
-    end
-  endfunction
+    endfunction
+  end
 
   function automatic mash_step_t mash_advance(
     input mash_state_t state,
@@ -128,7 +135,7 @@ module tid32_mash11_weighted_pa_tx #(
 
       v1_sum = $signed({sample_ext[ACC_W-1], sample_ext}) +
                $signed({state.e1[ACC_W-1], state.e1});
-      v1 = limit_acc(v1_sum);
+      v1 = g_limit.limit_acc(v1_sum);
       stage1_positive = (v1 >= 0);
       stage1_pm = stage1_positive ? 3'sd1 : -3'sd1;
       quantizer_rail = stage1_positive ? Q_POS : Q_NEG;
@@ -139,7 +146,7 @@ module tid32_mash11_weighted_pa_tx #(
       // stage-1 residue, then its own registered error.
       v2_sum = $signed({state.e1_to_stage2[ACC_W-1], state.e1_to_stage2}) +
                $signed({state.e2[ACC_W-1], state.e2});
-      v2 = limit_acc(v2_sum);
+      v2 = g_limit.limit_acc(v2_sum);
       stage2_positive = (v2 >= 0);
       stage2_pm = stage2_positive ? 3'sd1 : -3'sd1;
       quantizer_rail = stage2_positive ? Q_POS : Q_NEG;
@@ -239,15 +246,16 @@ module tid32_mash11_weighted_pa_tx #(
     end
   end
 
-  initial begin
-    if (W < 2 || ACC_W < W || CHANNELS < 2 || (CHANNELS % 2) != 0)
-      $error("MASH product requires W >= 2, ACC_W >= W and even CHANNELS >= 2");
-    if (IN_SHIFT < 0 || IN_SHIFT >= W)
-      $error("IN_SHIFT must be in [0,W-1]");
-`ifndef SYNTHESIS
-    quantizer_input_range_cov=new();
-`endif
+  // Elaboration-selected guards: present only for illegal parameter values.
+  if (W < 2 || ACC_W < W || CHANNELS < 2 || (CHANNELS % 2) != 0) begin : g_param_guard
+    initial $error("MASH product requires W >= 2, ACC_W >= W and even CHANNELS >= 2");
   end
+  if (IN_SHIFT < 0 || IN_SHIFT >= W) begin : g_shift_guard
+    initial $error("IN_SHIFT must be in [0,W-1]");
+  end
+`ifndef SYNTHESIS
+  initial quantizer_input_range_cov=new();
+`endif
 
 `ifndef SYNTHESIS
   always @(posedge clk) begin : sample_mash_quantizer_crosses

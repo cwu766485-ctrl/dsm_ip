@@ -56,7 +56,7 @@ module thermo5_identity_nostall_harness(
   a_identity_payload: assert property (disable iff (!rst_n)
     out_valid |-> {i_out, q_out} == {expected_i[10], expected_q[10]});
   a_identity_no_saturation: assert property (disable iff (!rst_n)
-    !out_valid || (!dut.sat_i && !dut.sat_q));
+    !out_valid || (!dut.u_core.sat_i && !dut.u_core.sat_q));
   a_saturation_count_zero: assert property (disable iff (!rst_n)
     saturation_count == 0);
 

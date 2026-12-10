@@ -254,7 +254,8 @@ class thermo5_unified_scoreboard extends uvm_component;
       expected_i_samples.push_back($signed(tr.source_i[lane*16+:16]));
       expected_q_samples.push_back($signed(tr.source_q[lane*16+:16]));
       expected_start_samples.push_back((lane==0) && tr.frame_start);
-      expected_end_samples.push_back((lane==13) && tr.tlast);
+      expected_end_samples.push_back((lane==13) && tr.tlast &&
+                                     (!cfg.axil_control || source_beats%32==0));
       expected_gain_samples.push_back(tr.frame_gain);
       expected_frame_ids.push_back(tr.frame_id);
     end

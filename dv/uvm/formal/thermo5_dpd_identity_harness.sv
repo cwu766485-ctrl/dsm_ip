@@ -30,8 +30,8 @@ module thermo5_identity_harness(
   default clocking cb @(posedge clk); endclocking
   asm_payload_stable: assume property (disable iff(!rst_n)
     in_valid && !in_ready |=> in_valid && $stable({i_in,q_in}));
-  a_no_saturation_i: assert property (disable iff(!rst_n) !dut.sat_i);
-  a_no_saturation_q: assert property (disable iff(!rst_n) !dut.sat_q);
+  a_no_saturation_i: assert property (disable iff(!rst_n) !dut.u_core.sat_i);
+  a_no_saturation_q: assert property (disable iff(!rst_n) !dut.u_core.sat_q);
   a_saturation_count_zero: assert property (disable iff(!rst_n) saturation_count==0);
   a_valid_latency: assert property (disable iff(!rst_n) out_valid==expected_valid[10]);
   a_identity_payload: assert property (disable iff(!rst_n)

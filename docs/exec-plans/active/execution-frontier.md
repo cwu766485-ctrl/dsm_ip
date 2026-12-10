@@ -1,5 +1,46 @@
 # Execution frontier
 
+## Current execution state — EF1/MASH full-closure port, paused (2026-11-27 15:55)
+
+- Ported the EF2-tree structural refactors (DPD pair-1 generate, CDC
+  end-pending flag, interp/frame-gain generates, parameter guards) plus
+  EF1/MASH guards and an elaboration-selected MASH `limit_acc`. The interp
+  checker now uses concurrent assertions. MASH old/new miter: 400,000
+  compares, 0 mismatches. Run: `runs/v14_full_closure_20261127/r3/`.
+- Raw open bins: EF1 8,728 -> 239, MASH 8,760 -> 281. 184/185 legal VDBs
+  per SKU plus one audited malformed-start VDB. No exclusion applied.
+- B (FCA unreachability) final runs on the r3 database did not start: the
+  host rebooted and the license server is down. Earlier pilot FCA runs on
+  the pre-r3 database are diagnostic only.
+- C is blocked on an owner decision: RUN re-asserted while DRAINING drops
+  `core_datapath_enable`, flushes the interpolator queues and leaves
+  `outstanding_words_q` non-zero (the known early-restart mismatch). Either
+  the SPEC forbids it (then prove C under that assumption, in
+  `fca_legal/legal_assumptions.sv`) or the RTL holds the datapath through
+  drain.
+- Open DV items: MASH `dpd_saturation_random` STATUS predictor/DUT drain-time
+  disagreement; outstanding_bounds path fix needs a rerun.
+
+## Current execution state — EF1/MASH 1-1 AXI-Lite closure (2026-11-27)
+
+- The owner selected sticky early-TLAST recovery and approved removal of
+  unconnected product lane counters. Both changes are implemented. The scalar
+  DPD module keeps its counter ports; the product DV observes the original
+  count and reset rules.
+- Each SKU passed five early-TLAST recovery cases and one isolated malformed
+  start, the Cubic two-stage replacement witness, and a full fresh Product
+  Top regression. The DPD miter had zero of 3,999,960 mismatches.
+- Direct wrapper gaps are EF1 23 and MASH 22. Product hierarchy Raw gaps are
+  8,728 and 8,760. Proof/configuration accounting projects 509 and 547
+  remaining. An additional 144 fixed-tap Toggle candidates per SKU have
+  config-block and wiring evidence, projecting 365 and 403 if all items in
+  both accounting batches are approved. No new waiver was approved or applied. See
+  `docs/dsm_v14_directed_coverage_followup.md` and
+  `runs/v14_product_top_closure_20261127/counterfree/`.
+- Next, bind each pending exclusion to the current native bin and independent
+  decision, and prove or hit the outstanding counter, drain, COMMIT and
+  Cubic tail targets. Both SKU signoff gates remain open.
+
 ## Current execution state: V1.4 bit 17/18 and Cubic trace replay (2026-11-26)
 
 EF1 and MASH 1-1 AXI-Lite Product Top, Centered Cubic x2+x2 and one

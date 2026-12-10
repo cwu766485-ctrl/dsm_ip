@@ -183,6 +183,14 @@ class thermo5_sku_axil_base_test extends thermo5_sku_bittrue_test;
     if (resp!=2'b10) `uvm_fatal("AXIL_BAD_TAP_UPPER","Tap count above MAX_TAPS was not rejected")
     axil_write(8'h04,32'h4,0,0,resp);
     if (resp!=2'b00) `uvm_fatal("AXIL_UPPER_W1C","Could not clear upper-bound error")
+    // All-ones shadow tap count: every TAPS field bit set, still above any
+    // MAX_TAPS, so COMMIT must be rejected exactly like the value 5.
+    axil_write(8'h08,32'd7,0,0,resp);
+    if (resp!=2'b00) `uvm_fatal("AXIL_TAPS_ALL_ONES","All-ones tap shadow write failed")
+    axil_write(8'h00,32'h2,0,0,resp);
+    if (resp!=2'b10) `uvm_fatal("AXIL_BAD_TAP_ALL_ONES","All-ones tap count was not rejected")
+    axil_write(8'h04,32'h4,0,0,resp);
+    if (resp!=2'b00) `uvm_fatal("AXIL_ALL_ONES_W1C","Could not clear all-ones tap error")
     axil_write(8'h08,32'd1,0,0,resp);
     if (resp!=2'b00) `uvm_fatal("AXIL_TAPS_RESTORE","Could not restore legal tap count")
 
@@ -221,6 +229,9 @@ class thermo5_sku_axil_base_test extends thermo5_sku_bittrue_test;
     if (resp!=2'b11) `uvm_fatal("AXIL_DECERR_UNALIGNED_WRITE","Unaligned write did not return DECERR")
     axil_write(8'h82,32'd0,0,2,resp,4'hf,1'b1);
     if (resp!=2'b11) `uvm_fatal("AXIL_DECERR_HIGH_WRITE","High unmapped write did not return DECERR")
+    // Drive the rejected write-address bits low again before reset.
+    axil_write(8'h40,32'd0,0,0,resp,4'hf,1'b1);
+    if (resp!=2'b11) `uvm_fatal("AXIL_DECERR_WRITE_RETURN","Second unmapped write did not return DECERR")
     axil_read(8'h40,rdata,resp,1'b1);
     if (resp!=2'b11) `uvm_fatal("AXIL_DECERR_READ","Unmapped read did not return DECERR")
     axil_read(8'h41,rdata,resp,1'b1);

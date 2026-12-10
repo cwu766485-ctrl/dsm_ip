@@ -33,6 +33,8 @@ class thermo5_sku_axil_frame_replacement_test extends thermo5_sku_axil_base_test
     int interp2_single_end_pop=0;
     int run_phase_cycles=0;
     int source_start_delay_cycles=0;
+    int source_gap_beat=-1;
+    int unsigned source_gap_cycles=0;
     int expected_dpd_words;
     expected_dpd_words=cfg.core_words+cfg.frame_starts;
     void'($value$plusargs("THERMO5_RUN_PHASE_CYCLES=%d",run_phase_cycles));
@@ -45,6 +47,11 @@ class thermo5_sku_axil_frame_replacement_test extends thermo5_sku_axil_base_test
       `uvm_fatal("FRAME_REPLACEMENT_SOURCE_PHASE",
         $sformatf("THERMO5_SOURCE_START_DELAY_CYCLES must be in [0,8], got %0d",
                   source_start_delay_cycles))
+    void'($value$plusargs("THERMO5_SOURCE_GAP_BEAT=%d",source_gap_beat));
+    void'($value$plusargs("THERMO5_SOURCE_GAP_CYCLES=%d",source_gap_cycles));
+    if (source_gap_cycles>32 ||
+        (source_gap_cycles!=0 && (source_gap_beat<1 || source_gap_beat>=cfg.source_beats)))
+      `uvm_fatal("FRAME_REPLACEMENT_GAP","Invalid source gap beat or duration")
     phase.raise_objection(this);
     fork
       begin
@@ -52,7 +59,7 @@ class thermo5_sku_axil_frame_replacement_test extends thermo5_sku_axil_base_test
           begin
             wait(vif.src_rst_n && vif.core_rst_n);
             repeat(source_start_delay_cycles) @(negedge vif.src_clk);
-            send_source(cfg.source_beats);
+            send_source(cfg.source_beats,0,source_gap_beat,source_gap_cycles);
           end
           begin
             wait(vif.src_rst_n && vif.core_rst_n);

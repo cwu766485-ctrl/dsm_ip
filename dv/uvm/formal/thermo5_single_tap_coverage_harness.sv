@@ -14,24 +14,24 @@ module thermo5_single_tap_coverage_harness(
   );
   default clocking cb @(posedge clk); endclocking
   a_second_pair_zero: assert property (disable iff (!rst_n)
-    {dut.sum_i_pair1_comb,dut.sum_q_pair1_comb,dut.sum_i_pair1_s8,dut.sum_q_pair1_s8} == '0);
+    {dut.u_core.sum_i_pair1_comb,dut.u_core.sum_q_pair1_comb,dut.u_core.sum_i_pair1_s8,dut.u_core.sum_q_pair1_s8} == '0);
   // Expose the stage-by-stage zero invariant to the induction engines.
   a_invalid_stages_zero: assert property (disable iff (!rst_n)
-    (dut.valid_pipe[0] || !dut.tap_enable_s0[0]) &&
-    (dut.valid_pipe[1] || !dut.tap_enable_s1[0]) &&
-    (dut.valid_pipe[2] || !dut.tap_enable_s2[0]) &&
-    (dut.valid_pipe[3] || !dut.tap_enable_s3[0]) &&
-    (dut.valid_pipe[4] || !dut.tap_enable_s4[0]) &&
-    (dut.valid_pipe[5] || !dut.tap_enable_s5[0]) &&
-    (dut.valid_pipe[6] || !dut.tap_enable_s6[0]) &&
-    (dut.valid_pipe[7] || !dut.tap_enable_s7[0]) &&
-    (dut.valid_pipe[8] || ({dut.term_i_s8[0],dut.term_q_s8[0]} == '0)) &&
-    (dut.valid_pipe[9] || ({dut.sum_i_pair0_s8,dut.sum_q_pair0_s8,
-                           dut.sum_i_pair1_s8,dut.sum_q_pair1_s8} == '0)) &&
-    (dut.valid_pipe[10] || ({dut.sum_i_s9,dut.sum_q_s9} == '0)) &&
-    (valid || (!dut.sat_i && !dut.sat_q)));
+    (dut.u_core.valid_pipe[0] || !dut.u_core.tap_enable_s0[0]) &&
+    (dut.u_core.valid_pipe[1] || !dut.u_core.tap_enable_s1[0]) &&
+    (dut.u_core.valid_pipe[2] || !dut.u_core.tap_enable_s2[0]) &&
+    (dut.u_core.valid_pipe[3] || !dut.u_core.tap_enable_s3[0]) &&
+    (dut.u_core.valid_pipe[4] || !dut.u_core.tap_enable_s4[0]) &&
+    (dut.u_core.valid_pipe[5] || !dut.u_core.tap_enable_s5[0]) &&
+    (dut.u_core.valid_pipe[6] || !dut.u_core.tap_enable_s6[0]) &&
+    (dut.u_core.valid_pipe[7] || !dut.u_core.tap_enable_s7[0]) &&
+    (dut.u_core.valid_pipe[8] || ({dut.u_core.term_i_s8[0],dut.u_core.term_q_s8[0]} == '0)) &&
+    (dut.u_core.valid_pipe[9] || ({dut.u_core.sum_i_pair0_s8,dut.u_core.sum_q_pair0_s8,
+                           dut.u_core.sum_i_pair1_s8,dut.u_core.sum_q_pair1_s8} == '0)) &&
+    (dut.u_core.valid_pipe[10] || ({dut.u_core.sum_i_s9,dut.u_core.sum_q_s9} == '0)) &&
+    (valid || (!dut.u_core.sat_i && !dut.u_core.sat_q)));
   a_invalid_output_no_saturation: assert property (disable iff (!rst_n)
-    !valid |-> (!dut.sat_i && !dut.sat_q));
+    !valid |-> (!dut.u_core.sat_i && !dut.u_core.sat_q));
   c_valid: cover property (disable iff (!rst_n) valid);
   c_stalled: cover property (disable iff (!rst_n) valid && !out_ready);
   c_accept_bubble: cover property (disable iff (!rst_n) ready && !in_valid);

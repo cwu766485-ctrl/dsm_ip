@@ -1,3 +1,33 @@
+# 2026-11-27 15:55 SGT - Port EF2 coverage refactors to EF1/MASH 1-1 (paused)
+
+- Changed: `rtl/dpd/dpd_memory_poly.v`, `rtl/dpd/dpd_vector16_memory_poly.sv`,
+  `rtl/axis/dsm_axis14_to_core8_cdc.sv`, `rtl/frontend/dsm_frame_gain_vector.sv`,
+  `rtl/gt/gt_tx_user_bridge.sv`, `rtl/interp/dsm_interp_x2_centered_cubic_vector.sv`,
+  `rtl/tx_bandpass_if/{thermo5_dpd_axi_lite_cfg,tid32_cartesian_ef2_fs4_gt_tx,tid32_cartesian_fs4_gt_tx,tid32_mash11_weighted_pa_tx,tid32_thermo5_axi_lite_axis_frontend_tx}.sv`,
+  `dv/uvm/tb/thermo5_sku_uvm_tb.sv`, the outstanding-bounds test, and new
+  `dv/uvm/sim/run_dsm_v14_closure_extras.py`, `tools/hw/dsm_v14_fca_el_intersect.py`.
+- Reason: remove parameter-dead logic structurally (no waivers) and add legal
+  product tests missing from the V1.4 merge.
+- Checks: fresh EF1/MASH VCS builds; round6 replay 220/230 (same 10
+  starvation failures as before); cadence 60/60 per SKU; early TLAST and
+  COMMIT pass; extras 19/22; MASH miter 0/400,000 mismatches.
+- Result: Raw open EF1 239, MASH 281. Limitations: FCA final runs, XSim,
+  OOC and the C-step proofs are not done; license server down after reboot.
+
+# 2026-11-27 12:06 SGT - Revalidate EF1 and MASH 1-1 AXI-Lite closure
+
+- Updated the shared AXI-Lite TLAST recovery and its UVM diagnostics,
+  scoreboard and coverage. The product now instantiates the counter-free
+  DPD core. The scalar DPD wrapper retains its diagnostics, with product
+  checks relocated to UVM and XSim observers. Adjusted internal Formal probes
+  and the single-tap audit for the new hierarchy.
+- Checked the two fresh Product Top regressions, Cubic cadence and AXI-Lite
+  recovery/COMMIT/register tests, generic VCS, EF1 XSim, single-tap Formal and
+  the scalar/vector equivalence miter. Recorded per-SKU current Raw counts
+  and evidence in the V1.4 closure report. Proved the committed tap fields
+  constant and mapped 144 directional Toggle candidates per SKU.
+  No new exclusion applied.
+
 # 2026-11-26 21:09 SGT - Record the integrated EF1 Cubic pilot
 
 - Retained the source-bound Product Top harness and normalized Formal

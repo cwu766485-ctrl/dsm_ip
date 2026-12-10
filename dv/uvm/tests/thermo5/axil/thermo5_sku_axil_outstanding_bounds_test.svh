@@ -17,15 +17,22 @@ class thermo5_sku_axil_outstanding_bounds_test extends thermo5_sku_axil_base_tes
 
   function new(string name, uvm_component parent); super.new(name,parent); endfunction
 
+  // Read a DUT signal from the single-SKU top or the multi-SKU wrapper.
+  function automatic bit read_dut(input string leaf);
+    return uvm_hdl_read({"thermo5_sku_uvm_tb.dut.",leaf},hdl_value) ||
+           uvm_hdl_read({"dsm_v13_multi_sku_uvm_tb.g_product.selected_product_sku.dut.",leaf},
+                        hdl_value);
+  endfunction
+
   function automatic logic [7:0] read_outstanding_words();
-    if (!uvm_hdl_read("thermo5_sku_uvm_tb.dut.outstanding_words_q",hdl_value))
+    if (!read_dut("outstanding_words_q"))
       `uvm_fatal("OUTSTANDING_HDL_READ","cannot read DUT outstanding_words_q")
     return hdl_value[7:0];
   endfunction
 
-  function automatic bit read_counter_event(input string path);
-    if (!uvm_hdl_read(path,hdl_value))
-      `uvm_fatal("OUTSTANDING_HDL_READ",$sformatf("cannot read DUT event %s",path))
+  function automatic bit read_counter_event(input string leaf);
+    if (!read_dut(leaf))
+      `uvm_fatal("OUTSTANDING_HDL_READ",$sformatf("cannot read DUT event %s",leaf))
     return hdl_value[0];
   endfunction
 
@@ -171,8 +178,8 @@ class thermo5_sku_axil_outstanding_bounds_test extends thermo5_sku_axil_base_tes
           @(posedge vif.core_clk);
           if (vif.core_rst_n && !monitor_done) begin
             counter_sample=read_outstanding_words();
-            core_accept_sample=read_counter_event("thermo5_sku_uvm_tb.dut.core_accept");
-            output_accept_sample=read_counter_event("thermo5_sku_uvm_tb.dut.output_accept");
+            core_accept_sample=read_counter_event("core_accept");
+            output_accept_sample=read_counter_event("output_accept");
             if (counter_sample!==expected_outstanding)
               `uvm_fatal("OUTSTANDING_ORACLE",
                 $sformatf("counter=%0d expected=%0d core_accept=%0b output_accept=%0b",

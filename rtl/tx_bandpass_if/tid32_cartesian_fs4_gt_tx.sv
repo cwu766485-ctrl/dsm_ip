@@ -67,11 +67,10 @@ module tid32_cartesian_fs4_gt_tx #(
   integer q;
   integer bank;
 
-  initial begin
-    if (CHANNELS < 2 || (CHANNELS % 2) != 0 ||
-        VALID_BANKS < 1 || (CHANNELS % VALID_BANKS) != 0) begin
-      $error("CHANNELS must be even and divisible by VALID_BANKS");
-    end
+  // Elaboration-selected guard: present only for an illegal parameter value.
+  if (CHANNELS < 2 || (CHANNELS % 2) != 0 ||
+      VALID_BANKS < 1 || (CHANNELS % VALID_BANKS) != 0) begin : g_param_guard
+    initial $error("CHANNELS must be even and divisible by VALID_BANKS");
   end
 
   assign in_ready = tid_ready;

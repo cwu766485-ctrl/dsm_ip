@@ -1,5 +1,7 @@
 # DSM V1.4 directed coverage follow-up
 
+See the [2026-11-27 closure checkpoint](#ef1-and-mash-1-1-product-top-closure--2026-11-27) for the current Product Top results.
+
 Baseline commit `cc97188` and the two SKU-local V1.4 cumulative databases.
 Product configuration is EF1 or MASH 1-1, AXI-Lite, Centered Cubic, Generic FIFO,
 and one DPD tap. Gate A (95% adjusted) and Gate B (100% adjusted plus sign-off
@@ -178,3 +180,80 @@ CPU estimates should be based on target-host throughput. Product-code
 coverage remains split by SKU and independent from FSM, mandatory groups
 and crosses, and critical assertions. The final gate also requires the
 sign-off evidence for those obligations.
+
+## EF1 and MASH 1-1 Product Top closure — 2026-11-27
+
+Each SKU is measured independently from its AXI-Lite Product Top through the
+complete product hierarchy. EF1 uses order 1 and step 7168. MASH 1-1 uses
+step 5120. Both use Centered Cubic, Generic FIFO and one DPD tap.
+
+The product owner selected sticky-error recovery for early TLAST. The
+wrapper retains the accepted payload and source phase, and only forwards
+legal 32-beat-boundary TLAST markers to the CDC. Each SKU passed five recovery
+cases covering early beat 11/12/13/14, a second packet, graceful STOP, PA
+backpressure, all four bit-true planes and sticky-reset recovery. Each
+misaligned-frame-start case produced one expected CDC assertion and recovered.
+The assertion-clean replay reports have zero DUT failures. The Cubic
+`q1_tail` assertions remain unattempted in that view.
+
+The scalar `dpd_memory_poly` still exposes its status counter interface. The
+packed vector instantiates `dpd_memory_poly_core` directly, so the
+unconnected 32-bit diagnostics disappear from the product lane instances.
+The UVM and XSim observers count the same accepted samples and accepted
+saturated outputs, with the original lane reset. The 12-configuration
+scalar/vector VCS miter checked 3,999,960 comparisons against the original
+DPD RTL across tap counts 1–4, with no mismatch in ready, valid, data,
+metadata or scalar counters. The product Generic-FIFO VCS regression and
+the parallel EF1 and AXI-Lite EF1 XSim checks passed. The two AXI-Lite
+product VCS regressions used fresh elaborations and VDBs.
+
+The beat-32, 11-source-cycle gap replay passed the original bit-true checks
+and hit the two Cubic single-entry replacements on both products. Before the
+RTL changes, merging the directed schedules added 14 Line, 2 Branch and
+1 Condition raw hit per SKU on an unchanged bin universe. The current RTL
+replays also cover that witness and the COMMIT tuple `1,0,1`. Returning from
+the rejected high AXI-Lite write address to the low address exercised both
+missing falling address transitions in each wrapper.
+
+| Current scope | EF1 AXI-Lite | MASH 1-1 AXI-Lite |
+|---|---:|---:|
+| Assertion-clean VDBs plus audited malformed-start VDB | 174 + 1 | 176 + 1 |
+| Direct wrapper gaps | 23 | 22 |
+| Full hierarchy Raw gaps | 8,728 | 8,760 |
+| Full hierarchy gaps after rechecking the earlier proof/configuration rules | 509 | 547 |
+| Projected hierarchy gaps if the 144 new fixed-tap candidates are also approved | 365 | 403 |
+| New approved or applied exclusions | 0 | 0 |
+
+The direct wrapper gaps split as Line/Branch/Condition/Toggle = 1/3/7/12
+and 1/3/6/12, respectively. The accounting projection is arithmetic on
+exact native bin counts. Its main component is 8,192 second-pair
+accumulator directions per SKU. Current-source VC Formal proved
+`a_second_pair_zero` at one tap and reached ready/bubble, valid and stalled
+contexts. The combined projection also lists the pre-existing exact
+configuration/evidence rules. Each projected exclusion still needs its
+approval recorded against the new report. Candidate dispositions do not
+change the Raw URG result.
+
+The fixed-tap review batch maps 144 additional Toggle directions per SKU.
+At MAX_TAPS=1, the AXI-Lite config-block proof with arbitrary transfers and
+boundary input proved the mailbox, pending bank, active bank and output tap
+fields constant after reset. The 35:16 AXI-Lite/core clock model reached a
+COMMIT at depth 5 and an invalid shadow tap value at depth 4, with zero black
+boxes. The AXI-Lite wrapper, frontend and vector-lane wiring bind the same
+three-bit constant to all 16 lanes. The pending ledger records each direction,
+the exact observed SKU instance and the associated source and proof hashes.
+
+The logs and evidence are in `runs/v14_product_top_closure_20261127/`.
+Within `counterfree/`, `qualified_final/` holds the native reports,
+`closure_checkpoint.json` binds the source and key report hashes, and
+`review_projection/` holds `pending_projection_candidates.csv`,
+`current_bin_review.csv`, `direct_top_open.csv` and
+`pending_single_tap_bus_candidates.csv`. The current review
+ledger still needs some old candidate IDs rebuilt because their source or
+native locator changed. No pre-change VDB was carried into the current
+score. The remaining product-control targets include outstanding count
+guards, drain timing and COMMIT `0,1,1`. Full 100% signoff remains open.
+
+Hardware Python tooling reported 46 passes and one pre-existing legacy EF2
+fixed-parameter-chain check failure. The same error reproduces using the
+unmodified Git HEAD source files.

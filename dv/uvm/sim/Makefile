@@ -816,7 +816,6 @@ thermo5-axil-vcs-negative:
 		-l $(THERMO5_OUT)/axil_illegal_frame_seed420102.log; \
 	status=$$?; set -e; \
 	grep -q 'DSM frame_start was not aligned to a 56-sample boundary' $(THERMO5_OUT)/axil_illegal_frame_seed420102.log; \
-	grep -q 'centered cubic frame-end vector was followed by same-frame data' $(THERMO5_OUT)/axil_illegal_frame_seed420102.log; \
 	grep -q 'THERMO5_AXIL_ILLEGAL_FRAME_OBSERVED' $(THERMO5_OUT)/axil_illegal_frame_seed420102.log; \
 	grep -q 'THERMO5_AXIL_ILLEGAL_FRAME_UVM_PASS' $(THERMO5_OUT)/axil_illegal_frame_seed420102.log; \
 	grep -q 'UVM_WARNING *: *0' $(THERMO5_OUT)/axil_illegal_frame_seed420102.log; \

@@ -60,13 +60,12 @@ module dsm_interp_x2_centered_cubic_vector #(
   logic signed [W-1:0] q1_q [0:LANES-1];
   logic signed [W-1:0] history_i, history_q;
   logic tail_pending_q;
-  logic signed [W-1:0] tail_sample_i_q, tail_sample_q_q;
-
-  wire logic tail_output = APPEND_TAIL_VECTOR && tail_pending_q;
+  logic tail_output;
+  logic signed [2*LANES*W-1:0] head_i_vec, head_q_vec;
   wire logic have_head = (q_count != 0);
   wire logic next_is_boundary = (q_count == 2) && q1_start;
   wire logic can_emit_head = ((q_count == 2) || ((q_count == 1) && q0_end)) &&
-                             have_head && !q0_tail;
+                             !q0_tail;  // the count term already implies have_head
   wire logic drop_head_tail = have_head && q0_tail && !APPEND_TAIL_VECTOR;
   wire logic pop_head = drop_head_tail ||
                         (can_emit_head && !tail_output && out_ready && enable);
@@ -121,17 +120,12 @@ module dsm_interp_x2_centered_cubic_vector #(
     end
   endfunction
 
-  always_comb begin : p_output_data
+  always_comb begin : p_head_data
     logic signed [W-1:0] xm1_i, xm1_q, xp1_i, xp1_q, xp2_i, xp2_q;
-    out_i_vec = '0;
-    out_q_vec = '0;
+    head_i_vec = '0;
+    head_q_vec = '0;
 
-    if (tail_output) begin
-      // One synthetic zero-source vector has only one nonzero interpolated
-      // sample: the midpoint immediately following the real frame's tail.
-      out_i_vec[W +: W] = cubic_midpoint(tail_sample_i_q, '0, '0, '0);
-      out_q_vec[W +: W] = cubic_midpoint(tail_sample_q_q, '0, '0, '0);
-    end else if (can_emit_head) begin
+    if (can_emit_head) begin
       for (int lane = 0; lane < LANES; lane = lane + 1) begin
         if (lane == 0) begin
           xm1_i = q0_start ? '0 : history_i;
@@ -168,11 +162,11 @@ module dsm_interp_x2_centered_cubic_vector #(
           xp2_q = '0;
         end
 
-        out_i_vec[(2*lane)*W +: W] = q0_i[lane];
-        out_q_vec[(2*lane)*W +: W] = q0_q[lane];
-        out_i_vec[(2*lane+1)*W +: W] = cubic_midpoint(
+        head_i_vec[(2*lane)*W +: W] = q0_i[lane];
+        head_q_vec[(2*lane)*W +: W] = q0_q[lane];
+        head_i_vec[(2*lane+1)*W +: W] = cubic_midpoint(
           xm1_i, q0_i[lane], xp1_i, xp2_i);
-        out_q_vec[(2*lane+1)*W +: W] = cubic_midpoint(
+        head_q_vec[(2*lane+1)*W +: W] = cubic_midpoint(
           xm1_q, q0_q[lane], xp1_q, xp2_q);
       end
     end
@@ -187,11 +181,6 @@ module dsm_interp_x2_centered_cubic_vector #(
       q1_start <= 1'b0;
       q1_end <= 1'b0;
       q1_tail <= 1'b0;
-      history_i <= '0;
-      history_q <= '0;
-      tail_pending_q <= 1'b0;
-      tail_sample_i_q <= '0;
-      tail_sample_q_q <= '0;
       for (int lane = 0; lane < LANES; lane = lane + 1) begin
         q0_i[lane] <= '0;
         q0_q[lane] <= '0;
@@ -206,31 +195,7 @@ module dsm_interp_x2_centered_cubic_vector #(
       q1_start <= 1'b0;
       q1_end <= 1'b0;
       q1_tail <= 1'b0;
-      tail_pending_q <= 1'b0;
-      if (!HOLD_STATE_ON_DISABLE) begin
-        history_i <= '0;
-        history_q <= '0;
-        tail_sample_i_q <= '0;
-        tail_sample_q_q <= '0;
-      end
     end else begin
-      if (tail_fire)
-        tail_pending_q <= 1'b0;
-
-      if (pop_head && !q0_tail) begin
-        history_i <= q0_i[LANES-1];
-        history_q <= q0_q[LANES-1];
-        if (APPEND_TAIL_VECTOR && head_final) begin
-          tail_pending_q <= 1'b1;
-          tail_sample_i_q <= q0_i[LANES-1];
-          tail_sample_q_q <= q0_q[LANES-1];
-        end
-      end
-      if (pop_head && q0_tail) begin
-        history_i <= '0;
-        history_q <= '0;
-      end
-
       if (pop_head) begin
         if (q_count == 2) begin
           q0_start <= q1_start;
@@ -289,28 +254,129 @@ module dsm_interp_x2_centered_cubic_vector #(
   end
 
 `ifndef SYNTHESIS
-  logic stalled_last;
-  initial begin
-    if (LANES < 2) $error("centered cubic interpolator requires LANES >= 2");
-    if (COEFF_FRAC != 14) $error("centered cubic coefficients require Q14");
+  // Elaboration-selected guards; each exists only for an illegal parameter.
+  if (LANES < 2) begin : g_lanes_guard
+    initial $error("centered cubic interpolator requires LANES >= 2");
+  end
+  if (COEFF_FRAC != 14) begin : g_coeff_guard
+    initial $error("centered cubic coefficients require Q14");
   end
 
-  always_ff @(posedge clk or negedge rst_n) begin
-    if (!rst_n) stalled_last <= 1'b0;
-    else stalled_last <= enable && out_valid && !out_ready;
-  end
-
-  always_ff @(posedge clk) begin
-    if (rst_n && stalled_last) begin
-      assert ($stable(out_i_vec) && $stable(out_q_vec) &&
-              $stable(out_frame_start) && $stable(out_frame_end) && $stable(out_tail))
-        else $error("centered cubic output changed while backpressured");
-    end
-    if (rst_n && q_count == 2 && q0_end && !q1_start)
-      assert (q1_tail)
-        else $error("centered cubic frame-end vector was followed by same-frame data");
-  end
+  // Executable contracts as concurrent assertions: checker code adds no
+  // design line/condition coverage, and assertion coverage reports attempts.
+  a_backpressure_stable: assert property (@(posedge clk) disable iff (!rst_n)
+      (enable && out_valid && !out_ready) |=>
+        ($stable(out_i_vec) && $stable(out_q_vec) && $stable(out_frame_start) &&
+         $stable(out_frame_end) && $stable(out_tail)))
+    else $error("centered cubic output changed while backpressured");
+  a_frame_end_then_tail: assert property (@(posedge clk) disable iff (!rst_n)
+      ((q_count == 2) && q0_end && !q1_start) |-> q1_tail)
+    else $error("centered cubic frame-end vector was followed by same-frame data");
 `endif
+
+  // Previous-sample history for the head midpoint. Only the selected
+  // disable policy is elaborated.
+  task automatic advance_history();
+    if (pop_head && !q0_tail) begin
+      history_i <= q0_i[LANES-1];
+      history_q <= q0_q[LANES-1];
+    end
+    if (pop_head && q0_tail) begin
+      history_i <= '0;
+      history_q <= '0;
+    end
+  endtask
+
+  if (HOLD_STATE_ON_DISABLE) begin : g_history_hold
+    always_ff @(posedge clk or negedge rst_n) begin : p_history
+      if (!rst_n) begin
+        history_i <= '0;
+        history_q <= '0;
+      end else if (enable) begin
+        advance_history();
+      end
+    end
+  end else begin : g_history_clear
+    always_ff @(posedge clk or negedge rst_n) begin : p_history
+      if (!rst_n) begin
+        history_i <= '0;
+        history_q <= '0;
+      end else if (!enable) begin
+        history_i <= '0;
+        history_q <= '0;
+      end else begin
+        advance_history();
+      end
+    end
+  end
+
+  // Synthetic lookahead tail. Only an APPEND_TAIL_VECTOR stage generates one;
+  // it has a single nonzero interpolated sample, the midpoint immediately
+  // following the real frame's last sample.
+  if (APPEND_TAIL_VECTOR) begin : g_tail
+    logic signed [W-1:0] tail_sample_i_q, tail_sample_q_q;
+    logic signed [W-1:0] tail_mid_i, tail_mid_q;
+
+    always_ff @(posedge clk or negedge rst_n) begin : p_tail_pending
+      if (!rst_n) begin
+        tail_pending_q <= 1'b0;
+      end else if (!enable) begin
+        tail_pending_q <= 1'b0;
+      end else begin
+        if (tail_fire)
+          tail_pending_q <= 1'b0;
+        if (pop_head && !q0_tail) begin
+          if (head_final)
+            tail_pending_q <= 1'b1;
+        end
+      end
+    end
+
+    task automatic capture_tail_sample();
+      if (pop_head && !q0_tail) begin
+        if (head_final) begin
+          tail_sample_i_q <= q0_i[LANES-1];
+          tail_sample_q_q <= q0_q[LANES-1];
+        end
+      end
+    endtask
+
+    if (HOLD_STATE_ON_DISABLE) begin : g_sample_hold
+      always_ff @(posedge clk or negedge rst_n) begin : p_tail_sample
+        if (!rst_n) begin
+          tail_sample_i_q <= '0;
+          tail_sample_q_q <= '0;
+        end else if (enable) begin
+          capture_tail_sample();
+        end
+      end
+    end else begin : g_sample_clear
+      always_ff @(posedge clk or negedge rst_n) begin : p_tail_sample
+        if (!rst_n) begin
+          tail_sample_i_q <= '0;
+          tail_sample_q_q <= '0;
+        end else if (!enable) begin
+          tail_sample_i_q <= '0;
+          tail_sample_q_q <= '0;
+        end else begin
+          capture_tail_sample();
+        end
+      end
+    end
+
+    assign tail_mid_i = cubic_midpoint(tail_sample_i_q, '0, '0, '0);
+    assign tail_mid_q = cubic_midpoint(tail_sample_q_q, '0, '0, '0);
+    assign tail_output = tail_pending_q;
+    // Tail vector: zero except lane-1 (the post-frame midpoint).
+    assign out_i_vec = tail_output ? {{(2*LANES-2)*W{1'b0}}, tail_mid_i, {W{1'b0}}} : head_i_vec;
+    assign out_q_vec = tail_output ? {{(2*LANES-2)*W{1'b0}}, tail_mid_q, {W{1'b0}}} : head_q_vec;
+  end else begin : g_no_tail
+    // A consuming stage never produces a tail vector.
+    assign tail_pending_q = 1'b0;
+    assign tail_output = 1'b0;
+    assign out_i_vec = head_i_vec;
+    assign out_q_vec = head_q_vec;
+  end
 endmodule
 
 `default_nettype wire

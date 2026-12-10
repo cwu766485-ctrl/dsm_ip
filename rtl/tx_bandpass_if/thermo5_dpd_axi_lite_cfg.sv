@@ -344,9 +344,10 @@ module thermo5_dpd_axi_lite_cfg #(
     {dpd_active_taps,c1_re,c1_im,c3_re,c3_im,c5_re,c5_im} = cfg_for_dpd;
   end
 
-  initial begin
-    if (MAX_TAPS < 1 || MAX_TAPS > 4)
-      $error("MAX_TAPS must be in [1,4]; got %0d",MAX_TAPS);
+  // Elaboration-selected guard: present (and reported at time zero) only for
+  // an illegal parameter value.
+  if (MAX_TAPS < 1 || MAX_TAPS > 4) begin : g_param_guard
+    initial $error("MAX_TAPS must be in [1,4]; got %0d",MAX_TAPS);
   end
 
 `ifndef SYNTHESIS

@@ -34,54 +34,63 @@ module dpd_vector16_memory_poly #(
   output wire logic signed [LANES*W-1:0]                 out_i_vec,
   output wire logic signed [LANES*W-1:0]                 out_q_vec
 );
-  localparam int HISTORY = (MAX_TAPS > 1) ? MAX_TAPS-1 : 1;
   localparam int PIPE_STAGES = 11;
-  logic signed [W-1:0] history_i [0:HISTORY-1];
-  logic signed [W-1:0] history_q [0:HISTORY-1];
   logic [LANES-1:0] lane_in_ready, lane_out_valid;
   logic signed [LANES*MAX_TAPS*W-1:0] lane_i_taps, lane_q_taps;
   logic [1:0] meta_pipe [0:PIPE_STAGES-1];
 
   // The lanes are one atomic temporal word, not independently backpressured
-  // streams.  Every dpd_memory_poly instance has the same control pipeline;
-  // use lane 0 as the registered word transaction control.  This avoids a
-  // wide reduction tree on the timing-critical DPD -> interpolator boundary.
-  // Simulation assertions below make the lockstep contract executable.
+  // streams.  Every dpd_memory_poly_core instance has the same control
+  // pipeline; use lane 0 as the registered word transaction control.  This
+  // avoids a wide reduction tree on the timing-critical DPD -> interpolator
+  // boundary. Simulation assertions below make the lockstep contract
+  // executable.
   assign in_ready = lane_in_ready[0];
   assign out_valid = lane_out_valid[0];
   assign out_meta = meta_pipe[PIPE_STAGES-1];
 
-  always_comb begin
-    for (int lane = 0; lane < LANES; lane = lane + 1) begin
-      for (int tap = 0; tap < MAX_TAPS; tap = tap + 1) begin
-        if (tap <= lane) begin
-          lane_i_taps[(lane*MAX_TAPS+tap)*W +: W] = in_i_vec[(lane-tap)*W +: W];
-          lane_q_taps[(lane*MAX_TAPS+tap)*W +: W] = in_q_vec[(lane-tap)*W +: W];
-        end else begin
-          lane_i_taps[(lane*MAX_TAPS+tap)*W +: W] = history_i[tap-lane-1];
-          lane_q_taps[(lane*MAX_TAPS+tap)*W +: W] = history_q[tap-lane-1];
-        end
-      end
-    end
+  // Elaboration-time guard: the shared history holds at most one word.
+  if (MAX_TAPS > LANES + 1) begin : g_param_guard
+    initial $error("dpd_vector16_memory_poly requires MAX_TAPS <= LANES + 1");
   end
 
-  always_ff @(posedge clk or negedge rst_n) begin
-    if (!rst_n) begin
-      for (int h = 0; h < HISTORY; h = h + 1) begin
-        history_i[h] <= '0;
-        history_q[h] <= '0;
-      end
-    end else if (in_valid && in_ready) begin
-      for (int h = 0; h < HISTORY; h = h + 1) begin
-        if (h < LANES) begin
-          history_i[h] <= in_i_vec[(LANES-1-h)*W +: W];
-          history_q[h] <= in_q_vec[(LANES-1-h)*W +: W];
-        end else begin
-          history_i[h] <= history_i[h-LANES];
-          history_q[h] <= history_q[h-LANES];
+  if (MAX_TAPS > 1) begin : g_history
+    // Shared MAX_TAPS-1 sample history from the previously accepted word.
+    localparam int HISTORY = MAX_TAPS - 1;
+    logic signed [W-1:0] history_i [0:HISTORY-1];
+    logic signed [W-1:0] history_q [0:HISTORY-1];
+
+    always_comb begin
+      for (int lane = 0; lane < LANES; lane = lane + 1) begin
+        for (int tap = 0; tap < MAX_TAPS; tap = tap + 1) begin
+          if (tap <= lane) begin
+            lane_i_taps[(lane*MAX_TAPS+tap)*W +: W] = in_i_vec[(lane-tap)*W +: W];
+            lane_q_taps[(lane*MAX_TAPS+tap)*W +: W] = in_q_vec[(lane-tap)*W +: W];
+          end else begin
+            lane_i_taps[(lane*MAX_TAPS+tap)*W +: W] = history_i[tap-lane-1];
+            lane_q_taps[(lane*MAX_TAPS+tap)*W +: W] = history_q[tap-lane-1];
+          end
         end
       end
     end
+
+    always_ff @(posedge clk or negedge rst_n) begin
+      if (!rst_n) begin
+        for (int h = 0; h < HISTORY; h = h + 1) begin
+          history_i[h] <= '0;
+          history_q[h] <= '0;
+        end
+      end else if (in_valid && in_ready) begin
+        for (int h = 0; h < HISTORY; h = h + 1) begin
+          history_i[h] <= in_i_vec[(LANES-1-h)*W +: W];
+          history_q[h] <= in_q_vec[(LANES-1-h)*W +: W];
+        end
+      end
+    end
+  end else begin : g_current_sample
+    // One tap: each lane's window is its own current sample.
+    assign lane_i_taps = in_i_vec;
+    assign lane_q_taps = in_q_vec;
   end
 
   // Carry frame-start and lookahead-tail tags through the same enabled
@@ -90,7 +99,7 @@ module dpd_vector16_memory_poly #(
     if (!rst_n) begin
       for (int stage = 0; stage < PIPE_STAGES; stage = stage + 1)
         meta_pipe[stage] <= '0;
-    end else if (in_ready || !out_valid) begin
+    end else if (in_ready) begin  // in_ready = out_ready || !out_valid
       meta_pipe[0] <= in_valid ? in_meta : '0;
       for (int stage = 1; stage < PIPE_STAGES; stage = stage + 1)
         meta_pipe[stage] <= meta_pipe[stage-1];
@@ -98,20 +107,18 @@ module dpd_vector16_memory_poly #(
   end
 
   for (genvar lane = 0; lane < LANES; lane = lane + 1) begin : g_lane
-    dpd_memory_poly #(
-      .W(W), .COEFF_W(COEFF_W), .COEFF_FRAC(COEFF_FRAC),
-      .MAX_TAPS(MAX_TAPS), .USE_EXTERNAL_TAPS(1)
+    dpd_memory_poly_core #(
+      .W(W), .COEFF_W(COEFF_W), .COEFF_FRAC(COEFF_FRAC), .MAX_TAPS(MAX_TAPS)
     ) u_dpd (
       .clk(clk), .rst_n(rst_n), .active_taps(active_taps),
       .c1_re(c1_re), .c1_im(c1_im), .c3_re(c3_re), .c3_im(c3_im),
       .c5_re(c5_re), .c5_im(c5_im),
-      .i_in(in_i_vec[lane*W +: W]), .q_in(in_q_vec[lane*W +: W]),
       .i_tap_vec(lane_i_taps[(lane*MAX_TAPS)*W +: MAX_TAPS*W]),
       .q_tap_vec(lane_q_taps[(lane*MAX_TAPS)*W +: MAX_TAPS*W]),
       .in_valid(in_valid && in_ready), .in_ready(lane_in_ready[lane]),
       .i_out(out_i_vec[lane*W +: W]), .q_out(out_q_vec[lane*W +: W]),
       .out_valid(lane_out_valid[lane]), .out_ready(out_ready),
-      .sample_count(), .saturation_count()
+      .sat_out()
     );
   end
 

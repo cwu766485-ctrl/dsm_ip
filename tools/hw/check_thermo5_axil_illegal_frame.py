@@ -13,9 +13,6 @@ class ExpectedNegativeCheckError(ValueError):
     pass
 
 
-# This one-quantum negative test closes a malformed marker at the first
-# centered-cubic stage. The stage-2 assertion is not expected to fail because
-# the test does not issue same-frame data after a stage-2 tail.
 EXPECTED_EVENTS = (
     (
         "cdc_frame_alignment",
@@ -29,18 +26,7 @@ EXPECTED_EVENTS = (
         ),
         "DSM frame_start was not aligned to a 56-sample boundary",
     ),
-    (
-        "centered_cubic_stage1_frame_tail",
-        re.compile(
-            r'^"rtl/interp/dsm_interp_x2_centered_cubic_vector\.sv", 310: '
-            r'(?:thermo5_sku_uvm_tb|'
-            r'dsm_v13_multi_sku_uvm_tb\.g_product\.selected_product_sku)'
-            r'\.dut\.u_frontend\.g_interp1_centered\.'
-            r'u_interp_1\.unnamed\$\$_1: started at \d+ps failed at \d+ps$',
-            re.MULTILINE,
-        ),
-        "centered cubic frame-end vector was followed by same-frame data",
-    ),
+
 )
 
 
@@ -56,12 +42,9 @@ def audit_log_text(text: str) -> dict[str, object]:
         found[name] = len(events)
 
     cdc_message = EXPECTED_EVENTS[0][2]
-    cubic_message = EXPECTED_EVENTS[1][2]
-    if text.count(cdc_message) != 1 or text.count(cubic_message) != 1:
+    if text.count(cdc_message) != 1:
         raise ExpectedNegativeCheckError(
-            "expected CDC and centered-cubic stage-1 assertion messages once; "
-            f"found {text.count(cdc_message)} and "
-            f"{text.count(cubic_message)}"
+            f"expected one CDC assertion message; found {text.count(cdc_message)}"
         )
 
     rtl_error_lines = re.findall(r'^Error: "rtl/', text, flags=re.MULTILINE)

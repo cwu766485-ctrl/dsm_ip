@@ -219,6 +219,7 @@ class thermo5_axil_register_predictor extends uvm_component;
             $sformatf("unexpected accepted TLAST after %0d packet beats; expected a multiple of 32",
               accepted_packet_beats_model))
         end
+        return;
       end
       expected_pa_words_model += (accepted_packet_beats_model * 14) / 8;
       accepted_packet_beats_model=0;

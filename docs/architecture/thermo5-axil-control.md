@@ -63,9 +63,11 @@ of 32-beat quanta: 32, 64, 96, ... accepted 14-lane beats. Each quantum is
 448 complex samples, 56 core words, and 56 output words per plane. This
 preserves both the 14:8 gearbox/superframe alignment and the raw GT-user
 serializer's 56-word boundary. `TLAST` is legal only on the last accepted beat
-of a quantum; an early `TLAST` sets sticky `core_protocol_error` and does not
-reset beat alignment or close the packet. The frozen parallel-config SKU is
-unchanged and has no `TLAST` port.
+of a quantum. An early `TLAST` on an accepted beat sets sticky
+`core_protocol_error`. Its payload remains in the current packet, with beat
+alignment and ingress open through the next accepted legal `TLAST`. The
+AXI-Lite wrapper forwards only that legal marker to the CDC. Reset clears
+the sticky error. The parallel configuration has no `TLAST` port.
 
 If STOP arrives mid-packet, the source side continues accepting that packet
 through its legal `TLAST`, then closes ingress. The core remains enabled and

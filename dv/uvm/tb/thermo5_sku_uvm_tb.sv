@@ -245,8 +245,22 @@ module thermo5_sku_uvm_tb #(parameter int DSM_ARCH=2);
 `endif
   // Verification-only observation point for reset-state closure.
   for(genvar lane=0;lane<16;lane++) begin : g_dpd_observe
-    assign bus.dpd_sample_count[lane]=dut.u_frontend.g_memory_dpd.u_memory_dpd.g_lane[lane].u_dpd.sample_count;
-    assign bus.dpd_saturation_count[lane]=dut.u_frontend.g_memory_dpd.u_memory_dpd.g_lane[lane].u_dpd.saturation_count;
+    wire lane_reset_n = dut.u_frontend.g_memory_dpd.u_memory_dpd.g_lane[lane].u_dpd.rst_n;
+    wire sample_fire = dut.u_frontend.g_memory_dpd.u_memory_dpd.g_lane[lane].u_dpd.in_valid && dut.u_frontend.g_memory_dpd.u_memory_dpd.g_lane[lane].u_dpd.in_ready;
+    wire saturation_fire = dut.u_frontend.g_memory_dpd.u_memory_dpd.g_lane[lane].u_dpd.out_valid && dut.u_frontend.g_memory_dpd.u_memory_dpd.g_lane[lane].u_dpd.out_ready &&
+                           dut.u_frontend.g_memory_dpd.u_memory_dpd.g_lane[lane].u_dpd.sat_out;
+    logic [31:0] sample_count_q, saturation_count_q;
+    always @(posedge dut.u_frontend.g_memory_dpd.u_memory_dpd.g_lane[lane].u_dpd.clk or negedge lane_reset_n) begin
+      if (!lane_reset_n) begin
+        sample_count_q <= 32'd0;
+        saturation_count_q <= 32'd0;
+      end else begin
+        if (sample_fire) sample_count_q <= sample_count_q + 32'd1;
+        if (saturation_fire) saturation_count_q <= saturation_count_q + 32'd1;
+      end
+    end
+    assign bus.dpd_sample_count[lane]=sample_count_q;
+    assign bus.dpd_saturation_count[lane]=saturation_count_q;
   end
   assign bus.cdc_residual = dut.u_cdc.rem_count_q;
   assign bus.cdc_core_valid = dut.core_valid;
@@ -257,15 +271,16 @@ module thermo5_sku_uvm_tb #(parameter int DSM_ARCH=2);
   assign bus.cdc_core_q_vec = dut.core_q_vec;
   assign bus.cdc_core_frame_gain = dut.core_frame_gain;
   assign bus.cdc_end_pending = dut.u_cdc.end_pending_q;
-  assign bus.cdc_end_remaining = dut.u_cdc.end_remaining_q;
+  // The CDC keeps a single pending flag; the frame ends on the next
+  // residual-only (rem=8) word, so the remaining distance is 8 or 0.
+  assign bus.cdc_end_remaining = dut.u_cdc.end_pending_q ? 5'd8 : 5'd0;
   assign bus.cdc_source_reset_released = dut.u_cdc.s_rst_n;
   assign bus.ef2_input_valid = dut.u_frontend.i2_fifo_valid;
   assign bus.ef2_input_ready = dut.u_frontend.tid_ready;
   assign bus.ef2_input_i_vec = dut.u_frontend.i2_fifo_i;
   assign bus.ef2_input_q_vec = dut.u_frontend.i2_fifo_q;
-  assign bus.cdc_end_false_arm = dut.u_cdc.advance &&
-    (dut.u_cdc.rem_count_q >= 8) && dut.u_cdc.end_pending_q &&
-    (dut.u_cdc.end_remaining_q > 8);
+  // No false-arm state exists after the pending-flag simplification.
+  assign bus.cdc_end_false_arm = 1'b0;
 `ifdef THERMO5_XPM_FIFO
   // Monitor only: expose the exact XPM FWFT state and synchronous read reset.
   assign bus.xpm_fwft_state = dut.u_cdc.g_xpm_fifo.u_async_fifo.u_xpm_fifo_async.gnuram_async_fifo.xpm_fifo_base_inst.curr_fwft_state;

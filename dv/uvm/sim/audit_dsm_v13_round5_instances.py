@@ -65,7 +65,7 @@ WIRING = {
     "rtl/tx_bandpass_if/tid32_thermo5_axi_lite_axis_frontend_tx.sv": (".MAX_TAPS(DPD_MAX_TAPS)",),
     "rtl/dpd/dpd_memory_poly.v": ("comb_tap < MAX_TAPS", "comb_tap < ((MAX_TAPS + 1) / 2)",
                                  "tap < MAX_TAPS-1", "if (USE_EXTERNAL_TAPS != 0)"),
-    "rtl/dpd/dpd_vector16_memory_poly.sv": (".MAX_TAPS(MAX_TAPS), .USE_EXTERNAL_TAPS(1)", ".active_taps(active_taps)", ".c1_re(c1_re), .c1_im(c1_im), .c3_re(c3_re), .c3_im(c3_im)", ".c5_re(c5_re), .c5_im(c5_im)"),
+    "rtl/dpd/dpd_vector16_memory_poly.sv": ("dpd_memory_poly_core #(", ".MAX_TAPS(MAX_TAPS)", ".active_taps(active_taps)", ".c1_re(c1_re), .c1_im(c1_im), .c3_re(c3_re), .c3_im(c3_im)", ".c5_re(c5_re), .c5_im(c5_im)"),
 }
 
 
@@ -185,7 +185,7 @@ def inventory(report, config, ef2_proven=False, single_tap_proofs=(),
                     raise ValueError(f"counter disagrees with instance score: {instance}/{metric}")
                 count = 0
                 if (config.endswith("_product") and metric == "toggle"
-                        and module in {"dpd_memory_poly", "dpd_vector16_memory_poly"}
+                        and module in {"dpd_memory_poly", "dpd_memory_poly_core", "dpd_vector16_memory_poly"}
                         and ".g_memory_dpd.u_memory_dpd" in instance):
                     table = re.search(r"<caption><b>Port Details</b></caption>(.*?)</table>", body, re.S)
                     if not table:
@@ -205,7 +205,7 @@ def inventory(report, config, ef2_proven=False, single_tap_proofs=(),
                                                     reason="Direct constant connection in frozen Product UVM elaboration",
                                                     urg_anchor=link, report_sha256=digest(detail)))
                         count += 2 * width
-                one_tap_lane = (module == "dpd_memory_poly" and
+                one_tap_lane = (module in {"dpd_memory_poly", "dpd_memory_poly_core"} and
                                 ".g_memory_dpd.u_memory_dpd.g_lane[" in instance)
                 if one_tap_lane and metric == "toggle" and "a_second_pair_zero" in single_tap_proofs:
                     found = set()
@@ -226,7 +226,8 @@ def inventory(report, config, ef2_proven=False, single_tap_proofs=(),
                                 count += 1
                     if found != SINGLE_TAP_PAIR:
                         raise ValueError(f"missing second pair report rows: {instance}")
-                if one_tap_lane and metric == "cond" and "a_invalid_output_no_saturation" in single_tap_proofs:
+                if (one_tap_lane and module == "dpd_memory_poly" and metric == "cond"
+                        and "a_invalid_output_no_saturation" in single_tap_proofs):
                     for line, kind, predicate, operand in condition_gaps(body):
                         if line == 337 and kind == "EXPRESSION" and operand == ("0", "1") and predicate == (
                             "(valid_pipe[(PIPE_STAGES - 1)] && (sat_i || sat_q))"
@@ -427,7 +428,7 @@ def main():
                         continue
                     if "No" not in values[2:4]:
                         continue
-                    proven = "a_second_pair_zero" in single_tap_proofs and row["module"] == "dpd_memory_poly" and values[0] in SINGLE_TAP_PAIR
+                    proven = "a_second_pair_zero" in single_tap_proofs and row["module"] in {"dpd_memory_poly", "dpd_memory_poly_core"} and values[0] in SINGLE_TAP_PAIR
                     toggle.append(dict(**common, signal=values[0], down_covered=values[2], up_covered=values[3],
                                        status="WAIVED" if proven else "OPEN"))
         write(args.output / "round5_focus_condition_gaps.csv", gaps)
