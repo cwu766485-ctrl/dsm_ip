@@ -18,6 +18,7 @@ from dsm_refmodel.thermo5 import (
     mash11_weighted_plane_code,
     write_vectors,
 )
+from dsm_refmodel.thermo5_mash import corrected_fourplane_words, fourplane_decode
 
 
 class Thermo5ReferenceTests(unittest.TestCase):
@@ -156,12 +157,16 @@ class Thermo5ReferenceTests(unittest.TestCase):
             i_words, q_words, starts, gains, step=5120, tidsm_order=2)
         self.assertEqual(len(output), len(i_words))
 
-    def test_centered_mash11_product_oracle_uses_weighted_pa_planes(self):
+    def test_centered_mash11_unrolled_oracle_uses_weighted_pa_planes(self):
+        # Historical unrolled MASH11 oracle with the 2-PA weighted code and its
+        # +2 cancellation level. Round 7 moved dsm_mode="mash11" to the
+        # recovered product oracle (see the four-plane test below) and kept
+        # this one as "mash11_unrolled".
         i_words, q_words, starts, gains = generate_source_vectors(
             words=14, seed=22731, frame_start_words=(1, 8),
             frame_gains=(16384, 14336))
         output = run_centered_cubic_frontend(
-            i_words, q_words, starts, gains, dsm_mode="mash11")
+            i_words, q_words, starts, gains, dsm_mode="mash11_unrolled")
         self.assertEqual(len(output), len(i_words))
         self.assertTrue(all(len(word) == 4 for word in output))
         self.assertTrue(all(0 <= plane < (1 << 64)
@@ -192,6 +197,34 @@ class Thermo5ReferenceTests(unittest.TestCase):
                     self.assertEqual(code, list(mash11_weighted_plane_code(level)))
                     levels.add(level)
         self.assertTrue({-3, -1, 1, 2, 3}.issubset(levels))
+
+    def test_mash11_product_fourplane_oracle_alphabet_latency_and_dc(self):
+        # Product MASH11 (dsm_mode="mash11"): y = q1 + q2 - q2[n-1] per lane,
+        # encoded one-hot on four planes weighted [-3, -1, +1, +3].
+        i_words, q_words, starts, gains = generate_source_vectors(
+            words=14, seed=22731, frame_start_words=(1, 8),
+            frame_gains=(16384, 14336))
+        frontend = run_centered_cubic_frontend(
+            i_words, q_words, starts, gains, dsm_mode="mash11")
+        self.assertEqual(len(frontend), len(i_words))
+        self.assertTrue(all(len(word) == 4 and all(0 <= p < (1 << 64) for p in word)
+                            for word in frontend))
+
+        words, latency = 96, 66  # stage alignment: 34 + 32 words
+        dc = corrected_fourplane_words([(12000, -20000)] * (32 * words))
+        idle = corrected_fourplane_words([(0, 0)] * (32 * words))
+        levels = [fourplane_decode(word) for word in dc]
+        self.assertEqual({v for word in levels for lane in word for v in lane},
+                         {-3, -1, 1, 3})
+        # Output before the pipeline fills does not depend on the input.
+        self.assertEqual(dc[:latency], idle[:latency])
+        self.assertNotEqual(dc[latency], idle[latency])
+        # Sum of y telescopes to sum of q1 plus edge terms, and q1 tracks
+        # x / 2^15 within one residue, so the mean error is below 3 / n.
+        n = (words - latency) * 32
+        for component, x in ((0, 12000), (1, -20000)):
+            mean = sum(lane[component] for word in levels[latency:] for lane in word) / n
+            self.assertLess(abs(mean - x / 32768), 3 / n)
 
     def test_memory_polynomial_unity_and_nonlinear_q_formats(self):
         samples = [(16384, 0), (0, -8192), (12000, 7000)]
