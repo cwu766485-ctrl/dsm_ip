@@ -8,7 +8,7 @@ import os
 from pathlib import Path
 import subprocess
 
-from run_v18_product_refresh import CONFIG
+from thermo5_regression_lib import CONFIG
 
 
 def merge(sku, mode, frozen, consolidation, output, urg, *, targeted_dpd=None, targeted_scenarios=()):

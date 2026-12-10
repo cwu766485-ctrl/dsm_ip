@@ -12,8 +12,9 @@ import subprocess
 import sys
 
 from run_v18_dpd_gap_targets import execute as run_dpd
-from run_v18_gate3 import digest, lifecycle, random_packet
-from run_v18_product_refresh import CONFIG, COVERAGE, MODEL, ROOT, run, vectors
+from thermo5_regression_lib import CONFIG, COVERAGE, MODEL, ROOT, digest, run, vectors
+from run_v18_gate3 import lifecycle, random_packet
+
 
 FAMILIES = {"dataflow": 191000, "control": 192000, "reset": 193000,
             "dsp_bittrue": 194000, "boundary": 195000}

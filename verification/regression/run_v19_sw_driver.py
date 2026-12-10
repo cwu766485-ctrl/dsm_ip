@@ -18,8 +18,8 @@ import re
 import subprocess
 import sys
 
-from run_v18_gate3 import digest
-from run_v18_product_refresh import CONFIG, COVERAGE, MODEL, ROOT, SIM, TOP, run
+from thermo5_regression_lib import CONFIG, COVERAGE, MODEL, ROOT, SIM, TOP, digest, run
+
 
 sys.path.insert(0, str(MODEL))
 from dsm_refmodel.thermo5 import (generate_source_vectors, one_tap_complex_coefficients,  # noqa: E402

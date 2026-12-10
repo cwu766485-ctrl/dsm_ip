@@ -9,7 +9,8 @@ import json
 import re
 from pathlib import Path
 
-from run_v18_product_refresh import CONFIG, ROOT
+from thermo5_regression_lib import CONFIG, ROOT
+
 
 ALIGNMENT = "DSM frame_start was not aligned to a 56-sample boundary"
 ERROR_LINE = re.compile(r"^\s*(?:Error|Fatal):[^\n]*", re.M)

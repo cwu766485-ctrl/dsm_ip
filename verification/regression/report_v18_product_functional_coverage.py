@@ -8,7 +8,8 @@ import itertools
 import re
 from pathlib import Path
 
-from run_v18_product_refresh import CONFIG, ROOT
+from thermo5_regression_lib import CONFIG, ROOT
+
 
 PREFIX = "thermo5_sku_uvm_pkg::"
 GROUP_LINE = re.compile(r"^Group : (\S+)$", re.M)

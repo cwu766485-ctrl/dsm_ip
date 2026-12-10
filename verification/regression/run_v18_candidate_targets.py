@@ -9,8 +9,8 @@ import re
 import subprocess
 import sys
 
-from run_v18_gate3 import digest
-from run_v18_product_refresh import CONFIG, COVERAGE, MODEL, ROOT, run, vectors
+from thermo5_regression_lib import CONFIG, COVERAGE, MODEL, ROOT, digest, run, vectors
+
 
 CASES = (
     (0, "fifo_reset_phase", 185100, ("+FIFO_RESET_PREFETCH_ONLY", "+FIFO_RESET_DELAY=2")),

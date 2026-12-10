@@ -11,8 +11,8 @@ import re
 import subprocess
 import sys
 
-from run_v18_gate3 import digest
-from run_v18_product_refresh import CONFIG, COVERAGE, MODEL
+from thermo5_regression_lib import CONFIG, COVERAGE, MODEL, digest
+
 
 CLASSES = ("attenuation", "identity", "boost", "cubic", "quintic")
 GAINS = (8192, 16384, 20480)

@@ -19,7 +19,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-from run_v18_product_refresh import CONFIG, COVERAGE, MODEL, build_product, run
+from thermo5_regression_lib import CONFIG, COVERAGE, MODEL, build_product, run
+
 
 # test, AXI-Lite, seed, words, frame-start words, frame gains, packet beats, plusargs, expectation
 CASES = (

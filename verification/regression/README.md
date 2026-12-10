@@ -64,6 +64,13 @@ recommendations.
 [Signed-gain and final proof attempt](../../docs/evidence/v18-last-mile/REPORT.md)
 records the additional Toggle hits and scoped Formal evidence.
 
+## Shared helpers
+
+`thermo5_regression_lib.py` holds the paths, the two SKU configurations,
+the coverage metrics, the logged subprocess call, the frontend vector
+generator, the product VCS build and the file digest. Every runner imports
+them from there.
+
 ## Supplementary product cases
 
 `run_supplementary_cases.py` runs four product tests that are outside the

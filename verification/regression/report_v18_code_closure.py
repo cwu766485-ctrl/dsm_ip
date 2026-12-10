@@ -12,7 +12,8 @@ from pathlib import Path
 import re
 import sys
 
-from run_v18_product_refresh import CONFIG, ROOT
+from thermo5_regression_lib import CONFIG, ROOT
+
 
 sys.path.insert(0, str(ROOT / "tools/hw"))
 from thermo5_coverage_open_inventory import collect, summarize

@@ -8,7 +8,7 @@ import json
 import re
 from pathlib import Path
 
-from run_v18_product_refresh import CONFIG, ROOT
+from thermo5_regression_lib import CONFIG, ROOT
 
 
 REPORTS = ("hierarchy.txt", "modlist.txt", "modinfo.txt", "groups.txt", "grpinfo.txt", "asserts.txt")

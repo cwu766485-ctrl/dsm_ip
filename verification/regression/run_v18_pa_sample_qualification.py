@@ -10,8 +10,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from run_v18_gate3 import digest
-from run_v18_product_refresh import CONFIG, SIM, TOP, run, vectors
+from thermo5_regression_lib import CONFIG, SIM, TOP, digest, run, vectors
 
 
 def qualify(output, sku):

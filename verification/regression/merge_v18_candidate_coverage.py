@@ -10,7 +10,8 @@ import shlex
 import subprocess
 import sys
 
-from run_v18_product_refresh import CONFIG, ROOT
+from thermo5_regression_lib import CONFIG, ROOT
+
 
 DUT="dsm_v13_multi_sku_uvm_tb.g_product.selected_product_sku.dut"
 

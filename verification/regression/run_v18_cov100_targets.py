@@ -9,7 +9,7 @@ import re
 import subprocess
 import sys
 
-from run_v18_product_refresh import CONFIG, COVERAGE, MODEL, ROOT, run, vectors
+from thermo5_regression_lib import CONFIG, COVERAGE, MODEL, ROOT, run, vectors
 
 
 def generate_vectors(case_dir, sku, words, frame_starts, frame_gains, seed):

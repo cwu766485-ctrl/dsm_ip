@@ -13,18 +13,13 @@ import tempfile
 import threading
 from pathlib import Path
 
-from run_v18_product_refresh import CONFIG, COVERAGE, MODEL, ROOT, run, vectors
+from thermo5_regression_lib import CONFIG, COVERAGE, MODEL, ROOT, digest, run, vectors  # noqa: F401  (digest re-exported)
 
 SEEDS = {"smoke": (180000, 10, 1024), "standard": (180010, 50, 10240),
          "stress": (180060, 10, 102400), "lifecycle": (180070, 30, None)}
 RANDOM_RESULT = re.compile(
     r"THERMO5_TX_RANDOM_PACKET_PASS source=(\d+) PA=(\d+) TLAST=(\d+) "
     r"source_stall=(\d+) PA_stall=(\d+) FIFO_full=(\d+)")
-
-
-def digest(path):
-    with path.open("rb") as file:
-        return hashlib.file_digest(file, "sha256").hexdigest()
 
 
 def lifecycle(seed, sku, case):
