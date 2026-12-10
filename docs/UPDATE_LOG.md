@@ -1,3 +1,35 @@
+## 2026-12-10 — V1.9 slim: generated outputs, dead hooks, frontier archive
+
+- Branch: `dsm_v1.9_slim` from tag `thermo5-v1.9-dv-refactor` (`5dd1d6f`).
+  RTL, `configs/` and `filelists/` unchanged. Tracked files 1,586 to 1,481.
+- Removed: 38 `syn/out/` Vivado run directories (105 files) that no
+  document, script or manifest names; `.gitignore` has excluded `/syn/out/`
+  all along and they were force-added in the 2026-09-24 migration. The
+  three directories cited by reports stay.
+- Retired: `verification/uvm/sim/run_commit_bug_repro.py` and its job in
+  `run_thermo5_dv_package.py` (the job failed on every run: the
+  `dsm_ip_axi_top` RTL, filelist and TB are only on `main`); the
+  `formal-check-tools` target (probe script only on `main`); two help lines
+  naming missing IP coverage scripts. The formal README's wrapper-FPV
+  section and the commit-bug case study now point to `main`.
+- Moved: frontier history (65 sections, V1.3 to the V1.8 coverage closure)
+  verbatim to `docs/exec-plans/completed/execution-frontier-archive-20261210.md`;
+  the frontier is 44 lines plus this note. One same-directory link was
+  repointed; no other link changed resolution.
+- Not changed, by policy: historical evidence documents and data
+  (`docs/asic/archive/README.md` keeps reports at their tracked paths, and
+  the V1.8 release manifest records its hash); active plans listed by path
+  in `docs/evidence/EVIDENCE_MANIFEST.json`.
+- Checks: `build_dv_inventory.py --check` up to date;
+  `audit_v18_vplan_traceability.py --check` 0 errors;
+  `check_v19_testpoints.py` 0 errors; `make v15-infrastructure` 50/50 OK;
+  `run_thermo5_dv_package.py --dry-run` DRY_RUN with jobs coverage and
+  formal; scan of live scripts for repository paths that do not exist:
+  only test fixtures and a historical-revision export remain.
+- Limitations: no simulation reran, because no DV source, filelist or RTL
+  changed; `run_frozen_sku_coverage_triage_linux.sh` still names a missing
+  VDB rebuild script on its fallback path (works when a VDB is given).
+
 ## 2026-12-10 — V1.9 DV refactor: Phases C, D, E and Phase 5 signoff
 
 - Branch: `dsm_v1.9_dv_refactor`, commits `eae8001` (C), `8d391d8` (D1),
