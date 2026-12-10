@@ -65,7 +65,7 @@ URG ?= $(if $(VCS_HOME),$(VCS_HOME)/bin/urg,urg)
 	dv-coverage dv-equivalence dv-signoff
 
 dv-help:
-	@echo "make dv-check        Static gates: DV inventory, V1.8 traceability, V1.9 testpoints, unit tests"
+	@echo "make dv-check        Static gates: DV inventory, ai-native maps, V1.8 traceability, V1.9 testpoints, unit tests"
 	@echo "make dv-regression   78-case dual-SKU product base plus supplementary cases (VCS, URG)"
 	@echo "make dv-random       Five-family product campaign on the dv-regression builds (DV_SEEDS per family)"
 	@echo "make dv-sw           V1.9 C-driver host checks and 108-run DPI-C regression"
@@ -77,6 +77,7 @@ dv-help:
 
 dv-check:
 	$(PYTHON) tools/dv/build_dv_inventory.py --check
+	$(PYTHON) tools/dv/build_ai_native_docs.py --check
 	$(PYTHON) tools/hw/audit_v18_vplan_traceability.py --check --no-write
 	$(PYTHON) tools/hw/check_v19_testpoints.py
 	$(MAKE) --no-print-directory v15-infrastructure

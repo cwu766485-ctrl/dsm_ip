@@ -1,5 +1,3 @@
-<!-- organize-chip-project:generated-file -->
-
 # Repository map
 
 The current two-SKU source/configuration and evidence binding is in
@@ -33,400 +31,73 @@ UVM roles, Formal proof sources and historical campaign launchers.
 - Formal and directed verification live under `verification/`. V1.4
   evidence retains its revision-bound identifiers.
 
-Generated from a bounded scan; verify any heuristic before relying on it.
+Sections between `GENERATED` markers are rebuilt from tracked files by
+`tools/dv/build_ai_native_docs.py`; edit only the text outside them.
 
 ## Top-level layout
 
-- `.github/`
-- `cksum_dir/`
-- `data/`
-- `docs/`
-- `fpga/`
-- `models/`
-- `rtl/`
-- `syn/`
-- `tmp/`
-- `tools/`
-- `verification/uvm/`
-- `verification/directed/`
-- `.gitattributes`
-- `.gitignore`
-- `AGENTS.md`
-- `AXIS_SKID_BUFFER.mr`
-- `BP_FS4_IQ_MIXER.mr`
-- `CODE_OF_CONDUCT.md`
-- `CONTRIBUTING.md`
-- `DPD_FRONTEND.mr`
-- `DPD_LUT.mr`
-- `DPD_MEMORY_POLY.mr`
-- `DPD_OBSERVER.mr`
-- `DPD_POLY.mr`
-- `DPD_SAT_SIGNED.mr`
-- `DPD_SEED_PREDICTOR.mr`
-- `DPD_VECTOR16_MEMORY_POLY.mr`
-- `DPD_VECTOR_ELASTIC_BUFFER.mr`
-- `DSM_ASYNC_FIFO.mr`
-- `DSM_AXIS14_TO_CORE8_CDC.mr`
-- `DSM_CORE.mr`
-- `DSM_CORE_BP_EF2.mr`
-- `DSM_CORE_BP_SINGLE.mr`
-- `DSM_CORE_DSM2.mr`
-- `DSM_CORE_EF1.mr`
-- `DSM_CORE_EF2.mr`
-- `DSM_CORE_MASH11.mr`
-- `DSM_CORE_MASH111.mr`
-- `DSM_CORE_MASH22.mr`
-- `DSM_CORE_MULTIBIT.mr`
-- `DSM_CORE_MULTIBIT_EF1.mr`
-- `DSM_CORE_MULTIBIT_EF2.mr`
-- `DSM_CORE_MULTIBIT_LP1.mr`
-- `DSM_CORE_MULTIBIT_LP2.mr`
-- `DSM_CORE_MULTIBIT_MASH11.mr`
-- `DSM_CORE_MULTIBIT_MASH111.mr`
-- `DSM_CORE_MULTIBIT_MASH22.mr`
-- `DSM_FRAME_GAIN_VECTOR.mr`
-- `DSM_INTERP2_HALFBAND.mr`
-- `DSM_INTERP_CIC_DIRECT.mr`
-- `DSM_INTERP_FIR_FIXED.mr`
-- `DSM_INTERP_FIR_I2_POLYPHASE.mr`
-- `DSM_INTERP_FIR_POLYPHASE.mr`
-- `DSM_INTERP_FRONTEND.mr`
-- `DSM_INTERP_X2_POLYPHASE_VECTOR.mr`
-- `DSM_IP_AXI_READ_MUX.mr`
-- `DSM_IP_AXI_TOP.mr`
-- `DSM_IP_CORE.mr`
-- `DSM_IP_TOP.mr`
-- `DSM_RESET_SYNC.mr`
-- `DUC_FS4_MERGE.mr`
-- `DUC_FS4_MERGE_SIGNED.mr`
-- `DUC_NCO_MIX_SIGNED.mr`
-- `LICENSE`
-- `README.md`
-- `SECURITY.md`
-- `TID32_CARTESIAN_FS4_GT_TX.mr`
-- `TID32_THERMO3_AXIS_FRONTEND_TX.mr`
-- `TID32_THERMO3_AXIS_FRONTEND_TX_ASIC_DC.mr`
-- `TID32_THERMO3_FRONTEND_TX.mr`
-- `TID32_THERMO3_FS4_MULTIPA_TX.mr`
-- `TID32_THERMO5_AXIS_FRONTEND_TX.mr`
-- `TID32_THERMO5_AXIS_FRONTEND_TX_ASIC_DC.mr`
-- `TID32_THERMO5_FRONTEND_TX.mr`
-- `TID32_THERMO5_FS4_MULTIPA_TX.mr`
-- `TX_BP_IF_TOP.mr`
-- `axis_skid_buffer-verilog.pvl`
-- `axis_skid_buffer-verilog.syn`
-- `bp_fs4_iq_mixer-verilog.pvl`
-- `bp_fs4_iq_mixer-verilog.syn`
-- `clockInfo.txt`
-- `command.log`
-- `dpd_frontend-verilog.pvl`
-- `dpd_frontend-verilog.syn`
-- `dpd_lut-verilog.pvl`
-- `dpd_lut-verilog.syn`
-- `dpd_memory_poly-verilog.pvl`
-- `dpd_memory_poly-verilog.syn`
-- `dpd_observer-verilog.pvl`
-- `dpd_observer-verilog.syn`
-- `dpd_poly-verilog.pvl`
-- `dpd_poly-verilog.syn`
+<!-- BEGIN GENERATED: layout -->
+| Path | Tracked files | Role |
+| --- | --- | --- |
+| `.github/` | 5 | CI workflows (DV syntax/compile checks, repository hygiene) |
+| `asic/` | 61 | ASIC flows: synthesis, STA, LEC, power, DFT, GLS and the V1.8 release package |
+| `configs/` | 2 | Product SKU configurations (EF1, MASH11) |
+| `data/` | 1 | Policy placeholder for small redistributable regression inputs |
+| `docs/` | 746 | Specifications, plans, evidence reports and this map |
+| `dv/` | link to `verification/` | Link to verification/ kept for recorded evidence paths |
+| `filelists/` | 7 | Canonical RTL source lists per SKU and target (ASIC, FPGA, backend) |
+| `fpga/` | 16 | ZU15EG board integration and FPGA support flows |
+| `integration/` | 4 | ASIC-top smoke test and RF serializer stub |
+| `matlab/` | link to `models/` | Link to models/ kept for recorded evidence paths |
+| `models/` | 27 | MATLAB fixed-point and bit-true reference models and vector generators |
+| `rtl/` | 41 | Canonical synthesizable RTL |
+| `sw/` | 12 | V1.9 C reference driver and its host checks |
+| `syn/` | 50 | FPGA OOC synthesis/implementation scripts, constraints and cited reports |
+| `tests/` | 1 | Repository infrastructure tests (make v15-infrastructure) |
+| `tools/` | 52 | DV, hardware-evidence and EDA automation scripts |
+| `verification/` | 394 | DV platform: UVM, formal, directed, regression, inventory |
+
+Top-level files: `.gitattributes`, `.gitignore`, `AGENTS.md`, `CHANGELOG.md`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `LICENSE`, `Makefile`, `README.md`, `SECURITY.md`.
+
+Links inside the tree: `asic/dc` -> `synthesis`, `asic/fm` -> `lec`, `asic/gls/audit_baseline.py` -> `scripts/audit_baseline.py`, `asic/gls/build_release.py` -> `scripts/build_release.py`, `asic/gls/config/ef1/product.yaml` -> `../../../../configs/sku/ef1.yaml`, `asic/gls/config/mash11/product.yaml` -> `../../../../configs/sku/mash11.yaml`, `asic/gls/run_gls.py` -> `scripts/run_gls.py`, `asic/pt` -> `sta`, `docs/asic/THERMO5_V18_ASIC_FLOW_SUMMARY.md` -> `../../asic/release/signoff_summary/THERMO5_V18_ASIC_FLOW_SUMMARY.md`, `docs/asic/THERMO5_V18_DUAL_SKU_GLS_FINAL_REPORT.md` -> `../../asic/release/signoff_summary/THERMO5_V18_DUAL_SKU_GLS_FINAL_REPORT.md`, `docs/asic/THERMO5_V18_FINAL_PPA.md` -> `../../asic/release/signoff_summary/THERMO5_V18_FINAL_PPA.md`, `docs/asic/THERMO5_V18_OPEN_ISSUE_REGISTER.md` -> `../../asic/release/known_issues/THERMO5_V18_OPEN_ISSUE_REGISTER.md`, `docs/asic/THERMO5_V18_REPRODUCIBILITY_GUIDE.md` -> `../../asic/release/signoff_summary/THERMO5_V18_REPRODUCIBILITY_GUIDE.md`, `docs/asic/data/thermo5-v18-release-manifest.json` -> `../../../asic/release/manifest/thermo5-v18-release-manifest.json`, `docs/verification/THERMO5_V18_FINAL_VERIFICATION_SUMMARY.md` -> `../../asic/release/signoff_summary/THERMO5_V18_FINAL_VERIFICATION_SUMMARY.md`, `fpga/zu15eg/rtl/thermo5_qsfp_gt14_parent.sv` -> `../../../rtl/top/fpga/thermo5_qsfp_gt14_parent.sv`, `rtl/axis/dsm_async_fifo.sv` -> `../common/fifo/dsm_async_fifo.sv`, `rtl/axis/dsm_axis14_to_core8_cdc.sv` -> `../datapath/gearbox/dsm_axis14_to_core8_cdc.sv`, `rtl/axis/dsm_frame_power_ctrl.sv` -> `../control/dsm_frame_power_ctrl.sv`, `rtl/axis/dsm_reset_sync.sv` -> `../common/reset/dsm_reset_sync.sv`, `rtl/axis/dsm_xpm_async_fifo.sv` -> `../top/fpga/dsm_xpm_async_fifo.sv`, `rtl/dpd/dpd_memory_poly.v` -> `../datapath/dpd/dpd_memory_poly.v`, `rtl/dpd/dpd_memory_poly_core.v` -> `../datapath/dpd/dpd_memory_poly_core.v`, `rtl/dpd/dpd_poly.v` -> `../datapath/dpd/dpd_poly.v`, `rtl/dpd/dpd_vector16_memory_poly.sv` -> `../datapath/dpd/dpd_vector16_memory_poly.sv`, `rtl/dpd/dpd_vector_elastic_buffer.sv` -> `../datapath/dpd/dpd_vector_elastic_buffer.sv`, `rtl/dsm/singlebit/dsm_core_mash11.sv` -> `../../datapath/dsm/mash11/dsm_core_mash11.sv`, `rtl/frontend/dsm_frame_gain_vector.sv` -> `../datapath/dsm_frame_gain_vector.sv`, `rtl/gt/gt_tx_raw64_boundary.sv` -> `../rf_interface/gt_tx_raw64_boundary.sv`, `rtl/gt/gt_tx_user_bridge.sv` -> `../rf_interface/gt_tx_user_bridge.sv`, `rtl/gt/thermo5_raw64_continuous_tx.sv` -> `../rf_interface/thermo5_raw64_continuous_tx.sv`, `rtl/interp/dsm_interp_x2_centered_cubic_vector.sv` -> `../datapath/interpolation/dsm_interp_x2_centered_cubic_vector.sv`, `rtl/interp/dsm_interp_x2_polyphase_vector.sv` -> `../datapath/interpolation/dsm_interp_x2_polyphase_vector.sv`, `rtl/tx_bandpass_if/thermo5_dpd_axi_lite_cfg.sv` -> `../interface/axi_lite/thermo5_dpd_axi_lite_cfg.sv`, `rtl/tx_bandpass_if/tid32_cartesian_ef2_fs4_gt_tx.sv` -> `../datapath/dsm/experimental/ef2/tid32_cartesian_ef2_fs4_gt_tx.sv`, `rtl/tx_bandpass_if/tid32_cartesian_fs4_gt_tx.sv` -> `../datapath/dsm/ef1/tid32_cartesian_fs4_gt_tx.sv`, `rtl/tx_bandpass_if/tid32_mash11_weighted_pa_tx.sv` -> `../datapath/dsm/mash11/tid32_mash11_weighted_pa_tx.sv`, `rtl/tx_bandpass_if/tid32_thermo5_axi_lite_axis_frontend_tx.sv` -> `../core/tid32_thermo5_axi_lite_axis_frontend_tx.sv`, `rtl/tx_bandpass_if/tid32_thermo5_axis_frontend_tx.sv` -> `../interface/axis/tid32_thermo5_axis_frontend_tx.sv`, `rtl/tx_bandpass_if/tid32_thermo5_frontend_tx.sv` -> `../core/tid32_thermo5_frontend_tx.sv`, `rtl/tx_bandpass_if/tid32_thermo5_fs4_multipa_tx.sv` -> `../datapath/ti_duc/tid32_thermo5_fs4_multipa_tx.sv`, `syn/asic` -> `../asic/legacy_frozen`, `verification/uvm/formal` -> `../formal`, `verification/uvm/gls` -> `../../asic/gls/tb`, `verification/verif` -> `directed`.
+<!-- END GENERATED: layout -->
 
 ## HDL inventory
 
-- `decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_cdc_sync` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/0/b/0ba3e663c17e5170/design_1_rst_ps8_0_99M_0_sim_netlist.v`
-- `decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_cdc_sync_0` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/0/b/0ba3e663c17e5170/design_1_rst_ps8_0_99M_0_sim_netlist.v`
-- `decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/0/b/0ba3e663c17e5170/design_1_rst_ps8_0_99M_0_sim_netlist.v`
-- `decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_lpf` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/0/b/0ba3e663c17e5170/design_1_rst_ps8_0_99M_0_sim_netlist.v`
-- `decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_proc_sys_reset` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/0/b/0ba3e663c17e5170/design_1_rst_ps8_0_99M_0_sim_netlist.v`
-- `decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_sequence_psr` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/0/b/0ba3e663c17e5170/design_1_rst_ps8_0_99M_0_sim_netlist.v`
-- `decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_upcnt_n` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/0/b/0ba3e663c17e5170/design_1_rst_ps8_0_99M_0_sim_netlist.v`
-- `glbl` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/0/b/0ba3e663c17e5170/design_1_rst_ps8_0_99M_0_sim_netlist.v`
-- `interface` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/0/b/0ba3e663c17e5170/design_1_rst_ps8_0_99M_0_stub.v`
-- `with` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/0/b/0ba3e663c17e5170/design_1_rst_ps8_0_99M_0_stub.v`
-- `decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/0/b/0ba3e663c17e5170/design_1_rst_ps8_0_99M_0_stub.v`
-- `interface` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/0/b/0ba3e663c17e5170/design_1_rst_ps8_0_99M_0_stub.vhdl`
-- `interface` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/1/a/1af780878607ef4e/design_1_ddr4_0_0_stub.v`
-- `with` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/1/a/1af780878607ef4e/design_1_ddr4_0_0_stub.v`
-- `decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/1/a/1af780878607ef4e/design_1_ddr4_0_0_stub.v`
-- `interface` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/1/a/1af780878607ef4e/design_1_ddr4_0_0_stub.vhdl`
-- `interface` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/2/7/27712de96a99b355/design_1_axi_smc_0_stub.v`
-- `with` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/2/7/27712de96a99b355/design_1_axi_smc_0_stub.v`
-- `decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/2/7/27712de96a99b355/design_1_axi_smc_0_stub.v`
-- `interface` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/2/7/27712de96a99b355/design_1_axi_smc_0_stub.vhdl`
-- `decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/7/d/7d5b22a7f819819c/design_1_ila_0_2_sim_netlist.v`
-- `glbl` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/7/d/7d5b22a7f819819c/design_1_ila_0_2_sim_netlist.v`
-- `interface` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/7/d/7d5b22a7f819819c/design_1_ila_0_2_stub.v`
-- `with` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/7/d/7d5b22a7f819819c/design_1_ila_0_2_stub.v`
-- `decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/7/d/7d5b22a7f819819c/design_1_ila_0_2_stub.v`
-- `interface` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/7/d/7d5b22a7f819819c/design_1_ila_0_2_stub.vhdl`
-- `decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/9/6/96dc4ce98e7f8ca2/design_1_zynq_ultra_ps_e_0_0_sim_netlist.v`
-- `decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_zynq_ultra_ps_e_v3_4_0_zynq_ultra_ps_e` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/9/6/96dc4ce98e7f8ca2/design_1_zynq_ultra_ps_e_0_0_sim_netlist.v`
-- `glbl` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/9/6/96dc4ce98e7f8ca2/design_1_zynq_ultra_ps_e_0_0_sim_netlist.v`
-- `interface` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/9/6/96dc4ce98e7f8ca2/design_1_zynq_ultra_ps_e_0_0_stub.v`
-- `with` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/9/6/96dc4ce98e7f8ca2/design_1_zynq_ultra_ps_e_0_0_stub.v`
-- `decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/9/6/96dc4ce98e7f8ca2/design_1_zynq_ultra_ps_e_0_0_stub.v`
-- `interface` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/9/6/96dc4ce98e7f8ca2/design_1_zynq_ultra_ps_e_0_0_stub.vhdl`
-- `decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/9/8/9883a444b8b11083/dbg_hub_sim_netlist.v`
-- `glbl` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/9/8/9883a444b8b11083/dbg_hub_sim_netlist.v`
-- `interface` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/9/8/9883a444b8b11083/dbg_hub_stub.v`
-- `with` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/9/8/9883a444b8b11083/dbg_hub_stub.v`
-- `decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/9/8/9883a444b8b11083/dbg_hub_stub.v`
-- `interface` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/9/8/9883a444b8b11083/dbg_hub_stub.vhdl`
-- `decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_cdc_sync` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/e/a/eabbb6c08829bb2a/design_1_rst_ddr4_0_333M_1_sim_netlist.v`
-- `decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_cdc_sync_0` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/e/a/eabbb6c08829bb2a/design_1_rst_ddr4_0_333M_1_sim_netlist.v`
-- `decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/e/a/eabbb6c08829bb2a/design_1_rst_ddr4_0_333M_1_sim_netlist.v`
-- `decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_lpf` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/e/a/eabbb6c08829bb2a/design_1_rst_ddr4_0_333M_1_sim_netlist.v`
-- `decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_proc_sys_reset` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/e/a/eabbb6c08829bb2a/design_1_rst_ddr4_0_333M_1_sim_netlist.v`
-- `decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_sequence_psr` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/e/a/eabbb6c08829bb2a/design_1_rst_ddr4_0_333M_1_sim_netlist.v`
-- `decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_upcnt_n` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/e/a/eabbb6c08829bb2a/design_1_rst_ddr4_0_333M_1_sim_netlist.v`
-- `glbl` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/e/a/eabbb6c08829bb2a/design_1_rst_ddr4_0_333M_1_sim_netlist.v`
-- `interface` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/e/a/eabbb6c08829bb2a/design_1_rst_ddr4_0_333M_1_stub.v`
-- `with` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/e/a/eabbb6c08829bb2a/design_1_rst_ddr4_0_333M_1_stub.v`
-- `decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/e/a/eabbb6c08829bb2a/design_1_rst_ddr4_0_333M_1_stub.v`
-- `interface` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/e/a/eabbb6c08829bb2a/design_1_rst_ddr4_0_333M_1_stub.vhdl`
-- `design_1_wrapper` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.gen/sources_1/bd/design_1/hdl/design_1_wrapper.v`
-- `interface` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.gen/sources_1/bd/design_1/ip/design_1_axi_smc_0/design_1_axi_smc_0_stub.v`
-- `with` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.gen/sources_1/bd/design_1/ip/design_1_axi_smc_0/design_1_axi_smc_0_stub.v`
-- `design_1_axi_smc_0` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.gen/sources_1/bd/design_1/ip/design_1_axi_smc_0/design_1_axi_smc_0_stub.v`
-- `interface` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.gen/sources_1/bd/design_1/ip/design_1_axi_smc_0/design_1_axi_smc_0_stub.vhdl`
-- `bd_afc3_wrapper` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.gen/sources_1/bd/design_1/ip/design_1_axi_smc_0/bd_0/hdl/bd_afc3_wrapper.v`
-- `bd_afc3_one_0` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.gen/sources_1/bd/design_1/ip/design_1_axi_smc_0/bd_0/ip/ip_0/sim/bd_afc3_one_0.v`
-- `bd_afc3_one_0` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.gen/sources_1/bd/design_1/ip/design_1_axi_smc_0/bd_0/ip/ip_0/sim/bd_afc3_one_0_stub.sv`
-- `bd_afc3_one_0` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.gen/sources_1/bd/design_1/ip/design_1_axi_smc_0/bd_0/ip/ip_0/synth/bd_afc3_one_0.v`
-- `bd_afc3_sawn_0` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.gen/sources_1/bd/design_1/ip/design_1_axi_smc_0/bd_0/ip/ip_10/sim/bd_afc3_sawn_0.sv`
-- `bd_afc3_sawn_0` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.gen/sources_1/bd/design_1/ip/design_1_axi_smc_0/bd_0/ip/ip_10/synth/bd_afc3_sawn_0.sv`
-- `bd_afc3_swn_0` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.gen/sources_1/bd/design_1/ip/design_1_axi_smc_0/bd_0/ip/ip_11/sim/bd_afc3_swn_0.sv`
-- `bd_afc3_swn_0` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.gen/sources_1/bd/design_1/ip/design_1_axi_smc_0/bd_0/ip/ip_11/synth/bd_afc3_swn_0.sv`
-- `bd_afc3_sbn_0` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.gen/sources_1/bd/design_1/ip/design_1_axi_smc_0/bd_0/ip/ip_12/sim/bd_afc3_sbn_0.sv`
-- `bd_afc3_sbn_0` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.gen/sources_1/bd/design_1/ip/design_1_axi_smc_0/bd_0/ip/ip_12/synth/bd_afc3_sbn_0.sv`
-- `bd_afc3_m00s2a_0` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.gen/sources_1/bd/design_1/ip/design_1_axi_smc_0/bd_0/ip/ip_13/sim/bd_afc3_m00s2a_0.sv`
-- `bd_afc3_m00s2a_0` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.gen/sources_1/bd/design_1/ip/design_1_axi_smc_0/bd_0/ip/ip_13/synth/bd_afc3_m00s2a_0.sv`
-- `bd_afc3_m00e_0` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.gen/sources_1/bd/design_1/ip/design_1_axi_smc_0/bd_0/ip/ip_14/sim/bd_afc3_m00e_0.sv`
-- `bd_afc3_m00e_0` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.gen/sources_1/bd/design_1/ip/design_1_axi_smc_0/bd_0/ip/ip_14/synth/bd_afc3_m00e_0.sv`
-- `bd_afc3_s00mmu_0` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.gen/sources_1/bd/design_1/ip/design_1_axi_smc_0/bd_0/ip/ip_4/sim/bd_afc3_s00mmu_0.sv`
-- `bd_afc3_s00mmu_0` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.gen/sources_1/bd/design_1/ip/design_1_axi_smc_0/bd_0/ip/ip_4/synth/bd_afc3_s00mmu_0.sv`
-- `bd_afc3_s00tr_0` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.gen/sources_1/bd/design_1/ip/design_1_axi_smc_0/bd_0/ip/ip_5/sim/bd_afc3_s00tr_0.sv`
-- `bd_afc3_s00tr_0` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.gen/sources_1/bd/design_1/ip/design_1_axi_smc_0/bd_0/ip/ip_5/synth/bd_afc3_s00tr_0.sv`
-- `bd_afc3_s00sic_0` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.gen/sources_1/bd/design_1/ip/design_1_axi_smc_0/bd_0/ip/ip_6/sim/bd_afc3_s00sic_0.sv`
-- `bd_afc3_s00sic_0` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.gen/sources_1/bd/design_1/ip/design_1_axi_smc_0/bd_0/ip/ip_6/synth/bd_afc3_s00sic_0.sv`
-- `bd_afc3_s00a2s_0` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.gen/sources_1/bd/design_1/ip/design_1_axi_smc_0/bd_0/ip/ip_7/sim/bd_afc3_s00a2s_0.sv`
-- `bd_afc3_s00a2s_0` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.gen/sources_1/bd/design_1/ip/design_1_axi_smc_0/bd_0/ip/ip_7/synth/bd_afc3_s00a2s_0.sv`
-- `bd_afc3_sarn_0` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.gen/sources_1/bd/design_1/ip/design_1_axi_smc_0/bd_0/ip/ip_8/sim/bd_afc3_sarn_0.sv`
-- `bd_afc3_sarn_0` — `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.gen/sources_1/bd/design_1/ip/design_1_axi_smc_0/bd_0/ip/ip_8/synth/bd_afc3_sarn_0.sv`
+<!-- BEGIN GENERATED: hdl -->
+32 modules under `rtl/`; heuristic tops (defined, never instantiated in `rtl/`) are in the design index.
+
+- `rtl/common/fifo/`: `dsm_async_fifo`
+- `rtl/common/reset/`: `dsm_reset_sync`
+- `rtl/control/`: `dsm_frame_power_ctrl`
+- `rtl/core/`: `thermo5_vector_registered_ready_fifo`, `tid32_thermo5_axi_lite_axis_frontend_tx`, `tid32_thermo5_frontend_tx`
+- `rtl/datapath/`: `dsm_frame_gain_vector`
+- `rtl/datapath/dpd/`: `dpd_memory_poly`, `dpd_memory_poly_core`, `dpd_poly`, `dpd_sat_signed`, `dpd_vector16_memory_poly`, `dpd_vector_elastic_buffer`
+- `rtl/datapath/dsm/ef1/`: `tid32_cartesian_fs4_gt_tx`
+- `rtl/datapath/dsm/experimental/ef2/`: `tid32_cartesian_ef2_fs4_gt_tx`
+- `rtl/datapath/dsm/mash11/`: `dsm_core_mash11`, `thermo5_mash11_core`, `thermo5_mash_cartesian_stage`, `thermo5_mash_fourplane_encoder`, `tid32_mash11_weighted_pa_tx`
+- `rtl/datapath/gearbox/`: `dsm_axis14_to_core8_cdc`
+- `rtl/datapath/interpolation/`: `dsm_interp_x2_centered_cubic_vector`, `dsm_interp_x2_polyphase_vector`
+- `rtl/datapath/ti_duc/`: `tid32_thermo5_fs4_multipa_tx`
+- `rtl/interface/axi_lite/`: `thermo5_dpd_axi_lite_cfg`
+- `rtl/interface/axis/`: `tid32_thermo5_axis_frontend_tx`
+- `rtl/rf_interface/`: `gt_tx_raw64_boundary`, `gt_tx_user_bridge`, `thermo5_raw64_continuous_tx`
+- `rtl/top/asic/`: `thermo5_asic_tx_top`
+- `rtl/top/fpga/`: `dsm_xpm_async_fifo`, `thermo5_qsfp_gt14_parent`
+<!-- END GENERATED: hdl -->
 
 ## Role index
 
-### RTL / HDL source
-
-- `fpga/hardware/xczu15eg/xczu9eg-2ffvb1156.v`
-- `fpga/zu15eg/rtl/ti64_raw_gt14_dual_sfp_link.sv`
-- `fpga/zu15eg/rtl/ti64_raw_gt14_dual_sfp_loopback_top.sv`
-- `fpga/zu15eg/rtl/ti64_raw_gt14_sfp0_bert_top.sv`
-- `fpga/zu15eg/rtl/ti64_raw_gt14_sfp0_link.sv`
-- `fpga/zu15eg/rtl/ti64_raw_gt14_sfp0_loopback_top.sv`
-- `fpga/zu15eg/rtl/ti64_raw_gt14_sfp0_x4_top.sv`
-- `fpga/zu15eg/rtl/tid32_cartesian_gt14_dual_sfp_payload_top.sv`
-- `fpga/zu15eg/rtl/tid32_thermo3_gt14_dual_sfp_payload_top.sv`
-- `rtl/axi/dsm_ip_axi_read_mux.v`
-- `rtl/axi/dsm_ip_axi_top.v`
-- `rtl/axis/axis_skid_buffer.sv`
-- `rtl/common/fifo/dsm_async_fifo.sv`
-- `rtl/datapath/gearbox/dsm_axis14_to_core8_cdc.sv`
-- `rtl/common/reset/dsm_reset_sync.sv`
-- `rtl/top/fpga/dsm_xpm_async_fifo.sv`
-- `rtl/dpd/dpd_frontend.v`
-- `rtl/dpd/dpd_lut.v`
-- `rtl/datapath/dpd/dpd_memory_poly.v`
-- `rtl/dpd/dpd_observer.v`
-- `rtl/dpd/dpd_observer_async_bridge.v`
-- `rtl/datapath/dpd/dpd_poly.v`
-- `rtl/dpd/dpd_seed_predictor.v`
-- `rtl/dpd/dpd_tinyml_tree.v`
-- `rtl/dpd/dpd_vector16_frontend.sv`
-
-### agent instructions
-
-- `AGENTS.md`
-
-### build / EDA flow input
-
-- `fpga/zu15eg/baremetal/scripts/build_baremetal_smoke.tcl`
-- `fpga/zu15eg/baremetal/scripts/run_baremetal_smoke.tcl`
-- `fpga/zu15eg/scripts/build_ti64_raw_gt14_dual_sfp_loopback.tcl`
-- `fpga/zu15eg/scripts/build_ti64_raw_gt14_sfp0_bert.tcl`
-- `fpga/zu15eg/scripts/build_ti64_raw_gt14_sfp0_loopback.tcl`
-- `fpga/zu15eg/scripts/build_ti64_raw_gt14_sfp0_x4.tcl`
-- `fpga/zu15eg/scripts/build_tid32_cartesian_gt14_dual_sfp_payload.tcl`
-- `fpga/zu15eg/scripts/build_tid32_cartesian_gt14_dual_sfp_sta.tcl`
-- `fpga/zu15eg/scripts/build_tid32_thermo3_gt14_dual_sfp_sta.tcl`
-- `fpga/zu15eg/scripts/capture_calibration_trace.tcl`
-- `fpga/zu15eg/scripts/capture_dsm_replay_counters.tcl`
-- `fpga/zu15eg/scripts/capture_ila_golden.tcl`
-- `fpga/zu15eg/scripts/create_dsm_dma_ila_bd.tcl`
-- `fpga/zu15eg/scripts/export_hw_platform.tcl`
-- `fpga/zu15eg/scripts/generate_ti64_raw_gt14_dual_ip.tcl`
-- `fpga/zu15eg/scripts/generate_ti64_raw_gt14_ip.tcl`
-- `fpga/zu15eg/scripts/implement_full_tx.tcl`
-- `fpga/zu15eg/scripts/program_bitstream_vivado.tcl`
-- `fpga/zu15eg/scripts/query_gtwizard_config.tcl`
-- `fpga/zu15eg/scripts/read_dsm_counters.tcl`
-- `fpga/zu15eg/scripts/rebuild_dsm_board_bitstream.tcl`
-- `fpga/zu15eg/scripts/report_bd_addresses.tcl`
-- `fpga/zu15eg/scripts/report_ps_uart_config.tcl`
-- `fpga/zu15eg/scripts/run_ti64_raw_gt14_bert_sim.tcl`
-- `fpga/zu15eg/scripts/vivado_list_hw_targets.tcl`
-
-### constraints / power intent
-
-- `fpga/hardware/rfsoc4x2/4x2_PL_FULL_CONSTRAINTS.zip`
-- `fpga/hardware/rfsoc4x2/4x2_PL_FULL_CONSTRAINTS/4x2_1PPS.xdc`
-- `fpga/hardware/rfsoc4x2/4x2_PL_FULL_CONSTRAINTS/4x2_LED_PB__SW.xdc`
-- `fpga/hardware/rfsoc4x2/4x2_PL_FULL_CONSTRAINTS/4x2_PL_DDR4.xdc`
-- `fpga/hardware/rfsoc4x2/4x2_PL_FULL_CONSTRAINTS/4x2_PMOD.xdc`
-- `fpga/hardware/rfsoc4x2/4x2_PL_FULL_CONSTRAINTS/4x2_QSFP.xdc`
-- `fpga/hardware/rfsoc4x2/4x2_PL_FULL_CONSTRAINTS/4x2_SYZYGY.xdc`
-- `fpga/zu15eg/constraints/ti64_raw_gt14_dual_sfp_loopback.xdc`
-- `fpga/zu15eg/constraints/ti64_raw_gt14_sfp0_loopback.xdc`
-- `fpga/zu15eg/constraints/tid32_thermo3_gt14_dual_sfp.xdc`
-- `asic/legacy_frozen/thermo_frontend_dc.sdc`
-- `syn/constraints/.gitkeep`
-- `syn/constraints/p0_ooc_100mhz.xdc`
-- `syn/reports/asic_bp_ef2_stdcell_28nm_100mhz_20260923_205358/reports/constraints.rpt`
-- `syn/reports/asic_thermo3_tsmc28_20260923_213351/reports/constraints.rpt`
-- `syn/reports/asic_thermo5_tsmc28_20260923_213427/reports/constraints.rpt`
-
-### design / verification documentation
-
-- `docs/Cartesian_DSM_Survey.md`
-- `docs/GT_VERIFICATION_WITHOUT_HARDWARE.md`
-- `docs/SPEC.md`
-- `docs/THERMO3_THERMO5_ROUTED_PPA.md`
-- `docs/UPDATE_LOG.md`
-- `docs/VPLAN.md`
-- `docs/evidence/dpd/zu15eg_ai_seed_search_20260722/counter_readback.txt`
-- `docs/exec-plans/active/execution-frontier.md`
-- `docs/exec-plans/completed/20260917-152449-completed-history.md`
-
-### generated-source / output boundary
-
-- `verification/uvm/sim/dsm_uvm_merged.vdb/snps/coverage/db/shape/fsm.verilog.generated_config.txt`
-
-### project artifact
-
-- `.gitattributes`
-- `.gitignore`
-- `AXIS_SKID_BUFFER.mr`
-- `BP_FS4_IQ_MIXER.mr`
-- `CODE_OF_CONDUCT.md`
-- `CONTRIBUTING.md`
-- `DPD_FRONTEND.mr`
-- `DPD_LUT.mr`
-- `DPD_MEMORY_POLY.mr`
-- `DPD_OBSERVER.mr`
-- `DPD_POLY.mr`
-- `DPD_SAT_SIGNED.mr`
-- `DPD_SEED_PREDICTOR.mr`
-- `DPD_VECTOR16_MEMORY_POLY.mr`
-- `DPD_VECTOR_ELASTIC_BUFFER.mr`
-- `DSM_ASYNC_FIFO.mr`
-- `DSM_AXIS14_TO_CORE8_CDC.mr`
-- `DSM_CORE.mr`
-- `DSM_CORE_BP_EF2.mr`
-- `DSM_CORE_BP_SINGLE.mr`
-- `DSM_CORE_DSM2.mr`
-- `DSM_CORE_EF1.mr`
-- `DSM_CORE_EF2.mr`
-- `DSM_CORE_MASH11.mr`
-- `DSM_CORE_MASH111.mr`
-
-### project guidance / source of truth
-
-- `README.md`
-- `data/README.md`
-- `docs/README.md`
-- `fpga/README.md`
-- `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.ip_user_files/README.txt`
-- `fpga/hardware/xczu15eg/15eg_demo/10.pl_ps_gpio_test/prj/pl_ps_gpio_test/pl_ps_gpio_test.ip_user_files/README.txt`
-- `fpga/hardware/xczu15eg/15eg_demo/11.sfp_loop_test/prj/sfp_test/sfp_test.ip_user_files/README.txt`
-- `fpga/hardware/xczu15eg/15eg_demo/12.qsfp_loop_test/prj/qsfp_test/qsfp_test.ip_user_files/README.txt`
-- `fpga/hardware/xczu15eg/15eg_demo/13.pl_phy_test/prj/pl_phy_test/pl_phy_test.ip_user_files/README.txt`
-- `fpga/hardware/xczu15eg/15eg_demo/13.pl_phy_test/prj/pl_phy_test/pl_phy_test.ip_user_files/sim_scripts/clk_wiz_0/README.txt`
-- `fpga/hardware/xczu15eg/15eg_demo/13.pl_phy_test/prj/pl_phy_test/pl_phy_test.ip_user_files/sim_scripts/clk_wiz_0/activehdl/README.txt`
-- `fpga/hardware/xczu15eg/15eg_demo/13.pl_phy_test/prj/pl_phy_test/pl_phy_test.ip_user_files/sim_scripts/clk_wiz_0/modelsim/README.txt`
-- `fpga/hardware/xczu15eg/15eg_demo/13.pl_phy_test/prj/pl_phy_test/pl_phy_test.ip_user_files/sim_scripts/clk_wiz_0/questa/README.txt`
-- `fpga/hardware/xczu15eg/15eg_demo/13.pl_phy_test/prj/pl_phy_test/pl_phy_test.ip_user_files/sim_scripts/clk_wiz_0/riviera/README.txt`
-- `fpga/hardware/xczu15eg/15eg_demo/13.pl_phy_test/prj/pl_phy_test/pl_phy_test.ip_user_files/sim_scripts/clk_wiz_0/vcs/README.txt`
-- `fpga/hardware/xczu15eg/15eg_demo/13.pl_phy_test/prj/pl_phy_test/pl_phy_test.ip_user_files/sim_scripts/clk_wiz_0/xcelium/README.txt`
-- `fpga/hardware/xczu15eg/15eg_demo/13.pl_phy_test/prj/pl_phy_test/pl_phy_test.ip_user_files/sim_scripts/clk_wiz_0/xsim/README.txt`
-- `fpga/hardware/xczu15eg/15eg_demo/13.pl_phy_test/prj/pl_phy_test/pl_phy_test.ip_user_files/sim_scripts/tri_mode_ethernet_mac_0/README.txt`
-- `fpga/hardware/xczu15eg/15eg_demo/13.pl_phy_test/prj/pl_phy_test/pl_phy_test.ip_user_files/sim_scripts/tri_mode_ethernet_mac_0/activehdl/README.txt`
-- `fpga/hardware/xczu15eg/15eg_demo/13.pl_phy_test/prj/pl_phy_test/pl_phy_test.ip_user_files/sim_scripts/tri_mode_ethernet_mac_0/modelsim/README.txt`
-- `fpga/hardware/xczu15eg/15eg_demo/13.pl_phy_test/prj/pl_phy_test/pl_phy_test.ip_user_files/sim_scripts/tri_mode_ethernet_mac_0/questa/README.txt`
-- `fpga/hardware/xczu15eg/15eg_demo/13.pl_phy_test/prj/pl_phy_test/pl_phy_test.ip_user_files/sim_scripts/tri_mode_ethernet_mac_0/riviera/README.txt`
-- `fpga/hardware/xczu15eg/15eg_demo/13.pl_phy_test/prj/pl_phy_test/pl_phy_test.ip_user_files/sim_scripts/tri_mode_ethernet_mac_0/vcs/README.txt`
-
-### project manifest
-
-- `eda.yaml`
-
-### tool / automation script
-
-- `fpga/zu15eg/baremetal/scripts/build_baremetal_smoke.py`
-- `fpga/zu15eg/ps_linux/dsm_dpd_ps_control.py`
-- `fpga/zu15eg/scripts/analyze_dsm_dpd_repeats.py`
-- `fpga/zu15eg/scripts/build_dsm_aware_dpd_dataset.py`
-- `fpga/zu15eg/scripts/calibrate_dpd_policy_thresholds.py`
-- `fpga/zu15eg/scripts/compare_ila_golden.py`
-- `fpga/zu15eg/scripts/evaluate_dpd_trace_loso.py`
-- `fpga/zu15eg/scripts/evaluate_joint_dsm_dpd_loso.py`
-- `fpga/zu15eg/scripts/evaluate_memory_tinyml_blind.py`
-
-### vendor / external boundary
-
-- `rtl/ip/dsm_ip_core.sv`
-- `rtl/ip/dsm_ip_top.v`
-- `tmp/gt_bert_impl_20260922/gt_ip/impl/ti64_raw_gt14_sfp0_bert.cache/ip/2024.1/a/a/aa0aeb9d0e954299/aa0aeb9d0e954299.xci`
-- `tmp/gt_bert_impl_20260922/gt_ip/impl/ti64_raw_gt14_sfp0_bert.cache/ip/2024.1/a/a/aa0aeb9d0e954299/ti64_raw_gt14.dcp`
-- `tmp/gt_bert_impl_20260922/gt_ip/impl/ti64_raw_gt14_sfp0_bert.cache/ip/2024.1/a/a/aa0aeb9d0e954299/ti64_raw_gt14_sim_netlist.v`
-- `tmp/gt_bert_impl_20260922/gt_ip/impl/ti64_raw_gt14_sfp0_bert.cache/ip/2024.1/a/a/aa0aeb9d0e954299/ti64_raw_gt14_sim_netlist.vhdl`
-- `tmp/gt_bert_impl_20260922/gt_ip/impl/ti64_raw_gt14_sfp0_bert.cache/ip/2024.1/a/a/aa0aeb9d0e954299/ti64_raw_gt14_stub.v`
-- `tmp/gt_bert_impl_20260922/gt_ip/impl/ti64_raw_gt14_sfp0_bert.cache/ip/2024.1/a/a/aa0aeb9d0e954299/ti64_raw_gt14_stub.vhdl`
-- `tmp/gt_bert_impl_20260922/gt_ip/ti64_raw_gt14.gen/sources_1/ip/ti64_raw_gt14/ti64_raw_gt14.dcp`
-- `tmp/gt_bert_impl_20260922/gt_ip/ti64_raw_gt14.gen/sources_1/ip/ti64_raw_gt14/ti64_raw_gt14.veo`
-- `tmp/gt_bert_impl_20260922/gt_ip/ti64_raw_gt14.gen/sources_1/ip/ti64_raw_gt14/ti64_raw_gt14.vho`
-- `tmp/gt_bert_impl_20260922/gt_ip/ti64_raw_gt14.gen/sources_1/ip/ti64_raw_gt14/ti64_raw_gt14.xml`
-- `tmp/gt_bert_impl_20260922/gt_ip/ti64_raw_gt14.gen/sources_1/ip/ti64_raw_gt14/ti64_raw_gt14_sim_netlist.v`
-- `tmp/gt_bert_impl_20260922/gt_ip/ti64_raw_gt14.gen/sources_1/ip/ti64_raw_gt14/ti64_raw_gt14_sim_netlist.vhdl`
-- `tmp/gt_bert_impl_20260922/gt_ip/ti64_raw_gt14.gen/sources_1/ip/ti64_raw_gt14/ti64_raw_gt14_stub.v`
-- `tmp/gt_bert_impl_20260922/gt_ip/ti64_raw_gt14.gen/sources_1/ip/ti64_raw_gt14/ti64_raw_gt14_stub.vhdl`
-- `tmp/gt_bert_impl_20260922/gt_ip/ti64_raw_gt14.gen/sources_1/ip/ti64_raw_gt14/doc/gtwizard_ultrascale_v1_7_changelog.txt`
-- `tmp/gt_bert_impl_20260922/gt_ip/ti64_raw_gt14.gen/sources_1/ip/ti64_raw_gt14/hdl/gtwizard_ultrascale_v1_7_bit_sync.v`
-- `tmp/gt_bert_impl_20260922/gt_ip/ti64_raw_gt14.gen/sources_1/ip/ti64_raw_gt14/hdl/gtwizard_ultrascale_v1_7_gte4_drp_arb.v`
-- `tmp/gt_bert_impl_20260922/gt_ip/ti64_raw_gt14.gen/sources_1/ip/ti64_raw_gt14/hdl/gtwizard_ultrascale_v1_7_gthe3_cal_freqcnt.v`
-
-### verification source
-
-- `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/doc/程序使用说明.docx`
-- `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/design_1_wrapper.xsa`
-- `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.xpr`
-- `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/0/b/0ba3e663c17e5170/0ba3e663c17e5170.xci`
-- `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/0/b/0ba3e663c17e5170/design_1_rst_ps8_0_99M_0.dcp`
-- `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/0/b/0ba3e663c17e5170/design_1_rst_ps8_0_99M_0_sim_netlist.v`
-- `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/0/b/0ba3e663c17e5170/design_1_rst_ps8_0_99M_0_sim_netlist.vhdl`
-- `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/0/b/0ba3e663c17e5170/design_1_rst_ps8_0_99M_0_stub.v`
-- `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/0/b/0ba3e663c17e5170/design_1_rst_ps8_0_99M_0_stub.vhdl`
-- `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/1/a/1af780878607ef4e/1af780878607ef4e.xci`
-- `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/1/a/1af780878607ef4e/design_1_ddr4_0_0_stub.v`
-- `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/1/a/1af780878607ef4e/design_1_ddr4_0_0_stub.vhdl`
-- `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/2/7/27712de96a99b355/27712de96a99b355.xci`
-- `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/2/7/27712de96a99b355/design_1_axi_smc_0_stub.v`
-- `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/2/7/27712de96a99b355/design_1_axi_smc_0_stub.vhdl`
-- `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/4/9/49d902d71e44ca6c/49d902d71e44ca6c.xci`
-- `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/7/d/7d5b22a7f819819c/7d5b22a7f819819c.xci`
-- `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/7/d/7d5b22a7f819819c/design_1_ila_0_2.dcp`
-- `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/7/d/7d5b22a7f819819c/design_1_ila_0_2_sim_netlist.v`
-- `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/7/d/7d5b22a7f819819c/design_1_ila_0_2_stub.v`
-- `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/7/d/7d5b22a7f819819c/design_1_ila_0_2_stub.vhdl`
-- `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/9/6/96dc4ce98e7f8ca2/96dc4ce98e7f8ca2.xci`
-- `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/9/6/96dc4ce98e7f8ca2/design_1_zynq_ultra_ps_e_0_0.dcp`
-- `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/9/6/96dc4ce98e7f8ca2/design_1_zynq_ultra_ps_e_0_0_sim_netlist.v`
-- `fpga/hardware/xczu15eg/15eg_demo/1.mem_test/prj/mem_test/mem_test.cache/ip/2022.1/9/6/96dc4ce98e7f8ca2/design_1_zynq_ultra_ps_e_0_0_sim_netlist.vhdl`
+<!-- BEGIN GENERATED: roles -->
+- **RTL / HDL source** (31): `rtl/datapath` 18, `rtl/rf_interface` 3, `rtl/top` 3, `rtl/common` 2, `rtl/core` 2, `rtl/interface` 2, `rtl/control` 1
+- **build / EDA flow input** (76): `syn` 31, `asic/dft` 9, `filelists` 7, `asic/legacy_frozen` 6, `asic/power` 4, `asic/sta` 4, `asic/synthesis` 4, `asic/gls` 3, ...
+- **constraints / power intent** (5): `asic/legacy_frozen` 2, `asic/constraints` 1, `fpga/thermo5_lp` 1, `fpga/zu15eg` 1
+- **design / verification documentation** (222): `docs/verification` 91, `docs` 30, `verification/directed` 20, `docs/asic` 14, `docs/exec-plans` 12, `verification/uvm` 8, `asic/gls` 6, `fpga/zu15eg` 5, ...
+- **evidence and data** (614): `docs/verification` 389, `docs/evidence` 189, `syn/out` 12, `asic/release` 11, `docs/asic` 10, `docs/exec-plans` 2, `docs/ai-native` 1
+- **project artifact** (19): `fpga/zu15eg` 3, `syn/rtl` 3, `verification/inventory` 2, `.gitattributes` 1, `.gitignore` 1, `LICENSE` 1, `asic/constraints` 1, `asic/power` 1, ...
+- **project manifest** (4): `.github/workflows` 2, `configs/sku` 2
+- **reference model** (27): `models/tx_bandpass_if` 14, `models/cartesian_dsm` 8, `models` 1, `models/bittrue` 1, `models/dpd` 1, `models/models` 1, `models/tx_analog_iq` 1
+- **software** (11): `sw/thermo5_driver` 11
+- **tool / automation script** (53): `tools/hw` 45, `tools/dv` 5, `tests/infrastructure` 1, `tools` 1, `tools/eda` 1
+- **verification source** (367): `verification/uvm` 172, `verification/formal` 124, `verification/directed` 46, `verification/regression` 19, `integration/tests` 3, `asic/gls` 2, `integration/rf_stub` 1
+<!-- END GENERATED: roles -->

@@ -1,3 +1,23 @@
+## 2026-12-10 — Regenerate docs/ai-native maps from the git index
+
+- Branch: `dsm_vfinal_release`. RTL, `configs/` and `filelists/` unchanged.
+- Problem: `repository-map.md`, `design-verification-index.md`,
+  `commands.md` and `inventory.json` came from an external scan of a
+  43,926-file workspace (Vitis BSPs, IP caches, `main`-only trees). On this
+  branch 189/237, 108/125, 865/874 and 547/609 of their paths did not
+  exist, yet AGENTS.md tells every agent to read them first.
+- Added `tools/dv/build_ai_native_docs.py`: reads tracked files only and
+  rewrites the blocks between `BEGIN/END GENERATED` markers (layout, HDL
+  modules, heuristic tops, SKU table, regression entry points, Make
+  targets, CI commands, constraints, role index) plus `inventory.json`.
+  Hand-written sections are kept verbatim. `make dv-check` now runs it
+  with `--check`.
+- Result: 0 missing paths in all four files (118, 55, 19 and 315 paths).
+- Checks: `make dv-check` PASS (DV inventory, ai-native maps, traceability
+  0 errors, V1.9 testpoints, 50 unit tests).
+- Also removed local leftovers (not tracked): the `verification/legacy/`
+  bytecode cache, every `__pycache__`, and `sw/thermo5_driver/build`.
+
 ## 2026-12-10 — Remove stale top-level ip/, scripts/ and ads/
 
 - Branch: `dsm_vfinal_release`. RTL, `configs/` and `filelists/` unchanged.
