@@ -47,6 +47,73 @@ module thermo5_compiletime_uvm_tb;
     .pa_config_id(bus.config_id)
   );
 
+  // Read-only witness taps for reset-state coverage. These are bound to the
+  // real product hierarchy and do not drive or alter any DUT behavior.
+  assign bus.source_phase = dut.u_product.source_phase_q;
+  assign bus.gearbox_residual = dut.u_product.u_cdc.rem_count_q;
+  assign bus.dpd_pipeline_valid = dut.u_product.u_frontend.i1_buf_valid |
+                                  dut.u_product.u_frontend.dpd_valid |
+                                  dut.u_product.u_frontend.dpd_buf_valid;
+  generate
+    if (STATIC_ARCH == 2) begin : g_mash_witness
+      assign bus.mash_pending = dut.u_product.g_compiletime_dsm.u_backend.g_mash11.u_core.core_pending_count;
+      assign bus.mash_credit = dut.u_product.g_compiletime_dsm.u_backend.g_mash11.u_core.credit_count;
+    end else begin : g_no_mash_witness
+      assign bus.mash_pending = '0;
+      assign bus.mash_credit = '0;
+    end
+  endgenerate
+
+`ifdef THERMO5_XPM_FIFO
+  // Observe the real compile-time product XPM instance. These checkers keep
+  // reset/busy gating and the vendor enable contract in the product UVM run.
+  wire xpm_fifo_rst = dut.u_product.u_cdc.g_xpm_fifo.u_async_fifo.fifo_rst;
+  wire xpm_wr_rst_busy = dut.u_product.u_cdc.g_xpm_fifo.u_async_fifo.wr_rst_busy;
+  wire xpm_rd_rst_busy = dut.u_product.u_cdc.g_xpm_fifo.u_async_fifo.rd_rst_busy;
+  wire xpm_wr_rst_n = dut.u_product.u_cdc.g_xpm_fifo.u_async_fifo.wr_rst_n;
+  wire xpm_rd_rst_n = dut.u_product.u_cdc.g_xpm_fifo.u_async_fifo.rd_rst_n;
+  wire xpm_wr_en = dut.u_product.u_cdc.g_xpm_fifo.u_async_fifo.u_xpm_fifo_async.wr_en;
+  wire xpm_rd_en = dut.u_product.u_cdc.g_xpm_fifo.u_async_fifo.u_xpm_fifo_async.rd_en;
+  integer xpm_wr_busy_cycles = 0;
+  integer xpm_rd_busy_cycles = 0;
+  integer xpm_runtime_reset_requests = 0;
+  logic xpm_ready_seen = 1'b0;
+
+  always_comb begin
+    if (((xpm_fifo_rst === 1'b1) || (xpm_wr_rst_busy === 1'b1) ||
+         (xpm_wr_rst_n === 1'b0)) && (xpm_wr_en === 1'b1))
+      $fatal(1, "XPM wr_en asserted during reset or wr_rst_busy");
+    if (((xpm_fifo_rst === 1'b1) || (xpm_rd_rst_busy === 1'b1) ||
+         (xpm_rd_rst_n === 1'b0)) && (xpm_rd_en === 1'b1))
+      $fatal(1, "XPM rd_en asserted during reset or rd_rst_busy");
+  end
+
+  always @(posedge src_clk) begin
+    if (xpm_wr_rst_busy === 1'b1) xpm_wr_busy_cycles <= xpm_wr_busy_cycles + 1;
+    if (bus.src_rst_n && !xpm_wr_rst_busy && !xpm_rd_rst_busy)
+      xpm_ready_seen <= 1'b1;
+  end
+  always @(posedge core_clk)
+    if (xpm_rd_rst_busy === 1'b1) xpm_rd_busy_cycles <= xpm_rd_busy_cycles + 1;
+
+  always @(negedge common_aresetn) begin
+    if (xpm_ready_seen) begin
+      xpm_runtime_reset_requests <= xpm_runtime_reset_requests + 1;
+      if (xpm_wr_rst_busy || xpm_rd_rst_busy)
+        $fatal(1, "runtime reset reasserted before XPM reset-busy cleared");
+    end
+  end
+
+  final begin
+    if (xpm_wr_busy_cycles == 0 || xpm_rd_busy_cycles == 0 ||
+        xpm_runtime_reset_requests < 2)
+      $fatal(1, "XPM busy/repeated-reset coverage missing wr_busy=%0d rd_busy=%0d runtime_resets=%0d",
+             xpm_wr_busy_cycles, xpm_rd_busy_cycles, xpm_runtime_reset_requests);
+    $display("XPM_RESET_BUSY_CONTRACT_PASS wr_busy_cycles=%0d rd_busy_cycles=%0d repeated_runtime_resets=%0d wr_en_rd_en_masked=PASS",
+             xpm_wr_busy_cycles, xpm_rd_busy_cycles, xpm_runtime_reset_requests);
+  end
+`endif
+
   initial begin
     string selected_test;
     uvm_config_db#(virtual thermo5_runtime_if)::set(null,"uvm_test_top*","vif",bus);

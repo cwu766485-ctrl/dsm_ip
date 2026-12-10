@@ -1,0 +1,126 @@
+{
+  "target": "ASIC Generic asynchronous FIFO; diagnostic baseline, no waivers",
+  "native_runs": {
+    "ef1_cdc": {
+      "architecture": "ef1",
+      "goal": "cdc/cdc_verify",
+      "exit_status": 0,
+      "native_report_sha256": "085ead3ed5600b6d77ee448ab6aceb029243d2f980b6bf7383256631d1554d16",
+      "parsed_messages": 4445,
+      "parsed_severity_counts": {
+        "Info": 4415,
+        "Warning": 29,
+        "Error": 1
+      },
+      "root_family_path_message_counts": {
+        "OTHER_PRODUCT_CONTROL_OR_DATAPATH": 21,
+        "DPD_PIPELINE": 1,
+        "FRAME_GAIN_ELASTIC": 2,
+        "GENERIC_AFIFO_POINTER_MEMORY_OR_CONTROL": 3,
+        "RESET_SYNC_OR_RELEASE": 3
+      },
+      "waived_messages": 0
+    },
+    "ef1_rdc": {
+      "architecture": "ef1",
+      "goal": "rdc/rdc_verify_struct",
+      "exit_status": 0,
+      "native_report_sha256": "f1f6c8567c3f6e20c11db927271f69311f5742dd29c3a971b1cec3632ef9a25d",
+      "parsed_messages": 8758,
+      "parsed_severity_counts": {
+        "Info": 4368,
+        "Warning": 11,
+        "Error": 4379
+      },
+      "root_family_path_message_counts": {
+        "OTHER_PRODUCT_CONTROL_OR_DATAPATH": 8,
+        "DPD_PIPELINE": 3641,
+        "FRAME_GAIN_ELASTIC": 219,
+        "GENERIC_AFIFO_POINTER_MEMORY_OR_CONTROL": 96,
+        "RESET_SYNC_OR_RELEASE": 344,
+        "FRONTEND_METADATA": 82
+      },
+      "waived_messages": 0
+    },
+    "mash_cdc": {
+      "architecture": "mash",
+      "goal": "cdc/cdc_verify",
+      "exit_status": 0,
+      "native_report_sha256": "179cfc822cac508e3ba2caefe21352c5aa87a414dd4ab5f14edf404cfe08a4ae",
+      "parsed_messages": 2508,
+      "parsed_severity_counts": {
+        "Info": 2475,
+        "Warning": 32,
+        "Error": 1
+      },
+      "root_family_path_message_counts": {
+        "OTHER_PRODUCT_CONTROL_OR_DATAPATH": 20,
+        "MASH_BACKEND_FIFO_OR_CONTROL": 3,
+        "DPD_PIPELINE": 1,
+        "FRAME_GAIN_ELASTIC": 2,
+        "GENERIC_AFIFO_POINTER_MEMORY_OR_CONTROL": 4,
+        "RESET_SYNC_OR_RELEASE": 3
+      },
+      "waived_messages": 0
+    },
+    "mash_rdc": {
+      "architecture": "mash",
+      "goal": "rdc/rdc_verify_struct",
+      "exit_status": 0,
+      "native_report_sha256": "8223fde20e8c0257e8ae17acb09b5a0acc1ab50ff0873c7a85ecc8eb54f2b06c",
+      "parsed_messages": 7529,
+      "parsed_severity_counts": {
+        "Info": 2429,
+        "Warning": 13,
+        "Error": 5087
+      },
+      "root_family_path_message_counts": {
+        "OTHER_PRODUCT_CONTROL_OR_DATAPATH": 7,
+        "MASH_BACKEND_FIFO_OR_CONTROL": 783,
+        "DPD_PIPELINE": 3641,
+        "FRAME_GAIN_ELASTIC": 219,
+        "GENERIC_AFIFO_POINTER_MEMORY_OR_CONTROL": 96,
+        "RESET_SYNC_OR_RELEASE": 272,
+        "FRONTEND_METADATA": 82
+      },
+      "waived_messages": 0
+    }
+  },
+  "root_family_counts": {},
+  "closure_policy": "Error and Warning rows remain OPEN; informational rows are NOT_APPLICABLE.",
+  "all_native_rows": 23240,
+  "path_error_warning_rows": 9553,
+  "path_root_groups": 1156,
+  "severity_counts_by_run": {
+    "ef1_cdc": {
+      "Info": 4415,
+      "Warning": 29,
+      "Error": 1
+    },
+    "ef1_rdc": {
+      "Info": 4368,
+      "Warning": 11,
+      "Error": 4379
+    },
+    "mash_cdc": {
+      "Info": 2475,
+      "Warning": 32,
+      "Error": 1
+    },
+    "mash_rdc": {
+      "Info": 2429,
+      "Warning": 13,
+      "Error": 5087
+    }
+  },
+  "classification_counts": {
+    "OTHER_PRODUCT_CONTROL_OR_DATAPATH": 56,
+    "DPD_PIPELINE": 7284,
+    "FRAME_GAIN_ELASTIC": 442,
+    "GENERIC_AFIFO_POINTER_MEMORY_OR_CONTROL": 199,
+    "RESET_SYNC_OR_RELEASE": 622,
+    "FRONTEND_METADATA": 164,
+    "MASH_BACKEND_FIFO_OR_CONTROL": 786
+  },
+  "xpm_rows_in_asic_native_messages": 0
+}

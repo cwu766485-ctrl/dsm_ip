@@ -9,7 +9,22 @@ module formal_dpd_reset_epoch (
   input wire signed [15:0] i_in, q_in,
   input wire signed [15:0] c1_re, c1_im, c3_re, c3_im, c5_re, c5_im
 );
-  wire rst_n = por_n && epoch_n;
+`ifdef ROUND8_POR_ONLY
+  // Isolated power-on initialization proof. Runtime epoch reset is disabled
+  // only in this POR-specific instance; the separate runtime proof below is
+  // compiled without this define and keeps epoch_n completely unconstrained.
+  wire runtime_epoch_n = 1'b1;
+`else
+  wire runtime_epoch_n = epoch_n;
+`endif
+`ifdef ROUND8_MUTATE_GHOST
+  // Negative control: the independent payload shadow must detect a deliberate
+  // source-tag mutation. This define is used only by the mutation run.
+  wire ghost_mutate = 1'b1;
+`else
+  wire ghost_mutate = 1'b0;
+`endif
+  wire rst_n = por_n && runtime_epoch_n;
   wire in_ready, out_valid;
   wire signed [15:0] i_out, q_out;
   reg [10:0] epoch_valid;
@@ -52,7 +67,7 @@ module formal_dpd_reset_epoch (
     end else if (in_ready) begin
       epoch_valid <= {epoch_valid[9:0], in_valid};
       payload_epoch[0] <= accepted_epoch;
-      payload_i[0] <= i_in;
+      payload_i[0] <= ghost_mutate ? (i_in ^ 16'h0001) : i_in;
       payload_q[0] <= q_in;
       payload_c1_re[0] <= c1_re;
       payload_c1_im[0] <= c1_im;
@@ -79,7 +94,7 @@ module formal_dpd_reset_epoch (
     if (!por_n) begin
       active_epoch <= '0;
       epoch_reset_pending <= 1'b1;
-    end else if (!epoch_n) begin
+    end else if (!runtime_epoch_n) begin
       epoch_reset_pending <= 1'b1;
     end else if (epoch_reset_pending) begin
       active_epoch <= active_epoch + 1'b1;
@@ -89,8 +104,10 @@ module formal_dpd_reset_epoch (
 
   a_epoch_valid: assert property (@(posedge clk) disable iff (!por_n)
     out_valid == epoch_valid[10]);
+`ifndef ROUND8_POR_ONLY
   a_reset_clears: assert property (@(posedge clk) disable iff (!por_n)
-    !epoch_n |-> !out_valid);
+    !runtime_epoch_n |-> !out_valid);
+`endif
   a_output_current_epoch: assert property (@(posedge clk) disable iff (!por_n)
     out_valid |-> epoch_valid[10] &&
                   payload_epoch[10] == active_epoch &&
@@ -117,15 +134,22 @@ module formal_dpd_reset_epoch (
   a_payload_stage6: assert property (@(posedge clk) disable iff (!por_n)
     epoch_valid[6] |-> dut.i_s6[0] == payload_i[6] &&
                       dut.q_s6[0] == payload_q[6]);
+`ifdef ROUND8_POR_ONLY
+  c_por_nonzero_output: cover property (@(posedge clk) disable iff (!por_n)
+    runtime_epoch_n && in_valid && in_ready ##[11:25]
+      out_valid && payload_epoch[10] == active_epoch &&
+      (i_out != 0 || q_out != 0));
+`else
   c_abort_inflight: cover property (@(posedge clk) disable iff (!por_n)
-    (|epoch_valid) ##1 !epoch_n);
+    (|epoch_valid) ##1 !runtime_epoch_n);
   c_restart_output: cover property (@(posedge clk) disable iff (!por_n)
-    !epoch_n ##1 epoch_n && in_valid && in_ready ##[11:25]
+    !runtime_epoch_n ##1 runtime_epoch_n && in_valid && in_ready ##[11:25]
       out_valid && payload_epoch[10] == active_epoch);
   c_payload_after_abort: cover property (@(posedge clk) disable iff (!por_n)
-    (|epoch_valid) ##1 !epoch_n ##1 epoch_n ##1 in_valid && in_ready
+    (|epoch_valid) ##1 !runtime_epoch_n ##1 runtime_epoch_n ##1 in_valid && in_ready
       ##[11:25] out_valid && payload_epoch[10] == active_epoch &&
       (i_out != 0 || q_out != 0));
+`endif
   c_stall: cover property (@(posedge clk) disable iff (!rst_n)
     out_valid && !out_ready ##1 out_valid && !out_ready);
 endmodule

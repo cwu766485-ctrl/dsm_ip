@@ -1,0 +1,106 @@
+{
+  "generated_at_local": "2026-11-24 Asia/Singapore",
+  "workspace_root": "/home/ray/workspace/dsm_ip_cdc_rdc",
+  "branch": "work/thermo5-linux-cdc-rdc",
+  "head": "336c1ce2a2f4a780cc586eb77173240c141b9bbd",
+  "round7_local_commit": "336c1ce2a2f4a780cc586eb77173240c141b9bbd",
+  "round6_evidence_head": "0c8719098351d37b038ff62272f281e203a3644d",
+  "product_rtl_baseline": "2901ccd493f259fe2627f985703074d81b5d9ab4",
+  "product_rtl_diff_from_baseline": "PASS (git diff 2901ccd -- rtl is empty)",
+  "wsl_kernel": "6.6.87.2-microsoft-standard-WSL2",
+  "source_sha256": {
+    "research/vcu118_arch/compiletime_product.sgdc": "84bfa1507572d5ee0c0f83f12021e4e76bbf02a39886587b534573ac8b399c2d",
+    "research/vcu118_arch/compiletime_timing_budget.xdc": "3108ee723cc0549428573234399ffec3d4e5588d03b0ae2ef8a5933b17df05ee",
+    "research/vcu118_arch/run_compiletime_ppa.tcl": "40fd0960fc80609b91d8ee016c8dd4cdad71693c50e23ba1123472a933c4d41a",
+    "research/vcu118_arch/formal_dpd_reset_epoch.sv": "0cfd5ce9ae947c98637dd30049e39108968568ffdc5cf543d5430077f4ebcb27",
+    "research/vcu118_arch/formal_dpd_reset_epoch_round8.tcl": "0dfb4b9532b408ff4967342b10418742ffba1fb0e63ef96c2f964ab365017588",
+    "dv/uvm/sim/thermo5_sku_filelist.f": "80f2ee7c876336595079df1a62ee45e072cdd416fdb461005cd0e5821c0016b7",
+    "dv/uvm/agent/interfaces/thermo5_runtime_if.sv": "b7495dad2d03b86785765010d970ccb824916590a2cad7363f6b93b281f0e872",
+    "dv/uvm/tb/thermo5_compiletime_uvm_tb.sv": "e4d38911a466255e58d4a532417eff6304e9368523c9c6b4d65311118ae14c95",
+    "dv/uvm/tests/thermo5_runtime/thermo5_compiletime_reset_epoch_test.svh": "5738f62a5442fca45becf84660faec7239ea5c9fd32547b07adf3c09e482e7f1",
+    "dv/uvm/sim/run_thermo5_compiletime_reset_epoch_vcs.py": "dff7f4df262ba0e3343beaec3e2835098a9c87358a68377687c14dd3e9a33db5",
+    "tools/hw/run_thermo5_dpd_reset_epoch_formal_round8.py": "5339c7e205649fa247add79173b8036cf8804cffe779305f8a3c0f23b989fbe1",
+    "rtl/tx_bandpass_if/tid32_thermo5_compiletime_tx.sv": "610b3c9fa4f3820c985342ac77fdf6fecab0962809ea43311f7e6d9765997f3f",
+    "rtl/axis/dsm_axis14_to_core8_cdc.sv": "dc6a1943eb338e0bafaf23a97f752e886406ddb533ab251760f999983a6d85b4",
+    "rtl/axis/dsm_xpm_async_fifo.sv": "6c264382fd971eecd7b8aaec912cb9758d65c3c869c5920efddcdf36d37badf6",
+    "rtl/dpd/dpd_memory_poly.v": "5818119d0b1f5c9fc43574c069319c3e6bd89282f932e4a08842d7a7f2c06156",
+    "rtl/dpd/dpd_poly.v": "d694fcfd6a47f66f0e3fd23e3de84afc3092740ba8457d9df4abc576701a8e3a",
+    "rtl/tx_bandpass_if/thermo5_compiletime_dsm_backend.sv": "cfe702880ccd6dcde984447f8787754bc79d1b09b39ae818a7874fed3a42ac07",
+    "rtl/tx_bandpass_if/thermo5_mash_backend.sv": "665bf332e6edfc7bfbc411fd8d960a869d5249d68b30ed0f4d4c18d3713edb42",
+    "rtl/tx_bandpass_if/tid32_thermo5_axis_frontend_tx.sv": "9141a1510ea9527f4b0a20c4347f925892c8d52baf389810af5bc57753118c2a",
+    "rtl/tx_bandpass_if/tid32_thermo5_frontend_tx.sv": "fca4fe4778f1f6233a177092080765050324eae5a0671f9dfff9b2913cf4782a",
+    "/mnt/d/AMDDesignTools/2026.1/Vivado/data/ip/xpm/xpm_cdc/hdl/xpm_cdc.sv": "27592359d8363d7e6575298f9d0faa7c9f9258ea77f19c9a38946fbaf3783f09",
+    "/mnt/d/AMDDesignTools/2026.1/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv": "2ffcfc104eae061b7fefc3bda9d123d466c12df6363748284c1ca349b00cf75a",
+    "/mnt/d/AMDDesignTools/2026.1/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv": "6cca60982fce0a6315dcc4c2f41082603efe40dbd77f52a5aebdbcb975aeaeb1"
+  },
+  "tools": {
+    "VCS": {
+      "path": "/opt/Synopsys/vcs/V-2023.12-SP1/bin/vcs",
+      "version": "V-2023.12-SP1_Full64; VCS_ARCH_OVERRIDE=linux",
+      "sha256": "0735e4b82ff98dd957d5839ea15dc9fcfd9466b84e6f4ccc30d76bc2c1b96287"
+    },
+    "VC_Formal": {
+      "path": "/opt/Synopsys/vc_formal/V-2023.12-SP2/bin/vc_static_shell",
+      "version": "V-2023.12-SP2 for linux64 - Jun 03 2024",
+      "sha256": "0a767e2cb00e912fa3dd348bab7ab2d2488dbbf927a47c18035f130501eb8eaf"
+    },
+    "SpyGlass": {
+      "path": "/opt/Synopsys/spyglass/V-2023.12-SP1/SPYGLASS_HOME/bin/spyglass",
+      "version": "V-2023.12-SP1 for linux64 - Mar 02 2024; version probe only for Round 8",
+      "sha256": "08f51ea9b2bc992e6385aeac4d716fb1019b7b97c37a0998ae890e5d18966d30"
+    },
+    "Vivado_launcher": {
+      "path": "/mnt/d/AMDDesignTools/2026.1/Vivado/bin/vivado.bat",
+      "version": "v2026.1 build 6511674, Windows native; valid GOLD license observed",
+      "sha256": "a5f91ee867cea61be4355caf9f7a784c6c34351c5c1d1618562ddda299e38a8b"
+    },
+    "Vivado_executable": {
+      "path": "/mnt/d/AMDDesignTools/2026.1/Vivado/bin/unwrapped/win64.o/vivado.exe",
+      "version": "v2026.1 build 6511674",
+      "sha256": "3a4e9e3f03d20cd1994dc2eff44566af7a10eaaae04429e9d460bffe3b0e86e4"
+    }
+  },
+  "environment_comparison": {
+    "round6": "Successful VCS product run. Exact env snapshot was not retained with Round 6 output; the compatibility override recorded in Round 8 plan is VCS_ARCH_OVERRIDE=linux.",
+    "round7": "Saved startup probe recorded VCS_ARCH_OVERRIDE=linux64 and rejected WSL2 kernel 6.6.87.2-microsoft-standard-WSL2 before compile.",
+    "round8": "VCS_ARCH_OVERRIDE=linux; minimal compile/simulation and EF1/MASH product UVM compile/simulation pass in WSL2. Treat as experimental; qualified Linux host rerun OPEN."
+  },
+  "vivado_platform": {
+    "windows": "Windows-native Vivado v2026.1 build 6511674; valid GOLD license observed. EF1 loaded the f8be PPA Tcl at implementation_threads=1; MASH is configured for the 40fd PPA Tcl at implementation_threads=8.",
+    "linux": "Linux launcher incomplete: expected lnx64.o/prodversion absent; no fabricated file added."
+  },
+  "spyglass_platform": {
+    "version_probe": "PASS",
+    "native_round8_goal": "NOT RUN",
+    "reason": "Round 6 logs show tool-generated spg_autogenerated_waivers.sgdc with waive commands for parse rules. No Round 8 CDC/RDC run was allowed until a waiver-free configuration is established."
+  },
+  "configuration": {
+    "W": 16,
+    "DPD_MAX_TAPS": 1,
+    "FPGA_USE_XPM_FIFO": true,
+    "XPM_FIFO_WIDTH_BITS": 466,
+    "XPM_FIFO_DEPTH": 16,
+    "EF1_DSM_ARCH": 0,
+    "MASH_DSM_ARCH": 2
+  },
+  "sgdc": {
+    "file": "research/vcu118_arch/compiletime_product.sgdc",
+    "sha256": "84bfa1507572d5ee0c0f83f12021e4e76bbf02a39886587b534573ac8b399c2d",
+    "round8_native_tool_read": "NOT RUN (no-waiver gate)"
+  },
+  "vivado_runs": {
+    "ef1": {
+      "tcl_sha256": "f8be452a852767350760b8531a988a49f725278669cc461879e77b607329f2a6",
+      "implementation_threads": 1,
+      "synthesis_threads": 1,
+      "checkpoint_reused": "D:/thermo5_linux_cdc_rdc_round8_snapshot/results/ef1_corrected/synthesized.dcp",
+      "status": "OPEN"
+    },
+    "mash": {
+      "tcl_sha256": "40fd0960fc80609b91d8ee016c8dd4cdad71693c50e23ba1123472a933c4d41a",
+      "implementation_threads": 8,
+      "synthesis_threads": 1,
+      "status": "NOT RUN"
+    }
+  }
+}

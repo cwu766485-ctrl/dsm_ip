@@ -1,0 +1,171 @@
+#!/usr/bin/env python3
+"""Run the four Round 9 EF1/MASH Generic-AFIFO SpyGlass goals."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import time
+
+ROOT = Path(__file__).resolve().parents[2]
+TCL = ROOT / "research/vcu118_arch/run_compiletime_spyglass.tcl"
+FILELIST = ROOT / "dv/uvm/sim/thermo5_sku_filelist.f"
+SGDC = ROOT / "research/vcu118_arch/compiletime_product.sgdc"
+
+
+def sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def source_manifest() -> list[dict[str, str]]:
+    paths = [TCL, FILELIST, SGDC]
+    for line in FILELIST.read_text().splitlines():
+        name = line.strip()
+        if name.startswith("rtl/"):
+            paths.append(ROOT / name)
+    return [{"path": str(path.relative_to(ROOT)), "sha256": sha256(path)}
+            for path in sorted(set(paths))]
+
+
+def parse_summary(report: Path | None) -> dict[str, int]:
+    if report is None or not report.is_file():
+        return {}
+    text = report.read_text(errors="replace")
+    fields = {
+        "generated_messages": r"Total Number of Generated Messages\s*:\s*(\d+)",
+        "waived_messages": r"Number of Waived Messages\s*:\s*(\d+)",
+        "reported_messages": r"Number of Reported Messages\s*:\s*(\d+)",
+    }
+    result = {}
+    for name, pattern in fields.items():
+        match = re.search(pattern, text)
+        if match:
+            result[name] = int(match.group(1))
+    return result
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out-dir", type=Path, required=True)
+    parser.add_argument("--sg-shell", type=Path, default=Path(
+        "/opt/Synopsys/spyglass/V-2023.12-SP1/SPYGLASS_HOME/bin/sg_shell"))
+    parser.add_argument("--vivado-root", default=os.environ.get(
+        "VIVADO_ROOT", "/mnt/d/AMDDesignTools/2026.1"))
+    args = parser.parse_args()
+    out = args.out_dir.resolve()
+    if out.exists():
+        parser.error(f"refusing to overwrite existing run directory: {out}")
+    if not args.sg_shell.is_file():
+        parser.error(f"sg_shell not found: {args.sg_shell}")
+    out.mkdir(parents=True)
+    env = os.environ.copy()
+    env.update({
+        "THERMO5_CTIME_ROOT": str(ROOT),
+        "THERMO5_CTIME_XPM": "0",
+        "VIVADO_ROOT": str(Path(args.vivado_root)),
+    })
+    manifest = {
+        "round": 9,
+        "target": "ASIC generic asynchronous FIFO baseline",
+        "spyglass_version_expected": "V-2023.12-SP1",
+        "top": "tid32_thermo5_compiletime_tx",
+        "parameters": {"DSM_ARCH": None, "FPGA_USE_XPM_FIFO": 0},
+        "fifo": {"implementation": "Generic", "width_bits": 466, "depth": 16},
+        "waiver_policy": {
+            "prohibit_waiver_rules": ["VhInfo", "VhParse", "VhSynth", "VeInfo", "VeParse", "VeSynth"],
+            "user_waiver_files_loaded": False,
+        },
+        "source_manifest": source_manifest(),
+        "tool": {"path": str(args.sg_shell.resolve()), "sha256": sha256(args.sg_shell)},
+        "vivado_root": str(Path(args.vivado_root)),
+        "runs": {},
+    }
+    goals = (
+        (0, "ef1", "cdc/cdc_verify", "ef1_cdc"),
+        (0, "ef1", "rdc/rdc_verify_struct", "ef1_rdc"),
+        (2, "mash", "cdc/cdc_verify", "mash_cdc"),
+        (2, "mash", "rdc/rdc_verify_struct", "mash_rdc"),
+    )
+    for arch, label, goal, run_id in goals:
+        run_out = out / f"{run_id}.run"
+        log_path = out / f"{run_id}.log"
+        run_env = env.copy()
+        run_env.update({
+            "THERMO5_CTIME_ARCH": str(arch),
+            "THERMO5_CTIME_GOAL": goal,
+            "THERMO5_CTIME_OUT": str(run_out),
+        })
+        command = [str(args.sg_shell.resolve()), "-tcl", str(TCL)]
+        start = time.monotonic()
+        with log_path.open("w") as log:
+            log.write("COMMAND: " + json.dumps(command) + "\n")
+            log.write("ENV: " + json.dumps({k: run_env[k] for k in (
+                "THERMO5_CTIME_ROOT", "THERMO5_CTIME_ARCH", "THERMO5_CTIME_GOAL",
+                "THERMO5_CTIME_OUT", "THERMO5_CTIME_XPM", "VIVADO_ROOT")}, sort_keys=True) + "\n")
+            log.flush()
+            try:
+                result = subprocess.run(command, cwd=ROOT, env=run_env, stdout=log,
+                                        stderr=subprocess.STDOUT, check=False)
+                return_code = result.returncode
+            except OSError as exc:
+                log.write(f"RUNNER_ERROR: {exc}\n")
+                return_code = 127
+            log.write(f"\nEXIT_STATUS: {return_code}\n")
+        duration = time.monotonic() - start
+        report = run_out / "moresimple.rpt"
+        if not report.is_file():
+            report = run_out / "thermo5_compiletime/" / "moresimple.rpt"
+        waiver_files = list(run_out.rglob("spg_autogenerated_waivers.sgdc"))
+        generated_waiver_summary = []
+        for waiver in waiver_files:
+            body = waiver.read_text(errors="replace")
+            generated_waiver_summary.append({
+                "path": str(waiver.relative_to(out)),
+                "sha256": sha256(waiver),
+                "commands": len(re.findall(r"(?m)^\s*waive\b", body)),
+                "rules": sorted(set(re.findall(r"-rules\s+(.+?)\s+-except", body))),
+                "for_parse_rules": "--for_parse_rules" in body,
+            })
+        log_text = log_path.read_text(errors="replace")
+        report_text = report.read_text(errors="replace") if report.is_file() else ""
+        manifest["runs"][run_id] = {
+            "architecture": label,
+            "dsm_arch": arch,
+            "goal": goal,
+            "status": "PASS" if return_code == 0 else "FAIL",
+            "exit_status": return_code,
+            "duration_seconds": round(duration, 3),
+            "log": log_path.name,
+            "log_sha256": sha256(log_path),
+            "native_report": str(report.relative_to(out)) if report.is_file() else None,
+            "native_report_sha256": sha256(report) if report.is_file() else None,
+            "message_summary": parse_summary(report),
+            "generated_waiver_files": generated_waiver_summary,
+            "xpm_sources_read": bool(re.search(r"Analyzing source file .*xpm_(?:cdc|memory|fifo)", log_text, re.I)),
+            "generic_fifo_elaboration_seen": bool(re.search(
+                r"g_generic_fifo|dsm_async_fifo", log_text + report_text, re.I)),
+            "stop_or_blackbox_option_requested": bool(re.search(
+                r"(?m)^\s*set_option\s+(?:stop|stopmodule|blackbox)\b", TCL.read_text())),
+        }
+        print(f"{run_id}: status={manifest['runs'][run_id]['status']} exit={return_code} "
+              f"report={'yes' if report.is_file() else 'no'} log={log_path}", flush=True)
+        manifest_path = out / "round9_asic_spyglass_manifest.json"
+        manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")
+    status_values = [entry["status"] for entry in manifest["runs"].values()]
+    manifest["execution_status"] = "PASS" if len(status_values) == 4 and all(
+        status == "PASS" for status in status_values) else "FAIL"
+    manifest_path = out / "round9_asic_spyglass_manifest.json"
+    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")
+    return 0 if manifest["execution_status"] == "PASS" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,96 @@
+{
+  "test": "thermo5_compiletime_reset_epoch_test",
+  "product_top": "tid32_thermo5_compiletime_tx",
+  "architectures": {
+    "0": "EF1",
+    "2": "MASH 1-1"
+  },
+  "config": {
+    "W": 16,
+    "DPD_MAX_TAPS": 1,
+    "FPGA_USE_XPM_FIFO": false,
+    "FIFO_IMPL": "generic",
+    "FIFO_WIDTH_BITS": 466,
+    "FIFO_DEPTH": 16,
+    "beats": 32,
+    "replay_words": 56,
+    "seed": 610216
+  },
+  "vectors": "/home/ray/workspace/dsm_ip_cdc_rdc/runs/linux_cdc_rdc_round9/generic_reset_epoch_vectors_full",
+  "vivado_root": "/mnt/d/AMDDesignTools/2026.1",
+  "vcs_home": "/opt/Synopsys/vcs/V-2023.12-SP1",
+  "status": "PASS",
+  "runs": {
+    "ef1": {
+      "compile": "PASS",
+      "simulation": "PASS",
+      "seed": 610216,
+      "compile_log": "ef1/compile.log",
+      "simulation_log": "ef1/simulation.log",
+      "pass_sentinel": true,
+      "uvm_error_zero": true,
+      "uvm_fatal_zero": true,
+      "reset_coverage": {
+        "DSM_ARCH": "0",
+        "aborts": "2",
+        "discarded_beats": "36,36",
+        "full_fifo": "PASS",
+        "PA_stall": "PASS",
+        "DPD_active": "PASS",
+        "frame_partial_phase": "4,4",
+        "gearbox_residual": "8,8",
+        "mash_pending": "0,0",
+        "mash_credit": "0,0",
+        "AXIL_config_abort": "PASS",
+        "replay_words": "56",
+        "replay_stalls": "36",
+        "drain": "PASS",
+        "metadata/config": "PASS"
+      },
+      "reset_coverage_checks": {
+        "required_fields": true,
+        "two_nonempty_aborts": true,
+        "partial_frames_at_both_resets": true,
+        "gearbox_residual_at_both_resets": true,
+        "replay_backpressure_observed": true
+      },
+      "required_coverage_pass": true
+    },
+    "mash": {
+      "compile": "PASS",
+      "simulation": "PASS",
+      "seed": 610216,
+      "compile_log": "mash/compile.log",
+      "simulation_log": "mash/simulation.log",
+      "pass_sentinel": true,
+      "uvm_error_zero": true,
+      "uvm_fatal_zero": true,
+      "reset_coverage": {
+        "DSM_ARCH": "2",
+        "aborts": "2",
+        "discarded_beats": "71,71",
+        "full_fifo": "PASS",
+        "PA_stall": "PASS",
+        "DPD_active": "PASS",
+        "frame_partial_phase": "7,7",
+        "gearbox_residual": "2,2",
+        "mash_pending": "0,0",
+        "mash_credit": "65,65",
+        "AXIL_config_abort": "PASS",
+        "replay_words": "56",
+        "replay_stalls": "37",
+        "drain": "PASS",
+        "metadata/config": "PASS"
+      },
+      "reset_coverage_checks": {
+        "required_fields": true,
+        "two_nonempty_aborts": true,
+        "partial_frames_at_both_resets": true,
+        "gearbox_residual_at_both_resets": true,
+        "replay_backpressure_observed": true,
+        "mash_credit_or_pending_at_both_resets": true
+      },
+      "required_coverage_pass": true
+    }
+  }
+}

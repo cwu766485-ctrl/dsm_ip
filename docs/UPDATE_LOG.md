@@ -1,3 +1,108 @@
+## 2026-11-24 13:05 SGT — Thermo5 Round 9 dual-target closure
+
+- Changed: added the Round 9 report, execution manifest, FPGA per-endpoint
+  matrix, ASIC native path/root-cause matrices and SpyGlass generated-waiver
+  audit. Added Round 9 audit/matrix scripts, Generic AFIFO simulation/Formal
+  harnesses, DPD block RDC setup, and corresponding execution evidence. Updated
+  the active execution frontier. No Product RTL changed from `2901ccd`.
+- Reason: execute FPGA EF1/MASH routed endpoint audit, four ASIC Generic AFIFO
+  SpyGlass baselines, product reset/replay, Generic AFIFO qualification, and a
+  shared DPD RDC root-cause experiment with immutable evidence.
+- Checks: EF1/MASH product UVM reset/replay PASS for XPM and Generic FIFOs;
+  standalone 466×16 Generic AFIFO VCS PASS; four SpyGlass runs exit 0 with zero
+  waived messages; DPD isolation candidate leaves all 60 native paths; both
+  routed audits exit 1 on the missing read-extended Gray group (13/18
+  endpoints). `git diff 2901ccd -- rtl` is empty.
+- Limitations: all 9,553 ASIC Error/Warning path rows remain OPEN; Generic
+  AFIFO runtime Formal setup fails and properties/covers are incomplete; the
+  routed Gray group is missing in both FPGA builds; DPD local functional reset
+  and sequencing candidates, ASIC SRAM mapping, and VCU118 parent integration
+  are NOT RUN. WSL drvfs lost I/O after the final EF1 audit, so final EF1 audit
+  log/report hashes remain OPEN although the completed files remain on the
+  native Windows snapshot.
+
+## 2026-11-24 00:49 SGT — MASH route worker setting
+
+- Changed: `research/vcu118_arch/run_compiletime_ppa.tcl` now accepts a
+  positive `THERMO5_IMPL_THREADS` override while leaving synthesis at one
+  thread; the MASH Windows launcher sets eight implementation threads.
+- Reason: the licensed native Vivado host has 14 physical cores and the EF1
+  single-threaded global placement is the dominant elapsed-time stage. EF1 had
+  already loaded the prior Tcl at SHA-256
+  `f8be452a852767350760b8531a988a49f725278669cc461879e77b607329f2a6` and is
+  unaffected. MASH uses the updated Tcl SHA recorded in
+  `tool_environment.json`; its constraints/product settings are unchanged.
+- Checks: Tcl/source copies hash-match at
+  `40fd0960fc80609b91d8ee016c8dd4cdad71693c50e23ba1123472a933c4d41a`;
+  `git diff --check` passes. EF1 is still in global placement; MASH is NOT RUN.
+
+## 2026-11-24 00:32 SGT — Round 8 timing constraint correction
+
+- Changed: `research/vcu118_arch/run_compiletime_ppa.tcl`, Round 8 report,
+  environment manifest, and active execution frontier.
+- Reason: the first EF1 source-C-pin synthesis removed path segmentation but its
+  methodology report found `TIMING-18` because input-delay assignments on
+  `common_aresetn` replaced one another. Added `-add_delay` for the second and
+  third clock associations and reloaded the saved synth checkpoint with
+  `reset_timing` before applying corrected timing constraints.
+- Checks: corrected `check_timing` reports zero no-clock, unconstrained,
+  missing/partial input delay, and missing/partial output delay checks. CDC
+  report: 128 safe, 0 unsafe, 0 unknown. Four Gray pointer groups matched and
+  their `max_dpo` constraints appear in exceptions. `opt_design` passed with
+  zero critical warnings; EF1 Place/Route remains in progress. `git diff
+  --check` passed. No Product RTL or SGDC changes.
+- Remaining: routed EF1 and full MASH reports, all 18 routed D endpoints,
+  qualified-host VCS, zero setup-warning runtime Formal disposition, and
+  path-specific RDC proofs remain OPEN/NOT RUN.
+
+## 2026-11-24 00:06 SGT — Round 8 execution evidence update, OPEN
+
+- Files: Formal round8 harness/Tcl/runner, compile-time PPA Tcl, per-native-ID
+  closure matrix and summary, execution frontier. Product RTL remains byte-for-
+  byte identical to `2901ccd`.
+- Reason: finish split POR/runtime Formal and repair an invalid Gray timing
+  constraint startpoint before attempting actual routing; audit the SpyGlass
+  run for forbidden automatically generated waivers.
+- Checks: POR-only VC Formal PASS (6/6 assertions, 2/2 covers, zero setup
+  violations). Free-runtime-reset assertions PASS (7/7) and covers PASS (4/4);
+  one asynchronous runtime-reset setup finding remains OPEN with `epoch_n`
+  free. Ghost mutation control PASS: payload corruption falsifies stage 0/3/6.
+  EF1 corrected synthesis reports 0 errors and 0 critical warnings; all four
+  Gray groups and first-stage attributes match, but synthesis CDC reporting is
+  still running and routed evidence is not yet available. Review of the Round
+  6 SpyGlass tool output found it auto-generates a waiver file for parse rules;
+  no Round 8 SpyGlass goal was run under that flow.
+- Remaining: EF1/MASH Place/Route and all routed reports, qualified-host VCS
+  rerun, no-waiver native SpyGlass method, and per-path proofs remain OPEN or
+  NOT RUN as recorded in the Round 8 matrix. The 9,542 native paths remain
+  OPEN. No waiver, suppression, false-path broadening, quasi-static reset
+  assumption, or Product RTL change was made.
+
+## 2026-11-23 23:41 SGT — Round 8 execution in progress, OPEN
+
+- Files: compile-time reset UVM test/interface/TB/runner, compile-time PPA audit
+  Tcl, execution frontier. Round 7 was preserved in local commit `336c1ce`;
+  Round 8 remains uncommitted on `work/thermo5-linux-cdc-rdc`.
+- Reason: move from Round 7 startup-only evidence to real EF1/MASH reset runs
+  and native Windows Vivado routing while retaining the dynamic reset model.
+- Checks: minimal VCS probe plus EF1 and MASH V-2023.12-SP1 compile/simulation
+  pass under the Round 6 `VCS_ARCH_OVERRIDE=linux` compatibility environment.
+  Each UVM run verifies two reset aborts at full FIFO/source stall/PA stall,
+  DPD-valid and nonzero gearbox residual, partial frame, AXI-Lite config commit
+  with a held B response, then the independent 56-word Golden replay, metadata,
+  handshake stability and drain. EF1 abort phases/residuals are 5/8 and MASH
+  phases/residuals are 8/2; MASH credit is 65 at each reset. UVM errors/fatals
+  are zero. This is WSL experimental evidence, not a qualified-host signoff.
+  Native Windows Vivado 2026.1 starts and detects a valid license; EF1 synthesis
+  is active from a hash-matched staged source snapshot. Routing is not yet
+  complete.
+- Remaining: wait for EF1/MASH routed DCP and all required reports; then run
+  POR-only and free-runtime-reset Formal plus ghost-model mutation. SpyGlass
+  native RDC has not been rerun; all 9,542 paths and 16 CDC IDs remain OPEN.
+  No Product RTL, SGDC, or board XDC was changed. No waiver, rule suppression,
+  global false path, quasi-static assumption, merge, or static runtime reset
+  was introduced.
+
 ## 2026-11-23 22:28 SGT — Round 7 consolidated CDC/RDC report, OPEN
 
 - Files: `research/vcu118_arch/formal_dpd_reset_epoch.sv/.tcl`,

@@ -10,6 +10,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--vivado-root', type=Path, required=True)
+    parser.add_argument('--fifo-impl', choices=('xpm', 'generic'), default='xpm')
     args = parser.parse_args()
     entries = (ROOT / 'dv/uvm/sim/thermo5_sku_filelist.f').read_text().splitlines()
     lines = []
@@ -23,9 +24,10 @@ def main():
                  'dv/uvm/env/thermo5_runtime/thermo5_runtime_uvm_pkg.sv',
                  'dv/uvm/tb/thermo5_compiletime_uvm_tb.sv'):
         lines.append(str(ROOT / name))
-    for name in ('xpm_cdc', 'xpm_memory', 'xpm_fifo'):
-        lines.append(str(args.vivado_root / 'data/ip/xpm' / name / 'hdl' / (name + '.sv')))
-    lines.append(str(args.vivado_root / 'data/verilog/src/glbl.v'))
+    if args.fifo_impl == 'xpm':
+        for name in ('xpm_cdc', 'xpm_memory', 'xpm_fifo'):
+            lines.append(str(args.vivado_root / 'data/ip/xpm' / name / 'hdl' / (name + '.sv')))
+        lines.append(str(args.vivado_root / 'data/verilog/src/glbl.v'))
     args.output.write_text('\n'.join(lines) + '\n')
 
 

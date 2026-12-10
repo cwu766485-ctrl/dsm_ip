@@ -1,0 +1,35 @@
+{
+  "test": "thermo5_generic_fifo466_epochs",
+  "top": "dsm_async_fifo",
+  "configuration": {
+    "DATA_W": 466,
+    "ADDR_W": 4,
+    "depth": 16,
+    "clocks_ns": {
+      "write": 8.0,
+      "read": 4.572
+    },
+    "FIFO_IMPL": "Generic"
+  },
+  "result": "PASS",
+  "compile_exit": 0,
+  "simulation_exit": 0,
+  "coverage": {
+    "full": true,
+    "blocked_write": true,
+    "reset_while_full": true,
+    "read_stall": true,
+    "write_wraps": 8,
+    "read_wraps": 7,
+    "ordered_current_epoch_words": 112,
+    "restart_flush": true
+  },
+  "source_and_log_sha256": {
+    "rtl/axis/dsm_async_fifo.sv": "1af57d6d8810cbf882add01ce4a268df94244a4dfb827694f3f0328b29012e61",
+    "rtl/axis/dsm_reset_sync.sv": "106db4f838c8cc4274718c326c4637f149f41f473389b34bb034c58fe9b36e1f",
+    "dv/verif/axis/tb_thermo5_generic_fifo466_epochs.sv": "d3e4dd762f5726828b344cb1092ea139ea7f8d8a2b37e9ebf247c33396fe094f",
+    "runs/linux_cdc_rdc_round9/generic_afifo466_sim/compile.log": "d2b150dbd80483608179b75d544f392642576e63f850336a54fd9ac0d4a433fa",
+    "runs/linux_cdc_rdc_round9/generic_afifo466_sim/simulation.log": "f05168ec0a387c4fd1588ce387e0e8bf81d5cc91ca7b3a93f2b69d2edb6d1243"
+  },
+  "tool": "VCS V-2023.12-SP1_Full64, VCS_ARCH_OVERRIDE=linux"
+}

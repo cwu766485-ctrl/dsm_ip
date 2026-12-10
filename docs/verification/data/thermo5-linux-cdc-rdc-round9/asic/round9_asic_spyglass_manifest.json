@@ -1,0 +1,288 @@
+{
+  "round": 9,
+  "target": "ASIC generic asynchronous FIFO baseline",
+  "spyglass_version_expected": "V-2023.12-SP1",
+  "top": "tid32_thermo5_compiletime_tx",
+  "parameters": {
+    "DSM_ARCH": null,
+    "FPGA_USE_XPM_FIFO": 0
+  },
+  "fifo": {
+    "implementation": "Generic",
+    "width_bits": 466,
+    "depth": 16
+  },
+  "waiver_policy": {
+    "prohibit_waiver_rules": [
+      "VhInfo",
+      "VhParse",
+      "VhSynth",
+      "VeInfo",
+      "VeParse",
+      "VeSynth"
+    ],
+    "user_waiver_files_loaded": false
+  },
+  "source_manifest": [
+    {
+      "path": "dv/uvm/sim/thermo5_sku_filelist.f",
+      "sha256": "80f2ee7c876336595079df1a62ee45e072cdd416fdb461005cd0e5821c0016b7"
+    },
+    {
+      "path": "research/vcu118_arch/compiletime_product.sgdc",
+      "sha256": "84bfa1507572d5ee0c0f83f12021e4e76bbf02a39886587b534573ac8b399c2d"
+    },
+    {
+      "path": "research/vcu118_arch/run_compiletime_spyglass.tcl",
+      "sha256": "b4acaf4fdd782bc784f7ea385bbc4c0bce967630a816fad6cdad3c8e8c6b4798"
+    },
+    {
+      "path": "rtl/axis/dsm_async_fifo.sv",
+      "sha256": "1af57d6d8810cbf882add01ce4a268df94244a4dfb827694f3f0328b29012e61"
+    },
+    {
+      "path": "rtl/axis/dsm_axis14_to_core8_cdc.sv",
+      "sha256": "dc6a1943eb338e0bafaf23a97f752e886406ddb533ab251760f999983a6d85b4"
+    },
+    {
+      "path": "rtl/axis/dsm_frame_power_ctrl.sv",
+      "sha256": "52704291f8653e42fdb541df2017043618901137d86f53ba6a892623fad13fd7"
+    },
+    {
+      "path": "rtl/axis/dsm_reset_sync.sv",
+      "sha256": "106db4f838c8cc4274718c326c4637f149f41f473389b34bb034c58fe9b36e1f"
+    },
+    {
+      "path": "rtl/axis/dsm_xpm_async_fifo.sv",
+      "sha256": "6c264382fd971eecd7b8aaec912cb9758d65c3c869c5920efddcdf36d37badf6"
+    },
+    {
+      "path": "rtl/dpd/dpd_memory_poly.v",
+      "sha256": "5818119d0b1f5c9fc43574c069319c3e6bd89282f932e4a08842d7a7f2c06156"
+    },
+    {
+      "path": "rtl/dpd/dpd_poly.v",
+      "sha256": "d694fcfd6a47f66f0e3fd23e3de84afc3092740ba8457d9df4abc576701a8e3a"
+    },
+    {
+      "path": "rtl/dpd/dpd_vector16_memory_poly.sv",
+      "sha256": "09d03fa1f1112766604d8045bc031d4fdad4cd61a22d5eff67275d02cdc9b80a"
+    },
+    {
+      "path": "rtl/dpd/dpd_vector_elastic_buffer.sv",
+      "sha256": "f125e11aaa97b0ac52e5d013948dec32eb6587aaee883ec011bcb5544ea0d38d"
+    },
+    {
+      "path": "rtl/frontend/dsm_frame_gain_vector.sv",
+      "sha256": "ccb1219c14d87b9b52c21a731a952aad068b2f9e701e1268863d0931f9351cd7"
+    },
+    {
+      "path": "rtl/gt/gt_tx_raw64_boundary.sv",
+      "sha256": "9db0a4c767f7c8e0f496357d9b19785380c46af4ce77f568e0acbeeca46f4a4e"
+    },
+    {
+      "path": "rtl/gt/gt_tx_user_bridge.sv",
+      "sha256": "204c474029094b8bb7f66faa188503b311621d11aa0b544b9f1a6204550d3450"
+    },
+    {
+      "path": "rtl/interp/dsm_interp_x2_centered_cubic_vector.sv",
+      "sha256": "6fe3de2dc518d7c923aa52935190c06b8829bfc0fb8a9500de1256c54fc3c433"
+    },
+    {
+      "path": "rtl/interp/dsm_interp_x2_polyphase_vector.sv",
+      "sha256": "74dac42f69e8c8e5e859d3afddf9facaa66439398967984f1bc3001588977309"
+    },
+    {
+      "path": "rtl/tx_bandpass_if/thermo5_compiletime_dsm_backend.sv",
+      "sha256": "cfe702880ccd6dcde984447f8787754bc79d1b09b39ae818a7874fed3a42ac07"
+    },
+    {
+      "path": "rtl/tx_bandpass_if/thermo5_dpd_axi_lite_cfg.sv",
+      "sha256": "8fb650d7b030819e2d5ccbe7225ff5304af264445ce45aaa54ccd300ea75ed13"
+    },
+    {
+      "path": "rtl/tx_bandpass_if/thermo5_mash11_core.sv",
+      "sha256": "7ec39d1b90f7b8780725927046945d0d6c0689efe302c4e62bdb55136fb90e24"
+    },
+    {
+      "path": "rtl/tx_bandpass_if/thermo5_mash_backend.sv",
+      "sha256": "665bf332e6edfc7bfbc411fd8d960a869d5249d68b30ed0f4d4c18d3713edb42"
+    },
+    {
+      "path": "rtl/tx_bandpass_if/thermo5_mash_cartesian_stage.sv",
+      "sha256": "28019eca9478e76a4a1a183c3a14c6af9e147fd1c1c03cd1aee8c60b70039639"
+    },
+    {
+      "path": "rtl/tx_bandpass_if/thermo5_mash_weighted_encoder.sv",
+      "sha256": "5a484efc9e96809d79ad7af3376daba46e3acb6c9cc6d88d025218f27fe6aa06"
+    },
+    {
+      "path": "rtl/tx_bandpass_if/thermo5_runtime_dsm_backend.sv",
+      "sha256": "9a0c6ff9ec43892e5cd1768f7bddd5359cdce49f88acbe3e11493dec149e8ec2"
+    },
+    {
+      "path": "rtl/tx_bandpass_if/tid32_cartesian_ef2_fs4_gt_tx.sv",
+      "sha256": "852e17a445889491b9ed4f04e94129df82224b68b92322b2edb4534bf7ccd584"
+    },
+    {
+      "path": "rtl/tx_bandpass_if/tid32_cartesian_fs4_gt_tx.sv",
+      "sha256": "0ff8b1f6ddc0285bb61c068088b79dea3c0045402a7c0b451b78e9ea84cc19cf"
+    },
+    {
+      "path": "rtl/tx_bandpass_if/tid32_thermo5_axi_lite_axis_frontend_tx.sv",
+      "sha256": "f68c45609613773b62fe83d55680ecc18141b465b499c0546a5977d770b4f71f"
+    },
+    {
+      "path": "rtl/tx_bandpass_if/tid32_thermo5_axis_frontend_tx.sv",
+      "sha256": "9141a1510ea9527f4b0a20c4347f925892c8d52baf389810af5bc57753118c2a"
+    },
+    {
+      "path": "rtl/tx_bandpass_if/tid32_thermo5_compiletime_tx.sv",
+      "sha256": "610b3c9fa4f3820c985342ac77fdf6fecab0962809ea43311f7e6d9765997f3f"
+    },
+    {
+      "path": "rtl/tx_bandpass_if/tid32_thermo5_frontend_tx.sv",
+      "sha256": "fca4fe4778f1f6233a177092080765050324eae5a0671f9dfff9b2913cf4782a"
+    },
+    {
+      "path": "rtl/tx_bandpass_if/tid32_thermo5_fs4_multipa_tx.sv",
+      "sha256": "65dbc541221b304778066365e5c1cac37a94c5e4bc680cc4ca451b734e262ea4"
+    },
+    {
+      "path": "rtl/tx_bandpass_if/tid32_thermo5_runtime_tx.sv",
+      "sha256": "727552fcfc99250a1655f55145dbebe8b928313cd1407303f08164e2ff592187"
+    }
+  ],
+  "tool": {
+    "path": "/opt/Synopsys/spyglass/V-2023.12-SP1/SPYGLASS_HOME/bin/sg_shell",
+    "sha256": "20cd705b00a6b8295e823f060c3df635bb201ee76c728b9981fee1a22c2132a6"
+  },
+  "vivado_root": "/mnt/d/AMDDesignTools/2026.1",
+  "runs": {
+    "ef1_cdc": {
+      "architecture": "ef1",
+      "dsm_arch": 0,
+      "goal": "cdc/cdc_verify",
+      "status": "PASS",
+      "exit_status": 0,
+      "duration_seconds": 168.216,
+      "log": "ef1_cdc.log",
+      "log_sha256": "f887e943372a018668073574369ca94f8a64fbeaee4398d9d14c31f5f0d1b419",
+      "native_report": "ef1_cdc.run/moresimple.rpt",
+      "native_report_sha256": "085ead3ed5600b6d77ee448ab6aceb029243d2f980b6bf7383256631d1554d16",
+      "message_summary": {
+        "generated_messages": 4445,
+        "waived_messages": 0,
+        "reported_messages": 4445
+      },
+      "generated_waiver_files": [
+        {
+          "path": "ef1_cdc.run/thermo5_compiletime/tid32_thermo5_compiletime_tx/cdc/cdc_verify/spyglass_spysch/constraint/spg_autogenerated_waivers.sgdc",
+          "sha256": "169fa33667ef06017df11123220f10582eadb3ac17880ecc6887c95f39a3d990",
+          "commands": 1,
+          "rules": [
+            "VhInfo VhParse VhSynth VeInfo VeParse VeSynth"
+          ],
+          "for_parse_rules": true
+        }
+      ],
+      "xpm_sources_read": false,
+      "generic_fifo_elaboration_seen": true,
+      "stop_or_blackbox_option_requested": false
+    },
+    "ef1_rdc": {
+      "architecture": "ef1",
+      "dsm_arch": 0,
+      "goal": "rdc/rdc_verify_struct",
+      "status": "PASS",
+      "exit_status": 0,
+      "duration_seconds": 74.424,
+      "log": "ef1_rdc.log",
+      "log_sha256": "01a519d224778f4fd2efda9a39b263e81e1d1c812bb66295f4ee2999359261a2",
+      "native_report": "ef1_rdc.run/moresimple.rpt",
+      "native_report_sha256": "f1f6c8567c3f6e20c11db927271f69311f5742dd29c3a971b1cec3632ef9a25d",
+      "message_summary": {
+        "generated_messages": 8758,
+        "waived_messages": 0,
+        "reported_messages": 8758
+      },
+      "generated_waiver_files": [
+        {
+          "path": "ef1_rdc.run/thermo5_compiletime/tid32_thermo5_compiletime_tx/rdc/rdc_verify_struct/spyglass_spysch/constraint/spg_autogenerated_waivers.sgdc",
+          "sha256": "b015de3768900e29254c0f191af43705b95bbc7165498681bbc15403d7d7d538",
+          "commands": 1,
+          "rules": [
+            "VhInfo VhParse VhSynth VeInfo VeParse VeSynth"
+          ],
+          "for_parse_rules": true
+        }
+      ],
+      "xpm_sources_read": false,
+      "generic_fifo_elaboration_seen": true,
+      "stop_or_blackbox_option_requested": false
+    },
+    "mash_cdc": {
+      "architecture": "mash",
+      "dsm_arch": 2,
+      "goal": "cdc/cdc_verify",
+      "status": "PASS",
+      "exit_status": 0,
+      "duration_seconds": 152.314,
+      "log": "mash_cdc.log",
+      "log_sha256": "71ae94cb9fd91cdbaaba24b570eefafedb915e11feecc467df19b49a0e19aeef",
+      "native_report": "mash_cdc.run/moresimple.rpt",
+      "native_report_sha256": "179cfc822cac508e3ba2caefe21352c5aa87a414dd4ab5f14edf404cfe08a4ae",
+      "message_summary": {
+        "generated_messages": 2508,
+        "waived_messages": 0,
+        "reported_messages": 2508
+      },
+      "generated_waiver_files": [
+        {
+          "path": "mash_cdc.run/thermo5_compiletime/tid32_thermo5_compiletime_tx/cdc/cdc_verify/spyglass_spysch/constraint/spg_autogenerated_waivers.sgdc",
+          "sha256": "2eaf778b1d62df8c673828fec50d76738ac603a36f11bf9410fd6070d5a01f7a",
+          "commands": 1,
+          "rules": [
+            "VhInfo VhParse VhSynth VeInfo VeParse VeSynth"
+          ],
+          "for_parse_rules": true
+        }
+      ],
+      "xpm_sources_read": false,
+      "generic_fifo_elaboration_seen": true,
+      "stop_or_blackbox_option_requested": false
+    },
+    "mash_rdc": {
+      "architecture": "mash",
+      "dsm_arch": 2,
+      "goal": "rdc/rdc_verify_struct",
+      "status": "PASS",
+      "exit_status": 0,
+      "duration_seconds": 72.231,
+      "log": "mash_rdc.log",
+      "log_sha256": "3a7673b980a533a7ef52d1aee21ca06720ebb1b71c3b19f9b0acdc35c92f1c65",
+      "native_report": "mash_rdc.run/moresimple.rpt",
+      "native_report_sha256": "8223fde20e8c0257e8ae17acb09b5a0acc1ab50ff0873c7a85ecc8eb54f2b06c",
+      "message_summary": {
+        "generated_messages": 7529,
+        "waived_messages": 0,
+        "reported_messages": 7529
+      },
+      "generated_waiver_files": [
+        {
+          "path": "mash_rdc.run/thermo5_compiletime/tid32_thermo5_compiletime_tx/rdc/rdc_verify_struct/spyglass_spysch/constraint/spg_autogenerated_waivers.sgdc",
+          "sha256": "46bf05e8b6229dddb64cd9315286e3284ae7010e42771df0def7259429cfb7d4",
+          "commands": 1,
+          "rules": [
+            "VhInfo VhParse VhSynth VeInfo VeParse VeSynth"
+          ],
+          "for_parse_rules": true
+        }
+      ],
+      "xpm_sources_read": false,
+      "generic_fifo_elaboration_seen": true,
+      "stop_or_blackbox_option_requested": false
+    }
+  },
+  "execution_status": "PASS"
+}

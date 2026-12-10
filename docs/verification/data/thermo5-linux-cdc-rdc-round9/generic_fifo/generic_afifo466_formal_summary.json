@@ -1,0 +1,66 @@
+{
+  "accepted_run": "runs/linux_cdc_rdc_round9/generic_afifo_466_formal_retry4",
+  "formal_top": "thermo5_generic_fifo466_epoch_harness",
+  "tool": "VC Formal V-2023.12-SP2",
+  "tool_exit": 0,
+  "runtime_reset_input": "epoch_n free; not declared with create_reset",
+  "por_initialization": "boot_n formal reset; one constraint boot_n==1 after initialization",
+  "assumption_properties": 0,
+  "formal_constraints": 1,
+  "setup": {
+    "status": "FAIL",
+    "reset_violation_groups": 3,
+    "clock_violations": 0,
+    "glitch_violations": 0,
+    "other_setup_violations": 0
+  },
+  "assertions": {
+    "found": 7,
+    "proven": 4,
+    "inconclusive": 3,
+    "falsified": 0,
+    "status": "OPEN",
+    "proven_names": [
+      "a_read_gray_onehot",
+      "a_read_pointer_matches_scoreboard",
+      "a_write_gray_onehot",
+      "a_write_pointer_matches_scoreboard"
+    ],
+    "inconclusive_names": [
+      "a_current_epoch_slot_valid",
+      "a_read_count_bounded",
+      "a_read_data_order"
+    ]
+  },
+  "covers": {
+    "found": 7,
+    "covered": 0,
+    "inconclusive": 7,
+    "status": "OPEN",
+    "names": [
+      "c_full",
+      "c_full_backpressure",
+      "c_post_reset_restart",
+      "c_read_stall",
+      "c_read_wrap",
+      "c_runtime_reset_while_nonempty",
+      "c_write_wrap"
+    ]
+  },
+  "effort_limit": "3m; SPECIFIED_MAXTIME_EXCEEDED",
+  "overall_status": "OPEN",
+  "artifacts_sha256": {
+    "console.log": "cc75ab3e84c0fac53b9a0779b5a7a82ba0b650749adab4c43916b373d01cacf5",
+    "setup.txt": "7ff577b6239602639309c51e1e52aae864be5aa856930dc396d64d3ff11ccd27",
+    "setup_violations.txt": "68faae90bfb510f928ed483b05e21a09b6e7d2aa6bea1e542383ab00cc4875d2",
+    "properties.txt": "b7150e8d529a35e36250020cf270f7760846e9d44d5deacbe207613285a22fc7",
+    "engines.txt": "b074065a136812c04c5d3109d39eb5a4a9464487752ef11f13e70dec45fdcbd7",
+    "tcl": "27597e7d19c6e7578579bbaa9f50e291816c151e8cc904044de1746cb142f8ae",
+    "harness": "5fc81164c99f34802a9546496d25fff2597c71be45f61abece1ed20769fdf8f2"
+  },
+  "rejected_prior_run": {
+    "path": "runs/linux_cdc_rdc_round9/generic_afifo_466_formal_retry3",
+    "reason": "epoch_n was declared create_reset; properties report constrained epoch_n==1, so runtime abort/restart was not covered",
+    "disposition": "EXCLUDED_FROM_RUNTIME_EVIDENCE"
+  }
+}

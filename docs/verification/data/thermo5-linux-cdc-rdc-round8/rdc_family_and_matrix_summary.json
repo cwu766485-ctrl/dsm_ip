@@ -1,0 +1,207 @@
+{
+  "baseline_native_inventory": "docs/verification/data/thermo5-linux-cdc-rdc-round6-20261123/rdc_exact_path_inventory.csv.gz",
+  "native_inventory_source_round": 6,
+  "round8_spyglass_status": "NOT RUN",
+  "status": "OPEN",
+  "path_count": 9542,
+  "architecture_counts": {
+    "EF1": 4417,
+    "MASH": 5125
+  },
+  "family_counts": {
+    "DPD_PIPELINED_DATA_COEFFICIENT_HISTORY": {
+      "EF1": 3640,
+      "MASH": 3640
+    },
+    "FRAME_GAIN_ELASTIC_STAGE": {
+      "EF1": 183,
+      "MASH": 183
+    },
+    "FRONTEND_METADATA_FIFO": {
+      "EF1": 318,
+      "MASH": 318
+    },
+    "COMPILETIME_BACKEND_METADATA_FIFO": {
+      "EF1": 72
+    },
+    "MASH_BACKEND_PAYLOAD_METADATA_FIFO": {
+      "MASH": 780
+    },
+    "VENDOR_XPM_FIFO_RESET_QUALIFIER": {
+      "EF1": 110,
+      "MASH": 110
+    },
+    "VENDOR_XPM_MEMORY_RESET_QUALIFIER": {
+      "EF1": 94,
+      "MASH": 94
+    }
+  },
+  "families": {
+    "DPD_PIPELINED_DATA_COEFFICIENT_HISTORY": {
+      "family": "DPD pipeline payload/coefficient/history",
+      "valid_mask": "valid_pipe[PIPE_STAGES-1] for output validity; tap_enable_s0..s7 gate per-stage tap work",
+      "assertions": "formal_dpd_reset_epoch.a_output_current_epoch; a_payload_stage0/stage3/stage6 and a_payload_cubic_coeff_stage2 (one-lane local harness)",
+      "formal": "PASS_LOCAL_SCOPE_ONLY; runtime setup remains OPEN; not bound to each full-product native path",
+      "simulation": "PASS_SUPPORTING_ONLY (EF1 and MASH end-to-end 56-word replay)",
+      "proof_needed": "Bind actual source/destination paths and prove payload/coeff/valid/current-epoch provenance through downstream consumer and PA under arbitrary reset/stall.",
+      "eco": "No ECO established. If a concrete stale-data counterexample exists, add/repair a validity/epoch isolation point at the failing consumer.",
+      "count_total": 7280,
+      "count_by_architecture": {
+        "EF1": 3640,
+        "MASH": 3640
+      },
+      "representative_native_id": "1291",
+      "representative_source_flop": "tid32_thermo5_compiletime_tx.u_product.u_frontend.\\g_memory_dpd.u_memory_dpd .\\g_lane[0].u_dpd .valid_pipe[10]",
+      "representative_source_reset": "tid32_thermo5_compiletime_tx.common_aresetn",
+      "representative_destination_flop": "tid32_thermo5_compiletime_tx.u_product.u_frontend.\\g_memory_dpd.u_memory_dpd .\\g_lane[0].u_dpd .i_s0[0][15:0]",
+      "representative_destination_reset": "NULL",
+      "representative_destination_clock": "tid32_thermo5_compiletime_tx.core_clk",
+      "native_qualifier_finding": "Qualifier not found",
+      "path_closure_status": "OPEN",
+      "eco_status": "OPEN"
+    },
+    "FRAME_GAIN_ELASTIC_STAGE": {
+      "family": "Frame-gain elastic stage",
+      "valid_mask": "u_frame_gain.out_valid / elastic occupancy validity; endpoint data fields remain unreset in inventory",
+      "assertions": "NOT_BOUND",
+      "formal": "NOT RUN for this path family",
+      "simulation": "PASS_SUPPORTING_ONLY (stalled PA and 56-word replay)",
+      "proof_needed": "Prove reset clears occupancy/valid and stalled data+gain remain associated until accepted after release.",
+      "eco": "No ECO established. If qualifier/recovery proof fails, repair the local valid/occupancy reset sequencing or mask.",
+      "count_total": 366,
+      "count_by_architecture": {
+        "EF1": 183,
+        "MASH": 183
+      },
+      "representative_native_id": "20FF",
+      "representative_source_flop": "tid32_thermo5_compiletime_tx.u_product.core_tx_active_q",
+      "representative_source_reset": "tid32_thermo5_compiletime_tx.common_aresetn",
+      "representative_destination_flop": "",
+      "representative_destination_reset": "",
+      "representative_destination_clock": "tid32_thermo5_compiletime_tx.core_clk",
+      "native_qualifier_finding": "Qualifier not found",
+      "path_closure_status": "OPEN",
+      "eco_status": "OPEN"
+    },
+    "FRONTEND_METADATA_FIFO": {
+      "family": "Frontend metadata FIFO",
+      "valid_mask": "u_cdc_to_frame_gain_fifo count_q / FIFO rd_valid and core_valid; native path qualifier not found",
+      "assertions": "NOT_BOUND",
+      "formal": "NOT RUN for this path family",
+      "simulation": "PASS_SUPPORTING_ONLY (frame/config metadata exact on replay)",
+      "proof_needed": "Prove metadata occupancy, read pointer, and payload pointer restart together; no pre-reset metadata can be presented as valid.",
+      "eco": "No ECO established. If proof fails, repair FIFO valid/occupancy epoch isolation; do not reset bulk RAM solely to silence RDC.",
+      "count_total": 636,
+      "count_by_architecture": {
+        "EF1": 318,
+        "MASH": 318
+      },
+      "representative_native_id": "20BF",
+      "representative_source_flop": "tid32_thermo5_compiletime_tx.u_product.u_frontend.u_cdc_to_frame_gain_fifo.count_q[1:0]",
+      "representative_source_reset": "tid32_thermo5_compiletime_tx.common_aresetn",
+      "representative_destination_flop": "tid32_thermo5_compiletime_tx.u_product.u_frontend.u_cdc_to_frame_gain_fifo.data_i_mem[0][127:0]",
+      "representative_destination_reset": "NULL",
+      "representative_destination_clock": "tid32_thermo5_compiletime_tx.core_clk",
+      "native_qualifier_finding": "Qualifier not found",
+      "path_closure_status": "OPEN",
+      "eco_status": "OPEN"
+    },
+    "COMPILETIME_BACKEND_METADATA_FIFO": {
+      "family": "EF1 compile-time backend metadata FIFO",
+      "valid_mask": "rst_n && count != 0 && core_valid gates PA valid; push_meta/pop_meta advance metadata occupancy",
+      "assertions": "NOT_BOUND to native paths",
+      "formal": "NOT RUN for this path family",
+      "simulation": "PASS_SUPPORTING_ONLY for EF1 (metadata/config/frame markers checked)",
+      "proof_needed": "Prove PA valid implies metadata head belongs to the matching accepted current-epoch backend word, including reset during push/pop stall.",
+      "eco": "No ECO established. If a counterexample shows stale metadata, repair local count/valid coupling or epoch check.",
+      "count_total": 72,
+      "count_by_architecture": {
+        "EF1": 72
+      },
+      "representative_native_id": "123F",
+      "representative_source_flop": "tid32_thermo5_compiletime_tx.u_product.\\g_compiletime_dsm.u_backend .\\g_ef1.count [3]",
+      "representative_source_reset": "tid32_thermo5_compiletime_tx.common_aresetn",
+      "representative_destination_flop": "tid32_thermo5_compiletime_tx.u_product.\\g_compiletime_dsm.u_backend .\\g_ef1.meta [0][1:0]",
+      "representative_destination_reset": "NULL",
+      "representative_destination_clock": "tid32_thermo5_compiletime_tx.core_clk",
+      "native_qualifier_finding": "Qualifier not found",
+      "path_closure_status": "OPEN",
+      "eco_status": "OPEN"
+    },
+    "MASH_BACKEND_PAYLOAD_METADATA_FIFO": {
+      "family": "MASH backend payload/metadata FIFO",
+      "valid_mask": "meta_valid_pipe, fifo_count != 0/raw_valid, encoder_valid/out_valid, credit_count reservation",
+      "assertions": "NOT_BOUND to native paths",
+      "formal": "NOT RUN for this path family",
+      "simulation": "PASS_SUPPORTING_ONLY for MASH (credit=65 at both aborts; metadata/config/frame markers checked on replay)",
+      "proof_needed": "Prove pending core outputs, FIFO payload/metadata, encoder valid, and credit accounting are all flushed/restarted consistently across async reset and output stall.",
+      "eco": "No ECO established. If proof fails, fix abort/flush sequencing or credit/valid state at the failed boundary.",
+      "count_total": 780,
+      "count_by_architecture": {
+        "MASH": 780
+      },
+      "representative_native_id": "9E2",
+      "representative_source_flop": "tid32_thermo5_compiletime_tx.u_product.\\g_compiletime_dsm.u_backend .\\g_mash11.u_core .u_core.pa_valid_reg",
+      "representative_source_reset": "tid32_thermo5_compiletime_tx.common_aresetn",
+      "representative_destination_flop": "tid32_thermo5_compiletime_tx.u_product.\\g_compiletime_dsm.u_backend .\\g_mash11.u_core .s1_mem[0][63:0]",
+      "representative_destination_reset": "NULL",
+      "representative_destination_clock": "tid32_thermo5_compiletime_tx.core_clk",
+      "native_qualifier_finding": "Qualifier not found",
+      "path_closure_status": "OPEN",
+      "eco_status": "OPEN"
+    },
+    "VENDOR_XPM_FIFO_RESET_QUALIFIER": {
+      "family": "XPM FIFO reset/busy qualifier",
+      "valid_mask": "dsm_xpm_async_fifo read valid masks !empty, !rd_rst_busy, rd_rst_n, and synchronized write reset; write ready masks full/busy/reset qualifiers",
+      "assertions": "NOT_BOUND to internal XPM native paths",
+      "formal": "NOT RUN for internal XPM reset/metastability paths",
+      "simulation": "PASS_SUPPORTING_ONLY (product reset/full/restart scenario)",
+      "proof_needed": "Prove reset busy and cross-domain reset qualifiers prevent any read/write acceptance until both pointer domains are re-established; check XPM reset contract and internal synchronizer flops.",
+      "eco": "No ECO established. Any confirmed sequencing violation requires wrapper reset sequencing/control fix; no path waiver.",
+      "count_total": 220,
+      "count_by_architecture": {
+        "EF1": 110,
+        "MASH": 110
+      },
+      "representative_native_id": "120E",
+      "representative_source_flop": "tid32_thermo5_compiletime_tx.u_product.core_tx_active_q",
+      "representative_source_reset": "tid32_thermo5_compiletime_tx.common_aresetn",
+      "representative_destination_flop": "",
+      "representative_destination_reset": "",
+      "representative_destination_clock": "tid32_thermo5_compiletime_tx.core_clk",
+      "native_qualifier_finding": "Qualifier not found",
+      "path_closure_status": "OPEN",
+      "eco_status": "OPEN"
+    },
+    "VENDOR_XPM_MEMORY_RESET_QUALIFIER": {
+      "family": "XPM memory output/RAM reset qualifier",
+      "valid_mask": "FIFO read-valid gating via !empty, !rd_rst_busy, rd_rst_n and synchronized write-reset qualifier; RAM itself is not reset",
+      "assertions": "NOT_BOUND to internal XPM memory native paths",
+      "formal": "NOT RUN for internal XPM RAM/DOUT metastability or stale-data paths",
+      "simulation": "PASS_SUPPORTING_ONLY (old-epoch output absence checked at product PA boundary)",
+      "proof_needed": "Prove unreset RAM/DOUT contents cannot become externally valid before a fresh current-epoch write/read sequence; characterize internal recovery/removal containment.",
+      "eco": "No ECO established. If memory output can escape masking, repair wrapper validity gating; do not blanket-reset RAM without proof.",
+      "count_total": 188,
+      "count_by_architecture": {
+        "EF1": 94,
+        "MASH": 94
+      },
+      "representative_native_id": "1192",
+      "representative_source_flop": "tid32_thermo5_compiletime_tx.u_axis_reset_sync.sync_q[1]",
+      "representative_source_reset": "tid32_thermo5_compiletime_tx.common_aresetn",
+      "representative_destination_flop": "tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_xpm_fifo.u_async_fifo .u_xpm_fifo_async.\\gnuram_async_fifo.xpm_fifo_base_inst .\\gen_sdpram.xpm_memory_base_inst .mem[0][465:0]",
+      "representative_destination_reset": "NULL",
+      "representative_destination_clock": "tid32_thermo5_compiletime_tx.s_axis_aclk",
+      "native_qualifier_finding": "Qualifier not found",
+      "path_closure_status": "OPEN",
+      "eco_status": "OPEN"
+    }
+  },
+  "matrix_file": "docs/verification/data/thermo5-linux-cdc-rdc-round8/native_id_closure_matrix.csv.gz",
+  "matrix_status_counts": {
+    "OPEN": 9542,
+    "PASS": 0,
+    "FAIL": 0,
+    "NOT RUN": 0
+  }
+}

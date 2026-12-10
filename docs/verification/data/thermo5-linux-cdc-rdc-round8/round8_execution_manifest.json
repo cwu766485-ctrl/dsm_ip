@@ -1,0 +1,138 @@
+{
+  "report": "docs/verification/thermo5-linux-cdc-rdc-round8.md",
+  "generated_date": "2026-11-24",
+  "overall_status": "OPEN",
+  "baseline": {
+    "branch": "work/thermo5-linux-cdc-rdc",
+    "round7_head": "336c1ce2a2f4a780cc586eb77173240c141b9bbd",
+    "round6_evidence_head": "0c8719098351d37b038ff62272f281e203a3644d",
+    "product_rtl_baseline": "2901ccd493f259fe2627f985703074d81b5d9ab4",
+    "product_rtl_unchanged": true,
+    "merged": false
+  },
+  "product_configuration": {
+    "W": 16,
+    "DPD_MAX_TAPS": 1,
+    "FPGA_USE_XPM_FIFO": true,
+    "FIFO_WIDTH_BITS": 466,
+    "FIFO_DEPTH": 16,
+    "EF1_DSM_ARCH": 0,
+    "MASH_DSM_ARCH": 2
+  },
+  "task_A": {
+    "vcs_wsl_minimal_probe": "PASS",
+    "vcs_wsl_product_ef1": "PASS",
+    "vcs_wsl_product_mash": "PASS",
+    "qualified_host_vcs_rerun": "OPEN",
+    "round7_vcs_startup": "FAIL",
+    "round7_vcs_arch_override": "linux64",
+    "round7_failure": "unsupported WSL2 kernel before compile",
+    "round8_vcs_arch_override": "linux",
+    "windows_native_vivado_startup": "PASS",
+    "windows_vivado_license": "PASS",
+    "linux_vivado_launcher": "FAIL"
+  },
+  "task_B": {
+    "ef1": {
+      "compile": "PASS",
+      "simulation": "PASS",
+      "coverage": {
+        "DSM_ARCH": "0",
+        "aborts": "2",
+        "discarded_beats": "37,37",
+        "full_fifo": "PASS",
+        "PA_stall": "PASS",
+        "DPD_active": "PASS",
+        "frame_partial_phase": "5,5",
+        "gearbox_residual": "8,8",
+        "mash_pending": "0,0",
+        "mash_credit": "0,0",
+        "AXIL_config_abort": "PASS",
+        "replay_words": "56",
+        "replay_stalls": "36",
+        "drain": "PASS",
+        "metadata/config": "PASS"
+      },
+      "status": "PASS"
+    },
+    "mash": {
+      "compile": "PASS",
+      "simulation": "PASS",
+      "coverage": {
+        "DSM_ARCH": "2",
+        "aborts": "2",
+        "discarded_beats": "72,72",
+        "full_fifo": "PASS",
+        "PA_stall": "PASS",
+        "DPD_active": "PASS",
+        "frame_partial_phase": "8,8",
+        "gearbox_residual": "2,2",
+        "mash_pending": "0,0",
+        "mash_credit": "65,65",
+        "AXIL_config_abort": "PASS",
+        "replay_words": "56",
+        "replay_stalls": "38",
+        "drain": "PASS",
+        "metadata/config": "PASS"
+      },
+      "status": "PASS"
+    },
+    "qualified_host_rerun": "OPEN",
+    "simulation_platform": "WSL2 experimental"
+  },
+  "task_C": {
+    "ef1_synthesis": "PASS",
+    "ef1_xpm_gray_group_match": "PASS",
+    "ef1_critical_warnings_after_q_to_c_fix": 0,
+    "ef1_route": "NOT RUN",
+    "ef1_process_active": true,
+    "mash_route": "NOT RUN",
+    "route_report_status": "OPEN",
+    "expected_groups": 4,
+    "expected_widths": [
+      4,
+      5,
+      4,
+      5
+    ],
+    "expected_routed_first_stage_d_endpoints": 18,
+    "routed_dcp": "NOT RUN",
+    "routed_timing_bus_skew_cdc_exception_methodology_recovery_removal": "NOT RUN",
+    "set_clock_groups_present": false,
+    "global_false_path_present": false
+  },
+  "task_D": {
+    "por_setup": "PASS",
+    "por_assertions": "PASS",
+    "por_covers": "PASS",
+    "runtime_setup": "FAIL",
+    "runtime_reset_setup_status": "OPEN",
+    "runtime_assertions": "PASS",
+    "runtime_covers": "PASS",
+    "runtime_epoch_n_free": true,
+    "ghost_mutation_control": "PASS",
+    "spyglass_native_goal": "NOT RUN",
+    "spyglass_blocker": "tool-generated waiver file found in prior flow; no-waiver configuration not established",
+    "rdc_native_paths": 9542,
+    "rdc_path_status": "OPEN",
+    "cdc_native_ids": 16,
+    "cdc_status": "OPEN"
+  },
+  "manifests": {
+    "tool_environment": "tool_environment.json",
+    "formal": "../../../../runs/linux_cdc_rdc_round8/formal_dpd_reset_epoch_retry4/run_manifest.json",
+    "rdc_summary": "rdc_family_and_matrix_summary.json",
+    "rdc_matrix": "native_id_closure_matrix.csv.gz",
+    "cdc_matrix": "cdc_native_id_closure_matrix.csv.gz"
+  },
+  "raw_log_hashes": "NOT FINAL: corrected EF1 Vivado run is still writing reports; raw_log_sha256.txt will be generated after tool completion.",
+  "prohibited_changes": {
+    "merge": false,
+    "waiver": false,
+    "rule_suppression_by_Round8_flow": false,
+    "global_false_path": false,
+    "quasi_static_reset_assumption": false,
+    "runtime_reset_frozen": false,
+    "product_rtl_changed": false
+  }
+}

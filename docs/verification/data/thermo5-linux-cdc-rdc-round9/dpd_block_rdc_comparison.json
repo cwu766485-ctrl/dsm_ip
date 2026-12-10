@@ -1,0 +1,22 @@
+{
+  "baseline": {
+    "path": "runs/linux_cdc_rdc_round9/dpd_block_rdc_with_reset_sgdc/moresimple.rpt",
+    "sha256": "907a03d63a002ce1e6c9d5221a548517d0c22125e1fddbe642309d5b0e65cdc5",
+    "native_errors": 60
+  },
+  "candidate": {
+    "path": "runs/linux_cdc_rdc_round9/dpd_reset_isolation_candidate_rdc/moresimple.rpt",
+    "sha256": "b7191ed3bc7973f12e985737d58497afc1d9dfd792c4e4f93d55a0b2365ae595",
+    "rtl_path": "runs/linux_cdc_rdc_round9/dpd_memory_poly_reset_isolation_candidate.v",
+    "rtl_sha256": "6971332b270c962cff68a0153a54c092f47b85e8e4025608c6613eda07dfdcfb",
+    "native_errors": 60
+  },
+  "root_cause_id": "DPD_SHARED_PIPE_ENABLE",
+  "candidate_result": "OPEN; no reduction in Ar_resetcross01 paths",
+  "path_proof": "OPEN; existing DPD provenance Formal is not bound to native path IDs and retains reset setup issue",
+  "unrun_options": [
+    "local synchronous functional reset",
+    "reset sequencing"
+  ],
+  "closure_policy": "No waiver or source change propagated; bit-true/formal/mutation/PPA qualification remains required."
+}

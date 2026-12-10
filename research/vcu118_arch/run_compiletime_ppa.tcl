@@ -25,7 +25,17 @@ create_project -in_memory -part xcvu9p-flga2104-2L-e
 set ::env(HRT_TCL_PATH) [string map {\\ /} [file normalize [file join $::env(XILINX_VIVADO) scripts rt fpga_tcl]]]
 set ::env(XILINX_REALTIMEFPGA) 1
 catch {unset ::env(BUILTIN_SYNTH)}
-set_param general.maxThreads 1
+# Keep synthesis single-threaded for reproducibility; allow physical
+# implementation to select a recorded worker count per architecture run.
+set impl_threads 1
+if {[info exists ::env(THERMO5_IMPL_THREADS)]} {
+  set impl_threads $::env(THERMO5_IMPL_THREADS)
+}
+if {![string is integer -strict $impl_threads] || $impl_threads < 1} {
+  error "THERMO5_IMPL_THREADS must be a positive integer"
+}
+set_param general.maxThreads $impl_threads
+puts "ROUND8_IMPL_THREADS=$impl_threads"
 set_param synth.maxThreads 1
 catch {set_param synth.enableParallelSynthesis false}
 catch {set_param synth.parallelSynthesis false}
@@ -61,10 +71,19 @@ foreach p [get_ports -filter {DIRECTION == IN && NAME !~ *clk*}] {
   if {$n eq "common_aresetn"} {
     # One asynchronous reset input feeds three local reset synchronizers.
     # Constrain its arrival against each destination clock for recovery/removal
-    # analysis; this is not a reset-wide false path.
+    # analysis; this is not a reset-wide false path. Preserve all three clock
+    # associations; without -add_delay, later clock constraints replace the
+    # earlier input-delay entries on this multi-clock port.
+    set reset_first_clock 1
     foreach c {s_axil_aclk s_axis_aclk core_clk} {
-      set_input_delay -max 0.2 -clock [get_clocks $c] $p
-      set_input_delay -min 0.2 -clock [get_clocks $c] $p
+      if {$reset_first_clock} {
+        set_input_delay -max 0.2 -clock [get_clocks $c] $p
+        set_input_delay -min 0.2 -clock [get_clocks $c] $p
+        set reset_first_clock 0
+      } else {
+        set_input_delay -add_delay -max 0.2 -clock [get_clocks $c] $p
+        set_input_delay -add_delay -min 0.2 -clock [get_clocks $c] $p
+      }
     }
     incr io_input_count
     continue
@@ -269,6 +288,12 @@ foreach inst $gray_source_instances {
       [llength $src_c] == 0 || [llength $dst_d] == 0} {
     error "cannot resolve non-empty XPM Gray endpoint group: $inst"
   }
+  foreach c $dst_cells {
+    set attr [string toupper [get_property ASYNC_REG $c]]
+    if {$attr ni {TRUE 1}} {
+      error "XPM Gray synchronizer stage lacks ASYNC_REG: [get_property NAME $c]"
+    }
+  }
   if {[llength $src_q] != [llength $src_group] ||
       [llength $dst_d] != [llength $src_group]} {
     error "XPM Gray source/stage-zero bit count mismatch at $inst: src_cells=[llength $src_group] src_q=[llength $src_q] dst_d=[llength $dst_d]"
@@ -280,10 +305,13 @@ foreach inst $gray_source_instances {
   }
   if {[llength $clocks] != 1} {error "expected one launch clock for XPM Gray group $inst; found [llength $clocks]"}
   set bound [get_property PERIOD [lindex $clocks 0]]
-  set_max_delay -datapath_only $bound -from $src_q -to $dst_d
-  set_bus_skew $bound -from $src_q -to $dst_d
+  # A Q pin is not a legal timing startpoint for set_max_delay and causes
+  # path segmentation. Start at the source register clock pin; use cell groups
+  # for bus skew, matching AMD's XPM Gray-pointer constraint pattern.
+  set_max_delay -datapath_only $bound -from $src_c -to $dst_d
+  set_bus_skew $bound -from $src_group -to $dst_cells
   set label [file tail $inst]
-  lappend gray_audit_groups [list $label $inst $src_q $dst_d $bound $expected_width]
+  lappend gray_audit_groups [list $label $inst $src_c $src_group $dst_cells $dst_d $bound $expected_width]
   if {$extended} {
     incr gray_extended_groups
     set class extended
@@ -306,6 +334,7 @@ puts "XPM_GRAY_GROUP_MATCH_PASS total=4 regular=2 extended=2"
 report_cdc -file synthesized_cdc.rpt
 report_cdc -details -file synthesized_cdc_details.rpt
 report_exceptions -file exceptions.rpt
+report_methodology -file synth_methodology.rpt
 report_clock_interaction -delay_type min_max -file clock_interaction.rpt
 check_timing -verbose -file check_timing.rpt
 report_utilization -file synth_utilization.rpt
@@ -332,19 +361,29 @@ if {$do_route} {
     -from [get_clocks core_clk] -to [get_clocks core_clk] -file core_setup_worst20.rpt
   report_clock_interaction -delay_type min_max -file routed_clock_interaction.rpt
   report_exceptions -file routed_exceptions.rpt
+  report_methodology -file routed_methodology.rpt
+  # Explicitly retain reset-pin max/min timing reports. Vivado classifies
+  # asynchronous control checks in these views as recovery (max) and removal
+  # (min); the exception report records whether a local reset-pin exception
+  # removes any such paths from analysis.
+  report_timing -delay_type max -to $reset_clr -max_paths 100 \
+    -file recovery_timing.rpt
+  report_timing -delay_type min -to $reset_clr -max_paths 100 \
+    -file removal_timing.rpt
   report_bus_skew -file routed_bus_skew.rpt
   set endpoint_file [open routed_xpm_gray_endpoints.tsv w]
   puts $endpoint_file "instance\tclass\tdestination_pin\tstartpoint_pin\tendpoint_pin\tlaunch_period_ns\tslack_ns\tdatapath_delay_ns"
+  set routed_gray_endpoint_count 0
   foreach group $gray_audit_groups {
-    lassign $group label inst src_q dst_d bound width
+    lassign $group label inst src_c src_group dst_cells dst_d bound width
     set extended [string match {*_dc_inst*} $inst]
     set class [expr {$extended ? "extended" : "regular"}]
-    report_timing -delay_type max -from $src_q -to $dst_d -max_paths 100 \
+    report_timing -delay_type max -from $src_c -to $dst_d -max_paths 100 \
       -nworst 100 -file ${label}_routed_timing.rpt
-    report_bus_skew -from $src_q -to $dst_d -file ${label}_routed_bus_skew.rpt
+    report_bus_skew -from $src_group -to $dst_cells -file ${label}_routed_bus_skew.rpt
     foreach end_pin $dst_d {
       set destination_pin [get_property NAME $end_pin]
-      set paths [get_timing_paths -quiet -from $src_q -to $end_pin -max_paths 1 -nworst 1]
+      set paths [get_timing_paths -quiet -from $src_c -to $end_pin -max_paths 1 -nworst 1]
       if {[llength $paths] != 1} {
         close $endpoint_file
         error "unmatched or untimed routed XPM Gray endpoint: $inst endpoint=$destination_pin"
@@ -355,10 +394,15 @@ if {$do_route} {
       set slack [get_property SLACK $path]
       set data_delay [get_property DATAPATH_DELAY $path]
       puts $endpoint_file "$inst\t$class\t$destination_pin\t$startpoint\t$endpoint\t$bound\t$slack\t$data_delay"
+      incr routed_gray_endpoint_count
     }
     puts "XPM_GRAY_ROUTED_ENDPOINTS_PASS instance=$inst class=$class bits=$width period_ns=$bound"
   }
   close $endpoint_file
+  if {$routed_gray_endpoint_count != 18} {
+    error "expected exactly 18 routed XPM Gray first-stage D endpoints, found $routed_gray_endpoint_count"
+  }
+  puts "XPM_GRAY_ROUTED_ENDPOINT_TOTAL_PASS count=$routed_gray_endpoint_count"
   report_power -file power_default_activity.rpt
   puts "COMPILETIME_PPA_ROUTE_PASS DSM_ARCH=$arch OUT=$out"
 } else {
