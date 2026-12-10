@@ -25,24 +25,119 @@ extern int t5_sv_time_ns(void);
 extern void t5_sv_perf(int packet, int start_ns, int start_polls, int parked_ns,
                        int parked_polls, int runtime_ns, int runtime_polls,
                        int drain_ns, int drain_polls);
+extern void t5_sv_bus_slow(int extra_cycles);
+extern void t5_sv_bus_fault(int offset, int is_write, int kind);
+extern void t5_sv_bus_result(int lost, int landed, int gaps, int gap_cycles, int bus_errors);
 /* DPI-C import called by thermo5_sw_dpi.svh. */
 int t5_sw_run(int scenario, int arg0, int arg1, int arg2, int *result);
 
+/* ---------------------------------------------------------------------
+ * Bus-error and timing injection (V19-SW-18), enabled per example run by
+ * T5_EX_BUS_FAULTS. Seen from the CPU, through the HAL:
+ * - a lost access: no transaction, the interconnect answers DECERR;
+ * - a landed access: the transaction completes, the response says SLVERR
+ *   and read data is garbage;
+ * - random gaps before an access (the CPU was interrupted);
+ * - slow handshakes: larger AW/W/B/R delays in the AXI-Lite agent.
+ * The injection is quiet from the RUN write until the stop write: the
+ * oracle vectors fix the frame at which the runtime commit applies, so a
+ * retry there would move that frame (a test-bench limit, not a driver
+ * one; the host sweep covers every access). After a fault, the next
+ * T5_INJ_COOLDOWN accesses stay clean, so one step never needs more than
+ * TX_BUS_RETRIES retries.
+ * --------------------------------------------------------------------- */
+#define T5_INJ_RATE 3u        /* a fault at 1 in 3 eligible accesses */
+#define T5_INJ_COOLDOWN 20u
+#define T5_INJ_GAP_MAX 64u    /* AXI-Lite cycles */
+#define T5_INJ_SLOW 12        /* extra handshake cycles */
+
+static struct {
+    int enabled, quiet;
+    uint32_t seed;
+    unsigned since_fault;
+    int lost, landed, gaps, gap_cycles;
+} inj;
+
+static uint32_t inj_rand(void)
+{
+    inj.seed = inj.seed * 1664525u + 1013904223u;
+    return inj.seed >> 8;
+}
+
+static void inj_set_quiet(int quiet)
+{
+    inj.quiet = quiet;
+    t5_sv_bus_slow(inj.enabled && !quiet ? T5_INJ_SLOW : 0);
+}
+
+static void inj_start(uint32_t seed)
+{
+    inj.enabled = 1;
+    inj.seed = seed;
+    inj.since_fault = T5_INJ_COOLDOWN;
+    inj.lost = inj.landed = inj.gaps = inj.gap_cycles = 0;
+    inj_set_quiet(0);
+}
+
+static void inj_stop(void)
+{
+    inj.enabled = 0;
+    inj_set_quiet(0);
+}
+
+/* Before an access: maybe a gap, then 0 (normal), 1 (lost) or 2 (landed). */
+static int inj_before(uint32_t offset, int is_write)
+{
+    int kind;
+    if (!inj.enabled || inj.quiet)
+        return 0;
+    if (inj_rand() % 4u == 0) {
+        const uint32_t cycles = inj_rand() % (T5_INJ_GAP_MAX + 1u);
+        t5_sv_wait_cycles((int)cycles);
+        inj.gaps++;
+        inj.gap_cycles += (int)cycles;
+    }
+    if (++inj.since_fault <= T5_INJ_COOLDOWN || inj_rand() % T5_INJ_RATE)
+        return 0;
+    inj.since_fault = 0;
+    kind = (inj_rand() & 1u) ? 2 : 1;
+    if (kind == 1)
+        inj.lost++;
+    else
+        inj.landed++;
+    t5_sv_bus_fault((int)offset, is_write, kind);
+    return kind;
+}
+
 static int hal_write32(void *ctx, uint32_t offset, uint32_t value)
 {
-    int resp = THERMO5_RESP_DECERR;
+    int resp = THERMO5_RESP_DECERR, kind;
     (void)ctx;
+    /* From RUN=1 on, the run's timing belongs to the oracle. */
+    if (inj.enabled && offset == THERMO5_REG_CONTROL && (value & THERMO5_CONTROL_RUN))
+        inj_set_quiet(1);
+    kind = inj_before(offset, 1);
+    if (kind == 1)
+        return THERMO5_RESP_DECERR;
     t5_sv_write32((int)offset, (int)value, &resp);
-    return resp;
+    if (inj.enabled && offset == THERMO5_REG_CONTROL && resp == THERMO5_RESP_OKAY &&
+        !(value & (THERMO5_CONTROL_RUN | THERMO5_CONTROL_COMMIT)))
+        inj_set_quiet(0);       /* the stop write landed */
+    return kind == 2 ? THERMO5_RESP_SLVERR : resp;
 }
 
 static int hal_read32(void *ctx, uint32_t offset, uint32_t *value)
 {
-    int resp = THERMO5_RESP_DECERR, data = 0;
+    int resp = THERMO5_RESP_DECERR, data = 0, kind;
     (void)ctx;
+    kind = inj_before(offset, 0);
+    if (kind == 1) {
+        *value = 0xDEADBEEFu;
+        return THERMO5_RESP_DECERR;
+    }
     t5_sv_read32((int)offset, &data, &resp);
-    *value = (uint32_t)data;
-    return resp;
+    *value = kind == 2 ? 0xDEADBEEFu : (uint32_t)data;
+    return kind == 2 ? THERMO5_RESP_SLVERR : resp;
 }
 
 static void hal_wait_cycles(void *ctx, uint32_t cycles)
@@ -474,7 +569,17 @@ static int scenario_example(int pair0, int pair1, int flags)
     /* With an expected fault the drain check records the sticky underflow;
      * every other drain condition is still enforced. */
     sim_ctx.record_sticky = expect_fault;
+    if (flags & T5_EX_BUS_FAULTS)
+        inj_start((uint32_t)flags >> 8);
     status = tx_run(&dev, &dpi_hal, &sim_platform, &plan, &example_report);
+    if (inj.enabled) {
+        inj_stop();
+        t5_sv_bus_result(inj.lost, inj.landed, inj.gaps, inj.gap_cycles,
+                         example_report.bus_errors);
+        /* Every injected fault surfaced once as E_BUS and was absorbed. */
+        if (example_report.bus_errors != inj.lost + inj.landed)
+            return T5_SC_FAIL_CHECK;
+    }
     t5_sv_example_result(status, example_report.packets_done, (int)example_report.faults,
                          example_report.fault_packet, (int)dev.recoveries);
     if (status == TX_E_PLATFORM)

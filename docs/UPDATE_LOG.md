@@ -1,3 +1,56 @@
+## 2026-12-10 — Software bus-error robustness: resync, retry policy, HAL fault injection
+
+- Branch: `dsm_vfinal_release`; tag `thermo5-v1.9-sw-bus-robustness`. RTL
+  unchanged (`git diff --stat rtl/` empty).
+- Changed:
+  - Driver: `thermo5_resync()` rebuilds state, `commit_pending` and the
+    shadow copy from `STATUS`, `CONTROL`, `TAPS` and the coefficient words
+    after `E_BUS`; `commit_request` records the requested bundle and marks a
+    failed `COMMIT` write as unsure; new `dev` fields `requested`,
+    `commit_unsure`, `resyncs`.
+  - Example: each driver step retries `E_BUS` up to `TX_BUS_RETRIES` (4)
+    times, after `thermo5_resync`, and only if the step did not take
+    effect; `tx_recover` repeats `thermo5_recover` on `E_BUS`;
+    `tx_report.bus_errors`.
+  - Mock: landed faults (`fault_landed`) and random faults (`fault_rate`,
+    `fault_seed`).
+  - Host test: `test_resync`, `test_bus_error_policy` (single-fault sweep,
+    lost and landed; naive-retry baseline; 2,000 random multi-fault runs;
+    `tx_recover` retry). The unit test now links the example.
+  - Mutation: 8 new mutants (resync, unsure commit).
+  - `sw/thermo5_driver/Makefile`: the unit test links `examples/tx_basic.c`;
+    coverage counts shared objects from the unit test and the example.
+  - DPI: HAL fault (lost/landed), gap and slow-handshake injection under
+    `T5_EX_BUS_FAULTS`, quiet from the `RUN=1` write to the stop write.
+  - `thermo5_sw_dpi.svh`: `t5_sv_bus_slow`, `t5_sv_bus_fault` (covergroup
+    `t5_sw_bus_fault_coverage`), `t5_sv_bus_result`.
+  - `thermo5_sku_axil_sw_driver_test`: `+SW_BUS_FAULT`.
+  - Runner: `bus_fault` family (8 seeds per SKU).
+  - Docs: programming guide §6, §10 and the new §11; REPORT (finding 9,
+    limitations); TESTPOINTS `V19-SW-18/19`; RESULTS_SUMMARY; README; VPLAN
+    §6; regression README; interview notes; frontier; root `dv-help` text.
+- Reason: a firmware engineer's view of interconnect errors. An error
+  response does not say whether the access landed, and repeating the failed
+  call broke 16 of 140 single-fault runs.
+- Checks:
+  - `make v19-sw-quality`: 36,953 checks; example, portability, strict
+    warnings PASS; gcov 100% driver lines (313); valgrind clean; mutation
+    31/31.
+  - `make v19-sw-regression V19_SW_OUT=runs/v19_sw_bus_full`: 136/136
+    (`bus_fault` 16/16: 45 lost and 50 landed faults, 569 gaps, all
+    absorbed; real-bus SLVERR/DECERR 0). Legal-family performance identical
+    to the previous run.
+  - URG merge of 136 runs: `t5_sw_fw_coverage`, `sw_misuse_cg`,
+    `sw_restart_fifo_cg`, `t5_sw_bus_fault_coverage` 100%.
+  - `tools/hw/check_v19_testpoints.py`: 19 testpoints, 0 errors.
+  - V1.8 `run_v18_stateful_lifecycle.py --count 2`: 4/4; `make dv-check`
+    (inventory, AI-native docs, V1.8 traceability, V1.9 testpoints,
+    `make v15-infrastructure`) PASS.
+- Limitations: faults are injected in the HAL, not by the RTL or an
+  interconnect model; on the RTL the injection pauses between `RUN` and
+  stop (oracle-fixed runtime-commit frame), covered by the host sweep only;
+  retry exhaustion is tested on the host only.
+
 ## 2026-12-10 — Software usability: example application, fault read-out, recovery, portability
 
 - Branch: `dsm_vfinal_release`; tag `thermo5-v1.9-sw-usability`. RTL

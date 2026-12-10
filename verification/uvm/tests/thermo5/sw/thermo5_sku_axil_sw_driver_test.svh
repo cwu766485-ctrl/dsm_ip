@@ -11,7 +11,10 @@ class thermo5_sku_axil_sw_driver_test extends thermo5_sku_axil_stateful_lifecycl
   // packet-1 restart of epoch 0 raises core_underflow; the application must
   // see the fault pin, recover through thermo5_recover() and run epoch 1
   // bit-true with no sticky error.
-  bit example_mode, recover_mode;
+  // +SW_BUS_FAULT (implies +SW_EXAMPLE): the DPI HAL injects lost and
+  // landed bus errors, CPU gaps and slow handshakes (V19-SW-18); the
+  // application must absorb every fault and stay bit-true.
+  bit example_mode, recover_mode, bus_fault_mode;
   int fault_gap_beat=-1;
 
   function new(string name, uvm_component parent);
@@ -108,7 +111,8 @@ class thermo5_sku_axil_sw_driver_test extends thermo5_sku_axil_stateful_lifecycl
     packet_beats=cfg.source_beats/2;
     read_coefficients();
     recover_mode=$test$plusargs("SW_RECOVER");
-    example_mode=recover_mode || $test$plusargs("SW_EXAMPLE");
+    bus_fault_mode=$test$plusargs("SW_BUS_FAULT");
+    example_mode=recover_mode || bus_fault_mode || $test$plusargs("SW_EXAMPLE");
     fork
       begin
         for (int epoch=0;epoch<2;epoch++) begin
@@ -121,6 +125,8 @@ class thermo5_sku_axil_sw_driver_test extends thermo5_sku_axil_stateful_lifecycl
             fault_gap_beat=(epoch==0) ? int'(packet_beats)+4 : -1;
             flags=(epoch==0) ? (T5_EX_RESET_IMAGE|T5_EX_EXPECT_FAULT) : 0;
           end
+          // The injection seed comes from the simulation seed.
+          if (bus_fault_mode) flags|=T5_EX_BUS_FAULTS|int'(($urandom()&24'hffffff)<<8);
           legal_epoch($sformatf("epoch %0d",epoch),0,flags);
           total_source+=env.scoreboard.source_checked;
           total_pa+=env.scoreboard.checked;
@@ -149,6 +155,11 @@ class thermo5_sku_axil_sw_driver_test extends thermo5_sku_axil_stateful_lifecycl
           `uvm_fatal("SW_RECOVER_COUNTS",$sformatf(
             "common_resets=%0d recoveries=%0d final example status=%0d",
             t5_sw_common_resets,t5_sw_example_recoveries,t5_sw_example_status))
+        if (bus_fault_mode && (t5_sw_bus_runs!=2 || t5_sw_bus_lost+t5_sw_bus_landed==0 ||
+                               t5_sw_bus_errors!=t5_sw_bus_lost+t5_sw_bus_landed))
+          `uvm_fatal("SW_BUS_FAULT",$sformatf(
+            "runs=%0d lost=%0d landed=%0d absorbed bus errors=%0d",t5_sw_bus_runs,
+            t5_sw_bus_lost,t5_sw_bus_landed,t5_sw_bus_errors))
         if (example_mode && t5_sw_example_status!=0)
           `uvm_fatal("SW_EXAMPLE","The example application did not finish its last epoch")
         if (t5_sw_applied!=8 || env.scoreboard.reset_epochs!=1 ||
@@ -159,15 +170,16 @@ class thermo5_sku_axil_sw_driver_test extends thermo5_sku_axil_stateful_lifecycl
             t5_sw_applied,env.scoreboard.reset_epochs,total_source,total_pa,
             t5_sw_resp_count[2],t5_sw_resp_count[3]))
         `uvm_info("SKU_PASS",$sformatf(
-          "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=%0d PA=%0d applied=%0d epochs=2 axil_writes=%0d axil_reads=%0d underflow_seen=%0d fw_calls=%0d example=%0d recoveries=%0d common_resets=%0d",
+          "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=%0d PA=%0d applied=%0d epochs=2 axil_writes=%0d axil_reads=%0d underflow_seen=%0d fw_calls=%0d example=%0d recoveries=%0d common_resets=%0d bus_lost=%0d bus_landed=%0d bus_gaps=%0d bus_gap_cycles=%0d",
           total_source,total_pa,t5_sw_applied,t5_sw_axil_writes,t5_sw_axil_reads,
           t5_sw_obs_underflow,t5_sw_fw_cov==null ? 0 : t5_sw_fw_cov.calls,example_mode,
-          t5_sw_example_recoveries,t5_sw_common_resets),UVM_NONE)
+          t5_sw_example_recoveries,t5_sw_common_resets,t5_sw_bus_lost,t5_sw_bus_landed,
+          t5_sw_bus_gaps,t5_sw_bus_gap_cycles),UVM_NONE)
         if ($test$plusargs("SW_RANDOM_FW") && (t5_sw_fw_cov==null || t5_sw_fw_cov.calls==0))
           `uvm_fatal("SW_RANDOM_FW","Random firmware was enabled but issued no calls")
       end
       begin
-        repeat(40000) @(posedge vif.core_clk);
+        repeat(bus_fault_mode ? 160000 : 40000) @(posedge vif.core_clk);
         `uvm_fatal("SW_TIMEOUT","Software-driver lifecycle did not complete")
       end
     join_any

@@ -43,6 +43,7 @@ typedef struct tx_report {
     uint32_t faults;           /* THERMO5_FAULT_* seen after the last packet */
     int fault_packet;          /* first packet after which a fault was seen, or -1 */
     int last_rc;               /* last driver return code that stopped the run */
+    int bus_errors;            /* THERMO5_E_BUS results absorbed by retries */
 } tx_report_t;
 
 enum {
@@ -52,7 +53,11 @@ enum {
     TX_E_PLATFORM = 3
 };
 
-/* Run plan->packets packets. Stops at the first fault pin or error. */
+/* Run plan->packets packets. Stops at the first fault pin or error. A bus
+ * error (THERMO5_E_BUS) is retried up to TX_BUS_RETRIES times per step:
+ * thermo5_resync() first, then the step again unless it already took
+ * effect (guide section 11). */
+#define TX_BUS_RETRIES 4
 int tx_run(thermo5_dev_t *dev, const thermo5_hal_t *hal, const tx_platform_t *platform,
            const tx_plan_t *plan, tx_report_t *report);
 

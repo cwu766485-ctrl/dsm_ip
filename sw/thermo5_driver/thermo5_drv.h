@@ -69,6 +69,11 @@ typedef struct thermo5_dev {
     thermo5_config_t shadow, committed;
     int have_committed;
     uint32_t recoveries;
+    /* Bus-error bookkeeping used by thermo5_resync(): the bundle of the
+     * last commit request and whether its COMMIT write failed. */
+    thermo5_config_t requested;
+    int commit_unsure;
+    uint32_t resyncs;
 } thermo5_dev_t;
 
 void thermo5_default_opts(thermo5_init_opts_t *opts);
@@ -118,6 +123,18 @@ int thermo5_get_faults(thermo5_dev_t *dev, uint32_t *faults);
  * resume. Requires a previous thermo5_init call (even a failed one) and
  * hal->common_reset (THERMO5_E_NOTSUP otherwise). */
 int thermo5_recover(thermo5_dev_t *dev);
+
+/* Rebuild the driver view after THERMO5_E_BUS. An errored access may or may
+ * not have reached the registers, so state, commit_pending and the shadow
+ * copy can differ from the hardware. resync only reads: STATUS, CONTROL,
+ * TAPS and the 12 coefficient words. It then sets state from CONTROL.RUN
+ * and STATUS (waiting for RUN_ACTIVE if RUN landed), commit_pending from
+ * BUSY (and an uncleared DONE while running), records a commit whose
+ * COMMIT write failed but landed, and reloads the shadow copy. A failed
+ * read changes nothing: call it again. THERMO5_E_HW when STATUS.ERROR is
+ * set (a real contract violation, not a lost response); THERMO5_E_STATE
+ * before a successful thermo5_init. */
+int thermo5_resync(thermo5_dev_t *dev);
 
 #ifdef __cplusplus
 }

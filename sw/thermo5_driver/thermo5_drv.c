@@ -109,7 +109,9 @@ int thermo5_init(thermo5_dev_t *dev, const thermo5_hal_t *hal,
     dev->bus_writes = dev->bus_reads = dev->rejected_calls = 0;
     dev->last_polls = 0;
     dev->have_committed = 0;
+    dev->commit_unsure = 0;
     dev->recoveries = 0;
+    dev->resyncs = 0;
 
     if ((rc = t5_read(dev, THERMO5_REG_IP_ID, &value)) != THERMO5_OK)
         return rc;
@@ -218,12 +220,18 @@ int thermo5_commit_request(thermo5_dev_t *dev)
         if (rc != THERMO5_OK)
             return rc;
     }
-    rc = t5_write(dev, THERMO5_REG_CONTROL, t5_control(dev) | THERMO5_CONTROL_COMMIT);
-    if (rc != THERMO5_OK)
-        return rc; /* STATUS.ERROR stays set for thermo5_clear_errors() */
-    dev->commit_pending = 1;
     dev->shadow.taps = taps; /* as read back: TAPS may have been written raw */
-    dev->committed = dev->shadow;
+    dev->requested = dev->shadow;
+    rc = t5_write(dev, THERMO5_REG_CONTROL, t5_control(dev) | THERMO5_CONTROL_COMMIT);
+    if (rc != THERMO5_OK) {
+        /* The request may have reached the registers: thermo5_resync()
+         * decides from BUSY/DONE. A real SLVERR also sets STATUS.ERROR. */
+        dev->commit_unsure = 1;
+        return rc;
+    }
+    dev->commit_pending = 1;
+    dev->commit_unsure = 0;
+    dev->committed = dev->requested;
     dev->have_committed = 1;
     return THERMO5_OK;
 }
@@ -389,4 +397,55 @@ int thermo5_recover(thermo5_dev_t *dev)
         dev->shadow.coeff_hi[i] = committed.coeff_hi[i];
     }
     return THERMO5_OK;
+}
+
+int thermo5_resync(thermo5_dev_t *dev)
+{
+    thermo5_config_t shadow;
+    uint32_t status, control;
+    int rc;
+
+    if (!dev || !dev->hal)
+        return THERMO5_E_INVAL;
+    if (dev->state == THERMO5_STATE_UNINIT)
+        return t5_reject(dev, THERMO5_E_STATE); /* retry thermo5_init instead */
+    /* Read everything first: a failed read changes nothing, so the call can
+     * simply be repeated. */
+    if ((rc = t5_read(dev, THERMO5_REG_STATUS, &status)) != THERMO5_OK ||
+        (rc = t5_read(dev, THERMO5_REG_CONTROL, &control)) != THERMO5_OK ||
+        (rc = t5_read(dev, THERMO5_REG_TAPS, &shadow.taps)) != THERMO5_OK)
+        return rc;
+    for (int i = 0; i < THERMO5_COEFF_COUNT; i++)
+        if ((rc = t5_read(dev, THERMO5_COEFF_LO(i), &shadow.coeff_lo[i])) != THERMO5_OK ||
+            (rc = t5_read(dev, THERMO5_COEFF_HI(i), &shadow.coeff_hi[i])) != THERMO5_OK)
+            return rc;
+    if (control & THERMO5_CONTROL_RUN) {
+        /* RUN reached the registers; wait for RUN_ACTIVE as start() does. */
+        if (!(status & THERMO5_STATUS_RUN_ACTIVE)) {
+            if ((rc = t5_poll(dev, THERMO5_STATUS_RUN_ACTIVE,
+                              THERMO5_STATUS_RUN_ACTIVE)) != THERMO5_OK)
+                return rc;
+            status = dev->last_status;
+        }
+        dev->state = THERMO5_STATE_RUNNING;
+    } else if (status & T5_IDLE_MASK) {
+        dev->state = THERMO5_STATE_DRAINING;
+    } else {
+        dev->state = THERMO5_STATE_IDLE;
+    }
+    /* commit_request() clears DONE before COMMIT, so BUSY or DONE after an
+     * unsure request means it landed. */
+    if (dev->commit_unsure && (status & (THERMO5_STATUS_BUSY | THERMO5_STATUS_DONE))) {
+        dev->committed = dev->requested;
+        dev->have_committed = 1;
+    }
+    dev->commit_unsure = 0;
+    /* A DONE that is not yet cleared still needs commit_wait() while
+     * running; while stopped, commit_request() clears it. */
+    dev->commit_pending = (status & THERMO5_STATUS_BUSY) ||
+        ((status & THERMO5_STATUS_DONE) && dev->state == THERMO5_STATE_RUNNING);
+    dev->shadow = shadow;
+    dev->last_status = status;
+    dev->resyncs++;
+    return (status & THERMO5_STATUS_ERROR) ? THERMO5_E_HW : THERMO5_OK;
 }

@@ -9,7 +9,7 @@
 
 localparam int T5_SC_INIT=0, T5_SC_PACKET=1, T5_SC_PARK=2, T5_SC_MISUSE=3,
                T5_SC_FW_SEED=4, T5_SC_EXAMPLE=5, T5_SC_EXAMPLE_RECOVER=6;
-localparam int T5_EX_RESET_IMAGE=1, T5_EX_EXPECT_FAULT=2;
+localparam int T5_EX_RESET_IMAGE=1, T5_EX_EXPECT_FAULT=2, T5_EX_BUS_FAULTS=4;
 localparam int T5_HOOK_WAIT_SOURCE_BEATS=0, T5_HOOK_WAIT_CFG_PENDING=1,
                T5_HOOK_WAIT_CORE_RANDOM=2, T5_HOOK_CHECK_DRAINED_RESTART=3,
                T5_HOOK_CHECK_COMMIT=4, T5_HOOK_WAIT_PACKET_TAIL=5,
@@ -44,6 +44,58 @@ function automatic string t5_sw_result_name(int result);
   endcase
 endfunction
 
+// Bus-error injection (V19-SW-18, thermo5_dpi.c): extra AW/W/B/R handshake
+// cycles while injection is active, the injected faults by access class and
+// kind, and the per-run totals. Faults are injected in the HAL, so the real
+// bus must still see no SLVERR or DECERR (t5_sw_resp_count).
+int t5_sw_bus_slow;
+int unsigned t5_sw_bus_lost, t5_sw_bus_landed, t5_sw_bus_gaps, t5_sw_bus_gap_cycles,
+             t5_sw_bus_errors, t5_sw_bus_runs;
+
+class t5_sw_bus_fault_coverage;
+  int access_class, kind;
+  covergroup cg;
+    option.per_instance=1;
+    class_cp: coverpoint access_class {
+      bins status_read={0}; bins shadow_read={1}; bins id_control_read={2};
+      bins coeff_write={3}; bins commit_write={4}; }
+    kind_cp: coverpoint kind { bins lost={1}; bins landed={2}; }
+    class_x_kind: cross class_cp, kind_cp;
+  endgroup
+  function new();
+    cg=new();
+  endfunction
+endclass
+t5_sw_bus_fault_coverage t5_sw_bus_cov;
+
+function automatic void t5_sv_bus_slow(input int extra_cycles);
+  t5_sw_bus_slow=extra_cycles;
+endfunction
+
+function automatic void t5_sv_bus_fault(input int offset, input int is_write, input int kind);
+  if (t5_sw_bus_cov==null) t5_sw_bus_cov=new();
+  if (is_write) t5_sw_bus_cov.access_class=(offset==0) ? 4 : 3;
+  else if (offset==4) t5_sw_bus_cov.access_class=0;
+  else if (offset>=8'h08 && offset!=8'h0c) t5_sw_bus_cov.access_class=1;
+  else t5_sw_bus_cov.access_class=2;
+  t5_sw_bus_cov.kind=kind;
+  t5_sw_bus_cov.cg.sample();
+  `uvm_info("SW_BUS_FAULT",$sformatf("inject %s %s 0x%02h",kind==1 ? "lost" : "landed",
+    is_write ? "write" : "read",offset),UVM_MEDIUM)
+endfunction
+
+function automatic void t5_sv_bus_result(input int lost, input int landed, input int gaps,
+                                         input int gap_cycles, input int bus_errors);
+  t5_sw_bus_lost+=lost;
+  t5_sw_bus_landed+=landed;
+  t5_sw_bus_gaps+=gaps;
+  t5_sw_bus_gap_cycles+=gap_cycles;
+  t5_sw_bus_errors+=bus_errors;
+  t5_sw_bus_runs++;
+  `uvm_info("SW_BUS_RESULT",$sformatf("lost=%0d landed=%0d gaps=%0d gap_cycles=%0d bus_errors=%0d",
+    lost,landed,gaps,gap_cycles,bus_errors),UVM_LOW)
+endfunction
+
 task automatic t5_sv_write32(input int offset, input int value, output int resp);
   thermo5_axil_access_sequence access;
   access=thermo5_axil_access_sequence::type_id::create("sw_driver_write");
@@ -51,9 +103,9 @@ task automatic t5_sv_write32(input int offset, input int value, output int resp)
   access.addr=offset[7:0];
   access.data=value;
   access.strb=4'hf;
-  access.aw_delay=$urandom_range(0,2);
-  access.w_delay=$urandom_range(0,2);
-  access.response_delay=$urandom_range(1,3);
+  access.aw_delay=$urandom_range(0,2+t5_sw_bus_slow);
+  access.w_delay=$urandom_range(0,2+t5_sw_bus_slow);
+  access.response_delay=$urandom_range(1,3+t5_sw_bus_slow);
   access.start(t5_sw_env.axil.sequencer);
   resp=int'(access.resp);
   t5_sw_axil_writes++;
@@ -67,7 +119,8 @@ task automatic t5_sv_read32(input int offset, output int value, output int resp)
   access.addr=offset[7:0];
   access.data='0;
   access.strb=4'hf;
-  access.response_delay=$urandom_range(1,3);
+  if (t5_sw_bus_slow!=0) access.aw_delay=$urandom_range(0,t5_sw_bus_slow);
+  access.response_delay=$urandom_range(1,3+t5_sw_bus_slow);
   access.start(t5_sw_env.axil.sequencer);
   value=int'(access.rdata);
   resp=int'(access.resp);
@@ -312,6 +365,9 @@ export "DPI-C" function t5_sv_perf;
 export "DPI-C" function t5_sv_read_faults;
 export "DPI-C" task t5_sv_common_reset;
 export "DPI-C" function t5_sv_example_result;
+export "DPI-C" function t5_sv_bus_slow;
+export "DPI-C" function t5_sv_bus_fault;
+export "DPI-C" function t5_sv_bus_result;
 import "DPI-C" context task t5_sw_run(input int scenario, input int arg0,
                                       input int arg1, input int arg2,
                                       output int result);

@@ -103,12 +103,14 @@ Bus responses:
 | `thermo5_wait_idle` / `thermo5_stop` | DRAINING or IDLE | polls until idle |
 | `thermo5_read_status` / `thermo5_clear_errors` | after init | `STATUS` read, `ERROR` W1C |
 | `thermo5_get_faults` | after init | SoC fault pins as `THERMO5_FAULT_*` bits; `E_NOTSUP` without the `read_faults` hook |
+| `thermo5_resync` | after a successful init | after `E_BUS`: reads `STATUS`, `CONTROL`, `TAPS` and the 12 coefficient words and rebuilds the driver state, `commit_pending` and the shadow copy (section 11). Read-only; `E_HW` if `STATUS.ERROR` is set |
 | `thermo5_recover` | any, after an init call (even a failed one) | common reset, re-init with the reset-image check, fault pins must be clear, then `TAPS` and all coefficient words restored to the last committed bundle. The driver ends IDLE with no commit pending; call `commit_request` and `start` to resume. `E_NOTSUP` without the `common_reset` hook |
 
 Calls made in a forbidden state return `THERMO5_E_STATE` and issue **no bus
 access**. Other return codes: `E_INVAL` (bad argument), `E_BUSY` (hardware
 busy, nothing written), `E_TIMEOUT`, `E_BUS` (SLVERR/DECERR, see
-`dev->last_resp`), `E_NODEV` (wrong `IP_ID`), `E_HW` (unexpected `STATUS`,
+`dev->last_resp`; the failed access may or may not have taken effect, so
+call `thermo5_resync`, section 11), `E_NODEV` (wrong `IP_ID`), `E_HW` (unexpected `STATUS`,
 fault pins still set after a reset, or a failed reset hook), `E_NOTSUP`
 (optional HAL hook missing).
 The driver also refuses `commit_request` while DRAINING. This is a driver
@@ -250,6 +252,7 @@ stop. The same application code runs in three places:
 | Host | register-level mock; a fault pin is injected after packet 1, then recovery and resume | `make -C sw/thermo5_driver example` |
 | UVM | real RTL through the AXI-Lite agent, both SKUs (`example` family) | `+SW_EXAMPLE` |
 | UVM | real `core_underflow`, recovery, clean epoch (`recover` family) | `+SW_RECOVER` |
+| UVM | bus errors, CPU gaps and slow handshakes injected in the HAL (`bus_fault` family, section 11) | `+SW_BUS_FAULT` |
 
 Writing the application against this guide exposed these gaps. All are now
 fixed in the driver or in this guide:
@@ -263,3 +266,66 @@ fixed in the driver or in this guide:
 | C++ applications could not include the headers (no `extern "C"`) | guards added; C++ link test |
 | Coefficient word order and partial-write behavior were unspecified | section 2 |
 | Adding HAL members breaks positional initializers under `-Wextra` | designated initializers recommended (section 6) |
+| A bus error (`E_BUS`) left the driver out of step with the hardware; repeating the call failed in 16 of 140 single-fault runs | `thermo5_resync` and the retry policy of section 11 |
+
+## 11. Bus errors
+
+A CPU can see an error response for two different events:
+
+- **Lost access.** The interconnect dropped the access (decode error,
+  timeout before the slave). Nothing changed in the IP.
+- **Landed access.** The IP performed the access, but the response was lost
+  or replaced by an error on the way back. A write took effect; read data
+  is garbage.
+
+The driver cannot tell the two apart. It returns `THERMO5_E_BUS` and keeps
+its old view, which is wrong after a landed access: after a landed `RUN=1`
+the driver still says IDLE, and after a landed `COMMIT` it has no commit
+pending. Repeating the call is then wrong too: `thermo5_start` refuses with
+`E_BUSY` (the device is running) and a repeated `thermo5_commit_wait` finds
+no pending commit. In the host experiment (one fault at each of the 70
+accesses of a two-packet run), repeating the failed call broke 6 of 70 runs
+with lost faults and 10 of 70 with landed faults.
+
+**Policy** (as in `examples/tx_basic.c`, `step()`):
+
+1. On `E_BUS`, call `thermo5_resync`. It only reads, so repeat it if it also
+   returns `E_BUS`.
+2. Ask whether the failed step already took effect, from the resynchronized
+   driver view:
+
+   | Failed step | Took effect when |
+   | --- | --- |
+   | `thermo5_commit_request` | `dev->commit_pending` |
+   | `thermo5_start` | `dev->state == THERMO5_STATE_RUNNING` |
+   | `thermo5_commit_wait` | `!dev->commit_pending` |
+   | `thermo5_stop_request` | `dev->state != THERMO5_STATE_RUNNING` |
+   | `thermo5_wait_idle` | `dev->state == THERMO5_STATE_IDLE` |
+   | `thermo5_init`, shadow writes | never assumed: repeat them (idempotent) |
+
+   The table assumes the application's own order: no commit pending before
+   `commit_request`, the device running before `stop_request`.
+3. Otherwise repeat the step. Bound the retries (`TX_BUS_RETRIES = 4`); a
+   persistent `E_BUS` is a platform problem, so stop and report it.
+4. `thermo5_recover` starts with a reset, so on `E_BUS` repeat it whole.
+
+`thermo5_resync` decides a commit whose `COMMIT` write failed from
+`BUSY`/`DONE`: `commit_request` clears `DONE` before it writes `COMMIT`, so
+either bit means the request landed, and the driver then records the bundle
+as committed. A `DONE` that is still set while running counts as pending, so
+`thermo5_commit_wait` clears it. If `RUN` landed, `resync` waits for
+`RUN_ACTIVE` as `start` does. `STATUS.ERROR` returns `E_HW`: that is a real
+SLVERR from a contract violation, not a lost response.
+
+**Evidence.** The host unit test runs the two-packet example with one fault
+at each access, lost and landed (140 runs), and 2,000 runs with random
+faults at 1 in 40 accesses. Every single-fault run ends bit-exact, with one
+absorbed error. Each random run either ends bit-exact or stops with `E_BUS`
+after four retries; none ends with wrong coefficients. On the RTL, the
+`bus_fault` family injects lost and landed faults, gaps of up to 64 cycles
+before an access and up to 12 extra handshake cycles through the DPI HAL.
+There, the application absorbs every fault and all scoreboards stay
+bit-true. The RTL injection pauses from the `RUN=1` write until the stop
+write, because the oracle vectors fix the frame at which the runtime commit
+applies and a retry would move it. That pause is a test-bench limit; the
+host sweep covers those accesses.

@@ -96,6 +96,7 @@ and runs these families on each SKU:
 | `random_fw` | 10 | constrained-random driver calls checked by a C reference model |
 | `example` | 3 | the example application (`examples/tx_basic.c`) drives both epochs |
 | `recover` | 3 | real `core_underflow`, fault read through the HAL, `thermo5_recover`, clean epoch |
+| `bus_fault` | 8 | the example application with lost/landed bus errors, CPU gaps and slow handshakes injected in the DPI HAL |
 | `restart_gap` | 3 | characterization: source gaps right after a drained restart |
 | `hw_rejects`, `driver_guards` | 3 each | A and C misuse classes |
 | `raw_run_toggle`, `raw_run_toggle_noreset` | 3 each | STOP before RUN_ACTIVE, with and without reset |
@@ -103,7 +104,7 @@ and runs these families on each SKU:
 
 ```bash
 make v19-sw-quality                                   # host: unit, example, portability, gcov, valgrind, warnings, mutation
-make v19-sw-regression V19_SW_OUT=runs/v19_sw_driver_final
+make v19-sw-regression V19_SW_OUT=runs/v19_sw_bus_full
 python3 tools/hw/check_v19_testpoints.py              # testpoints vs evidence
 ```
 

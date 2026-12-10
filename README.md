@@ -16,7 +16,7 @@ software driver.
 | Formal | 66 VC Formal harnesses; 13 testpoints closed by proof |
 | Traceability | 12 requirements → 36 features → 46 testpoints, each linked to a checker |
 | ASIC GLS | Zero-delay Post-DFT GLS 8/8 PASS, 9,866 four-plane words, 0 mismatches |
-| Software | C driver in UVM via DPI-C: 120/120 VCS runs; found a latched `core_underflow` after a drained restart; example app from the guide, fault read-out and one-call recovery |
+| Software | C driver in UVM via DPI-C: 136/136 VCS runs; found a latched `core_underflow` after a drained restart; example app from the guide, fault read-out and one-call recovery; bus errors absorbed with `thermo5_resync` |
 | DV refactor | V1.9 restructure checked by an 11-gate equivalence script (same RTL, same coverage text, 108 runs equal) |
 
 Open and stated, not hidden: SpyGlass Lint/CDC warning disposition, SoC
@@ -36,15 +36,21 @@ A portable C reference driver runs inside the UVM environment through DPI-C
 and drives the real AXI-Lite agent, so the existing scoreboards and register
 predictor check its traffic. The RTL is unchanged.
 
-- 120/120 VCS runs on EF1 and MASH11: legal lifecycle (40), constrained-random
+- 136/136 VCS runs on EF1 and MASH11: legal lifecycle (40), constrained-random
   firmware checked by a C reference model (20), the example application (6),
-  fault detection and recovery (6), software misuse with recovery (42) and a
-  restart-gap characterization (6). V1.9 covergroups 100%.
+  fault detection and recovery (6), bus-error and timing injection (16),
+  software misuse with recovery (42) and a restart-gap characterization (6).
+  V1.9 covergroups 100%.
 - Host quality: 100% driver line coverage (gcov), valgrind clean, strict
-  warnings clean, 23/23 mutants killed; headers usable from C++ and 32-bit.
+  warnings clean, 31/31 mutants killed; headers usable from C++ and 32-bit.
 - Usability: an example application written from the programming guide runs
   on the real RTL; software now reads the fault pins
   (`thermo5_get_faults`) and recovers with one call (`thermo5_recover`).
+- Bus errors: after a lost or landed access the driver resynchronizes from
+  the registers (`thermo5_resync`). One fault at every access of a run, lost
+  or landed, ends bit-exact (140/140 on the host; repeating the failed call
+  broke 16/140). On the RTL, 95 injected faults with CPU gaps and slow
+  handshakes were all absorbed bit-true.
 - Findings: the RTL does not enforce the RUN/STOP contract, so the driver
   does. After a drained restart, any early source gap latches
   `core_underflow` (RF mute on the ASIC top) until reset, even with legal

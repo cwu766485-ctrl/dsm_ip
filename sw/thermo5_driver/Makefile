@@ -20,14 +20,16 @@ MOCK = tests/thermo5_mock.c
 PUBLIC_HDRS = thermo5_drv.h thermo5_hal.h thermo5_regs.h tx_basic.h
 EXAMPLE = examples/tx_basic.c examples/tx_basic_host.c $(MOCK)
 INC = -I. -Itests -Iexamples
+# The unit test also drives the example application (bus-error policy).
+UT = $(MOCK) examples/tx_basic.c tests/test_thermo5_drv.c
 
 .PHONY: test example portability strict coverage memcheck mutation quality clean
 test: $(OUT)/test_thermo5_drv
 	$(OUT)/test_thermo5_drv
 
-$(OUT)/test_thermo5_drv: $(SRCS) $(HDRS) tests/test_thermo5_drv.c $(MOCK) tests/thermo5_mock.h
+$(OUT)/test_thermo5_drv: $(SRCS) $(HDRS) $(UT) tests/thermo5_mock.h examples/tx_basic.h
 	@mkdir -p $(OUT)
-	$(CC) $(CFLAGS) $(INC) $(SRCS) $(MOCK) tests/test_thermo5_drv.c -o $@
+	$(CC) $(CFLAGS) $(INC) $(SRCS) $(UT) -o $@
 
 # Example application on the register-level mock: three packets, a fault
 # pin during packet 1, recovery, resume.
@@ -53,7 +55,7 @@ portability:
 	$(CXX) -std=c++11 -O2 -Wall -Wextra -Werror -pedantic $(INC) \
 	  tests/cxx_api_check.cpp $(OUT)/port/drv.o $(OUT)/port/tx_basic.o -o $(OUT)/port/cxx_api_check
 	$(OUT)/port/cxx_api_check
-	$(CC) $(CFLAGS) -m32 $(INC) $(SRCS) $(MOCK) tests/test_thermo5_drv.c -o $(OUT)/port/test_m32
+	$(CC) $(CFLAGS) -m32 $(INC) $(SRCS) $(UT) -o $(OUT)/port/test_m32
 	$(OUT)/port/test_m32 > $(OUT)/port/test_m32.log
 	tail -1 $(OUT)/port/test_m32.log
 	$(CC) $(CFLAGS) -m32 $(INC) thermo5_drv.c $(EXAMPLE) -o $(OUT)/port/tx_basic_m32
@@ -71,22 +73,25 @@ strict:
 	else echo "strict warnings: driver, random firmware and example clean (svdpi.h not found, DPI glue skipped)"; fi
 
 # Line and branch coverage of the driver, the random firmware and the example
-# application from the unit test plus the example run (gcov).
+# application from the unit test plus the example run (gcov). Objects shared
+# by both programs live in one directory, so their counts add up.
+COV_SHARED = thermo5_drv.c examples/tx_basic.c $(MOCK)
+COV_INC = $(addprefix -I$(CURDIR)/,. tests examples)
 coverage:
-	@rm -rf $(OUT)/cov && mkdir -p $(OUT)/cov/ut $(OUT)/cov/ex
-	for f in $(SRCS) $(MOCK) tests/test_thermo5_drv.c; do \
-	  $(CC) -std=c99 -O0 -g --coverage $(addprefix -I$(CURDIR)/,. tests examples) \
-	    -c $(CURDIR)/$$f -o $(OUT)/cov/ut/$$(basename $$f .c).o || exit 1; done
-	$(CC) --coverage $(OUT)/cov/ut/*.o -o $(OUT)/cov/ut/test_cov
-	for f in thermo5_drv.c $(EXAMPLE); do \
-	  $(CC) -std=c99 -O0 -g --coverage $(addprefix -I$(CURDIR)/,. tests examples) \
-	    -c $(CURDIR)/$$f -o $(OUT)/cov/ex/$$(basename $$f .c).o || exit 1; done
-	$(CC) --coverage $(OUT)/cov/ex/*.o -o $(OUT)/cov/ex/example_cov
+	@rm -rf $(OUT)/cov && mkdir -p $(OUT)/cov/sh $(OUT)/cov/ut $(OUT)/cov/ex
+	for f in $(COV_SHARED); do $(CC) -std=c99 -O0 -g --coverage $(COV_INC) \
+	  -c $(CURDIR)/$$f -o $(OUT)/cov/sh/$$(basename $$f .c).o || exit 1; done
+	for f in thermo5_fw_random.c tests/test_thermo5_drv.c; do $(CC) -std=c99 -O0 -g --coverage \
+	  $(COV_INC) -c $(CURDIR)/$$f -o $(OUT)/cov/ut/$$(basename $$f .c).o || exit 1; done
+	$(CC) -std=c99 -O0 -g --coverage $(COV_INC) -c $(CURDIR)/examples/tx_basic_host.c \
+	  -o $(OUT)/cov/ex/tx_basic_host.o
+	$(CC) --coverage $(OUT)/cov/sh/*.o $(OUT)/cov/ut/*.o -o $(OUT)/cov/ut/test_cov
+	$(CC) --coverage $(OUT)/cov/sh/*.o $(OUT)/cov/ex/*.o -o $(OUT)/cov/ex/example_cov
 	cd $(OUT)/cov/ut && ./test_cov > test.log
 	cd $(OUT)/cov/ex && ./example_cov > example.log
-	cd $(OUT)/cov/ut && gcov -b -c -o . $(abspath $(SRCS)) > gcov.txt
-	cd $(OUT)/cov/ex && gcov -b -c -o . $(abspath examples/tx_basic.c) > gcov.txt
-	@grep -h -A4 -E "^File '.*(thermo5_(drv|fw_random)|tx_basic)\.c'" $(OUT)/cov/ut/gcov.txt $(OUT)/cov/ex/gcov.txt
+	cd $(OUT)/cov/sh && gcov -b -c -o . $(abspath thermo5_drv.c examples/tx_basic.c) > gcov.txt
+	cd $(OUT)/cov/ut && gcov -b -c -o . $(abspath thermo5_fw_random.c) > gcov.txt
+	@grep -h -A4 -E "^File '.*(thermo5_(drv|fw_random)|tx_basic)\.c'" $(OUT)/cov/sh/gcov.txt $(OUT)/cov/ut/gcov.txt
 
 # Memory errors and leaks in the unit test and the example (valgrind memcheck).
 memcheck: $(OUT)/test_thermo5_drv $(OUT)/tx_basic_host

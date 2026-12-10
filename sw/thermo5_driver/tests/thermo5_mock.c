@@ -45,14 +45,9 @@ uint32_t mock_status(const mock_t *m)
                       m->active << 3 | m->draining << 4);
 }
 
-int mock_write(void *ctx, uint32_t a, uint32_t v)
+static int do_write(mock_t *m, uint32_t a, uint32_t v)
 {
-    mock_t *m = ctx;
     int resp = THERMO5_RESP_OKAY;
-    m->writes++;
-    mock_tick(m);
-    if (++m->accesses == m->fault_at)
-        return THERMO5_RESP_DECERR;
     if (m->inject_write_resp) {
         resp = m->inject_write_resp;
         m->inject_write_resp = 0;
@@ -83,14 +78,45 @@ int mock_write(void *ctx, uint32_t a, uint32_t v)
     return resp;
 }
 
-int mock_read(void *ctx, uint32_t a, uint32_t *v)
+/* Decide whether this access fails, and how. */
+static int fault_now(mock_t *m, int *landed)
+{
+    *landed = m->fault_landed;
+    if (++m->accesses == m->fault_at) {
+        m->faults_injected++;
+        return 1;
+    }
+    if (!m->fault_rate)
+        return 0;
+    m->fault_seed = m->fault_seed * 1664525u + 1013904223u;
+    if ((m->fault_seed >> 8) % m->fault_rate)
+        return 0;
+    *landed = (int)(m->fault_seed >> 31);
+    m->faults_injected++;
+    return 1;
+}
+
+/* Access number fault_at fails. fault_landed=0: the access is lost (DECERR,
+ * nothing changes). fault_landed=1: the access reaches the registers, but
+ * the response reports SLVERR and read data is garbage. */
+int mock_write(void *ctx, uint32_t a, uint32_t v)
 {
     mock_t *m = ctx;
-    m->reads++;
+    int landed;
+    m->writes++;
     mock_tick(m);
+    if (fault_now(m, &landed)) {
+        if (!landed)
+            return THERMO5_RESP_DECERR;
+        (void)do_write(m, a, v);
+        return THERMO5_RESP_SLVERR;
+    }
+    return do_write(m, a, v);
+}
+
+static int do_read(mock_t *m, uint32_t a, uint32_t *v)
+{
     *v = 0;
-    if (++m->accesses == m->fault_at)
-        return THERMO5_RESP_DECERR;
     if (a == THERMO5_REG_CONTROL) *v = (uint32_t)m->run;
     else if (a == THERMO5_REG_STATUS) *v = mock_status(m);
     else if (a == THERMO5_REG_TAPS) *v = m->taps;
@@ -99,6 +125,21 @@ int mock_read(void *ctx, uint32_t a, uint32_t *v)
         *v = m->coeff[(a - THERMO5_REG_COEFF) / 4];
     else return THERMO5_RESP_DECERR;
     return THERMO5_RESP_OKAY;
+}
+
+int mock_read(void *ctx, uint32_t a, uint32_t *v)
+{
+    mock_t *m = ctx;
+    int landed;
+    m->reads++;
+    mock_tick(m);
+    if (fault_now(m, &landed)) {
+        if (landed)
+            (void)do_read(m, a, v);
+        *v = 0xDEADBEEFu;
+        return landed ? THERMO5_RESP_SLVERR : THERMO5_RESP_DECERR;
+    }
+    return do_read(m, a, v);
 }
 
 void mock_wait(void *ctx, uint32_t cycles)
@@ -124,6 +165,10 @@ int mock_common_reset(void *ctx)
     mock_reset(m);
     m->common_resets = keep.common_resets + 1;
     m->fault_at = keep.fault_at;
+    m->fault_landed = keep.fault_landed;
+    m->fault_rate = keep.fault_rate;
+    m->fault_seed = keep.fault_seed;
+    m->faults_injected = keep.faults_injected;
     m->faults_stuck = keep.faults_stuck;
     m->faults_read_fails = keep.faults_read_fails;
     if (keep.faults_stuck)

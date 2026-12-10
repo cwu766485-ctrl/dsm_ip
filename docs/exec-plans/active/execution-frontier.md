@@ -40,6 +40,15 @@
   `thermo5-v1.9-sw-usability`. The `dv-equivalence` software baseline
   predates this behavior change (new families, extended pass line);
   regenerate `runs/v19_refactor_baseline` before using that gate.
+- Bus-error robustness (`dsm_vfinal_release`, 2026-12-10):
+  `thermo5_resync` (read-only state rebuild after `E_BUS`), a resync-then-
+  retry policy in `examples/tx_basic.c`, a host sweep with one lost or landed
+  fault at every access (140/140 bit-exact; naive retry 16/140 fail), and a
+  `bus_fault` family that injects faults, CPU gaps and slow handshakes in the
+  DPI HAL (16/16, 95 faults absorbed). 136/136 V1.9 runs, four V1.9
+  covergroups 100%, `make v19-sw-quality` PASS (mutation 31/31), testpoint
+  check 19/19. Tag `thermo5-v1.9-sw-bus-robustness`. The `dv-equivalence`
+  software baseline is still stale (see above).
 - Next action: close the three OPEN V1.8 gates (`V18-SYS-06`, `V18-SYS-07`,
   `V18-SYS-11`) or record their dispositions. Optional V1.9 follow-ups:
   bound the minimum gap-free window after a restart, and run the driver on a

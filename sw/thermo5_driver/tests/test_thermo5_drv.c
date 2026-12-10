@@ -5,6 +5,7 @@
 #include "thermo5_drv.h"
 #include "thermo5_fw_random.h"
 #include "thermo5_mock.h"
+#include "tx_basic.h"
 
 
 static int failures, checks;
@@ -257,6 +258,281 @@ static void test_bus_fault_sweep(void)
         faults += rc == THERMO5_E_BUS;
     }
     printf("bus-fault sweep: %u/%u injected faults reported as E_BUS\n", faults, total);
+}
+
+/* thermo5_resync(): after an errored access whose effect is unknown, the
+ * driver view is rebuilt from the registers. */
+static void test_resync(void)
+{
+    thermo5_dev_t d, before;
+    const int16_t c1[4] = {12345, 0, 0, 0};
+
+    memset(&d, 0, sizeof d);
+    d.hal = &hal;
+    CHECK_RC(thermo5_resync(NULL), THERMO5_E_INVAL);
+    CHECK_RC(thermo5_resync(&d), THERMO5_E_STATE);   /* before init */
+
+    /* start: the RUN write landed, the response was an error. resync waits
+     * for RUN_ACTIVE and reports RUNNING. */
+    open_dev(&d, 1);
+    m.fault_at = m.accesses + 2;   /* STATUS read, then the CONTROL write */
+    m.fault_landed = 1;
+    CHECK_RC(thermo5_start(&d), THERMO5_E_BUS);
+    CHECK(d.state == THERMO5_STATE_IDLE && m.run == 1 && !m.active);
+    CHECK_RC(thermo5_resync(&d), THERMO5_OK);
+    CHECK(d.state == THERMO5_STATE_RUNNING && m.active);
+    CHECK(d.last_status & THERMO5_STATUS_RUN_ACTIVE);
+    CHECK(d.resyncs == 1);
+    CHECK_RC(thermo5_start(&d), THERMO5_E_STATE);    /* no second RUN */
+    /* The same write lost: still IDLE. */
+    open_dev(&d, 1);
+    m.fault_at = m.accesses + 2;
+    CHECK_RC(thermo5_start(&d), THERMO5_E_BUS);
+    CHECK_RC(thermo5_resync(&d), THERMO5_OK);
+    CHECK(d.state == THERMO5_STATE_IDLE && m.run == 0);
+    /* RUN landed but RUN_ACTIVE never comes: the poll budget applies. */
+    open_dev(&d, 1);
+    m.never_active = 1;
+    m.fault_at = m.accesses + 2;
+    m.fault_landed = 1;
+    CHECK_RC(thermo5_start(&d), THERMO5_E_BUS);
+    CHECK_RC(thermo5_resync(&d), THERMO5_E_TIMEOUT);
+
+    /* commit_request: COMMIT landed (parked, BUSY) -> pending and recorded. */
+    open_dev(&d, 1);
+    CHECK_RC(thermo5_set_coeff(&d, THERMO5_C3_RE, c1), THERMO5_OK);
+    m.fault_at = m.accesses + 3;   /* STATUS, TAPS, then the CONTROL write */
+    m.fault_landed = 1;
+    CHECK_RC(thermo5_commit_request(&d), THERMO5_E_BUS);
+    CHECK(!d.commit_pending && !d.have_committed && d.commit_unsure && m.busy);
+    CHECK_RC(thermo5_resync(&d), THERMO5_OK);
+    CHECK(d.commit_pending && d.have_committed && !d.commit_unsure);
+    CHECK(d.committed.coeff_lo[THERMO5_C3_RE] == 12345u);
+    CHECK_RC(thermo5_commit_request(&d), THERMO5_E_BUSY); /* no double commit */
+    CHECK_RC(thermo5_start(&d), THERMO5_OK);
+    CHECK_RC(thermo5_commit_wait(&d), THERMO5_OK);
+    CHECK(m.applied[1 + 2 * THERMO5_C3_RE] == 12345u);
+    /* COMMIT lost: nothing pending, nothing recorded, the retry commits. */
+    open_dev(&d, 1);
+    CHECK_RC(thermo5_set_coeff(&d, THERMO5_C3_RE, c1), THERMO5_OK);
+    m.fault_at = m.accesses + 3;
+    CHECK_RC(thermo5_commit_request(&d), THERMO5_E_BUS);
+    CHECK_RC(thermo5_resync(&d), THERMO5_OK);
+    CHECK(!d.commit_pending && !d.have_committed && !d.commit_unsure && !m.busy);
+    CHECK_RC(thermo5_commit_request(&d), THERMO5_OK);
+
+    /* commit_wait: the DONE clear was lost while running -> pending again,
+     * and the retry clears DONE. While stopped an old DONE is not pending:
+     * commit_request clears it. */
+    CHECK_RC(thermo5_start(&d), THERMO5_OK);
+    while (!m.done)
+        mock_tick(&m);
+    m.fault_at = m.accesses + 2;   /* the STATUS poll, then the DONE clear */
+    m.fault_landed = 0;
+    CHECK_RC(thermo5_commit_wait(&d), THERMO5_E_BUS);
+    CHECK(!d.commit_pending && m.done);
+    CHECK_RC(thermo5_resync(&d), THERMO5_OK);
+    CHECK(d.commit_pending);
+    CHECK_RC(thermo5_commit_wait(&d), THERMO5_OK);
+    CHECK(!m.done);
+    /* stop_request: RUN=0 landed -> DRAINING, then wait_idle. */
+    m.fault_at = m.accesses + 2;
+    m.fault_landed = 1;
+    CHECK_RC(thermo5_stop_request(&d), THERMO5_E_BUS);
+    CHECK(d.state == THERMO5_STATE_RUNNING);
+    CHECK_RC(thermo5_resync(&d), THERMO5_OK);
+    CHECK(d.state == THERMO5_STATE_DRAINING);
+    CHECK_RC(thermo5_wait_idle(&d), THERMO5_OK);
+    m.done = 1;
+    CHECK_RC(thermo5_resync(&d), THERMO5_OK);
+    CHECK(d.state == THERMO5_STATE_IDLE && !d.commit_pending);
+
+    /* The shadow copy is reloaded from the registers (a landed shadow write
+     * whose response was an error). */
+    m.coeff[3] = 0x55u;            /* C1_IM high word */
+    CHECK_RC(thermo5_resync(&d), THERMO5_OK);
+    CHECK(d.shadow.coeff_hi[THERMO5_C1_IM] == 0x55u);
+    CHECK(d.shadow.taps == 1u);
+    /* A real contract violation stays visible. */
+    m.error = 1;
+    CHECK_RC(thermo5_resync(&d), THERMO5_E_HW);
+    m.error = 0;
+    /* Every failed resync read leaves the driver untouched. */
+    for (unsigned k = 1; k <= 15; k++) {
+        m.coeff[3] = 0x66u;
+        m.run = 1;
+        before = d;
+        m.fault_at = m.accesses + k;
+        m.fault_landed = (int)(k & 1u);
+        CHECK_RC(thermo5_resync(&d), THERMO5_E_BUS);
+        CHECK(d.state == before.state && d.resyncs == before.resyncs);
+        CHECK(d.shadow.coeff_hi[THERMO5_C1_IM] == 0x55u);
+        m.run = 0;
+    }
+}
+
+/* Platform for the example application on the mock, without logs. */
+typedef struct sweep_host {
+    int mismatches, committed;
+} sweep_host_t;
+
+static int sweep_source_ready(void *ctx, int packet, int restart)
+{
+    (void)ctx, (void)packet, (void)restart;
+    return 0;
+}
+
+static int sweep_packet_tail(void *ctx, int packet)
+{
+    (void)ctx, (void)packet;
+    return 0;
+}
+
+static int sweep_committed(void *ctx, int packet, int which, int16_t c1)
+{
+    sweep_host_t *h = ctx;
+    (void)packet, (void)which;
+    h->committed++;
+    h->mismatches += m.applied[1] != (uint32_t)(uint16_t)c1;
+    return 0;
+}
+
+static const int16_t sweep_start[2] = {13000, 14000};
+static const int16_t sweep_update[2] = {17000, 18000};
+
+static int sweep_run(thermo5_dev_t *d, sweep_host_t *h, tx_report_t *r)
+{
+    static thermo5_hal_t full;
+    const tx_platform_t platform = {
+        .ctx = h, .source_ready = sweep_source_ready, .packet_tail = sweep_packet_tail,
+        .committed = sweep_committed, .packet_done = NULL, .log = NULL,
+    };
+    const tx_plan_t plan = {.packets = 2, .c1_start = sweep_start,
+                            .c1_update = sweep_update, .check_reset_image = 1};
+    full = mock_hal(&m);
+    memset(h, 0, sizeof *h);
+    return tx_run(d, &full, &platform, &plan, r);
+}
+
+/* The run ended as if no bus error had happened. */
+static int sweep_clean(const thermo5_dev_t *d, const sweep_host_t *h)
+{
+    return h->mismatches == 0 && h->committed == 4 && d->state == THERMO5_STATE_IDLE &&
+           !d->commit_pending && !m.run && !m.active && !m.busy && !m.done && !m.error &&
+           m.applied[1] == (uint32_t)sweep_update[1] && m.coeff[0] == (uint32_t)sweep_update[1] &&
+           d->committed.coeff_lo[THERMO5_C1_RE] == (uint32_t)sweep_update[1];
+}
+
+/* The same lifecycle with the naive policy: repeat the failed call. */
+#define NAIVE(call) do { int rc_ = THERMO5_E_BUS; \
+    for (int t_ = 0; t_ < 3 && rc_ == THERMO5_E_BUS; t_++) rc_ = (call); \
+    if (rc_ != THERMO5_OK) return 1; } while (0)
+
+static int naive_run(thermo5_dev_t *d)
+{
+    thermo5_init_opts_t o;
+    thermo5_default_opts(&o);
+    o.poll_limit = 200;
+    NAIVE(thermo5_init(d, &hal, &o));
+    for (int p = 0; p < 2; p++) {
+        NAIVE(thermo5_set_coeff_tap0(d, THERMO5_C1_RE, sweep_start[p]));
+        NAIVE(thermo5_commit_request(d));
+        NAIVE(thermo5_start(d));
+        NAIVE(thermo5_commit_wait(d));
+        if (m.applied[1] != (uint32_t)sweep_start[p])
+            return 1;
+        NAIVE(thermo5_set_coeff_tap0(d, THERMO5_C1_RE, sweep_update[p]));
+        NAIVE(thermo5_commit_request(d));
+        NAIVE(thermo5_commit_wait(d));
+        if (m.applied[1] != (uint32_t)sweep_update[p])
+            return 1;
+        NAIVE(thermo5_stop_request(d));
+        NAIVE(thermo5_wait_idle(d));
+    }
+    return 0;
+}
+
+/* Bus-error policy of the example application (guide section 11): one
+ * fault at every access of a two-packet run, lost or landed, then random
+ * multi-fault runs. The run either completes bit-exact or reports
+ * TX_E_DRIVER with E_BUS; it never ends with wrong coefficients. */
+#define BUS_SEEDS 2000
+static void test_bus_error_policy(void)
+{
+    thermo5_dev_t d;
+    sweep_host_t h;
+    tx_report_t r;
+    unsigned total, ok[2] = {0, 0}, naive_bad[2] = {0, 0};
+    unsigned completed = 0, gave_up = 0, injected = 0;
+
+    mock_reset(&m);
+    CHECK_RC(sweep_run(&d, &h, &r), TX_OK);
+    CHECK(sweep_clean(&d, &h) && r.bus_errors == 0);
+    total = m.accesses;
+    for (int landed = 0; landed < 2; landed++) {
+        for (unsigned k = 1; k <= total; k++) {
+            mock_reset(&m);
+            m.fault_at = k;
+            m.fault_landed = landed;
+            int status = sweep_run(&d, &h, &r);
+            CHECK_RC(status, TX_OK);
+            CHECK(sweep_clean(&d, &h));
+            CHECK(r.bus_errors == 1 && m.faults_injected == 1);
+            ok[landed] += status == TX_OK && sweep_clean(&d, &h);
+            mock_reset(&m);
+            m.fault_at = k;
+            m.fault_landed = landed;
+            naive_bad[landed] += (unsigned)naive_run(&d);
+        }
+    }
+    /* Without resync the same faults break runs (the reason for the API). */
+    CHECK(naive_bad[0] > 0 && naive_bad[1] > 0);
+    printf("bus-error policy: one fault at each of %u accesses: lost %u/%u, landed %u/%u "
+           "runs bit-exact; naive retry fails %u lost, %u landed\n", total, ok[0], total,
+           ok[1], total, naive_bad[0], naive_bad[1]);
+
+    for (uint32_t seed = 1; seed <= BUS_SEEDS; seed++) {
+        mock_reset(&m);
+        m.fault_rate = 40;
+        m.fault_seed = seed;
+        int status = sweep_run(&d, &h, &r);
+        injected += m.faults_injected;
+        if (status == TX_OK) {
+            completed++;
+            CHECK(sweep_clean(&d, &h));
+            CHECK(r.bus_errors > 0 || m.faults_injected == 0);
+        } else {
+            gave_up++;
+            CHECK_RC(status, TX_E_DRIVER);
+            CHECK_RC(r.last_rc, THERMO5_E_BUS);
+            CHECK(h.mismatches == 0);
+        }
+    }
+    CHECK(completed > BUS_SEEDS / 2);
+
+    /* tx_recover() repeats thermo5_recover() on E_BUS. fault_at survives
+     * the common reset, so every attempt fails here and it gives up. */
+    {
+        sweep_host_t hr;
+        const tx_platform_t platform = {
+            .ctx = &hr, .source_ready = sweep_source_ready,
+            .packet_tail = sweep_packet_tail, .committed = NULL,
+            .packet_done = NULL, .log = NULL,
+        };
+        mock_reset(&m);
+        CHECK_RC(sweep_run(&d, &h, &r), TX_OK);
+        r.bus_errors = 0;
+        m.fault_at = 1;
+        CHECK_RC(tx_recover(&d, &platform, &r), TX_E_DRIVER);
+        CHECK_RC(r.last_rc, THERMO5_E_BUS);
+        CHECK(r.bus_errors == TX_BUS_RETRIES && m.common_resets == TX_BUS_RETRIES + 1);
+        m.fault_at = 0;
+        CHECK_RC(tx_recover(&d, &platform, &r), TX_OK);
+        CHECK(m.coeff[0] == (uint32_t)sweep_update[1]);
+    }
+    printf("bus-error policy: %d random runs (1/40 accesses fail, %u faults): %u complete "
+           "bit-exact, %u give up with E_BUS, 0 wrong values\n", BUS_SEEDS, injected,
+           completed, gave_up);
 }
 
 /* Remaining defensive paths: names, argument checks and unexpected STATUS. */
@@ -524,6 +800,8 @@ int main(void)
     test_coefficient_packing();
     test_clear_errors_keeps_done();
     test_bus_fault_sweep();
+    test_resync();
+    test_bus_error_policy();
     test_defensive_paths();
     test_recover();
     test_random_firmware();

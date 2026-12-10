@@ -9,10 +9,10 @@ frozen (`c4033e0`); V1.8 signoff stays on `dsm_v1.8_dv_consolidation`.
 flowchart LR
   subgraph C["C side (sw/thermo5_driver)"]
     APP["Example app tx_basic.c<br/>(written from the guide)"] --> DRV
-    FW["Firmware scenarios<br/>legal / misuse / random"] --> DRV["thermo5_drv<br/>state machine + contract guards<br/>get_faults / recover"]
+    FW["Firmware scenarios<br/>legal / misuse / random"] --> DRV["thermo5_drv<br/>state machine + contract guards<br/>get_faults / recover / resync"]
     RND["Constrained-random calls"] --> DRV
     MDL["Reference model<br/>predicts rc, bus traffic, state"] -.checks.-> RND
-    DRV --> HAL["HAL: write32 / read32 / wait<br/>+ read_faults / common_reset"]
+    DRV --> HAL["HAL: write32 / read32 / wait<br/>+ read_faults / common_reset<br/>(+ bus-fault / gap injection)"]
   end
   HAL -- "DPI-C export tasks" --> AGT["UVM AXI-Lite agent"]
   AGT --> DUT["Thermo5 DUT<br/>(EF1 / MASH11)"]
@@ -23,15 +23,16 @@ flowchart LR
   HAL -. "fault pins, common reset" .-> DUT
 ```
 
-**Six layers of evidence**
+**Seven layers of evidence**
 
 | Layer | Result |
 | --- | --- |
 | Legal lifecycle (2 epochs, 4 commits, reset during parked commit) | 40/40 runs, bit-true, both SKUs |
 | Misuse: A hardware rejects, C driver guards, B undefined sequences | 42/42 runs; every B case recovers to a bit-true epoch |
 | Constrained-random firmware with a C reference model | 20/20 sims + 400 host seeds; call x phase x rc coverage 100% |
-| Software quality | 100% driver line coverage (gcov), valgrind clean, strict warnings clean, 23/23 mutants killed |
+| Software quality | 100% driver line coverage (gcov), valgrind clean, strict warnings clean, 31/31 mutants killed |
 | Usability: example app, C++/32-bit portability, fault visibility and recovery | example 6/6 and recover 6/6 sims on real RTL; host example, C++ link and `-m32` PASS |
+| Bus errors: lost/landed faults, CPU gaps, slow handshakes | host: one fault at every access, 140/140 bit-exact (naive retry 16/140 fail); RTL: 16/16 sims, 95 faults absorbed |
 | Performance | commit apply, drain and poll counts measured; timeouts derived (guide section 9) |
 
 **Three findings worth telling**
@@ -67,6 +68,20 @@ stuck became a fix:
 The same `tx_basic.c` runs on the host mock and on the real RTL in UVM. In
 the `recover` family a real underflow is detected by the application,
 recovered, and followed by a bit-true epoch.
+
+**Then I broke the bus on purpose (bus-error follow-up).** An error response
+does not tell the CPU whether the access reached the IP. I swept one fault
+over every access of a two-packet run, in two kinds: lost (nothing changed)
+and landed (the write took effect, only the response was bad). Repeating the
+failed call broke 16 of 140 runs: after a landed `RUN=1` the driver still
+said IDLE, so a second `start` got `E_BUSY`. The fix is
+`thermo5_resync()`. It only reads, and it rebuilds the driver view from
+`STATUS`, `CONTROL` and the shadow bank. The application then retries a step
+only if that view shows it did not take effect. Result: 140/140 bit-exact.
+On the RTL, the DPI HAL injected 95 faults, 569 CPU gaps and slow handshakes
+across 16 sims, and every one was absorbed bit-true. I kept one honest
+limit: injection pauses between `RUN` and stop, because the oracle fixes the
+frame of the runtime commit. The host sweep covers that window.
 
 **V1.8 waived bins.** The V1.8 restart-FIFO partial/full bins are
 unreachable in legal use (sampling requires idle, and idle implies an empty

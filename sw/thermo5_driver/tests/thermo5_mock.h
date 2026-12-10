@@ -16,7 +16,12 @@ typedef struct mock {
     int act_delay, drain_ticks, commit_ticks;
     int act_count, drain_count, commit_count;
     int stuck_draining, never_active, inject_write_resp;
-    unsigned fault_at, accesses;  /* DECERR on access number fault_at (1-based) */
+    unsigned fault_at, accesses;  /* access number fault_at (1-based) fails */
+    int fault_landed;             /* 0: access lost (DECERR); 1: done, then SLVERR */
+    /* Random faults: each access fails with probability 1/fault_rate (0 =
+     * off), lost or landed at random, from the LCG state fault_seed. */
+    unsigned fault_rate, faults_injected;
+    uint32_t fault_seed;
     uint32_t mailbox[13], applied[13];
     unsigned writes, reads;
     /* SoC fault pins (THERMO5_FAULT_*): sticky until mock_common_reset(). */

@@ -64,7 +64,7 @@ Experimental **EF2** (`DSM_ARCH=2`), legacy **BP-EFDSM2** (`dsm_ip_axi_top`) and
 
 V1.9 adds software-side verification on the frozen RTL. A C reference driver
 runs in the UVM environment through DPI-C and drives the real AXI-Lite agent.
-Testpoints `V19-SW-01..17` are listed in
+Testpoints `V19-SW-01..19` are listed in
 [TESTPOINTS.csv](verification/v19-sw/TESTPOINTS.csv) and checked by
 `tools/hw/check_v19_testpoints.py`.
 
@@ -82,7 +82,11 @@ Testpoints `V19-SW-01..17` are listed in
 - **Usability:** an example application written from the programming guide
   (`V19-SW-15`), C++/32-bit portability (`V19-SW-16`), fault-pin visibility
   and one-call recovery on a real `core_underflow` (`V19-SW-17`).
-- **Result:** 120/120 regression runs, V1.9 covergroups 100%, host quality
+- **Bus errors:** `thermo5_resync` and a resync-then-retry policy, swept over
+  every access with lost and landed faults on the host (`V19-SW-18`); HAL
+  injection of bus errors, CPU gaps and slow handshakes on the RTL
+  (`V19-SW-19`).
+- **Result:** 136/136 regression runs, V1.9 covergroups 100%, host quality
   gate PASS.
 - **Commands:** `make v19-sw-quality` and `make v19-sw-regression`.
 - **Report:** [V1.9 software-driver report](verification/v19-sw/REPORT.md).

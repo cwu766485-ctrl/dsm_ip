@@ -1,13 +1,13 @@
 {
- "command": "make v19-sw-regression V19_SW_OUT=runs/v19_sw_usability_full",
+ "command": "make v19-sw-regression V19_SW_OUT=runs/v19_sw_bus_full",
  "tool": "VCS V-2023.12-SP1 (WSL Rocky 8.10), generic FIFO, DPD_MAX_TAPS=1, centered cubic; host gcc 8.5.0, valgrind",
  "rtl_baseline": "c4033e0 (rtl/ unchanged)",
  "builds": {
   "ef1": {
-   "simv_sha256": "edd1434e61bfa797703c00e4e6b31a4ebe2bf0fd8db240af0ecda3396dd0cede"
+   "simv_sha256": "61fb8e5755b948ccb4f23173b6de434c2cf5c222a57e8a2803f921f2115ed847"
   },
   "mash11": {
-   "simv_sha256": "6aaba2e9ac510c09c250ea83e5ee2bbb8981b2d067ac62dda9c978aa26f0491e"
+   "simv_sha256": "c0b0abce9fe94e9c70d61077bc78ca249a1d9d8e4b2b215c9b53891daee88ed0"
   }
  },
  "summary": {
@@ -41,6 +41,14 @@
   },
   "recover/mash11": {
    "PASS": 3,
+   "FAIL": 0
+  },
+  "bus_fault/ef1": {
+   "PASS": 8,
+   "FAIL": 0
+  },
+  "bus_fault/mash11": {
+   "PASS": 8,
    "FAIL": 0
   },
   "restart_gap/ef1": {
@@ -112,7 +120,7 @@
   "unit": {
    "status": "PASS",
    "command": "make v19-sw-unit",
-   "checks": 32390,
+   "checks": 36953,
    "failures": 0
   },
   "random_firmware": {
@@ -129,8 +137,8 @@
    "status": "PASS",
    "tool": "gcov (gcc 8.5.0)",
    "thermo5_drv.c": {
-    "lines": "100.00% of 276",
-    "branches_taken": "92.34% of 235"
+    "lines": "100.00% of 313",
+    "branches_taken": "93.04% of 273"
    },
    "thermo5_fw_random.c": {
     "lines": "89.95% of 189",
@@ -138,9 +146,8 @@
     "note": "uncovered lines are model failure-report paths, reached only when a check fails"
    },
    "examples/tx_basic.c": {
-    "lines": "85.29% of 68",
-    "branches_taken": "53.57% of 56",
-    "note": "from the host example run only; uncovered lines are error exits"
+    "lines": "91.23% of 114",
+    "note": "unit test plus host example run (shared objects); uncovered lines are error exits"
    }
   },
   "memcheck": {
@@ -156,7 +163,7 @@
   },
   "mutation": {
    "status": "PASS",
-   "killed": "23/23",
+   "killed": "31/31",
    "command": "python3 sw/thermo5_driver/tests/mutate.py"
   },
   "not_available": "gcc -fanalyzer needs GCC 10+ (host has 8.5.0); ASan/UBSan runtime libraries not installed; cppcheck and clang-tidy not installed",
@@ -168,25 +175,36 @@
   "portability": {
    "status": "PASS",
    "command": "make -C sw/thermo5_driver portability",
-   "result": "4 public headers self-contained as C99 and C++11; C++ consumer links and passes; -m32 unit test (32,390 checks) and example pass"
+   "result": "4 public headers self-contained as C99 and C++11; C++ consumer links and passes; -m32 unit test (36,953 checks) and example pass"
   },
   "recover": {
    "status": "PASS",
    "result": "host test_recover: recover from RUNNING, stuck drain, failed init; stuck pins and failed reset report E_HW; 29/29 restore bus faults report E_BUS"
+  },
+  "bus_error_policy": {
+   "status": "PASS",
+   "test": "tests/test_thermo5_drv.c test_resync, test_bus_error_policy",
+   "single_fault_sweep": "one fault at each of 70 accesses of a two-packet tx_run: lost 70/70, landed 70/70 bit-exact with one absorbed E_BUS",
+   "naive_retry_baseline": "repeating the failed call: 6/70 lost and 10/70 landed runs fail",
+   "random_multi_fault": "2000 runs, 1/40 accesses fail (4862 faults): 1964 bit-exact, 36 stop with E_BUS after 4 retries, 0 wrong values"
   }
  },
  "functional_coverage": {
   "t5_sw_fw_coverage": {
    "score": 100.0,
-   "source": "urg merge of 120 case.vdb"
+   "source": "urg merge of 136 case.vdb"
   },
   "sw_misuse_cg": {
    "score": 100.0,
-   "source": "urg merge of 120 case.vdb"
+   "source": "urg merge of 136 case.vdb"
   },
   "sw_restart_fifo_cg": {
    "score": 100.0,
-   "source": "urg merge of 120 case.vdb"
+   "source": "urg merge of 136 case.vdb"
+  },
+  "t5_sw_bus_fault_coverage": {
+   "score": 100.0,
+   "source": "urg merge of 136 case.vdb"
   }
  },
  "performance": {
@@ -472,7 +490,7 @@
     14628,
     19784
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=133 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=133 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -520,7 +538,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "967a242146082b0356fffa734cb14ceb276361fce9b4da393e8abd71f665dee8"
+   "log_sha256": "744f16bbcf26e8a27745202e4fcf67d917cadc78a7f8885e55d067313328087e"
   },
   {
    "family": "legal",
@@ -534,7 +552,7 @@
     14628,
     19784
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=135 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=135 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -582,7 +600,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "8ae87097cf8e76c3222045196c1432b5717e836aa3c312f00beaa1598dd1e041"
+   "log_sha256": "fcfdceb37ffd511fda14a560ff3bd47fab77b8fbd22e3c8b1844e01b1860638e"
   },
   {
    "family": "legal",
@@ -596,7 +614,7 @@
     15503,
     20756
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=122 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=122 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -644,7 +662,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "05ae6e19070805e0b23139c06c6e4d051227b2e5c832cd56424151e21acd375e"
+   "log_sha256": "62582b3862cde4d1304aab399665124b751189da73768f8a212c72ca0360d3f6"
   },
   {
    "family": "legal",
@@ -658,7 +676,7 @@
     15503,
     20756
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=124 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=124 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -706,7 +724,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "57f64ba09b27b70c6de51ec994b136750e8134e873008ea8c83acda71ca7597c"
+   "log_sha256": "dc577990c6b912f059b454c25f072348cf98405476d2f558293b1dcb981133bb"
   },
   {
    "family": "legal",
@@ -720,7 +738,7 @@
     15102,
     20361
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=126 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=126 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -768,7 +786,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "ee1be42488f74ace18d66e3391045eabdf96df7485996613444b7ab62b0be440"
+   "log_sha256": "b4cc1edd1f5bb4b4eaf46a6f47ce0de00ea9cd539f6c14a5b66a3686b08cd9f1"
   },
   {
    "family": "legal",
@@ -782,7 +800,7 @@
     15102,
     20361
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=128 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=128 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -830,7 +848,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "18318355c370da474e8934654a6f6567a0efd3ba7cee6194632b0cb0a0bb5d3a"
+   "log_sha256": "0ed01601ca7b7cb6423e88f98bae78a370a783cc19d3473c2161f0e62e78f473"
   },
   {
    "family": "legal",
@@ -844,7 +862,7 @@
     15834,
     20680
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=128 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=128 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -892,7 +910,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "be0762661b1fd3d996b3827b2d7a36e6e9ad0b2c6431c16144dc993c46c08ed6"
+   "log_sha256": "fe64f31a9716e79c5a66080dd063d3b57c6f52e046808db4e319518c61c095f2"
   },
   {
    "family": "legal",
@@ -906,7 +924,7 @@
     15834,
     20680
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=129 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=129 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -954,7 +972,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "b00198f715c27f4bbbe45b9dc212183ce6010fb9424657e70795c5ce81e90b01"
+   "log_sha256": "f9e0859e2dd70f54cb62f36678f6b4901b9d531f812b7b3c453b943b90fb65fd"
   },
   {
    "family": "legal",
@@ -968,7 +986,7 @@
     16099,
     19785
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=133 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=133 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -1016,7 +1034,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "e96a902e963d41c4f4b1a5143e9c6b7012fd4a4679522c6bc166a3a928d7a49e"
+   "log_sha256": "129605af5aa3450b528d413e0d09d49b3e25053b8110b7fe98f42b7300138a16"
   },
   {
    "family": "legal",
@@ -1030,7 +1048,7 @@
     16099,
     19785
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=134 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=134 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -1078,7 +1096,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "40ede0ffb9a03645e83b17026d8370b24624b2485186b438d411733a2e826306"
+   "log_sha256": "9498adac895537c709101d1c1b9f9e49e7718dd90debe22f0937f15f7da980b9"
   },
   {
    "family": "legal",
@@ -1092,7 +1110,7 @@
     14794,
     20712
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=116 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=116 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -1140,7 +1158,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "263f5536414701d5e2e526128d11e7b85c736679a6989f77d8184f2f0add02b2"
+   "log_sha256": "488a6b3602ca1ee63726e2600a24e16648dee8908187873392fa17b9b7718fc4"
   },
   {
    "family": "legal",
@@ -1154,7 +1172,7 @@
     14794,
     20712
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=115 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=115 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -1202,7 +1220,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "15c63705a743c3d90d6c947c41b6a66db38b01b6f5eb8a9922a0ede483f45cd2"
+   "log_sha256": "db2b1b2d6d64139ebda99f2eff488d162c56b84b09ad22fff881f99183686cb6"
   },
   {
    "family": "legal",
@@ -1216,7 +1234,7 @@
     15224,
     20352
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=117 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=117 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -1264,7 +1282,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "92a01075d39e53999bf9304d6628f8dcbf0c6ed8cd7cd0d654d9ffd2af3e2119"
+   "log_sha256": "c5dd4e757ccb7f17a6e9ffd0932100cc08680f23f8f857aba24384f24b241e07"
   },
   {
    "family": "legal",
@@ -1278,7 +1296,7 @@
     15224,
     20352
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=118 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=118 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -1326,7 +1344,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "0a0d4fed4ef010c651da78a70cf431c7facaaae84107fd0524554c8f5f6d4a6a"
+   "log_sha256": "ebe46528262c320cb77aff4b71d496cf748cb55763b893312983a612c297e884"
   },
   {
    "family": "legal",
@@ -1340,7 +1358,7 @@
     15807,
     19113
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=121 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=121 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -1388,7 +1406,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "462d14be8f8af9f75c02d4fb6a970046dc4cf60e135b43446e3f8012d1751913"
+   "log_sha256": "ad83971022a71ccc3850cf8da9bf15d4a816c8fc1e2e4c2b79cb49b90887f9b7"
   },
   {
    "family": "legal",
@@ -1402,7 +1420,7 @@
     15807,
     19113
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=122 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=122 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -1450,7 +1468,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "9d26c4c6ff8d9c1863a4a9a20f6739311d484a6e7de45c8947b3c7b37163231e"
+   "log_sha256": "14c15baa6cfbe70b3bb99b40fee27fdecf8d96f91f24a55c3f900b14f8770ce3"
   },
   {
    "family": "legal",
@@ -1464,7 +1482,7 @@
     15244,
     20556
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=119 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=119 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -1512,7 +1530,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "1c2a28ee70ccb42ac4ce4752c5125b2ba07e82d4768f03531952d14176064e08"
+   "log_sha256": "9c158c5c827437adc2e5fdccc1bbf545823a4858d3a58f5f6505b74b8a2fda3e"
   },
   {
    "family": "legal",
@@ -1526,7 +1544,7 @@
     15244,
     20556
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=120 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=120 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -1574,7 +1592,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "2c50ed3155d53a6bed02f2d4170b019ed1ea115a336b1a9fc22ce577e1917cca"
+   "log_sha256": "8ea8bb219a39e38672980343ae2ddac9f72803eeb27436cb21547a9b6d7be7fa"
   },
   {
    "family": "legal",
@@ -1588,7 +1606,7 @@
     15247,
     20031
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=123 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=123 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -1636,7 +1654,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "574692950f8b962b459600315b339bd89035ed8c74a855c94607b6b247d82e1f"
+   "log_sha256": "958895be22df6b4226b5213bb926716d8a94b586e523cff952abec3ecf2767ab"
   },
   {
    "family": "legal",
@@ -1650,7 +1668,7 @@
     15247,
     20031
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=123 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=123 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -1698,7 +1716,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "6d92619c9f47f1a39923f4ad1e7af9fb184d838e26f43e80632f204795e1c69f"
+   "log_sha256": "42177dc439f31fd0ab9a72dd9ffcfef67398338ad0d39e26a3ca603b76d5aa32"
   },
   {
    "family": "legal",
@@ -1712,7 +1730,7 @@
     15899,
     19650
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=128 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=128 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -1760,7 +1778,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "8d2cc2efd8d529f5b7403b0dc3690596017e339bdc73003806b408f8295d36be"
+   "log_sha256": "704415e7b0fad0508f992340bc6b8220e229691db97a460a4687dffeceda078f"
   },
   {
    "family": "legal",
@@ -1774,7 +1792,7 @@
     15899,
     19650
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=128 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=128 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -1822,7 +1840,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "6bdd4760b4836397358048135ca8edae30c00f64e65591a0bf87b866a0016e94"
+   "log_sha256": "eb32fc9310eae2c71988625fbc3a9216506efba649a7c01c2e85d4019359be97"
   },
   {
    "family": "legal",
@@ -1836,7 +1854,7 @@
     14748,
     19567
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=127 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=127 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -1884,7 +1902,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "565700e8f8701deb061ea788b3b66158c0bc7383108507f6a530838f225b6e74"
+   "log_sha256": "f300c773066a32d5d80ef415b64db7f1e0ad6daf21cfcac5de0e94f95fa9b3cd"
   },
   {
    "family": "legal",
@@ -1898,7 +1916,7 @@
     14748,
     19567
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=127 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=127 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -1946,7 +1964,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "154e50db3a338e8a058a452615054ac25a0ab17bdca671841ca08ebd8e9f0d1c"
+   "log_sha256": "d3ab9f0d37c2ce668bcfee8634c917a174ba862050590edc56eb26c3c51f5171"
   },
   {
    "family": "legal",
@@ -1960,7 +1978,7 @@
     15062,
     20523
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=119 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=119 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -2008,7 +2026,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "3f518c6b9b53629339a03f9dea7c1fbc206daa92121878af267f1d137f1e66ae"
+   "log_sha256": "edc06108fa6918519c94a0ac9391b6a9b6425251b6c182a915bfefabdc76a3a4"
   },
   {
    "family": "legal",
@@ -2022,7 +2040,7 @@
     15062,
     20523
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=121 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=121 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -2070,7 +2088,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "e6d01cc69c8c50feabeed1b19c02325f117fd16b0de2533452b132b528066f3f"
+   "log_sha256": "762678f8bba4fd1d5e4cc8b880291cf3ffbf6a02e0b3a98f02d803da5ca4b44b"
   },
   {
    "family": "legal",
@@ -2084,7 +2102,7 @@
     14919,
     20194
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=116 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=116 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -2132,7 +2150,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "59e74b73c78340fd114062a714b78e67149b65d45179e935ed9e37f5285a910d"
+   "log_sha256": "ec31b1c42f6d593778ff978cf8704a96989e816da5896426e260f9d3fb55b026"
   },
   {
    "family": "legal",
@@ -2146,7 +2164,7 @@
     14919,
     20194
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=118 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=118 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -2194,7 +2212,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "f93b73fceaf07272e26048a5f0a04a58fa0eee02fa820b2fa39a05f536759492"
+   "log_sha256": "63ca12326676cbfbe5449117e84f17fcba3f5c451345f6936f5be7c0c5604437"
   },
   {
    "family": "legal",
@@ -2208,7 +2226,7 @@
     15377,
     20278
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=124 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=124 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -2256,7 +2274,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "ce5210fc29339ff0ba8fd45a4385cddfa36638ffeed422f46a97ea9150479f06"
+   "log_sha256": "6531eb9099e51d1e53d54c646d744faa473aa789a1ace83313b5eb14d2674dc6"
   },
   {
    "family": "legal",
@@ -2270,7 +2288,7 @@
     15377,
     20278
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=125 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=125 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -2318,7 +2336,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "a9218283a7bd8813bc93da90c94bfc078e679955e39e3bbee78e4f59f2a292e0"
+   "log_sha256": "8651cbab0bb3c95d333ddb751bd0ef0913c3e3274b6b4251d8b351b392b97990"
   },
   {
    "family": "legal",
@@ -2332,7 +2350,7 @@
     15810,
     19722
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=115 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=115 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -2380,7 +2398,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "b34eb6749f205c9e434b2c0d46b972bef4e56e0ff08d4e21118499885ee7dca4"
+   "log_sha256": "29b37a868c71aa8c0a230d62294d9d70ceafffeb5e49ebf6f36a7a9f5db1bd4a"
   },
   {
    "family": "legal",
@@ -2394,7 +2412,7 @@
     15810,
     19722
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=116 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=116 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -2442,7 +2460,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "874cd7e4ec94b09582e23066c2ecd0f24a4da9c21366e31928d41e1941dfcdb7"
+   "log_sha256": "5848b4ea6fb98230533618cb7091b737980eb31df448397684d91d4c9afd523f"
   },
   {
    "family": "legal",
@@ -2456,7 +2474,7 @@
     14619,
     19804
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=121 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=121 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -2504,7 +2522,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "8fa9ebcf201eb61ab42c1126db8e5fd267513641e4ab2a346b26ddba2438b5bb"
+   "log_sha256": "c00d0f667da2b62083a778789ec1bcaf0d0af1ef7a95cbf8304e6dba120e35e3"
   },
   {
    "family": "legal",
@@ -2518,7 +2536,7 @@
     14619,
     19804
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=123 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=123 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -2566,7 +2584,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "0ca3d1dae0e73661a232ae4e17ef44bd2fcb5d8aee921db0b9d5cec15c2a2ce2"
+   "log_sha256": "59c80eb650238e65026f3b04312bd5ae98c3cb0f29eeccd78f1173c33fbf8134"
   },
   {
    "family": "legal",
@@ -2580,7 +2598,7 @@
     15709,
     20700
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=118 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=118 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -2628,7 +2646,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "382e953968ddcb5d0765003ec103b27a923698cd6bed01ed392beca12d37457c"
+   "log_sha256": "7ee5fc1bfe52b47d37753cf0bf5206682986a62e286dc583f590634f8ab47d9b"
   },
   {
    "family": "legal",
@@ -2642,7 +2660,7 @@
     15709,
     20700
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=119 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=119 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -2690,7 +2708,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "c2803485df0eb30637b8081161fc56ef7ec2f419ce3de1737198a5e8ba9338ad"
+   "log_sha256": "ec9fc73003e9d76a9dc4236e2569832bd56b8c50640367de7d5d8897baba4e34"
   },
   {
    "family": "legal",
@@ -2704,7 +2722,7 @@
     15119,
     20731
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=118 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=118 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -2752,7 +2770,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "97d4b9a5748e04e26a20cf349375f17b3aed4cfa4837375537ca0a546adc29c1"
+   "log_sha256": "93578b1c43208efd3c349fd6e1cf3358a40858f0f20125211d381bedbeffd8c7"
   },
   {
    "family": "legal",
@@ -2766,7 +2784,7 @@
     15119,
     20731
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=120 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=120 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -2814,7 +2832,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "499ea4472b2ed81e4356e9cd7f1f51e1c9c4054e738c0991eca2f1b6ecd6106e"
+   "log_sha256": "75df2fac3e88c5aa99d80d152cc6508f903930dc8d7e43e660199811b7e1ad58"
   },
   {
    "family": "legal",
@@ -2828,7 +2846,7 @@
     15450,
     20255
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=123 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=123 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -2876,7 +2894,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "0d3a230e2adf0460dd04a454db68b991d6ca37f4567d01d46589ce0cc130262d"
+   "log_sha256": "4f4a0739d54ea19bb8a43ce664c6f61ead204266921ab8ad1af0695557ae8e4d"
   },
   {
    "family": "legal",
@@ -2890,7 +2908,7 @@
     15450,
     20255
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=125 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=125 underflow_seen=0 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -2938,7 +2956,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "3cc74b2097e7c8aa2dcce0f407571ea65c00c45f179d2304d3f3807a445ff077"
+   "log_sha256": "e3ff4e86fe41afb3010d3a27a969eed808cc4f8a7cd5a4bf4f16b71563f473c1"
   },
   {
    "family": "random_fw",
@@ -2952,7 +2970,7 @@
     14628,
     19784
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=56 axil_reads=136 underflow_seen=0 fw_calls=57 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=56 axil_reads=136 underflow_seen=0 fw_calls=57 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -3000,7 +3018,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "d7aca71680ed40d633dc1aebf033d8a34b00bdf268d1562a8c12954125df2288"
+   "log_sha256": "a6873a2cff6f774a429ec232f1a6b33389ce5db3b35ecee68ed22665955f8c70"
   },
   {
    "family": "random_fw",
@@ -3014,7 +3032,7 @@
     14628,
     19784
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=56 axil_reads=135 underflow_seen=0 fw_calls=57 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=56 axil_reads=135 underflow_seen=0 fw_calls=57 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -3062,7 +3080,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "e8d7f6a052b7de0e45adbf5ecbf492695ef16843e5f4846866bc089a1c42f73f"
+   "log_sha256": "6ad84bf6fc32eccf42086c4ec5391092afdac81b1ad1421534f92ca2956e6ce2"
   },
   {
    "family": "random_fw",
@@ -3076,7 +3094,7 @@
     15503,
     20756
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=50 axil_reads=135 underflow_seen=0 fw_calls=64 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=50 axil_reads=135 underflow_seen=0 fw_calls=64 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -3124,7 +3142,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "a1d54682bc78178b3bf9504aa05ba1bedb0fbe9c70e0cabf7ef3dd1f61c9edd7"
+   "log_sha256": "88b1289a15b2e0965cb338c0ea49fec5dc409b070c14cfdfc2dfe33cdbf8131f"
   },
   {
    "family": "random_fw",
@@ -3138,7 +3156,7 @@
     15503,
     20756
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=50 axil_reads=136 underflow_seen=0 fw_calls=64 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=50 axil_reads=136 underflow_seen=0 fw_calls=64 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -3186,7 +3204,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "8c0a48d14c16ffe6a025281fdd1e3089bf9c05dbc82ab867b3b897be50bb4213"
+   "log_sha256": "fa078cf70c9e9a85abfac6df8f84c569b5c5ed314a6eba849d532b3fc749f658"
   },
   {
    "family": "random_fw",
@@ -3200,7 +3218,7 @@
     15102,
     20361
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=47 axil_reads=133 underflow_seen=0 fw_calls=66 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=47 axil_reads=133 underflow_seen=0 fw_calls=66 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -3248,7 +3266,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "48857a6f8af6567e03a4338591cd4e0b63c9bec00aa25af0e5faab00b093d5cb"
+   "log_sha256": "9b94ba0d810087d2ae74ef28f8801c43b6db231eb802f6aed335186ad14a03c8"
   },
   {
    "family": "random_fw",
@@ -3262,7 +3280,7 @@
     15102,
     20361
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=47 axil_reads=133 underflow_seen=0 fw_calls=66 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=47 axil_reads=133 underflow_seen=0 fw_calls=66 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -3310,7 +3328,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "c962259fb8423555448310a6725ea3fa1a874c14a38b792c370bcd1737679aac"
+   "log_sha256": "2de02bd3e889d359ed2666fa9799193fc2d35f916879f3ba124b1b2dfa35cf1b"
   },
   {
    "family": "random_fw",
@@ -3324,7 +3342,7 @@
     15834,
     20680
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=56 axil_reads=131 underflow_seen=0 fw_calls=62 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=56 axil_reads=131 underflow_seen=0 fw_calls=62 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -3372,7 +3390,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "98a734a239b467881e285374900ecdfa339e87b58161876cd507cbb51f081bf7"
+   "log_sha256": "4fc6d287556ae36c0da8bc2882071028784bce608b69c5fd2523040908474eb2"
   },
   {
    "family": "random_fw",
@@ -3386,7 +3404,7 @@
     15834,
     20680
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=56 axil_reads=133 underflow_seen=0 fw_calls=62 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=56 axil_reads=133 underflow_seen=0 fw_calls=62 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -3434,7 +3452,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "473a3c62d62c420b235fae5b23ffe1f1bbc7ea8de1c67d22ba2944483ca4f406"
+   "log_sha256": "3bb51effc24fe5747fe91f06f89a5f558611ce8c8d57ebccca046b37580239ef"
   },
   {
    "family": "random_fw",
@@ -3448,7 +3466,7 @@
     16099,
     19785
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=50 axil_reads=145 underflow_seen=0 fw_calls=75 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=50 axil_reads=145 underflow_seen=0 fw_calls=75 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -3496,7 +3514,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "5eeacaabe2dd2b12d68a5325707292c26afbe91924068a345e5f60a24f56b032"
+   "log_sha256": "e0e8c3ae4b130eb07034954c91f6fc07f39b71b65636ec1dcb7ba8a47b80d600"
   },
   {
    "family": "random_fw",
@@ -3510,7 +3528,7 @@
     16099,
     19785
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=50 axil_reads=146 underflow_seen=0 fw_calls=75 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=50 axil_reads=146 underflow_seen=0 fw_calls=75 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -3558,7 +3576,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "a2fededbc60b896ce4060fb5d5dbf6b7511db9ec8a0c993e8c394e319ca364b1"
+   "log_sha256": "e3be85596fe948d36cfbab32e20a6604bbd0bd7e77c4b4fbd9c03aee5d436f9f"
   },
   {
    "family": "random_fw",
@@ -3572,7 +3590,7 @@
     14794,
     20712
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=52 axil_reads=130 underflow_seen=0 fw_calls=60 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=52 axil_reads=130 underflow_seen=0 fw_calls=60 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -3620,7 +3638,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "1360d39d9f613097e6f38cc730b2b3d50bbb564a582303515bb48c4a945eef60"
+   "log_sha256": "8457b4cbfea85574f61da902bafe8529588020da36dea3119242bd25f568ce6c"
   },
   {
    "family": "random_fw",
@@ -3634,7 +3652,7 @@
     14794,
     20712
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=52 axil_reads=131 underflow_seen=0 fw_calls=60 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=52 axil_reads=131 underflow_seen=0 fw_calls=60 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -3682,7 +3700,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "ddccaa133e9ac8a46231cb9984b54f7c944fac614aa3b93370099eda0e1004d3"
+   "log_sha256": "95980bfbbcbedd1f4f1ff111491c5f05dbcd949d6351c0639d16e34ee6a9a463"
   },
   {
    "family": "random_fw",
@@ -3696,7 +3714,7 @@
     15224,
     20352
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=49 axil_reads=133 underflow_seen=0 fw_calls=76 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=49 axil_reads=133 underflow_seen=0 fw_calls=76 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -3744,7 +3762,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "883e99f03cd5b4acc769eb90fead62858f2f5810f390848e45d9de5c2bd38c07"
+   "log_sha256": "453d1aa3abdf384268ed53cf984677b82fd4cd603d3afc4dbc24b5d3c16e0c60"
   },
   {
    "family": "random_fw",
@@ -3758,7 +3776,7 @@
     15224,
     20352
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=49 axil_reads=133 underflow_seen=0 fw_calls=76 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=49 axil_reads=133 underflow_seen=0 fw_calls=76 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -3806,7 +3824,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "582c01a78698bc3d3edb98ae7d69aeb904e1f70d52d18bb5c666f6db33a4b0a3"
+   "log_sha256": "08c2c4d7abc6f80d58a269603e9fe037a1964d95403391bcb9a4f2c332836c6e"
   },
   {
    "family": "random_fw",
@@ -3820,7 +3838,7 @@
     15807,
     19113
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=45 axil_reads=140 underflow_seen=0 fw_calls=65 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=45 axil_reads=140 underflow_seen=0 fw_calls=65 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -3868,7 +3886,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "232e3846116a5f4ca1ff1f2a1c12cf0edb8f4fda2b2f51dc1875ada95c15a2fd"
+   "log_sha256": "0732acead2a73678ae6d661558eddbdf33026b9bd22f7d226475083629855c4e"
   },
   {
    "family": "random_fw",
@@ -3882,7 +3900,7 @@
     15807,
     19113
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=45 axil_reads=142 underflow_seen=0 fw_calls=65 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=45 axil_reads=142 underflow_seen=0 fw_calls=65 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -3930,7 +3948,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "e429964e888630b93b8c90bb615592d9b68325f954a91e382a11f0d36c71404b"
+   "log_sha256": "966e68ca7837dfb9eba18e9b2e1fb3452dd9ac4091d863147454dc8f6dc2ea95"
   },
   {
    "family": "random_fw",
@@ -3944,7 +3962,7 @@
     15244,
     20556
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=52 axil_reads=127 underflow_seen=0 fw_calls=71 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=52 axil_reads=127 underflow_seen=0 fw_calls=71 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -3992,7 +4010,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "168bac6a1e3951ea07c864046c5e77bf724ab08c35c83c8d5506374ccbc2eb14"
+   "log_sha256": "bb24d6122d60c0278e0cc7bc319ba90114663270cfc0cab909cf45670fa31aa4"
   },
   {
    "family": "random_fw",
@@ -4006,7 +4024,7 @@
     15244,
     20556
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=52 axil_reads=130 underflow_seen=0 fw_calls=71 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=52 axil_reads=130 underflow_seen=0 fw_calls=71 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -4054,7 +4072,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "6e03f1487c82f469d1d6bb9d47067b8d8ad6a32b57220a4a0482c0f3cccbfaf1"
+   "log_sha256": "f9e929b2dca058490f1b86b44a30d24f431e0c7845d4ec2853974da28ca34c0c"
   },
   {
    "family": "random_fw",
@@ -4068,7 +4086,7 @@
     15247,
     20031
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=55 axil_reads=125 underflow_seen=0 fw_calls=65 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=55 axil_reads=125 underflow_seen=0 fw_calls=65 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -4116,7 +4134,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "fd0298e83959b9f8ed2df55106a58618401d0a1fbe05ab9711ed8731f55a5ab3"
+   "log_sha256": "e19ad006ef3820727bf198c65249d215d8933b3f63df51c5473a33e9a147893c"
   },
   {
    "family": "random_fw",
@@ -4130,7 +4148,7 @@
     15247,
     20031
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=55 axil_reads=126 underflow_seen=0 fw_calls=65 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=55 axil_reads=126 underflow_seen=0 fw_calls=65 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -4178,7 +4196,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "0940933f95a9339a52cf74b58ec4a6d7ed6de00f800e4ecb110687301edaaba8"
+   "log_sha256": "806c046236d64eec4fa1a585d50e115288d01d79bcc16db17b1bc338fb941411"
   },
   {
    "family": "example",
@@ -4192,10 +4210,10 @@
     14628,
     19784
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=131 underflow_seen=0 fw_calls=0 example=1 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=131 underflow_seen=0 fw_calls=0 example=1 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [],
    "sim_exit": 0,
-   "log_sha256": "2c1e600a9407a469f508522a6e3d66b0c2c2b3d27c4b1d9c9ddd618b78849310"
+   "log_sha256": "0685dca47ce58dac7f1ca8dc997c7d344b5e595aad37bdd637ffb4523d8744be"
   },
   {
    "family": "example",
@@ -4209,10 +4227,10 @@
     14628,
     19784
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=134 underflow_seen=0 fw_calls=0 example=1 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=134 underflow_seen=0 fw_calls=0 example=1 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [],
    "sim_exit": 0,
-   "log_sha256": "d807bfa32315dcd180ae7b73c4a34eef19c99aca49628013014cca392f32f617"
+   "log_sha256": "a00a7b22de19aa801050fef2367ff0a34e908747a89fc913875ea37eb545850c"
   },
   {
    "family": "example",
@@ -4226,10 +4244,10 @@
     15503,
     20756
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=123 underflow_seen=0 fw_calls=0 example=1 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=123 underflow_seen=0 fw_calls=0 example=1 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [],
    "sim_exit": 0,
-   "log_sha256": "ff71033dee679e5c2606cf41b2a17d1c81e4d3537c1f172cd1fae2242804dd15"
+   "log_sha256": "13315fc8b32f46ae3b884b030929e6403a2120443490a4fc7c076f6520d0262d"
   },
   {
    "family": "example",
@@ -4243,10 +4261,10 @@
     15503,
     20756
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=123 underflow_seen=0 fw_calls=0 example=1 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=123 underflow_seen=0 fw_calls=0 example=1 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [],
    "sim_exit": 0,
-   "log_sha256": "a4795608882e34987dff5050c8747e09b9b5cf11c036aa55df997ea2cbc32bd1"
+   "log_sha256": "aa46b04e0704306d61550816c78aa9395ccbda04644d53dc3fa90ab8507314e8"
   },
   {
    "family": "example",
@@ -4260,10 +4278,10 @@
     15102,
     20361
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=130 underflow_seen=0 fw_calls=0 example=1 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=130 underflow_seen=0 fw_calls=0 example=1 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [],
    "sim_exit": 0,
-   "log_sha256": "ac50f320008ce7161b83305f531733ad0ed642c367d91b6d88bb196659eab2e3"
+   "log_sha256": "d969127dcb789e6b3e62930e12ab2b222e6d263ecb7ec8167e938d11cd15865e"
   },
   {
    "family": "example",
@@ -4277,10 +4295,10 @@
     15102,
     20361
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=131 underflow_seen=0 fw_calls=0 example=1 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=131 underflow_seen=0 fw_calls=0 example=1 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [],
    "sim_exit": 0,
-   "log_sha256": "90ccc96386a091a6de6f7f9e0274bb5007834311e437b471777bab0edd5e2610"
+   "log_sha256": "d51fc2cc0ec5d64ccc8db6fe643a364509228bf242bd6abeaf4848c746431bd0"
   },
   {
    "family": "recover",
@@ -4294,10 +4312,10 @@
     14628,
     19784
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=53 axil_reads=150 underflow_seen=1 fw_calls=0 example=1 recoveries=1 common_resets=1",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=53 axil_reads=150 underflow_seen=1 fw_calls=0 example=1 recoveries=1 common_resets=1 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [],
    "sim_exit": 0,
-   "log_sha256": "699be65722fe7d355be243291756a0dd9359b1f42c1e990cb60c0d0c102318dd"
+   "log_sha256": "bdc2387a061633f33d2439b7253ae5d1ca51174bd04672d1caec4ba3fb56f93c"
   },
   {
    "family": "recover",
@@ -4311,10 +4329,10 @@
     14628,
     19784
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=53 axil_reads=151 underflow_seen=1 fw_calls=0 example=1 recoveries=1 common_resets=1",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=53 axil_reads=151 underflow_seen=1 fw_calls=0 example=1 recoveries=1 common_resets=1 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [],
    "sim_exit": 0,
-   "log_sha256": "3ec11bdf85447ae8a4ea19c7e47cf7ef5a09923d38d68e6232dd653789142d00"
+   "log_sha256": "1c1684e94ec0b81d400dfa61999fd424fde07acd760a4599a7da675e09510b67"
   },
   {
    "family": "recover",
@@ -4328,10 +4346,10 @@
     15503,
     20756
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=53 axil_reads=137 underflow_seen=1 fw_calls=0 example=1 recoveries=1 common_resets=1",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=53 axil_reads=137 underflow_seen=1 fw_calls=0 example=1 recoveries=1 common_resets=1 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [],
    "sim_exit": 0,
-   "log_sha256": "f1d2bca0e214e429299dc142a520951278272347cb49b43841a0a4f372b345a1"
+   "log_sha256": "b1010b8b476c40d7cdcb58bcc41a7c9039e4bde3795a24ca55702d214ad9c49d"
   },
   {
    "family": "recover",
@@ -4345,10 +4363,10 @@
     15503,
     20756
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=53 axil_reads=139 underflow_seen=1 fw_calls=0 example=1 recoveries=1 common_resets=1",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=53 axil_reads=139 underflow_seen=1 fw_calls=0 example=1 recoveries=1 common_resets=1 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [],
    "sim_exit": 0,
-   "log_sha256": "ab43fad3545db5672879ae3b625e9d78224ad338a2d0a03f6d6a25da2849fe06"
+   "log_sha256": "fb53fb50d1afa715b247ee082ebe26747cbd62e73912e4b8bd6ad4b217c9d290"
   },
   {
    "family": "recover",
@@ -4362,10 +4380,10 @@
     15102,
     20361
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=53 axil_reads=144 underflow_seen=1 fw_calls=0 example=1 recoveries=1 common_resets=1",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=53 axil_reads=144 underflow_seen=1 fw_calls=0 example=1 recoveries=1 common_resets=1 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [],
    "sim_exit": 0,
-   "log_sha256": "c5c5a648d13aa4635d8435854c8f07b16d2c126ce32069c05cb37d5d33a980e5"
+   "log_sha256": "701ded801c34bb81b3cc6ccc4ff1d3634804ac8f56a31d77d8528103d52cdbb8"
   },
   {
    "family": "recover",
@@ -4379,10 +4397,282 @@
     15102,
     20361
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=53 axil_reads=145 underflow_seen=1 fw_calls=0 example=1 recoveries=1 common_resets=1",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=53 axil_reads=145 underflow_seen=1 fw_calls=0 example=1 recoveries=1 common_resets=1 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [],
    "sim_exit": 0,
-   "log_sha256": "b044cf676af2f5ba5d1a4cb5e01951e955ae933901da25425ded4187eda68fb4"
+   "log_sha256": "459e1a3c3248b7d92b2c2a02afc7ab40396ba594d73f7fd252c32b529d241db2"
+  },
+  {
+   "family": "bus_fault",
+   "sku": "ef1",
+   "seed": 190000,
+   "status": "PASS",
+   "packet_beats": 160,
+   "coefficient_q14": [
+    13758,
+    18622,
+    14628,
+    19784
+   ],
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=200 underflow_seen=0 fw_calls=0 example=1 recoveries=0 common_resets=0 bus_lost=5 bus_landed=3 bus_gaps=42 bus_gap_cycles=1150",
+   "perf": [],
+   "sim_exit": 0,
+   "log_sha256": "c2bbda463b2338ef1f92568a5c3743143ecbd7052a779a4457f2eedc22799fad"
+  },
+  {
+   "family": "bus_fault",
+   "sku": "mash11",
+   "seed": 190000,
+   "status": "PASS",
+   "packet_beats": 160,
+   "coefficient_q14": [
+    13758,
+    18622,
+    14628,
+    19784
+   ],
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=184 underflow_seen=0 fw_calls=0 example=1 recoveries=0 common_resets=0 bus_lost=4 bus_landed=3 bus_gaps=41 bus_gap_cycles=1146",
+   "perf": [],
+   "sim_exit": 0,
+   "log_sha256": "7a65e433da3bd1d3b53cfe291906cea5e3238e9ccd3308a9fe232d63c49ebd96"
+  },
+  {
+   "family": "bus_fault",
+   "sku": "ef1",
+   "seed": 190001,
+   "status": "PASS",
+   "packet_beats": 160,
+   "coefficient_q14": [
+    13601,
+    18260,
+    15503,
+    20756
+   ],
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=158 underflow_seen=0 fw_calls=0 example=1 recoveries=0 common_resets=0 bus_lost=2 bus_landed=3 bus_gaps=39 bus_gap_cycles=1253",
+   "perf": [],
+   "sim_exit": 0,
+   "log_sha256": "047e178e27a7e9616d833840a12580110d7427e29cd93864ba0d174bbdadd25a"
+  },
+  {
+   "family": "bus_fault",
+   "sku": "mash11",
+   "seed": 190001,
+   "status": "PASS",
+   "packet_beats": 160,
+   "coefficient_q14": [
+    13601,
+    18260,
+    15503,
+    20756
+   ],
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=153 underflow_seen=0 fw_calls=0 example=1 recoveries=0 common_resets=0 bus_lost=2 bus_landed=3 bus_gaps=39 bus_gap_cycles=1253",
+   "perf": [],
+   "sim_exit": 0,
+   "log_sha256": "306be12fcb553a4bbc33bb4ee18bbb5ffb02930418d143e7f7aeb49cae6677b5"
+  },
+  {
+   "family": "bus_fault",
+   "sku": "ef1",
+   "seed": 190002,
+   "status": "PASS",
+   "packet_beats": 160,
+   "coefficient_q14": [
+    14404,
+    18275,
+    15102,
+    20361
+   ],
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=45 axil_reads=202 underflow_seen=0 fw_calls=0 example=1 recoveries=0 common_resets=0 bus_lost=4 bus_landed=4 bus_gaps=41 bus_gap_cycles=1234",
+   "perf": [],
+   "sim_exit": 0,
+   "log_sha256": "9309e8fc784ec39959a77f61672d69db476ebf4034307c05545781dce053a1e6"
+  },
+  {
+   "family": "bus_fault",
+   "sku": "mash11",
+   "seed": 190002,
+   "status": "PASS",
+   "packet_beats": 160,
+   "coefficient_q14": [
+    14404,
+    18275,
+    15102,
+    20361
+   ],
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=203 underflow_seen=0 fw_calls=0 example=1 recoveries=0 common_resets=0 bus_lost=4 bus_landed=4 bus_gaps=41 bus_gap_cycles=1234",
+   "perf": [],
+   "sim_exit": 0,
+   "log_sha256": "570db989a5f3ed74289fd701c7afd6b19c3c09f33e26d81da6d68332be6ef59e"
+  },
+  {
+   "family": "bus_fault",
+   "sku": "ef1",
+   "seed": 190003,
+   "status": "PASS",
+   "packet_beats": 128,
+   "coefficient_q14": [
+    13324,
+    17173,
+    15834,
+    20680
+   ],
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=155 underflow_seen=0 fw_calls=0 example=1 recoveries=0 common_resets=0 bus_lost=1 bus_landed=4 bus_gaps=44 bus_gap_cycles=1434",
+   "perf": [],
+   "sim_exit": 0,
+   "log_sha256": "94751cafe36d5b6d33bf2ad153fbeb4c37355657e52ab214a22a18e87b93a8b8"
+  },
+  {
+   "family": "bus_fault",
+   "sku": "mash11",
+   "seed": 190003,
+   "status": "PASS",
+   "packet_beats": 128,
+   "coefficient_q14": [
+    13324,
+    17173,
+    15834,
+    20680
+   ],
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=152 underflow_seen=0 fw_calls=0 example=1 recoveries=0 common_resets=0 bus_lost=1 bus_landed=4 bus_gaps=44 bus_gap_cycles=1434",
+   "perf": [],
+   "sim_exit": 0,
+   "log_sha256": "de2746b26b5090d12369059100c0a9abe6f77784fb010f46b0746ddcbfa551cd"
+  },
+  {
+   "family": "bus_fault",
+   "sku": "ef1",
+   "seed": 190004,
+   "status": "PASS",
+   "packet_beats": 160,
+   "coefficient_q14": [
+    13794,
+    18227,
+    16099,
+    19785
+   ],
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=179 underflow_seen=0 fw_calls=0 example=1 recoveries=0 common_resets=0 bus_lost=2 bus_landed=4 bus_gaps=28 bus_gap_cycles=934",
+   "perf": [],
+   "sim_exit": 0,
+   "log_sha256": "98f8c480b145bcb1a73c7ac6ba0fa78b7273c89466fdb0ec1a29f3bc393e47d9"
+  },
+  {
+   "family": "bus_fault",
+   "sku": "mash11",
+   "seed": 190004,
+   "status": "PASS",
+   "packet_beats": 160,
+   "coefficient_q14": [
+    13794,
+    18227,
+    16099,
+    19785
+   ],
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=45 axil_reads=174 underflow_seen=0 fw_calls=0 example=1 recoveries=0 common_resets=0 bus_lost=2 bus_landed=4 bus_gaps=28 bus_gap_cycles=934",
+   "perf": [],
+   "sim_exit": 0,
+   "log_sha256": "18988629b53ea1cc83d6d1ed12e3d96e9879da31e907a2090b84dce139c404fa"
+  },
+  {
+   "family": "bus_fault",
+   "sku": "ef1",
+   "seed": 190005,
+   "status": "PASS",
+   "packet_beats": 128,
+   "coefficient_q14": [
+    12344,
+    17577,
+    14794,
+    20712
+   ],
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=144 underflow_seen=0 fw_calls=0 example=1 recoveries=0 common_resets=0 bus_lost=3 bus_landed=2 bus_gaps=30 bus_gap_cycles=1082",
+   "perf": [],
+   "sim_exit": 0,
+   "log_sha256": "f1be6ebdacff045b1731bd9b51a6c97106c14c9f94bc8e8766b4caf351ab5c46"
+  },
+  {
+   "family": "bus_fault",
+   "sku": "mash11",
+   "seed": 190005,
+   "status": "PASS",
+   "packet_beats": 128,
+   "coefficient_q14": [
+    12344,
+    17577,
+    14794,
+    20712
+   ],
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=140 underflow_seen=0 fw_calls=0 example=1 recoveries=0 common_resets=0 bus_lost=3 bus_landed=2 bus_gaps=30 bus_gap_cycles=1082",
+   "perf": [],
+   "sim_exit": 0,
+   "log_sha256": "396a602d75953afb02cd652e77584123600c5b028e409caa61c34db62ac64a6b"
+  },
+  {
+   "family": "bus_fault",
+   "sku": "ef1",
+   "seed": 190006,
+   "status": "PASS",
+   "packet_beats": 128,
+   "coefficient_q14": [
+    13168,
+    17202,
+    15224,
+    20352
+   ],
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=151 underflow_seen=0 fw_calls=0 example=1 recoveries=0 common_resets=0 bus_lost=2 bus_landed=3 bus_gaps=34 bus_gap_cycles=1262",
+   "perf": [],
+   "sim_exit": 0,
+   "log_sha256": "3dd6d4c27765933123dff6ab198dc68c334f4b162201e31bc5832ecfc20fd91c"
+  },
+  {
+   "family": "bus_fault",
+   "sku": "mash11",
+   "seed": 190006,
+   "status": "PASS",
+   "packet_beats": 128,
+   "coefficient_q14": [
+    13168,
+    17202,
+    15224,
+    20352
+   ],
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=148 underflow_seen=0 fw_calls=0 example=1 recoveries=0 common_resets=0 bus_lost=2 bus_landed=3 bus_gaps=34 bus_gap_cycles=1262",
+   "perf": [],
+   "sim_exit": 0,
+   "log_sha256": "0962cb6b9f89124757653ccf4819981a5dced89708f11d327f99655c142da549"
+  },
+  {
+   "family": "bus_fault",
+   "sku": "ef1",
+   "seed": 190007,
+   "status": "PASS",
+   "packet_beats": 128,
+   "coefficient_q14": [
+    12573,
+    17417,
+    15807,
+    19113
+   ],
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=166 underflow_seen=0 fw_calls=0 example=1 recoveries=0 common_resets=0 bus_lost=4 bus_landed=2 bus_gaps=27 bus_gap_cycles=809",
+   "perf": [],
+   "sim_exit": 0,
+   "log_sha256": "c6a0e907bddd0435a35bfc4cec40a53a1cc31c1bddc991e10b1762e27fde1d1d"
+  },
+  {
+   "family": "bus_fault",
+   "sku": "mash11",
+   "seed": 190007,
+   "status": "PASS",
+   "packet_beats": 128,
+   "coefficient_q14": [
+    12573,
+    17417,
+    15807,
+    19113
+   ],
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=512 PA=896 applied=8 epochs=2 axil_writes=43 axil_reads=165 underflow_seen=0 fw_calls=0 example=1 recoveries=0 common_resets=0 bus_lost=4 bus_landed=2 bus_gaps=27 bus_gap_cycles=809",
+   "perf": [],
+   "sim_exit": 0,
+   "log_sha256": "c613f7856b68933e35179f98f988dc8d47976c24447ea80d39a5bbcdfcb8e002"
   },
   {
    "family": "restart_gap",
@@ -4396,7 +4686,7 @@
     14628,
     19784
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=133 underflow_seen=1 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=133 underflow_seen=1 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -4444,7 +4734,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "43c0b50a3414a9757bb6b2084dc60aee14bde5439764ffa3b148b8ba4663fb1b"
+   "log_sha256": "587397b99f8f309c6a7098d8cf9a32d406dc9adc00143e8b3a8a835c94c6b7c1"
   },
   {
    "family": "restart_gap",
@@ -4458,7 +4748,7 @@
     14628,
     19784
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=134 underflow_seen=1 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=134 underflow_seen=1 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -4506,7 +4796,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "a0ce5d67b0ec68caa7977a04ceca2bb782f2c924aefc63c2a6a907026ba0b0ad"
+   "log_sha256": "8d5b3420d5d69e8193333186ca6c3bb1bcdb894169f6949c5958d1ec3e9d161e"
   },
   {
    "family": "restart_gap",
@@ -4520,7 +4810,7 @@
     15503,
     20756
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=125 underflow_seen=1 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=125 underflow_seen=1 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -4568,7 +4858,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "163b0eec837d3df34fc10646f39fcba126718a0bae1eeccc808d82ef565faf18"
+   "log_sha256": "7e726bb8ab6c97887b56b67cbfca72b4b198a15ee7ab7a0c1e46a20748d38850"
   },
   {
    "family": "restart_gap",
@@ -4582,7 +4872,7 @@
     15503,
     20756
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=125 underflow_seen=1 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=125 underflow_seen=1 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -4630,7 +4920,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "a27981105c237e70ee74671e10555c78d945b8bd3b0409f517b0a95bfac4d29e"
+   "log_sha256": "28c602a3374311ed30f7c6a02894708a6752f391fd8e01db65dd6c5b42f39149"
   },
   {
    "family": "restart_gap",
@@ -4644,7 +4934,7 @@
     15102,
     20361
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=128 underflow_seen=1 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=128 underflow_seen=1 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -4692,7 +4982,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "a815ca9b66de839c1c916b5cdf451148c93546461abac72382a8b618ddc68953"
+   "log_sha256": "6878b52c99287da90638e1dabd3cfdb444f89de624d0760418ec58b9e1b4af06"
   },
   {
    "family": "restart_gap",
@@ -4706,7 +4996,7 @@
     15102,
     20361
    ],
-   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=131 underflow_seen=1 fw_calls=0 example=0 recoveries=0 common_resets=0",
+   "pass_line": "THERMO5_SW_DRIVER_LIFECYCLE_PASS source=640 PA=1120 applied=8 epochs=2 axil_writes=43 axil_reads=131 underflow_seen=1 fw_calls=0 example=0 recoveries=0 common_resets=0 bus_lost=0 bus_landed=0 bus_gaps=0 bus_gap_cycles=0",
    "perf": [
     {
      "packet": 0,
@@ -4754,7 +5044,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "6f4ab6aecd73e04fa31d5efda15221ee3bd75ddca5444f02b1f388f2afdf03af"
+   "log_sha256": "5b9a2a96e8f5c0399d946dc291a592ec4a5d8e8893a32a0cb5a98d5c16f58ffd"
   },
   {
    "family": "hw_rejects",
@@ -4794,7 +5084,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "76b482e1e681a91391c1d44a9b51aa9ada0ea61a15338fbd989f2631a4b02f27"
+   "log_sha256": "0213fa0cd7141f5c5710b6bc8778c2df22bdb7f5f64aeed1532403cc7b6a7820"
   },
   {
    "family": "hw_rejects",
@@ -4834,7 +5124,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "9a30b3e2b55a96838be27ef1e2dbbc6f24e1fdfd7b2e06bec74fbf64e3d286e8"
+   "log_sha256": "36e539956c620209e91e7123ba160864b37bf8db95ef63f0e47d2b3ef0016ada"
   },
   {
    "family": "hw_rejects",
@@ -4874,7 +5164,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "c114f3e7a8fbfc92c9f73ae83f45d43588c8f36157a7c042b293737386c59e18"
+   "log_sha256": "f93ee9e3f70c83b1c34ec298818f8f24280cf592cdf73335be190cf5a12de91d"
   },
   {
    "family": "hw_rejects",
@@ -4914,7 +5204,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "b1099f3f7b20cbe6bd129c25489ecbf478cc7d346f0cdb7f28bab2cac9e70786"
+   "log_sha256": "d2400aa268b80dbfd7c463092daa35d2dc5a8a3764cb8cfa7421397a1d1c9f45"
   },
   {
    "family": "hw_rejects",
@@ -4954,7 +5244,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "41a56e9504ccdf9aef282f63918641e26f5639d564d8ed492443a3ebbb6d5932"
+   "log_sha256": "c46e6448b85b71a2715b54247c3f1b3b1e3a7661b5036650e7c672c77f459263"
   },
   {
    "family": "hw_rejects",
@@ -4994,7 +5284,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "23dd7edba8e810c342f65fb13dffdcd1e8e456b033fd75a01f11e3c72dae6ca5"
+   "log_sha256": "4267c6f1d4a23088e1bdaa4489fb788f814d7afe64895c3cec0aa792b46f6c4f"
   },
   {
    "family": "driver_guards",
@@ -5045,7 +5335,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "aa41781b166004780bbaa78b339ba61fb4ede8ba220ebce0d653c7cc6ab5521c"
+   "log_sha256": "9fdd1a115c30dafe9754afd35b9921e0f93009ef3da910726a6d05baad02c7f1"
   },
   {
    "family": "driver_guards",
@@ -5096,7 +5386,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "96dcb64e74978bab3d167e435752c3928793e7dd123038017efcb7b0cadb99c1"
+   "log_sha256": "28e1e96ad1c743db0255493b949915fdb8dbd710e1d6e8a92f552db5bc3a26ce"
   },
   {
    "family": "driver_guards",
@@ -5147,7 +5437,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "cf353482884c979e46ec344b19b4d66f57ed291edee21610027197752997d812"
+   "log_sha256": "1a23518309409dbf9232ffd7e7203a4f6ff2709558c918b19810378d9f0c08fa"
   },
   {
    "family": "driver_guards",
@@ -5198,7 +5488,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "eed345102f124679fc42718760ca4750ce85b10aeaeff7b32bbba3c1a49bbccd"
+   "log_sha256": "5c77ddb6f3d3c866606a17290b0c19f900a2dfac9fc7ce9aac54dbb83cbf573a"
   },
   {
    "family": "driver_guards",
@@ -5249,7 +5539,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "9188bd897bba2a7bd42bf706a69cf364d69ace03eef4cdd790984bd5ef8aa8d0"
+   "log_sha256": "109308354c742d903d8eaa749dbf1e7c7dbca71af682652a4778e93b44bd593a"
   },
   {
    "family": "driver_guards",
@@ -5300,7 +5590,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "ed10cd53d1119a26b59f5372bb48249097873416f472e83ee48632090e441256"
+   "log_sha256": "f99c1504f6c57de7a9fc2b8b6761bbebf45e7e5bbe786168cee9e503d8b2252b"
   },
   {
    "family": "raw_run_toggle",
@@ -5340,7 +5630,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "715abe9e9edf445eb7b07292fe07e1b0d2409bb776d0a12a514e3affa276519a"
+   "log_sha256": "a207d92734202fb0db37cf3df7541c601bbe6b247645af8040a92c05782cc6ab"
   },
   {
    "family": "raw_run_toggle",
@@ -5380,7 +5670,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "e753391860bf1c25d862566194a6e19e24913043abdf5dae0b06abc4dfd45770"
+   "log_sha256": "afe4e57b0fac84d38d764e7e5b9460c9e82e429aebc6965790617b59f2b9957e"
   },
   {
    "family": "raw_run_toggle",
@@ -5420,7 +5710,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "93bc92976d2c55b17fc9e77a68b9a4d2aecc807b3b1f91984715bdba10d214aa"
+   "log_sha256": "d19a12d2f0c94ed8373be5e1ed7e200d64f220571d288be034dc9d38f419b9d5"
   },
   {
    "family": "raw_run_toggle",
@@ -5460,7 +5750,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "35c0df28547cb49d813e8a7d19eb4e622b08748ce53d1038c51c694df9d361b5"
+   "log_sha256": "a60bd3959b8babb3e785311857948e2009d4b1c8d137231187661ae7be92356f"
   },
   {
    "family": "raw_run_toggle",
@@ -5500,7 +5790,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "b93abcb0f88aa601e5926c2bd8a8e0c2995b94d40c4a060cea4da8f3bb2c27a2"
+   "log_sha256": "65dab3d154a46763563430c237930612ca2f08a0f04070cfc5eeac3400d96281"
   },
   {
    "family": "raw_run_toggle",
@@ -5540,7 +5830,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "e5e21975cfee722e7410420f103044faee6fd6d00cade4c3d8cbcd47e29757bd"
+   "log_sha256": "c445d4f5a67eba49732f79fd8806291ef9059510eb7a9da1912881bf1adce62d"
   },
   {
    "family": "raw_run_toggle_noreset",
@@ -5580,7 +5870,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "c3f6f3196e435e9abb2b11e9306aefc8c513c768aab4a5d4b653a169e6100b44"
+   "log_sha256": "51cb2141ecb0033c66717440a4b66036193832b600e81ee165661c986ea232cc"
   },
   {
    "family": "raw_run_toggle_noreset",
@@ -5620,7 +5910,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "984f69fa656710a75127b9ee9fa4965ce06a14682477f8d3d6a4cef51a443a4c"
+   "log_sha256": "fcbf73d93fb7e7903af2c2e81bb161dec56e5e54bfd4b4da89aff951d3b68463"
   },
   {
    "family": "raw_run_toggle_noreset",
@@ -5660,7 +5950,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "f2137309cd51101fb9e6f1ec261ff4f78418cfdba348d353141b21e38631991a"
+   "log_sha256": "6789290fec6b278f21dfa4ad9c7fcd8493a9e94965f63a2eec480373241afd21"
   },
   {
    "family": "raw_run_toggle_noreset",
@@ -5700,7 +5990,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "8060240895d63821b961161926c5b73593357e96a4d3de08f47b4dafca5508cb"
+   "log_sha256": "9a835690c79b292a932089bd0a3ee181eed38b43870ef26866199a13297d41d4"
   },
   {
    "family": "raw_run_toggle_noreset",
@@ -5740,7 +6030,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "f302d75bf8daafe316adfbf607f1272e7a01127ecdf3141fda64ffaa04e8f225"
+   "log_sha256": "71946ce55c62d5ef708e6ef62897f288f90d791eee678510b5cb46b4fe70d2a1"
   },
   {
    "family": "raw_run_toggle_noreset",
@@ -5780,7 +6070,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "a1405f16628728402baad9d348df03e4fdbf65b802656a74906c616447f3c0f7"
+   "log_sha256": "399e37e04e14ff17c7394b3d5fc378ed46aba7da63da039ea8d25a18f586caa6"
   },
   {
    "family": "raw_restart_empty",
@@ -5820,7 +6110,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "2ce425240d321d34d5d3683c137b8b269bc15b6bbad3ad8774650a175f5e7bfc"
+   "log_sha256": "697c43a5fb8a2893a51f6a87eb159a66a8e5c0bf8259992527e6756d62d6d060"
   },
   {
    "family": "raw_restart_empty",
@@ -5860,7 +6150,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "fc31f53ea4ed94db6f9157167f60408481a90b6b3f6ba67529b35e2814e8ca5d"
+   "log_sha256": "1d51cafa006866c98af0439f6935c7c03c36f6fc1bbab40e6ad3de6180a2a054"
   },
   {
    "family": "raw_restart_empty",
@@ -5900,7 +6190,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "da2381bf4a49d407818bae791fbbca925dd2ed1343ebfd4e028c582689a1b25e"
+   "log_sha256": "62043485804fc676874db4ee10f30ba17655ab61db1fa308e5c8d584fb5e2e2f"
   },
   {
    "family": "raw_restart_empty",
@@ -5940,7 +6230,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "a13c86b9758867668888030b20e17b1196d3e782f582368027b4e7237b8edf2c"
+   "log_sha256": "070effa698eb8dabdb140c3f513d3b325a65da8b80490ce9bc73773db3b94808"
   },
   {
    "family": "raw_restart_empty",
@@ -5980,7 +6270,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "b3495a4d0a1256e9ab6aa6e03dbb9aea1568668b0023d06af602a718ba922b88"
+   "log_sha256": "3d919ccf43f62c7bf1f84f8e33f41bf4f0bab937d7a703efab7e7b451c7cc897"
   },
   {
    "family": "raw_restart_empty",
@@ -6020,7 +6310,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "43a37dc32ba87753323b5154dd502fdcb9d5c20df67771e0ffe903cdd6f2ad17"
+   "log_sha256": "9ba5a29211f2cee1f40785367d5d27618e0ad7817426aa41a5b8da43535125b8"
   },
   {
    "family": "raw_restart_partial",
@@ -6060,7 +6350,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "f8509036ecdc30f670f3c3cd8cdfa68467fa0bf1ef23efc37079759b1b5ce5c9"
+   "log_sha256": "53b43c02286deeb088adeddfbaf35936fcc0e63554c600703f9905e9d62742c5"
   },
   {
    "family": "raw_restart_partial",
@@ -6100,7 +6390,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "89f780d03ae01fe3602d7fe89e22a8b7d95acfd680f8ad7e9333a9603e97cf24"
+   "log_sha256": "b9194f6ec7bc5d2b0a5d61bcff6c748c0c7b42a3681b016fb7b15670ebcae055"
   },
   {
    "family": "raw_restart_partial",
@@ -6140,7 +6430,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "213ee83fb21c40ffa49b50e77d5c10f145bdee1aaef22e41b175b03dda7f9df3"
+   "log_sha256": "74e57b3fe5d40aaf396d825dd9d93f85448fcd325a48eb880d22b55734b1d03b"
   },
   {
    "family": "raw_restart_partial",
@@ -6180,7 +6470,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "6e169ab91a794fa4b2ed175ec5c57be86466b924e20651c5e73bf1472d705a62"
+   "log_sha256": "aa5ce9ed54c06cf19f67dcaa573e7eebafb4aa6da1157ed858b60ee6dead41b5"
   },
   {
    "family": "raw_restart_partial",
@@ -6220,7 +6510,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "8978c1ccab971315fb1c1bc810fb33074d5f8a3720e3fb04a9ff81af8bc65be0"
+   "log_sha256": "6ed5797c6470f683142a8f14dd50ac043826050c607a276d7e6dec1d61a62263"
   },
   {
    "family": "raw_restart_partial",
@@ -6260,7 +6550,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "920e67dd18f81816514b8f3fd08d40447e0c09c72735f69ea9d5002a4d8b075a"
+   "log_sha256": "74441cfbbbaecb87849da402b4eceeec4c0a4832bfa2221ab1a4ef15fcb8c8d5"
   },
   {
    "family": "raw_restart_full",
@@ -6300,7 +6590,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "7d124956bc1e4c8315e5a5c38413780dcc330989f198c89f13ca58fb1076869b"
+   "log_sha256": "0fa18dbd3bb1943c06e613bf15b1ef415b08ad0132e16211061be67ce8cef49d"
   },
   {
    "family": "raw_restart_full",
@@ -6340,7 +6630,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "515362a7979b426c7e27f788ed73054b630651c105ccbbe72a275bd89764a8ee"
+   "log_sha256": "94d185d7e17fda944dd1e963e5fd543d41106309b929d8b6b9cb80983fafbb4e"
   },
   {
    "family": "raw_restart_full",
@@ -6380,7 +6670,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "a8ff64d8ad85bc4ecb3221faa418b028094e95bdc8b743fddcbc1c40d1d11ef1"
+   "log_sha256": "1f389a80bdb52e4552d2024a5029c45b318de000bc4c0dcdd4d20e8f3ffe4dd2"
   },
   {
    "family": "raw_restart_full",
@@ -6420,7 +6710,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "81e734c818f923fa1ad9e1f563258284db8f168ac48ddeb151cc551ad6f304cf"
+   "log_sha256": "7a9051df9b123911d83e71afd24c984e09b94f655e484d2d80ac091055bcd6be"
   },
   {
    "family": "raw_restart_full",
@@ -6460,7 +6750,7 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "97a8057550eeea2a93c3f9b598d966f6b6234ffe21c66c97c4d19fa86f29e3ca"
+   "log_sha256": "483d315d5a7e8a83531c5b8e6ac3fa57eb022c84bfca25c2970783f3234f9e23"
   },
   {
    "family": "raw_restart_full",
@@ -6500,7 +6790,17 @@
     }
    ],
    "sim_exit": 0,
-   "log_sha256": "d2821e5af920f01e013a967d6b6aaad2a821e07bb45ee04da2fe5cda0ab4793f"
+   "log_sha256": "73ad49f1f5c2c2ba482a3284482598faa99f24fc9b2aef2e2949b0a1db8cd838"
   }
- ]
+ ],
+ "bus_fault_injection": {
+  "runs": 16,
+  "lost": 45,
+  "landed": 50,
+  "gaps": 569,
+  "gap_cycles": 18312,
+  "class_x_kind_bins": "10/10",
+  "real_bus_slverr_decerr": 0,
+  "note": "faults injected in the DPI HAL; quiet from the RUN=1 write to the stop write (oracle fixes the runtime-commit frame)"
+ }
 }
