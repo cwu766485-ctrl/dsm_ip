@@ -36,6 +36,19 @@ module thermo5_sku_uvm_tb;
   logic src_clk=0, core_clk=0;
   logic axil_clk=0;
   logic axil_rst_n;
+  // Optional exact-bin diagnostic capture for product-level queue analysis.
+  // The dump is disabled by default and is intentionally scoped to the two
+  // centered interpolator instances to keep witness files reviewable.
+  initial begin : p_optional_interpolator_vcd
+    string vcd_path;
+    if ($test$plusargs("THERMO5_DUMP_INTERP_VCD")) begin
+      if (!$value$plusargs("THERMO5_INTERP_VCD_FILE=%s",vcd_path))
+        $fatal(1,"THERMO5_INTERP_VCD_FILE is required with THERMO5_DUMP_INTERP_VCD");
+      $dumpfile(vcd_path);
+      $dumpvars(0,dut.u_frontend.g_interp1_centered.u_interp_1);
+      $dumpvars(0,dut.u_frontend.g_interp2_centered.u_interp_2);
+    end
+  end
   initial begin
     int unsigned source_phase_ps;
     source_phase_ps=0;

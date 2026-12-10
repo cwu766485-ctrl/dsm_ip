@@ -8,11 +8,12 @@ class thermo5_sku_axil_frame_replacement_test extends thermo5_sku_axil_base_test
 
   virtual function void configure_case();
     super.configure_case();
-    if (cfg.core_words != 112 || cfg.source_beats != 64)
+    if (cfg.core_words < 112 || cfg.core_words % 56 != 0 ||
+        cfg.source_beats < 64 || cfg.source_beats % 32 != 0)
       `uvm_fatal("FRAME_REPLACEMENT_CONFIG",
-        "Use CORE_WORDS=112 for two complete 32-beat packets")
+        "Use at least two complete 56-word Frames and legal 32-beat packet geometry")
     cfg.expect_pa=1;
-    cfg.frame_starts=2;
+    cfg.frame_starts=cfg.core_words/56;
   endfunction
 
   task run_phase(uvm_phase phase);
@@ -27,11 +28,19 @@ class thermo5_sku_axil_frame_replacement_test extends thermo5_sku_axil_base_test
     int interp2_single_end_pop=0;
     int run_phase_cycles=0;
     int source_start_delay_cycles=0;
+    int packet_beats=32;
+    int expected_last_count;
     int expected_dpd_words;
     expected_dpd_words=cfg.core_words+cfg.frame_starts;
     void'($value$plusargs("THERMO5_RUN_PHASE_CYCLES=%d",run_phase_cycles));
     void'($value$plusargs("THERMO5_SOURCE_START_DELAY_CYCLES=%d",
                           source_start_delay_cycles));
+    void'($value$plusargs("PACKET_BEATS=%d",packet_beats));
+    if (packet_beats<32 || packet_beats%32!=0 ||
+        cfg.source_beats%packet_beats!=0)
+      `uvm_fatal("FRAME_REPLACEMENT_PACKET",
+        "PACKET_BEATS must be a legal multiple of 32 that divides source_beats")
+    expected_last_count=cfg.source_beats/packet_beats;
     if (run_phase_cycles<0 || run_phase_cycles>16)
       `uvm_fatal("FRAME_REPLACEMENT_PHASE",
         $sformatf("THERMO5_RUN_PHASE_CYCLES must be in [0,16], got %0d",run_phase_cycles))
@@ -78,7 +87,7 @@ class thermo5_sku_axil_frame_replacement_test extends thermo5_sku_axil_base_test
                   env.source.monitor.accepted_beats,
                   env.coverage.underflow_before_last_source,vif.protocol_error))
             if (env.source.monitor.accepted_beats!=cfg.source_beats ||
-                env.source.monitor.accepted_last_count!=2 ||
+                env.source.monitor.accepted_last_count!=expected_last_count ||
                 env.scoreboard.source_checked!=cfg.source_beats ||
                 env.coverage.pa_words!=cfg.core_words ||
                 env.coverage.frame_starts!=cfg.frame_starts ||
@@ -86,10 +95,11 @@ class thermo5_sku_axil_frame_replacement_test extends thermo5_sku_axil_base_test
                 env.coverage.underflow_cycles!=0 ||
                 env.coverage.underflow_before_last_source!=0)
               `uvm_fatal("FRAME_REPLACEMENT_STREAM",
-                $sformatf("source=%0d TLAST=%0d frames=%0d output=%0d protocol=%0b underflow=%0b underflow_cycles=%0d early_underflow=%0d",
+                $sformatf("source=%0d TLAST=%0d/%0d frames=%0d/%0d output=%0d protocol=%0b underflow=%0b underflow_cycles=%0d early_underflow=%0d",
                   env.source.monitor.accepted_beats,
-                  env.source.monitor.accepted_last_count,
-                  env.coverage.frame_starts,env.scoreboard.checked,
+                  env.source.monitor.accepted_last_count,expected_last_count,
+                  env.coverage.frame_starts,cfg.frame_starts,
+                  env.scoreboard.checked,
                   vif.protocol_error,vif.underflow,env.coverage.underflow_cycles,
                   env.coverage.underflow_before_last_source))
             for (int lane=0;lane<16;lane++)
