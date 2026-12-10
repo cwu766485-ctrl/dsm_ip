@@ -173,8 +173,9 @@ Remaining Phase C items, decided:
   holds the shared constants and the compile, run, digest, vector and
   build helpers, moved verbatim. The runners import it; the two modules
   that other scripts import from keep re-exporting the names.
-- D4 (agent and component renames) is on hold: the owner has uncommitted
-  edits in those files. It needs an owner decision before it starts.
+- D4 (agent and component renames) is deferred (owner decision
+  2026-12-10): it starts after the owner's pending edits to the agent and
+  env files are committed, in its own commit with the full gate.
 
 ### Phase E: unified entry points
 
@@ -206,8 +207,8 @@ Done on `23ea526` against `13df631` (2026-12-10):
 | 10 | `make v18-gls`, zero-delay, both SKUs: 8/8 PASS on both revisions; hashes equal; VCDs equal apart from `$date` |
 
 The cov100 formal jobs were ad hoc runs without a replay entry point, so
-Gate 7 reruns representative jobs rather than every job. The tag
-`thermo5-v1.9-dv-refactor` waits for an owner decision.
+Gate 7 reruns representative jobs rather than every job. Tagged
+`thermo5-v1.9-dv-refactor` (local, owner decision 2026-12-10).
 
 ## Owner decisions (2026-12-10)
 
@@ -224,3 +225,5 @@ Gate 7 reruns representative jobs rather than every job. The tag
    times out in stimulus setup with these vectors; V1.9 `raw_restart_full`
    covers that FIFO level.
 4. The reference model is not moved.
+5. Phase 5 result accepted; tag `thermo5-v1.9-dv-refactor` locally. D4
+   renames wait until the owner's pending agent/env edits are committed.

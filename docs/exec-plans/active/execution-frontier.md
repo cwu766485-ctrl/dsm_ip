@@ -21,9 +21,9 @@
   targets) are done. At `23ea526` all eleven gates pass against `13df631`,
   including strict URG with the approved exclusions, GLS on both SKUs,
   checker mutation and representative formal reruns. The fault-detection
-  runner was fixed (stale mutant paths). Open: owner decision on D4 agent
-  renames (files have uncommitted owner edits) and on the
-  `thermo5-v1.9-dv-refactor` tag. [Plan](v19-dv-refactor-plan.md)
+  runner was fixed (stale mutant paths). Tagged `thermo5-v1.9-dv-refactor`.
+  Next: D4 agent renames after the owner's pending agent/env edits are
+  committed. [Plan](v19-dv-refactor-plan.md)
 - Next action: close the three OPEN V1.8 gates (`V18-SYS-06`, `V18-SYS-07`,
   `V18-SYS-11`) or record their dispositions. Optional V1.9 follow-ups:
   bound the minimum gap-free window after a restart, and run the driver on a
