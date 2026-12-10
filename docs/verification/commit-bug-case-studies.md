@@ -80,7 +80,9 @@ predicate/state fix. Both examples use legal public bus traffic, source hashes,
 two simulators and negative controls. Distinguish reconstructed failure
 mechanisms from checking out an entire historical revision.
 
-Run from the repository root, choosing a new output directory:
+The runner, testbench and `dsm_ip_axi_top` RTL are on `main`, not on this
+thermo5 branch. Run from the root of a `main` checkout, choosing a new output
+directory:
 
 ```powershell
 python dv/uvm/sim/run_commit_bug_repro.py --simulator xsim --out-dir runs/commit_bug_repro_review_xsim

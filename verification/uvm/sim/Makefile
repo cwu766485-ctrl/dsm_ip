@@ -154,7 +154,7 @@ UVM_ARGS := +UVM_TESTNAME=$(UVM_TESTNAME) \
             +UVM_VERBOSITY=$(UVM_VERBOSITY) \
             +ntb_random_seed=$(UVM_SEED)
 
-.PHONY: help check-tools formal-check-tools vcs vcs-run vcs-run-only regression coverage-merge \
+.PHONY: help check-tools vcs vcs-run vcs-run-only regression coverage-merge \
         verdi questa questa-run questa-run-only run clean clean-generated thermo5-vcs thermo5-vcs-run \
         thermo5-vcs-run-only thermo5-vcs-regression thermo5-vcs-negative thermo5-coverage-merge thermo5-vcs-multiseed \
         thermo5-axil-config-vcs-run thermo5-axil-graceful-stop-vcs-run thermo5-axil-register-access-vcs-run \
@@ -231,9 +231,6 @@ help:
 	@echo "  make dsm-v13-mash11-random-smoke DSM_V13_OUT=<run-dir>  Run ten seeded MASH block/core streams"
 	@echo "  make dsm-v13-round3-formal DSM_V13_OUT=<run-dir>  Prove MASH Product output-level reachability"
 	@echo "  make dsm-v13-ef1-regression / dsm-v13-ef2-regression  Run one Thermo5 Product SKU through the selector"
-	@echo "  make formal-check-tools  Probe the Linux EDA environment for a formal engine"
-	@echo "  IP functional closure: ./verification/uvm/sim/run_ip_coverage_linux.sh"
-	@echo "  PowerShell bridge: .\\dv\\uvm\\sim\\run_ip_coverage_bridge.ps1"
 	@echo "  make verdi RUN_TAG=...   Open an FSDB generated with FSDB=1"
 	@echo "Optional targets: questa-run, check-tools, clean (also removes ignored VCS/URG/Verdi intermediates)"
 	@echo "Variables: UVM_TESTNAME, UVM_SEED, RUN_TAGS, UVM_VERBOSITY, COVERAGE, FSDB, VERDI_HOME"
@@ -246,11 +243,6 @@ check-tools:
 	@echo "VCS:   $$(command -v $(VCS))"
 	@echo "Python: $$(command -v $(PYTHON))"
 	@echo "Verdi: $$(command -v $(VERDI) 2>/dev/null || echo NOT_FOUND)"
-
-# This target only discovers whether a formal engine is present. It does not
-# claim that any property has been proven.
-formal-check-tools:
-	@bash $(ROOT)/verification/formal/check_formal_tools_linux.sh
 
 vcs:
 	@mkdir -p $(VCS_OUT)

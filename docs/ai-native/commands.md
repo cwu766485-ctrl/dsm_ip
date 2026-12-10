@@ -1189,7 +1189,7 @@ resource/timing, formal equivalence, XPM, and GT/board integration remain open.
 - `fpga/hardware/xczu15eg/15eg_demo/6.qspi_test/prj/qspi_test/qspi_test.vitis/top/zynqmp_pmufw/zynqmp_pmufw_bsp/psu_pmu_0/libsrc/xilskey_v7_3/src/Makefile`: `libs`, `libxilskey.a`, `print_msg_xilskey`, `include`, `libxilskey_includes`, `clean`
 - `fpga/hardware/xczu15eg/15eg_demo/6.qspi_test/prj/qspi_test/qspi_test.vitis/top/zynqmp_pmufw/zynqmp_pmufw_bsp/psu_pmu_0/libsrc/zdma_v1_14/src/Makefile`: `libs`, `include`, `clean`
 - `fpga/hardware/xczu15eg/15eg_demo/6.qspi_test/prj/qspi_test/qspi_test.vitis/xqspipsu_generic_flash_non_blocking_read_example_1/Debug/src/subdir.mk`: `src/%.o`
-- `verification/uvm/sim/Makefile`: `help`, `check-tools`, `formal-check-tools`, `vcs`, `vcs-run`, `vcs-run-only`, `regression`, `coverage-merge`, `verdi`, `questa`, `questa-run`, `questa-run-only`, `run`, `clean`
+- `verification/uvm/sim/Makefile`: `help`, `check-tools`, `vcs`, `vcs-run`, `vcs-run-only`, `regression`, `coverage-merge`, `verdi`, `questa`, `questa-run`, `questa-run-only`, `run`, `clean`
 
 ## Commands found in guidance/CI
 

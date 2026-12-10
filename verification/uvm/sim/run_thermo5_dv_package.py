@@ -52,9 +52,7 @@ def main():
             '--range-vectors',args.range_vectors,'--range-words',str(args.range_words),
             '--endpoint-vectors',args.endpoint_vectors]),
           ('formal',[sys.executable,str(ROOT/'verification/formal/run_thermo5_scoped_formal.py'),
-            '--out-dir',str(out/'formal')]),
-          ('bugs',[sys.executable,str(ROOT/'dv/uvm/sim/run_commit_bug_repro.py'),
-            '--simulator','vcs','--out-dir',str(out/'bugs')])]
+            '--out-dir',str(out/'formal')])]
     if args.gain_vectors: jobs[0][1].extend(['--gain-vectors',str(args.gain_vectors)])
     if args.gain_toggle_vectors: jobs[0][1].extend(['--gain-toggle-vectors',str(args.gain_toggle_vectors)])
     if args.unbounded_counter: jobs[1][1].append('--unbounded-counter')
