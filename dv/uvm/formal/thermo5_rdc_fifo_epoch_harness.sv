@@ -13,7 +13,7 @@ module thermo5_rdc_fifo_epoch_harness(
  logic [1:0] initialized;
  logic past_valid=0;
  thermo5_vector_registered_ready_fifo #(.W(16),.LANES(8),.META_W(18)) dut(
- .clk(clk),.rst_n(reset_n),.in_valid(in_valid),.in_ready(in_ready),
+ .clk(clk),.rdc_freeze_n(1'b1), .rst_n(reset_n),.in_valid(in_valid),.in_ready(in_ready),
  .in_meta(in_meta),.in_i_vec(in_i),.in_q_vec(in_q),.out_valid(out_valid),
  .out_ready(out_ready),.out_meta(out_meta),.out_i_vec(oi),.out_q_vec(oq));
  always @(posedge clk)begin

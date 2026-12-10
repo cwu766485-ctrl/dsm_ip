@@ -15,10 +15,16 @@ module dsm_axis14_to_core8_cdc #(
   parameter int SRC_LANES = 14,
   parameter int CORE_LANES = 8,
   parameter bit USE_XPM_FIFO = 1'b0,
-  parameter bit COMMON_RESET_EPOCH = 1'b0
+  parameter bit COMMON_RESET_EPOCH = 1'b0,
+  // Set when s_axis_aresetn/core_aresetn are already local-clock sequenced
+  // (dsm_reset_seq). The local resynchronizers are then omitted so each
+  // domain has exactly one reset synchronization point.
+  parameter bit INPUT_RESET_SYNCED = 1'b0
 ) (
   input  wire logic                                  s_axis_aclk,
   input  wire logic                                  s_axis_aresetn,
+  // Source-domain reset-sequencing hold (dsm_reset_seq); tie high when unused.
+  input  wire logic                                  s_axis_freeze_n,
   input  wire logic                                  s_axis_tvalid,
   output wire logic                                  s_axis_tready,
   input  wire logic signed [SRC_LANES*W-1:0]         s_axis_i_vec,
@@ -44,7 +50,12 @@ module dsm_axis14_to_core8_cdc #(
   output wire logic                                  core_frame_end,
   output wire logic signed [GAIN_W-1:0]              core_frame_gain,
   output logic                                       core_underflow,
-  output logic                                       core_protocol_error
+  output logic                                       core_protocol_error,
+  // Number of source beats removed from the FIFO (core domain, mod 256), and
+  // gearbox-only emptiness. Used by drain confirmation against a source-side
+  // accepted-beat snapshot; both are independent of the FIFO implementation.
+  output logic [7:0]                                 core_pop_count,
+  output wire logic                                  core_gearbox_empty
 );
   localparam int FIFO_W = 2*SRC_LANES*W + 2 + GAIN_W;
   localparam int COUNT_W = $clog2(SRC_LANES + 1);
@@ -66,8 +77,12 @@ module dsm_axis14_to_core8_cdc #(
   logic end_pending_q;
   logic [END_COUNT_W-1:0] end_remaining_q;
 
-  dsm_reset_sync u_s_reset (.clk(s_axis_aclk), .arst_n(s_axis_aresetn), .srst_n(s_rst_n));
-  dsm_reset_sync u_c_reset (.clk(core_clk), .arst_n(core_aresetn), .srst_n(c_rst_n));
+  // Instance names stay at this scope so the default hierarchy is unchanged.
+  logic s_rst_sync_n, c_rst_sync_n;
+  dsm_reset_sync u_s_reset (.clk(s_axis_aclk), .arst_n(s_axis_aresetn), .srst_n(s_rst_sync_n));
+  dsm_reset_sync u_c_reset (.clk(core_clk), .arst_n(core_aresetn), .srst_n(c_rst_sync_n));
+  assign s_rst_n = INPUT_RESET_SYNCED ? s_axis_aresetn : s_rst_sync_n;
+  assign c_rst_n = INPUT_RESET_SYNCED ? core_aresetn : c_rst_sync_n;
 
   // Do not expose the FIFO's optimistic ready value while its source-domain
   // reset synchronizer is still active. This prevents a legal AXI-stream
@@ -94,7 +109,7 @@ module dsm_axis14_to_core8_cdc #(
       );
     end else begin : g_generic_fifo
       dsm_async_fifo #(.DATA_W(FIFO_W), .ADDR_W(FIFO_ADDR_W)) u_async_fifo (
-        .wr_clk(s_axis_aclk), .wr_rst_n(s_rst_n), .wr_data(fifo_wr_data),
+        .wr_clk(s_axis_aclk), .wr_rst_n(s_rst_n), .wr_freeze_n(s_axis_freeze_n), .wr_data(fifo_wr_data),
         .wr_valid(s_axis_tvalid), .wr_ready(fifo_wr_ready), .wr_full(s_axis_fifo_full),
         .rd_clk(core_clk), .rd_rst_n(c_rst_n), .rd_data(fifo_rd_data),
         .rd_valid(fifo_rd_valid), .rd_ready(fifo_rd_ready), .rd_empty(fifo_rd_empty),
@@ -116,6 +131,11 @@ module dsm_axis14_to_core8_cdc #(
   // FIFO/gearbox boundary.  The FIFO empty flag is core-clock synchronized;
   // include the FWFT/read-valid view, residual lanes, and output register so
   // a graceful-stop controller cannot stop on a transient empty observation.
+  assign core_gearbox_empty = (rem_count_q == 0) && !out_valid_q && !end_pending_q;
+  always_ff @(posedge core_clk or negedge c_rst_n) begin
+    if (!c_rst_n) core_pop_count <= '0;
+    else if (fifo_rd_valid && fifo_rd_ready) core_pop_count <= core_pop_count + 8'd1;
+  end
   assign core_data_empty = fifo_rd_empty && !fifo_rd_valid &&
                            (rem_count_q == 0) && !out_valid_q && !end_pending_q;
   // The synchronized write pointer is the authoritative read-domain view of

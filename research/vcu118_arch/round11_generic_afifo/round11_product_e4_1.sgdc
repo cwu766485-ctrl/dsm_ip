@@ -1,0 +1,14 @@
+current_design tid32_thermo5_compiletime_tx
+clock -name s_axil_aclk -domain axil -period 10 -edge {0 5}
+clock -name s_axis_aclk -domain source -period 8 -edge {0 4}
+clock -name core_clk -domain core -period 4.571428571 -edge {0 2.285714286}
+reset -name common_aresetn -value 0 -async
+
+# Exact synchronizer modules present in the DPD and Generic AFIFO candidates.
+# These declarations identify only the synchronizer structures; they do not
+# waive or suppress paths outside the declared synchronizer stages.
+sync_cell -name dpd_reset_request_sync -to_clk core_clk -rdc
+sync_cell -name dsm_fifo_wr_reset_sync -to_clk s_axis_aclk -rdc
+sync_cell -name dsm_fifo_rd_reset_sync -to_clk core_clk -rdc
+sync_cell -name dsm_fifo_wr_flush_ack_sync -to_clk s_axis_aclk -rdc
+sync_cell -name dsm_fifo_rd_flush_ack_sync -to_clk core_clk -rdc

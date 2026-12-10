@@ -13,6 +13,9 @@ module thermo5_mash_backend #(
 ) (
   input  wire logic clk,
   input  wire logic rst_n,
+  // Reset-sequencing hold (dsm_reset_seq); tie high when unused. While low,
+  // no input is accepted and the reset-less output banks are not written.
+  input  wire logic rdc_freeze_n,
   input  wire logic stop_req,
   output wire logic drain_done,
   input  wire logic in_valid,
@@ -58,10 +61,20 @@ module thermo5_mash_backend #(
   logic [COUNT_W-1:0] credit_count;
   logic [COUNT_W-1:0] core_pending_count;
   logic overflow_q;
+  // Reset-less output banks, addressed by the true write pointer wr_ptr.
+  // Each entry has its own write enable whose final term is rdc_freeze_n, so
+  // the freeze qualifies the decoded enable of every entry directly.
+  // rst_n keeps the original "no write while in reset" behavior exactly.
+  wire logic bank_write = rst_n && core_valid &&
+                          !(fifo_count == FIFO_DEPTH && !raw_pop);
+  logic [FIFO_DEPTH-1:0] bank_we;
+  always_comb
+    for (int e = 0; e < FIFO_DEPTH; e++)
+      bank_we[e] = bank_write && (wr_ptr == e) && rdc_freeze_n;
 
   // Reserve one eventual output slot for every accepted transaction. The
   // reservation moves from core pending to the raw FIFO and then encoder.
-  assign in_ready = !stop_req &&
+  assign in_ready = !stop_req && rdc_freeze_n &&
                     (fifo_count + core_pending_count + encoder_valid < STORAGE_CAPACITY);
   assign core_in_valid = in_valid && in_ready;
   assign raw_valid = (fifo_count != 0);
@@ -125,16 +138,12 @@ module thermo5_mash_backend #(
         end
       end
 
-      push_fifo = core_valid;
+      push_fifo = core_valid && rdc_freeze_n;
       pop_fifo = raw_pop;
       if (push_fifo) begin
         if (fifo_count == FIFO_DEPTH && !pop_fifo) overflow_q <= 1'b1;
-        else begin
-          s1_mem[wr_ptr] <= core_s1; s2_mem[wr_ptr] <= core_s2;
-          cfg_mem[wr_ptr] <= cfg_pipe[CORE_LATENCY-1]; epoch_mem[wr_ptr] <= epoch_pipe[CORE_LATENCY-1];
-          fs_mem[wr_ptr] <= frame_start_pipe[CORE_LATENCY-1]; fe_mem[wr_ptr] <= frame_end_pipe[CORE_LATENCY-1]; tail_mem[wr_ptr] <= tail_pipe[CORE_LATENCY-1];
+        else
           wr_ptr <= wr_ptr + 1'b1;
-        end
       end
       if (raw_pop) begin
         out_s1_q <= s1_mem[rd_ptr]; out_s2_q <= s2_mem[rd_ptr];
@@ -160,6 +169,15 @@ module thermo5_mash_backend #(
       if (core_valid && core_pending_count == 0)
         overflow_q <= 1'b1;
     end
+  end
+
+  always_ff @(posedge clk) begin
+    for (int e = 0; e < FIFO_DEPTH; e++)
+      if (bank_we[e]) begin
+        s1_mem[e] <= core_s1; s2_mem[e] <= core_s2;
+        cfg_mem[e] <= cfg_pipe[CORE_LATENCY-1]; epoch_mem[e] <= epoch_pipe[CORE_LATENCY-1];
+        fs_mem[e] <= frame_start_pipe[CORE_LATENCY-1]; fe_mem[e] <= frame_end_pipe[CORE_LATENCY-1]; tail_mem[e] <= tail_pipe[CORE_LATENCY-1];
+      end
   end
 endmodule
 

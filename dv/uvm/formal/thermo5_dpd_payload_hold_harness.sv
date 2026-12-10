@@ -22,7 +22,7 @@ module thermo5_dpd_payload_hold_harness (
   dpd_vector16_memory_poly #(
     .W(16), .LANES(16), .COEFF_W(16), .COEFF_FRAC(14), .MAX_TAPS(1)
   ) dut (
-    .clk(clk), .rst_n(rst_n), .active_taps(active_taps),
+    .clk(clk), .rdc_freeze_n(1'b1), .rst_n(rst_n), .active_taps(active_taps),
     .c1_re(c1_re), .c1_im(c1_im), .c3_re(c3_re), .c3_im(c3_im),
     .c5_re(c5_re), .c5_im(c5_im), .in_valid(in_valid), .in_ready(in_ready),
     .in_meta(in_meta), .in_i_vec(in_i_vec), .in_q_vec(in_q_vec),

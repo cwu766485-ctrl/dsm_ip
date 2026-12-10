@@ -9,7 +9,11 @@ class thermo5_sku_bubble_backpressure_test extends thermo5_sku_base_test;
   int interp1_output_empty_hits, interp1_stage1_empty_hits, interp2_stage1_empty_hits;
   int partial_ready_hits;
   int interp2_partial_empty_hits;
-  int gap_beat=4, gap_length=80;
+  // Gap after source beat 6: with the centered-cubic two-stage output
+  // pipeline (timing ECO aad03a2) a gap after beat 4 is absorbed by the
+  // pipeline and never leaves interp2 empty while the downstream FIFO is full.
+  // Beat 6 reaches every bin for gap lengths 20-120 and seeds 1-8.
+  int gap_beat=6, gap_length=80;
   bit require_interp1_stage1_empty=0;
   // A zero-length initial hold lets the source bubble meet partial PA
   // backpressure. A long 100% hold masks two legal empty/blocked states.

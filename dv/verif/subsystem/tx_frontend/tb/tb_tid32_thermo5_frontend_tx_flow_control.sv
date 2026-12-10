@@ -56,7 +56,7 @@ module tb_tid32_thermo5_frontend_tx_flow_control;
   tid32_thermo5_frontend_tx #(
     .STEP(7168), .INTERP_TAPS(INTERP_TAPS), .MAX_TAPS(DPD_MAX_TAPS)
   ) dut (
-    .clk(clk), .rst_n(rst_n), .enable(enable),
+    .clk(clk), .rdc_freeze_n(1'b1), .rst_n(rst_n), .enable(enable),
     .in_valid(in_valid), .in_ready(in_ready),
     .in_frame_start(in_frame_start), .in_frame_end(1'b0), .in_frame_gain(in_frame_gain),
     .in_i_vec(in_i_vec), .in_q_vec(in_q_vec),

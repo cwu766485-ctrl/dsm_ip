@@ -11,7 +11,7 @@ module thermo5_rdc_async_epoch_harness(
  dsm_reset_sync ws(.clk(wc),.arst_n(common_n),.srst_n(wn));
  dsm_reset_sync rs(.clk(rc),.arst_n(common_n),.srst_n(rn));
  dsm_async_fifo #(.DATA_W(8),.ADDR_W(4)) dut(
- .wr_clk(wc),.wr_rst_n(wn),.wr_data(wdata),.wr_valid(wvalid&&wn),
+ .wr_clk(wc),.wr_freeze_n(1'b1), .wr_rst_n(wn),.wr_data(wdata),.wr_valid(wvalid&&wn),
  .wr_ready(ready),.wr_full(full),.rd_clk(rc),.rd_rst_n(rn),
  .rd_data(data),.rd_valid(valid),.rd_ready(rready&&rn),.rd_empty(empty),
  .rd_count(rd_count));

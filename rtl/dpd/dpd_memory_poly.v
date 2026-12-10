@@ -1,6 +1,9 @@
 `timescale 1ns/1ps
 `default_nettype none
 
+// rdc_freeze_n (from dsm_reset_seq) holds every pipeline register, including
+// the reset-less payload, while reset-domain control changes. Instances that
+// do not use reset sequencing tie it high, which is the original behavior.
 module dpd_memory_poly #(
   parameter integer W = 16,
   parameter integer COEFF_W = 16,
@@ -13,6 +16,7 @@ module dpd_memory_poly #(
 ) (
   input wire clk,
   input wire rst_n,
+  input wire rdc_freeze_n,
   input wire [2:0] active_taps,
   input wire signed [(MAX_TAPS*COEFF_W)-1:0] c1_re,
   input wire signed [(MAX_TAPS*COEFF_W)-1:0] c1_im,
@@ -138,7 +142,7 @@ module dpd_memory_poly #(
   reg signed [ACC_W-1:0] sum_q_s9;
   wire signed [(2*PWR_W)-1:0] r4_full_s2 [0:MAX_TAPS-1];
 
-  wire pipe_ce = out_ready | !valid_pipe[PIPE_STAGES-1];
+  wire pipe_ce = (out_ready | !valid_pipe[PIPE_STAGES-1]) & rdc_freeze_n;
   wire sat_i;
   wire sat_q;
   wire signed [W-1:0] sat_i_val;
@@ -282,7 +286,7 @@ module dpd_memory_poly #(
         c5_im_s3[tap] <= c5_im_s2[tap];
         c3r_r2_s3[tap] <= c3_re_s2[tap] * r2_s2[tap];
         c3i_r2_s3[tap] <= c3_im_s2[tap] * r2_s2[tap];
-        r4_s3[tap] <= $signed(r4_full_s2[tap]) >>> R_FRAC;
+        r4_s3[tap] <= r4_full_s2[tap] >>> R_FRAC;  // r4_full_s2 is signed
         tap_enable_s3[tap] <= tap_enable_s2[tap];
 
         i_s4[tap] <= i_s3[tap];

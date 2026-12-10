@@ -1,0 +1,672 @@
+{
+  "round": "12-14",
+  "worktree": "/home/ray/workspace/dsm_ip_cdc_rdc_round10",
+  "tool": "Synopsys SpyGlass V-2023.12-SP1 (sg_shell), GuideWare goals cdc/cdc_verify and rdc/rdc_verify_struct",
+  "top": "tid32_thermo5_compiletime_tx W=16 GAIN_W=16 DPD_MAX_TAPS=1 INTERP_TAPS=2 FPGA_USE_XPM_FIFO=0",
+  "dpd": "canonical rtl/dpd/dpd_memory_poly.v (DPD E4 research candidate not used)",
+  "constraints_policy": "no reset_filter_path, quasi_static, black box, cdc_false_path or rule disable; Round 14 final runs use only the per-message waivers in round14_product_waivers.awl (evidence: docs/verification/thermo5-round14-cdc-rdc-waivers.md)",
+  "sources": {
+    "rtl/axis/dsm_reset_sync.sv": "31eb4d1bcacea2c0abf2a3d917017baa06f588f35141305e7dd47436da935a03",
+    "rtl/axis/dsm_async_fifo.sv": "259d95fa416766a0e1e7f1c7e6e69dc1fd0c560eda0ac0953a3f5d6ed88c3615",
+    "rtl/axis/dsm_axis14_to_core8_cdc.sv": "6785d0f94cd40f23f99f15009d4c97d91c12c997b73e6aaf3ef9e209e6324b48",
+    "rtl/dpd/dpd_memory_poly.v": "6bb08f4d095dadc201310ff131416d511df678c55f68c852abe0abe2325e626e",
+    "rtl/dpd/dpd_vector16_memory_poly.sv": "85b0bf55944b17936b239d8b6e19da4c2300d807dfe21453d8651087911048cb",
+    "rtl/frontend/dsm_frame_gain_vector.sv": "2f8cf1e88f1e79dcc11f53b1a175b7e26a729a4e197e8958fb29dbb157397fa2",
+    "rtl/tx_bandpass_if/thermo5_compiletime_dsm_backend.sv": "83850fd0851ce9745eb616f7c9724c1dd7e2f1f991cdc876f2686368da0b267e",
+    "rtl/tx_bandpass_if/thermo5_dpd_axi_lite_cfg.sv": "7714cde33c08fac1f6557e39fd7838b81ed917344db32c6b29d68ca0c7ac3e15",
+    "rtl/tx_bandpass_if/thermo5_mash_backend.sv": "e75fbcfcae95b00e29288bc17aa632514fae4e36cdfac67c30bd3f3ffa902651",
+    "rtl/tx_bandpass_if/tid32_thermo5_axi_lite_axis_frontend_tx.sv": "d4fd779799e464ed33afc5517030109946d6c60d254cffd91da366ac7b596b36",
+    "rtl/tx_bandpass_if/tid32_thermo5_compiletime_tx.sv": "a82cc98443341b59ee15d4bc9cadeed7302c592744fa5274a3c398b595f726b2",
+    "rtl/tx_bandpass_if/tid32_thermo5_frontend_tx.sv": "f34290cef649671031b22972a1b67d5a7913ffc841e11fcf392bd44b19a2fea8",
+    "research/vcu118_arch/round12_cdc_rdc/round12_product.sgdc": "93210a3e5bec875b0264ff6c2423222126663154ace3d3d34ade217a5e5c60b4",
+    "research/vcu118_arch/round12_cdc_rdc/round12_product_spyglass.tcl": "8c284cd7367dbbaf4cf4d439418e9abb2fdb3cb214abcf099cd96b5d7da46264",
+    "research/vcu118_arch/round12_cdc_rdc/run_one.sh": "b3d1037109b03968388f9c0701505fcd7b6bb3d1ef57faa12d943ea3e470df86",
+    "dv/uvm/formal/thermo5_r12_afifo_cdc_harness.sv": "924f1e5fc4461708ad8d09e63765423fc867340df01d8bd18b97561f4703223c",
+    "dv/uvm/formal/thermo5_r12_cfg_cdc_harness.sv": "552ebb892326529f9bb7b5273a5d60d075a015a656e2fa5b2019d8bc0a3a66f2",
+    "dv/uvm/formal/thermo5_r12_drain_order_harness.sv": "4fd956c3b7242ac5b29a07a2ad2eb27f5e242238221ac19b6bf5a966c90cd934",
+    "dv/uvm/formal/run_thermo5_r12_cdc_formal.tcl": "9aef2e6c228b4577fe3a9d61859afa94ca9bdcad75167e00c14689aedd406d54",
+    "dv/uvm/formal/thermo5_r13_reset_order_harness.sv": "355c606c607a30f3717bafe74b146f844da57386e182f1c0539c4752d34e0e1a",
+    "dv/uvm/tests/thermo5/axil/thermo5_sku_axil_config_test.svh": "fba2f8244f18a882d4d8931ae8f741d92efea9dcc5201cdbd8806e8a10cc2aa0",
+    "syn/run_ooc_thermo5_axil_control.tcl": "69f75ef9cf16ff9ca26e9d07e49f70af7bf7911d06ac1645f8f93e7b5df20a2f",
+    "research/vcu118_arch/round12_cdc_rdc/round14_product_waivers.awl": "82db7a78a215c75c6f89c01e87a97f116dc7c3ed6c15f8d9cc91f6f188ac81cc",
+    "rtl/axis/dsm_xpm_async_fifo.sv": "6c264382fd971eecd7b8aaec912cb9758d65c3c869c5920efddcdf36d37badf6",
+    "tools/hw/check_thermo5_axil_illegal_frame.py": "a98ed3304bb762b0a3a08a29dedb35e4a18b3758dc9ee8fcfe9f7281e4734741",
+    "dv/uvm/tests/thermo5/full_ip/thermo5_sku_bubble_backpressure_test.svh": "955355c863a1efdd751819ff25d6ce5d300651563ea13517bed5c399a305c8ae",
+    "dv/uvm/sim/Makefile": "396663e415d71efa6b0c30b204bced8b9aec7d6f707d0844ba185ba358eef47d"
+  },
+  "final_runs": {
+    "ef1_rdc": {
+      "run": "v14w_ef1_rdc",
+      "exit_status": 0,
+      "report": "runs/thermo5_round12/v14w_ef1_rdc/moresimple.rpt",
+      "waived_messages": 2,
+      "report_sha256": "403ddbfa08592bfba3243dbadfac4808a4b627bacc1636cce7d9548c664e3f97",
+      "non_info_counts": {
+        "Ar_resetcross01 Info": 3376
+      },
+      "rdc_synchronized_methods": {
+        "Conventional multi-flop for metastability technique": 11,
+        "Synchronization at And gate (user-defined qualifier)": 2451,
+        "Enable Based User-Defined Qualifier": 787,
+        "Mux-select sync (user-defined qualifier)": 95,
+        "Synchronization at Or gate (user-defined qualifier)": 32
+      },
+      "partially_proved": []
+    },
+    "mash_rdc": {
+      "run": "v14w_mash_rdc",
+      "exit_status": 0,
+      "report": "runs/thermo5_round12/v14w_mash_rdc/moresimple.rpt",
+      "waived_messages": 2,
+      "report_sha256": "850507f9fdfecacb35fd360653f36bdab42195297e4134f468ce59fae8830e22",
+      "non_info_counts": {
+        "Ar_resetcross01 Info": 3962
+      },
+      "rdc_synchronized_methods": {
+        "Conventional multi-flop for metastability technique": 11,
+        "Synchronization at And gate (user-defined qualifier)": 2817,
+        "Enable Based User-Defined Qualifier": 909,
+        "Mux-select sync (user-defined qualifier)": 95,
+        "Synchronization at Or gate (user-defined qualifier)": 130
+      },
+      "partially_proved": []
+    },
+    "ef1_cdc": {
+      "run": "v14w_ef1_cdc",
+      "exit_status": 0,
+      "report": "runs/thermo5_round12/v14w_ef1_cdc/moresimple.rpt",
+      "waived_messages": 34,
+      "report_sha256": "cc132889c74cdf0b5eea88bd577e22ab58a6cc7e8946b49a555956dd9f0fdc16",
+      "non_info_counts": {},
+      "rdc_synchronized_methods": {},
+      "partially_proved": []
+    },
+    "mash_cdc": {
+      "run": "v14w_mash_cdc",
+      "exit_status": 0,
+      "report": "runs/thermo5_round12/v14w_mash_cdc/moresimple.rpt",
+      "waived_messages": 34,
+      "report_sha256": "a95b43dc4c700956fa9fcf015d5458cc599d61caa97a6c7839a26f7f491a4624",
+      "non_info_counts": {},
+      "rdc_synchronized_methods": {},
+      "partially_proved": []
+    },
+    "ef1_cdc_unwaived": {
+      "run": "v13d_ef1_cdc",
+      "exit_status": 0,
+      "report": "runs/thermo5_round12/v13d_ef1_cdc/moresimple.rpt",
+      "waived_messages": 0,
+      "report_sha256": "165da405c22b2bf5ea10a1a57f52f01ff46b6218e2cdb9edd1438b00e4c2d7a8",
+      "non_info_counts": {
+        "Ac_cdc01a Warning": 6,
+        "Ac_conv01 Warning": 3,
+        "Ac_conv02 Warning": 4,
+        "Ac_conv03 Warning": 4,
+        "Ac_datahold01a Warning": 12,
+        "Reset_sync04 Warning": 3,
+        "SYNTH_89 SYNTH_89": 2
+      },
+      "rdc_synchronized_methods": {},
+      "partially_proved": []
+    },
+    "mash_cdc_unwaived": {
+      "run": "v13_mash_cdc",
+      "exit_status": 0,
+      "report": "runs/thermo5_round12/v13_mash_cdc/moresimple.rpt",
+      "waived_messages": 0,
+      "report_sha256": "96e6fcbea8587b19724c07ac672bdc2d050daa2b7df4f474efbbfccbda02a34b",
+      "non_info_counts": {
+        "Ac_cdc01a Warning": 6,
+        "Ac_conv01 Warning": 3,
+        "Ac_conv02 Warning": 4,
+        "Ac_conv03 Warning": 4,
+        "Ac_datahold01a Warning": 12,
+        "Reset_sync04 Warning": 3
+      },
+      "rdc_synchronized_methods": {},
+      "partially_proved": []
+    },
+    "ef1_rdc_unwaived": {
+      "run": "v13_ef1_rdc",
+      "exit_status": 0,
+      "report": "runs/thermo5_round12/v13_ef1_rdc/moresimple.rpt",
+      "waived_messages": 0,
+      "report_sha256": "af085569d4ee9003f15b2748ed8ee619b27769fd1ad9942b798827664b2eade3",
+      "non_info_counts": {
+        "Ar_resetcross01 Info": 3376
+      },
+      "rdc_synchronized_methods": {
+        "Conventional multi-flop for metastability technique": 11,
+        "Synchronization at And gate (user-defined qualifier)": 2451,
+        "Enable Based User-Defined Qualifier": 787,
+        "Mux-select sync (user-defined qualifier)": 95,
+        "Synchronization at Or gate (user-defined qualifier)": 32
+      },
+      "partially_proved": []
+    },
+    "mash_rdc_unwaived": {
+      "run": "v13_mash_rdc",
+      "exit_status": 0,
+      "report": "runs/thermo5_round12/v13_mash_rdc/moresimple.rpt",
+      "waived_messages": 0,
+      "report_sha256": "f4ad1d81f3e79be57c75adfa1f88628a51906dbab3ecb28ccc830da1a5214510",
+      "non_info_counts": {
+        "Ar_resetcross01 Info": 3962
+      },
+      "rdc_synchronized_methods": {
+        "Conventional multi-flop for metastability technique": 11,
+        "Synchronization at And gate (user-defined qualifier)": 2817,
+        "Enable Based User-Defined Qualifier": 909,
+        "Mux-select sync (user-defined qualifier)": 95,
+        "Synchronization at Or gate (user-defined qualifier)": 130
+      },
+      "partially_proved": []
+    },
+    "round13_ef1_cdc": {
+      "run": "v9_ef1_cdc",
+      "exit_status": 0,
+      "report": "runs/thermo5_round12/v9_ef1_cdc/moresimple.rpt",
+      "waived_messages": 0,
+      "report_sha256": "1b5cb30179cfe693f13141eb64d69fa8ff6458e90f58d229660efde34d2b2f87",
+      "non_info_counts": {
+        "Ac_cdc01a Warning": 1,
+        "Ac_conv01 Warning": 3,
+        "Ac_conv02 Warning": 2,
+        "Ac_conv03 Warning": 4,
+        "Ac_datahold01a Warning": 9,
+        "Reset_sync04 Warning": 3,
+        "SYNTH_12608 SynthesisWarning": 2,
+        "SYNTH_5143 SynthesisWarning": 6,
+        "SYNTH_89 SYNTH_89": 2,
+        "WRN_1024 Warning": 3
+      },
+      "rdc_synchronized_methods": {},
+      "partially_proved": [
+        "[3908] Ac_cdc01a ClkCross Data Hold Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/tx_bandpass_if/thermo5_dpd_axi_lite_cfg.sv 272 10 Fast('tid32_thermo5_compiletime_tx.core_clk') to slow('tid32_thermo5_compiletime_tx.s_axil_aclk') clock crossing(from 'tid32_thermo5_compiletime_tx.u_product.u_cfg.cfg_ack_core' to 'tid32_thermo5_compiletime_tx.u_product.u_cfg.cfg_ack_sync1') detected. Data h",
+        "[38EC] Ac_conv02 Convergence Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/axis/dsm_async_fifo.sv 64 2 5 synchronizers (tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fifo.u_async_fifo .rd_gray_wr_sync1_q[4:0]) converge on combinational gate 'tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fifo.u_async_fifo .wr_full_next'. Gray encoding check: 'Partially-Proved'",
+        "[38F0] Ac_conv02 Convergence Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/axis/dsm_axis14_to_core8_cdc.sv 116 2 5 synchronizers (tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fifo.u_async_fifo .wr_gray_rd_sync1_q[4:0]) converge on combinational gate 'tid32_thermo5_compiletime_tx.u_product.u_cdc.fifo_rd_count[4]'. Gray encoding check: 'Partially-Proved'",
+        "[3914] Ac_datahold01a Ac_sync Data Enable Seq Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/axis/dsm_axis14_to_core8_cdc.sv 172 2 Synchronized crossing: destination flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.out_frame_start_q', clocked by 'tid32_thermo5_compiletime_tx.core_clk', source flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fifo.u_async_fifo .mem[15:0][449]'",
+        "[3910] Ac_datahold01a Ac_sync Data Enable Seq Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/axis/dsm_axis14_to_core8_cdc.sv 174 2 Synchronized crossing: destination flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.out_frame_gain_q[15:0]', clocked by 'tid32_thermo5_compiletime_tx.core_clk', source flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fifo.u_async_fifo .mem[15:0][",
+        "[390F] Ac_datahold01a Ac_sync Data Enable Seq Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/axis/dsm_axis14_to_core8_cdc.sv 178 2 Synchronized crossing: destination flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.end_pending_q', clocked by 'tid32_thermo5_compiletime_tx.core_clk', source flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fifo.u_async_fifo .mem[15:0][448]', cl",
+        "[3912] Ac_datahold01a Ac_sync Data Enable Seq Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/axis/dsm_axis14_to_core8_cdc.sv 234 2 Synchronized crossing: destination flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.out_i_q[127:0]', clocked by 'tid32_thermo5_compiletime_tx.core_clk', source flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fifo.u_async_fifo .mem[15:0][127:0]',",
+        "[3911] Ac_datahold01a Ac_sync Data Enable Seq Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/axis/dsm_axis14_to_core8_cdc.sv 235 2 Synchronized crossing: destination flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.out_q_q[127:0]', clocked by 'tid32_thermo5_compiletime_tx.core_clk', source flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fifo.u_async_fifo .mem[15:0][351:224]",
+        "[3916] Ac_datahold01a Ac_sync Data Enable Seq Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/axis/dsm_axis14_to_core8_cdc.sv 236 2 Synchronized crossing: destination flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.rem_i_q[191:0]', clocked by 'tid32_thermo5_compiletime_tx.core_clk', source flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fifo.u_async_fifo .mem[15:0][223:32]'",
+        "[3915] Ac_datahold01a Ac_sync Data Enable Seq Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/axis/dsm_axis14_to_core8_cdc.sv 237 2 Synchronized crossing: destination flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.rem_q_q[191:0]', clocked by 'tid32_thermo5_compiletime_tx.core_clk', source flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fifo.u_async_fifo .mem[15:0][447:256]",
+        "[390C] Ac_datahold01a Ac_sync Data Enable Seq Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/axis/dsm_axis14_to_core8_cdc.sv 269 2 Synchronized crossing: destination flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.core_protocol_error', clocked by 'tid32_thermo5_compiletime_tx.core_clk', source flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fifo.u_async_fifo .mem[15:0][449",
+        "[3917] Ac_datahold01a Ac_sync Data Enable Seq Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/tx_bandpass_if/thermo5_dpd_axi_lite_cfg.sv 400 2 Synchronized crossing: destination flop 'tid32_thermo5_compiletime_tx.u_product.u_cfg.cfg_pending_core[386:0]', clocked by 'tid32_thermo5_compiletime_tx.core_clk', source flop 'tid32_thermo5_compiletime_tx.u_product.u_cfg.cfg_mailbox_q[386:0]', clock"
+      ]
+    },
+    "round13_mash_cdc": {
+      "run": "v11_mash_cdc",
+      "exit_status": 0,
+      "report": "runs/thermo5_round12/v11_mash_cdc/moresimple.rpt",
+      "waived_messages": 0,
+      "report_sha256": "a8921af94d2709060aba0ffcdebf38459bf8bc80909c260930438ad7ede636be",
+      "non_info_counts": {
+        "Ac_cdc01a Warning": 1,
+        "Ac_conv01 Warning": 3,
+        "Ac_conv02 Warning": 2,
+        "Ac_conv03 Warning": 4,
+        "Ac_datahold01a Warning": 9,
+        "Reset_sync04 Warning": 3,
+        "SYNTH_12608 SynthesisWarning": 2,
+        "SYNTH_5143 SynthesisWarning": 7,
+        "SYNTH_5166 SynthesisWarning": 1,
+        "SYNTH_89 SYNTH_89": 2,
+        "WRN_1024 Warning": 3
+      },
+      "rdc_synchronized_methods": {},
+      "partially_proved": [
+        "[210E] Ac_cdc01a ClkCross Data Hold Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/tx_bandpass_if/thermo5_dpd_axi_lite_cfg.sv 272 10 Fast('tid32_thermo5_compiletime_tx.core_clk') to slow('tid32_thermo5_compiletime_tx.s_axil_aclk') clock crossing(from 'tid32_thermo5_compiletime_tx.u_product.u_cfg.cfg_ack_core' to 'tid32_thermo5_compiletime_tx.u_product.u_cfg.cfg_ack_sync1') detected. Data h",
+        "[20F2] Ac_conv02 Convergence Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/axis/dsm_async_fifo.sv 64 2 5 synchronizers (tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fifo.u_async_fifo .rd_gray_wr_sync1_q[4:0]) converge on combinational gate 'tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fifo.u_async_fifo .wr_full_next'. Gray encoding check: 'Partially-Proved'",
+        "[20F6] Ac_conv02 Convergence Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/axis/dsm_axis14_to_core8_cdc.sv 116 2 5 synchronizers (tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fifo.u_async_fifo .wr_gray_rd_sync1_q[4:0]) converge on combinational gate 'tid32_thermo5_compiletime_tx.u_product.u_cdc.fifo_rd_count[4]'. Gray encoding check: 'Partially-Proved'",
+        "[2114] Ac_datahold01a Ac_sync Data Enable Seq Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/axis/dsm_axis14_to_core8_cdc.sv 172 2 Synchronized crossing: destination flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.out_frame_start_q', clocked by 'tid32_thermo5_compiletime_tx.core_clk', source flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fifo.u_async_fifo .mem[15:0][449]'",
+        "[2118] Ac_datahold01a Ac_sync Data Enable Seq Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/axis/dsm_axis14_to_core8_cdc.sv 174 2 Synchronized crossing: destination flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.out_frame_gain_q[15:0]', clocked by 'tid32_thermo5_compiletime_tx.core_clk', source flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fifo.u_async_fifo .mem[15:0][",
+        "[2119] Ac_datahold01a Ac_sync Data Enable Seq Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/axis/dsm_axis14_to_core8_cdc.sv 178 2 Synchronized crossing: destination flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.end_pending_q', clocked by 'tid32_thermo5_compiletime_tx.core_clk', source flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fifo.u_async_fifo .mem[15:0][448]', cl",
+        "[2116] Ac_datahold01a Ac_sync Data Enable Seq Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/axis/dsm_axis14_to_core8_cdc.sv 234 2 Synchronized crossing: destination flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.out_i_q[127:0]', clocked by 'tid32_thermo5_compiletime_tx.core_clk', source flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fifo.u_async_fifo .mem[15:0][127:0]',",
+        "[2117] Ac_datahold01a Ac_sync Data Enable Seq Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/axis/dsm_axis14_to_core8_cdc.sv 235 2 Synchronized crossing: destination flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.out_q_q[127:0]', clocked by 'tid32_thermo5_compiletime_tx.core_clk', source flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fifo.u_async_fifo .mem[15:0][351:224]",
+        "[2112] Ac_datahold01a Ac_sync Data Enable Seq Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/axis/dsm_axis14_to_core8_cdc.sv 236 2 Synchronized crossing: destination flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.rem_i_q[191:0]', clocked by 'tid32_thermo5_compiletime_tx.core_clk', source flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fifo.u_async_fifo .mem[15:0][223:32]'",
+        "[2113] Ac_datahold01a Ac_sync Data Enable Seq Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/axis/dsm_axis14_to_core8_cdc.sv 237 2 Synchronized crossing: destination flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.rem_q_q[191:0]', clocked by 'tid32_thermo5_compiletime_tx.core_clk', source flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fifo.u_async_fifo .mem[15:0][447:256]",
+        "[211C] Ac_datahold01a Ac_sync Data Enable Seq Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/axis/dsm_axis14_to_core8_cdc.sv 269 2 Synchronized crossing: destination flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.core_protocol_error', clocked by 'tid32_thermo5_compiletime_tx.core_clk', source flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fifo.u_async_fifo .mem[15:0][449",
+        "[211D] Ac_datahold01a Ac_sync Data Enable Seq Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/tx_bandpass_if/thermo5_dpd_axi_lite_cfg.sv 400 2 Synchronized crossing: destination flop 'tid32_thermo5_compiletime_tx.u_product.u_cfg.cfg_pending_core[386:0]', clocked by 'tid32_thermo5_compiletime_tx.core_clk', source flop 'tid32_thermo5_compiletime_tx.u_product.u_cfg.cfg_mailbox_q[386:0]', clock"
+      ]
+    },
+    "exp_syncreset_ef1_rdc_default": {
+      "run": "v12_ef1_rdc",
+      "exit_status": 0,
+      "report": "runs/thermo5_round12/v12_ef1_rdc/moresimple.rpt",
+      "waived_messages": 0,
+      "report_sha256": "efd22c942f5efa549d31ab976901446ccdc07e99a6ecaa264de11b995a86b6cc",
+      "non_info_counts": {
+        "Ar_resetcross01 Error": 11,
+        "Ar_resetcross01 Info": 3277,
+        "SYNTH_12608 SynthesisWarning": 1
+      },
+      "rdc_synchronized_methods": {
+        "Synchronization at And gate (user-defined qualifier)": 2405,
+        "Enable Based User-Defined Qualifier": 749,
+        "Mux-select sync (user-defined qualifier)": 91,
+        "Synchronization at Or gate (user-defined qualifier)": 32
+      },
+      "partially_proved": []
+    },
+    "exp_syncreset_ef1_cdc_sync_reset_yes": {
+      "run": "x14_ef1_cdc",
+      "exit_status": 0,
+      "report": "runs/thermo5_round12/x14_ef1_cdc/moresimple.rpt",
+      "waived_messages": 0,
+      "report_sha256": "2450b26defad336576d776401c95d9d455370e98da904c3b91f1b71383102a49",
+      "non_info_counts": {
+        "Ac_cdc01a Warning": 6,
+        "Ac_conv01 Warning": 3,
+        "Ac_conv02 Warning": 4,
+        "Ac_conv03 Warning": 4,
+        "Ac_datahold01a Warning": 12,
+        "SYNTH_12608 SynthesisWarning": 1
+      },
+      "rdc_synchronized_methods": {},
+      "partially_proved": []
+    },
+    "exp_syncreset_ef1_rdc_sync_reset_yes": {
+      "run": "x14_ef1_rdc",
+      "exit_status": 0,
+      "report": "runs/thermo5_round12/x14_ef1_rdc/moresimple.rpt",
+      "waived_messages": 0,
+      "report_sha256": "11040848462137c611e8d4b19e60cdcf0e5baf0dfa8994f11e51f930e8492b83",
+      "non_info_counts": {
+        "Ar_resetcross01 Info": 3288,
+        "SYNTH_12608 SynthesisWarning": 1
+      },
+      "rdc_synchronized_methods": {
+        "Conventional multi-flop for metastability technique": 11,
+        "Synchronization at And gate (user-defined qualifier)": 2405,
+        "Enable Based User-Defined Qualifier": 749,
+        "Mux-select sync (user-defined qualifier)": 91,
+        "Synchronization at Or gate (user-defined qualifier)": 32
+      },
+      "partially_proved": []
+    },
+    "mash_cdc_fifo_formal_round13": {
+      "run": "v11_mash_cdc_fifo",
+      "exit_status": 0,
+      "report": "runs/thermo5_round12/v11_mash_cdc_fifo/moresimple.rpt",
+      "waived_messages": 0,
+      "report_sha256": "48ac415a77467793caa25eace3460b55984ea005e554d17c30d7160e6bc8007d",
+      "non_info_counts": {
+        "Ac_cdc01a Warning": 1,
+        "Ac_conv01 Warning": 3,
+        "Ac_conv03 Warning": 4,
+        "Ac_fifo01 Warning": 10,
+        "Reset_sync04 Warning": 3,
+        "SYNTH_12608 SynthesisWarning": 2,
+        "SYNTH_5143 SynthesisWarning": 7,
+        "SYNTH_5166 SynthesisWarning": 1,
+        "SYNTH_89 SYNTH_89": 2,
+        "WRN_1024 Warning": 3
+      },
+      "rdc_synchronized_methods": {},
+      "partially_proved": [
+        "[210E] Ac_cdc01a ClkCross Data Hold Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/tx_bandpass_if/thermo5_dpd_axi_lite_cfg.sv 272 10 Fast('tid32_thermo5_compiletime_tx.core_clk') to slow('tid32_thermo5_compiletime_tx.s_axil_aclk') clock crossing(from 'tid32_thermo5_compiletime_tx.u_product.u_cfg.cfg_ack_core' to 'tid32_thermo5_compiletime_tx.u_product.u_cfg.cfg_ack_sync1') detected. Data h",
+        "[2119] Ac_fifo01 FIFO_overflow_underflow Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/axis/dsm_async_fifo.sv 58 10 FIFO with memory 'tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fifo.u_async_fifo .mem', read pointer 'tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fifo.u_async_fifo .rd_bin_q' and write pointer 'tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fi",
+        "[211A] Ac_fifo01 FIFO_overflow_underflow Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/axis/dsm_async_fifo.sv 59 10 FIFO with memory 'tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fifo.u_async_fifo .mem', read pointer 'tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fifo.u_async_fifo .rd_bin_q' and write pointer 'tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fi",
+        "[2112] Ac_fifo01 FIFO_overflow_underflow Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/tx_bandpass_if/thermo5_mash_backend.sv 107 10 FIFO with memory 'tid32_thermo5_compiletime_tx.u_product.\\g_compiletime_dsm.u_backend .\\g_mash11.u_core .fe_mem', read pointer 'tid32_thermo5_compiletime_tx.u_product.\\g_compiletime_dsm.u_backend .\\g_mash11.u_core .rd_ptr' and write pointer 'tid32_thermo5_co",
+        "[2114] Ac_fifo01 FIFO_overflow_underflow Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/tx_bandpass_if/thermo5_mash_backend.sv 107 10 FIFO with memory 'tid32_thermo5_compiletime_tx.u_product.\\g_compiletime_dsm.u_backend .\\g_mash11.u_core .fs_mem', read pointer 'tid32_thermo5_compiletime_tx.u_product.\\g_compiletime_dsm.u_backend .\\g_mash11.u_core .rd_ptr' and write pointer 'tid32_thermo5_co",
+        "[2116] Ac_fifo01 FIFO_overflow_underflow Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/tx_bandpass_if/thermo5_mash_backend.sv 107 10 FIFO with memory 'tid32_thermo5_compiletime_tx.u_product.\\g_compiletime_dsm.u_backend .\\g_mash11.u_core .s1_mem', read pointer 'tid32_thermo5_compiletime_tx.u_product.\\g_compiletime_dsm.u_backend .\\g_mash11.u_core .rd_ptr' and write pointer 'tid32_thermo5_co",
+        "[2118] Ac_fifo01 FIFO_overflow_underflow Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/tx_bandpass_if/thermo5_mash_backend.sv 107 10 FIFO with memory 'tid32_thermo5_compiletime_tx.u_product.\\g_compiletime_dsm.u_backend .\\g_mash11.u_core .s2_mem', read pointer 'tid32_thermo5_compiletime_tx.u_product.\\g_compiletime_dsm.u_backend .\\g_mash11.u_core .rd_ptr' and write pointer 'tid32_thermo5_co",
+        "[2111] Ac_fifo01 FIFO_overflow_underflow Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/tx_bandpass_if/thermo5_mash_backend.sv 146 10 FIFO with memory 'tid32_thermo5_compiletime_tx.u_product.\\g_compiletime_dsm.u_backend .\\g_mash11.u_core .fe_mem', read pointer 'tid32_thermo5_compiletime_tx.u_product.\\g_compiletime_dsm.u_backend .\\g_mash11.u_core .rd_ptr' and write pointer 'tid32_thermo5_co",
+        "[2113] Ac_fifo01 FIFO_overflow_underflow Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/tx_bandpass_if/thermo5_mash_backend.sv 146 10 FIFO with memory 'tid32_thermo5_compiletime_tx.u_product.\\g_compiletime_dsm.u_backend .\\g_mash11.u_core .fs_mem', read pointer 'tid32_thermo5_compiletime_tx.u_product.\\g_compiletime_dsm.u_backend .\\g_mash11.u_core .rd_ptr' and write pointer 'tid32_thermo5_co",
+        "[2115] Ac_fifo01 FIFO_overflow_underflow Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/tx_bandpass_if/thermo5_mash_backend.sv 146 10 FIFO with memory 'tid32_thermo5_compiletime_tx.u_product.\\g_compiletime_dsm.u_backend .\\g_mash11.u_core .s1_mem', read pointer 'tid32_thermo5_compiletime_tx.u_product.\\g_compiletime_dsm.u_backend .\\g_mash11.u_core .rd_ptr' and write pointer 'tid32_thermo5_co",
+        "[2117] Ac_fifo01 FIFO_overflow_underflow Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/tx_bandpass_if/thermo5_mash_backend.sv 146 10 FIFO with memory 'tid32_thermo5_compiletime_tx.u_product.\\g_compiletime_dsm.u_backend .\\g_mash11.u_core .s2_mem', read pointer 'tid32_thermo5_compiletime_tx.u_product.\\g_compiletime_dsm.u_backend .\\g_mash11.u_core .rd_ptr' and write pointer 'tid32_thermo5_co"
+      ]
+    },
+    "mash_cdc_fifo_formal_masked_address": {
+      "run": "v4_mash_cdc",
+      "exit_status": 0,
+      "report": "runs/thermo5_round12/v4_mash_cdc/moresimple.rpt",
+      "waived_messages": 0,
+      "report_sha256": "e9e69bab3a5ce7b52e44ca264730d446a612ff9d36b902f9b6fa68c72805971d",
+      "non_info_counts": {
+        "Ac_cdc01a Warning": 1,
+        "Ac_conv01 Warning": 3,
+        "Ac_conv03 Warning": 2,
+        "Ac_fifo01 Error": 8,
+        "Ac_fifo01 Warning": 2,
+        "Reset_sync04 Warning": 3,
+        "SYNTH_12608 SynthesisWarning": 2,
+        "SYNTH_5143 SynthesisWarning": 7,
+        "SYNTH_5166 SynthesisWarning": 1,
+        "WRN_1024 Warning": 3
+      },
+      "rdc_synchronized_methods": {},
+      "partially_proved": [
+        "[20E8] Ac_cdc01a ClkCross Data Hold Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/tx_bandpass_if/thermo5_dpd_axi_lite_cfg.sv 272 10 Fast('tid32_thermo5_compiletime_tx.core_clk') to slow('tid32_thermo5_compiletime_tx.s_axil_aclk') clock crossing(from 'tid32_thermo5_compiletime_tx.u_product.u_cfg.cfg_ack_core' to 'tid32_thermo5_compiletime_tx.u_product.u_cfg.cfg_ack_sync1') detected. Data h",
+        "[20F1] Ac_fifo01 FIFO_overflow_underflow Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/axis/dsm_async_fifo.sv 58 10 FIFO with memory 'tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fifo.u_async_fifo .mem', read pointer 'tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fifo.u_async_fifo .rd_bin_q' and write pointer 'tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fi",
+        "[20F2] Ac_fifo01 FIFO_overflow_underflow Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/axis/dsm_async_fifo.sv 59 10 FIFO with memory 'tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fifo.u_async_fifo .mem', read pointer 'tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fifo.u_async_fifo .rd_bin_q' and write pointer 'tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fi"
+      ]
+    },
+    "ef1_cdc_reset_sync04_filter_experiment": {
+      "run": "x_rs04_ef1_cdc",
+      "exit_status": 0,
+      "report": "runs/thermo5_round12/x_rs04_ef1_cdc/moresimple.rpt",
+      "waived_messages": 0,
+      "report_sha256": "ab11a40ed7cb3943b65a6be62c05451141668f851a22ed5a969ccbfaa98df1da",
+      "non_info_counts": {
+        "Ac_cdc01a Warning": 1,
+        "Ac_conv01 Warning": 3,
+        "Ac_conv02 Warning": 2,
+        "Ac_conv03 Warning": 3,
+        "Ac_datahold01a Warning": 9,
+        "SYNTH_12608 SynthesisWarning": 2,
+        "SYNTH_5143 SynthesisWarning": 6,
+        "WRN_1024 Warning": 3
+      },
+      "rdc_synchronized_methods": {},
+      "partially_proved": [
+        "[38E7] Ac_cdc01a ClkCross Data Hold Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/tx_bandpass_if/thermo5_dpd_axi_lite_cfg.sv 272 10 Fast('tid32_thermo5_compiletime_tx.core_clk') to slow('tid32_thermo5_compiletime_tx.s_axil_aclk') clock crossing(from 'tid32_thermo5_compiletime_tx.u_product.u_cfg.cfg_ack_core' to 'tid32_thermo5_compiletime_tx.u_product.u_cfg.cfg_ack_sync1') detected. Data h",
+        "[38D0] Ac_conv02 Convergence Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/axis/dsm_async_fifo.sv 64 2 5 synchronizers (tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fifo.u_async_fifo .rd_gray_wr_sync1_q[4:0]) converge on combinational gate 'tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fifo.u_async_fifo .wr_full_next'. Gray encoding check: 'Partially-Proved'",
+        "[38D2] Ac_conv02 Convergence Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/axis/dsm_axis14_to_core8_cdc.sv 111 2 5 synchronizers (tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fifo.u_async_fifo .wr_gray_rd_sync1_q[4:0]) converge on combinational gate 'tid32_thermo5_compiletime_tx.u_product.u_cdc.fifo_rd_count[4]'. Gray encoding check: 'Partially-Proved'",
+        "[38F1] Ac_datahold01a Ac_sync Data Enable Seq Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/axis/dsm_axis14_to_core8_cdc.sv 162 2 Synchronized crossing: destination flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.out_frame_start_q', clocked by 'tid32_thermo5_compiletime_tx.core_clk', source flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fifo.u_async_fifo .mem[15:0][449]'",
+        "[38ED] Ac_datahold01a Ac_sync Data Enable Seq Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/axis/dsm_axis14_to_core8_cdc.sv 164 2 Synchronized crossing: destination flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.out_frame_gain_q[15:0]', clocked by 'tid32_thermo5_compiletime_tx.core_clk', source flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fifo.u_async_fifo .mem[15:0][",
+        "[38EC] Ac_datahold01a Ac_sync Data Enable Seq Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/axis/dsm_axis14_to_core8_cdc.sv 168 2 Synchronized crossing: destination flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.end_pending_q', clocked by 'tid32_thermo5_compiletime_tx.core_clk', source flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fifo.u_async_fifo .mem[15:0][448]', cl",
+        "[38EF] Ac_datahold01a Ac_sync Data Enable Seq Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/axis/dsm_axis14_to_core8_cdc.sv 224 2 Synchronized crossing: destination flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.out_i_q[127:0]', clocked by 'tid32_thermo5_compiletime_tx.core_clk', source flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fifo.u_async_fifo .mem[15:0][127:0]',",
+        "[38EE] Ac_datahold01a Ac_sync Data Enable Seq Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/axis/dsm_axis14_to_core8_cdc.sv 225 2 Synchronized crossing: destination flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.out_q_q[127:0]', clocked by 'tid32_thermo5_compiletime_tx.core_clk', source flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fifo.u_async_fifo .mem[15:0][351:224]",
+        "[38F3] Ac_datahold01a Ac_sync Data Enable Seq Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/axis/dsm_axis14_to_core8_cdc.sv 226 2 Synchronized crossing: destination flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.rem_i_q[191:0]', clocked by 'tid32_thermo5_compiletime_tx.core_clk', source flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fifo.u_async_fifo .mem[15:0][223:32]'",
+        "[38F2] Ac_datahold01a Ac_sync Data Enable Seq Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/axis/dsm_axis14_to_core8_cdc.sv 227 2 Synchronized crossing: destination flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.rem_q_q[191:0]', clocked by 'tid32_thermo5_compiletime_tx.core_clk', source flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fifo.u_async_fifo .mem[15:0][447:256]",
+        "[38EA] Ac_datahold01a Ac_sync Data Enable Seq Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/axis/dsm_axis14_to_core8_cdc.sv 259 2 Synchronized crossing: destination flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.core_protocol_error', clocked by 'tid32_thermo5_compiletime_tx.core_clk', source flop 'tid32_thermo5_compiletime_tx.u_product.u_cdc.\\g_generic_fifo.u_async_fifo .mem[15:0][449",
+        "[38F4] Ac_datahold01a Ac_sync Data Enable Seq Warning /home/ray/workspace/dsm_ip_cdc_rdc_round10/rtl/tx_bandpass_if/thermo5_dpd_axi_lite_cfg.sv 400 2 Synchronized crossing: destination flop 'tid32_thermo5_compiletime_tx.u_product.u_cfg.cfg_pending_core[386:0]', clocked by 'tid32_thermo5_compiletime_tx.core_clk', source flop 'tid32_thermo5_compiletime_tx.u_product.u_cfg.cfg_mailbox_q[386:0]', clock"
+      ]
+    }
+  },
+  "formal": {
+    "F1_afifo_addr2": {
+      "dir": "runs/thermo5_round12/formal/f1_aw2",
+      "tool": "VC Formal V-2023.12-SP2 FPV",
+      "properties": {
+        "a_capacity": "proven",
+        "a_head_not_written": "proven",
+        "a_head_not_written_pre": "proven",
+        "a_no_overflow": "proven",
+        "a_no_underflow": "proven",
+        "a_rd_count_legal": "proven",
+        "a_rd_view_bounded": "proven",
+        "a_rgray_onehot": "proven",
+        "a_rsync_coherent": "proven",
+        "a_wgray_onehot": "proven",
+        "a_wr_view_bounded": "proven",
+        "a_wsync_coherent": "proven",
+        "l_empty_safe": "proven",
+        "l_full_safe": "proven",
+        "l_gray_r": "proven",
+        "l_gray_w": "proven",
+        "l_rd1": "proven",
+        "l_rd_chain": "proven",
+        "l_wd": "proven",
+        "l_wr_chain": "proven",
+        "c_full": "covered(depth=38)",
+        "c_meta_resolves_old": "covered(depth=4)",
+        "c_read_after_wrap": "covered(depth=38)",
+        "c_transfer_coincident": "covered(depth=38)",
+        "asm_freeze_no_valid": "constrained",
+        "asm_r_halfperiod": "constrained",
+        "asm_rsync_model": "constrained",
+        "asm_w_halfperiod": "constrained",
+        "asm_wsync_model": "constrained"
+      }
+    },
+    "F1_afifo_addr4": {
+      "dir": "runs/thermo5_round12/formal/f1_aw4b",
+      "tool": "VC Formal V-2023.12-SP2 FPV",
+      "properties": {
+        "a_capacity": "inconclusive(depth=220)",
+        "a_head_not_written": "inconclusive(depth=220)",
+        "a_head_not_written_pre": "inconclusive(depth=220)",
+        "a_no_overflow": "inconclusive(depth=220)",
+        "a_no_underflow": "inconclusive(depth=220)",
+        "a_rd_count_legal": "inconclusive(depth=220)",
+        "a_rd_view_bounded": "inconclusive(depth=219)",
+        "a_rgray_onehot": "proven",
+        "a_rsync_coherent": "proven",
+        "a_wgray_onehot": "proven",
+        "a_wr_view_bounded": "inconclusive(depth=219)",
+        "a_wsync_coherent": "proven",
+        "l_empty_safe": "inconclusive(depth=219)",
+        "l_full_safe": "inconclusive(depth=219)",
+        "l_gray_r": "proven",
+        "l_gray_w": "proven",
+        "l_rd1": "inconclusive(depth=219)",
+        "l_rd1_eq": "proven",
+        "l_rd_chain": "inconclusive(depth=219)",
+        "l_rsync_m": "proven",
+        "l_wd": "inconclusive(depth=219)",
+        "l_wd_eq": "proven",
+        "l_wr_chain": "inconclusive(depth=219)",
+        "c_full": "covered(depth=63)",
+        "c_meta_resolves_old": "covered(depth=4)",
+        "c_read_after_wrap": "covered(depth=287)",
+        "c_transfer_coincident": "covered(depth=36)",
+        "asm_freeze_no_valid": "constrained",
+        "asm_r_halfperiod": "constrained",
+        "asm_rsync_model": "constrained",
+        "asm_w_halfperiod": "constrained",
+        "asm_wsync_model": "constrained"
+      }
+    },
+    "F2_cfg": {
+      "dir": "runs/thermo5_round12/formal/f2_try1",
+      "tool": "VC Formal V-2023.12-SP2 FPV",
+      "properties": {
+        "a_ack_hold": "proven",
+        "a_capture_needs_sync": "proven",
+        "a_mailbox_hold": "proven",
+        "a_req_hold": "proven",
+        "c_ack_cycle": "covered(depth=68)",
+        "c_capture": "covered(depth=18)",
+        "c_meta_ack_late": "covered(depth=41)",
+        "asm_a_halfperiod": "constrained",
+        "asm_ack_sync_model": "constrained",
+        "asm_c_halfperiod": "constrained",
+        "asm_req_sync_model": "constrained",
+        "asm_run_sync_model": "constrained"
+      }
+    },
+    "F3_drain_original_rtl": {
+      "dir": "runs/thermo5_round12/formal/f3_try2",
+      "tool": "VC Formal V-2023.12-SP2 FPV",
+      "properties": {
+        "a_closed_empty_is_empty": "falsified(depth=49)",
+        "c_closed_while_data": "covered(depth=140)",
+        "c_drain_after_traffic": "covered(depth=29)",
+        "asm_a_half": "constrained",
+        "asm_c_half": "constrained",
+        "asm_m0": "constrained",
+        "asm_m1": "constrained",
+        "asm_m2": "constrained",
+        "asm_m3": "constrained",
+        "asm_m4": "constrained",
+        "asm_ratio": "constrained",
+        "asm_s_half": "constrained"
+      }
+    },
+    "F3_drain_fixed_rtl": {
+      "dir": "runs/thermo5_round12/formal/f3_fix6",
+      "tool": "VC Formal V-2023.12-SP2 FPV",
+      "properties": {
+        "a_acked_empty_is_empty": "proven",
+        "c_ack_while_data_in_flight": "covered(depth=52)",
+        "c_drain_after_traffic": "covered(depth=64)",
+        "c_drain_completes": "inconclusive(depth=232)",
+        "c_stop_restart_stop": "covered(depth=127)",
+        "asm_a_half": "constrained",
+        "asm_c_half": "constrained",
+        "asm_m0": "constrained",
+        "asm_m1": "constrained",
+        "asm_m2": "constrained",
+        "asm_m3": "constrained",
+        "asm_m4": "constrained",
+        "asm_m5": "constrained",
+        "asm_ratio": "constrained",
+        "asm_ratio_axil": "constrained",
+        "asm_ratio_axis2": "constrained",
+        "asm_s_half": "constrained"
+      }
+    },
+    "F3_drain_round13_ratio_free": {
+      "dir": "runs/thermo5_round12/formal/f3_r13b",
+      "tool": "VC Formal V-2023.12-SP2 FPV",
+      "properties": {
+        "a_ack_rise_closed": "proven",
+        "a_drain_complete_safe": "proven",
+        "a_snap_c_matches": "proven",
+        "a_snapshot_is_true_count": "proven",
+        "l_accept_count": "proven",
+        "l_pop_count": "proven",
+        "l_push_ptr": "proven",
+        "c_drain_after_traffic": "covered(depth=152)",
+        "c_drain_completes": "covered(depth=46)",
+        "c_stop_restart_stop": "covered(depth=94)",
+        "asm_a_half": "constrained",
+        "asm_c_half": "constrained",
+        "asm_m0": "constrained",
+        "asm_m1": "constrained",
+        "asm_m2": "constrained",
+        "asm_m3": "constrained",
+        "asm_m4": "constrained",
+        "asm_m5": "constrained",
+        "asm_s_half": "constrained"
+      }
+    },
+    "F4_reset_order_round13": {
+      "dir": "runs/thermo5_round12/formal/f4_try9",
+      "tool": "VC Formal V-2023.12-SP2 FPV",
+      "properties": {
+        "a_axil_no_unfreeze_in_reset": "proven",
+        "a_axil_reset_core_blocked": "proven",
+        "a_axil_rst_after_freeze": "proven",
+        "a_axil_unfreeze_after_release": "proven",
+        "a_axis_no_unfreeze_in_reset": "proven",
+        "a_axis_rst_after_freeze": "proven",
+        "a_axis_unfreeze_after_release": "proven",
+        "a_core_no_unfreeze_in_reset": "proven",
+        "a_core_rst_after_freeze": "proven",
+        "a_core_unfreeze_after_release": "proven",
+        "a_timeout_needs_stopped_core": "proven",
+        "c_ack_path_reset": "covered(depth=1)",
+        "c_all_released": "covered(depth=1)",
+        "c_back_to_back_reset": "covered(depth=11)",
+        "c_timeout_path_reset": "covered(depth=1)",
+        "asm_a1_model": "constrained",
+        "asm_a_half": "constrained",
+        "asm_c1_model": "constrained",
+        "asm_c_half": "constrained",
+        "asm_s_half": "constrained"
+      }
+    },
+    "F1_afifo_addr2_round14_final_rtl": {
+      "dir": "runs/thermo5_round12/formal/r14_f1_aw2",
+      "tool": "VC Formal V-2023.12-SP2 FPV",
+      "properties": {
+        "a_capacity": "proven",
+        "a_head_not_written": "proven",
+        "a_head_not_written_pre": "proven",
+        "a_no_overflow": "proven",
+        "a_no_underflow": "proven",
+        "a_rd_count_legal": "proven",
+        "a_rd_view_bounded": "proven",
+        "a_rgray_onehot": "proven",
+        "a_rsync_coherent": "proven",
+        "a_wgray_onehot": "proven",
+        "a_wr_view_bounded": "proven",
+        "a_wsync_coherent": "proven",
+        "l_empty_safe": "proven",
+        "l_full_safe": "proven",
+        "l_gray_r": "proven",
+        "l_gray_w": "proven",
+        "l_rd1": "proven",
+        "l_rd1_eq": "proven",
+        "l_rd_chain": "proven",
+        "l_rsync_m": "proven",
+        "l_wd": "proven",
+        "l_wd_eq": "proven",
+        "l_wr_chain": "proven",
+        "c_full": "covered(depth=15)",
+        "c_meta_resolves_old": "covered(depth=20)",
+        "c_read_after_wrap": "covered(depth=38)",
+        "c_transfer_coincident": "covered(depth=44)",
+        "asm_freeze_no_valid": "constrained",
+        "asm_r_halfperiod": "constrained",
+        "asm_rsync_model": "constrained",
+        "asm_w_halfperiod": "constrained",
+        "asm_wsync_model": "constrained"
+      }
+    },
+    "F2_cfg_round14_final_rtl": {
+      "dir": "runs/thermo5_round12/formal/r14_f2",
+      "tool": "VC Formal V-2023.12-SP2 FPV",
+      "properties": {
+        "a_ack_hold": "proven",
+        "a_capture_needs_sync": "proven",
+        "a_mailbox_hold": "proven",
+        "a_req_hold": "proven",
+        "c_ack_cycle": "covered(depth=68)",
+        "c_capture": "covered(depth=18)",
+        "c_meta_ack_late": "covered(depth=41)",
+        "asm_a_halfperiod": "constrained",
+        "asm_ack_sync_model": "constrained",
+        "asm_c_halfperiod": "constrained",
+        "asm_req_sync_model": "constrained",
+        "asm_run_sync_model": "constrained"
+      }
+    },
+    "F3_drain_round14_final_rtl": {
+      "dir": "runs/thermo5_round12/formal/r14_f3",
+      "tool": "VC Formal V-2023.12-SP2 FPV",
+      "properties": {
+        "a_ack_rise_closed": "proven",
+        "a_drain_complete_safe": "proven",
+        "a_snap_c_matches": "proven",
+        "a_snapshot_is_true_count": "proven",
+        "l_accept_count": "proven",
+        "l_pop_count": "proven",
+        "l_push_ptr": "proven",
+        "c_drain_after_traffic": "covered(depth=152)",
+        "c_drain_completes": "covered(depth=46)",
+        "c_stop_restart_stop": "covered(depth=94)",
+        "asm_a_half": "constrained",
+        "asm_c_half": "constrained",
+        "asm_m0": "constrained",
+        "asm_m1": "constrained",
+        "asm_m2": "constrained",
+        "asm_m3": "constrained",
+        "asm_m4": "constrained",
+        "asm_m5": "constrained",
+        "asm_s_half": "constrained"
+      }
+    },
+    "F4_reset_order_round14_final_rtl": {
+      "dir": "runs/thermo5_round12/formal/r14_f4",
+      "tool": "VC Formal V-2023.12-SP2 FPV",
+      "properties": {
+        "a_axil_no_unfreeze_in_reset": "proven",
+        "a_axil_reset_core_blocked": "proven",
+        "a_axil_rst_after_freeze": "proven",
+        "a_axil_unfreeze_after_release": "proven",
+        "a_axis_no_unfreeze_in_reset": "proven",
+        "a_axis_rst_after_freeze": "proven",
+        "a_axis_unfreeze_after_release": "proven",
+        "a_core_no_unfreeze_in_reset": "proven",
+        "a_core_rst_after_freeze": "proven",
+        "a_core_unfreeze_after_release": "proven",
+        "a_timeout_needs_stopped_core": "proven",
+        "c_ack_path_reset": "covered(depth=1)",
+        "c_all_released": "covered(depth=1)",
+        "c_back_to_back_reset": "covered(depth=11)",
+        "c_timeout_path_reset": "covered(depth=1)",
+        "asm_a1_model": "constrained",
+        "asm_a_half": "constrained",
+        "asm_c1_model": "constrained",
+        "asm_c_half": "constrained",
+        "asm_s_half": "constrained"
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+current_design rs_a
+clock -name ca -domain A -period 8
+clock -name cb -domain B -period 4.5
+reset -name rs_a.u.ra -value 0 -async
+reset -name rs_a.u.rb -value 0 -async

@@ -1,0 +1,5 @@
+current_design mini_a7
+clock -name clk -domain core -period 4
+reset -name arst_n -value 0 -async
+reset -name mini_a7.rst_n -value 0 -async
+qualifier -name mini_a7.frz_n -from_rst mini_a7.rst_n -rdc

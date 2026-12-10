@@ -56,11 +56,14 @@ module thermo5_mash_cartesian_stage #(
   integer q;
   logic [2*CHANNELS-1:0] companion_pipe[0:CHANNELS];
 
+  // Elaboration-time parameter check for simulation; not synthesized.
+  // synopsys translate_off
   initial begin
     if (CHANNELS < 2 || (CHANNELS % 2) != 0) begin
       $error("CHANNELS must be an even value of at least two");
     end
   end
+  // synopsys translate_on
 
   assign in_ready = tid_ready;
   assign enable = in_valid && in_ready;

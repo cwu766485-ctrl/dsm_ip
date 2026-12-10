@@ -69,9 +69,16 @@ set_param general.maxThreads 1
 set_param synth.maxThreads 1
 catch {set_param synth.enableParallelSynthesis false}
 catch {set_param synth.parallelSynthesis false}
+# Optional reset-sequenced build (Round 12/13 RDC architecture). The default
+# keeps the wrapper default RESET_SEQUENCER=0 so existing runs are unchanged.
+set reset_sequencer 0
+if {[info exists ::env(THERMO5_AXIL_RESET_SEQUENCER)]} {
+  set reset_sequencer $::env(THERMO5_AXIL_RESET_SEQUENCER)
+}
+if {$reset_sequencer ni {0 1}} { error "THERMO5_AXIL_RESET_SEQUENCER must be 0 or 1" }
 set effective_generics [list INTERP_TAPS=2 DPD_MAX_TAPS=$dpd_max_taps \
   FPGA_USE_XPM_FIFO=$use_xpm_fifo INTERP_CENTERED_CUBIC=$centered_cubic \
-  TIDSM_ORDER=$tid_order STEP=$step]
+  TIDSM_ORDER=$tid_order STEP=$step RESET_SEQUENCER=$reset_sequencer]
 synth_design -top tid32_thermo5_axi_lite_axis_frontend_tx \
   -part $part -mode out_of_context -flatten_hierarchy none \
   -directive AreaOptimized_high -generic $effective_generics
@@ -92,6 +99,7 @@ puts $config_file "SOURCE_MHZ=$source_mhz"
 puts $config_file "CORE_MHZ=$core_mhz"
 puts $config_file "AXIL_MHZ=$axil_mhz"
 puts $config_file "GENERICS=$effective_generics"
+puts $config_file "RESET_SEQUENCER=$reset_sequencer"
 puts $config_file "ELABORATED_TOP=[get_property NAME [current_design]]"
 puts $config_file "DPD_HIERARCHY_COUNT=[llength $dpd_cells]"
 puts $config_file "XPM_FIFO_HIERARCHY_COUNT=[llength $fifo_cells]"
@@ -102,13 +110,9 @@ puts "THERMO5_AXIL_OOC_STAGE=post_synth"
 create_clock -name s_axis_aclk -period [expr {1000.0/$source_mhz}] [get_ports s_axis_aclk]
 create_clock -name core_clk -period [expr {1000.0/$core_mhz}] [get_ports core_clk]
 create_clock -name s_axil_aclk -period [expr {1000.0/$axil_mhz}] [get_ports s_axil_aclk]
-# AXI-Stream FIFO CDC is asynchronous. AXI-Lite/core mailbox data is instead
-# explicitly bounded below; only the single-bit control synchronizer inputs
-# are false-pathed.
-set_clock_groups -asynchronous \
-  -group [get_clocks s_axis_aclk] -group [get_clocks core_clk]
-set_clock_groups -asynchronous \
-  -group [get_clocks s_axis_aclk] -group [get_clocks s_axil_aclk]
+# Clock-domain crossings are constrained per path; no asynchronous clock
+# groups are used, so every crossing keeps an explicit delay bound and any
+# crossing without one is caught by the check at the end of this block.
 
 set_false_path -from [get_ports {s_axis_aresetn core_aresetn s_axil_aresetn}]
 set cfg_src [get_cells -hier -filter {NAME =~ *u_cfg/cfg_mailbox_q_reg*}]
@@ -132,12 +136,75 @@ foreach {label collection} [list \
   draining_source $draining_src draining_sync1 $draining_dst] {
   if {[llength $collection] == 0} { error "Could not resolve synthesized CDC collection: $label" }
 }
-set_false_path -from $req_src -to $req_dst
-set_false_path -from $ack_src -to $ack_dst
-set_false_path -from $run_src -to $run_dst
-set_false_path -from $tx_active_src -to $tx_active_dst
-set_false_path -from $draining_src -to $draining_dst
 set_max_delay -datapath_only 10.000 -from $cfg_src -to $cfg_dst
+# RESET_SEQUENCER=1: AXI-Lite <-> core freeze handshake (dsm_freeze_handshake).
+# Both directions carry a 2-bit Gray state into a two-flop synchronizer; bound
+# the source-to-first-stage delay (and so the bit skew) to one core period.
+set hs_r_src [get_cells -quiet -hier -filter {NAME =~ *u_axil_core_freeze_hs/r_q_reg*}]
+set hs_r_dst [get_cells -quiet -hier -filter {NAME =~ *u_axil_core_freeze_hs/c1_q_reg*}]
+set hs_p_src [get_cells -quiet -hier -filter {NAME =~ *u_axil_core_freeze_hs/p_q_reg*}]
+set hs_p_dst [get_cells -quiet -hier -filter {NAME =~ *u_axil_core_freeze_hs/a1_q_reg*}]
+if {$reset_sequencer} {
+  foreach {label collection} [list hs_request_source $hs_r_src hs_request_sync1 $hs_r_dst \
+      hs_echo_source $hs_p_src hs_echo_sync1 $hs_p_dst] {
+    if {[llength $collection] == 0} { error "Could not resolve freeze handshake collection: $label" }
+  }
+  set hs_bound [format %.3f [expr {1000.0/$core_mhz}]]
+  set_max_delay -datapath_only $hs_bound -from $hs_r_src -to $hs_r_dst
+  set_max_delay -datapath_only $hs_bound -from $hs_p_src -to $hs_p_dst
+}
+
+# Synchronizer first stages: every ASYNC_REG register driven from another
+# clock gets a datapath-only bound of one destination-clock period (the
+# second stages see same-clock sources only and are unaffected). This covers
+# the single-bit level synchronizers, the XPM FIFO Gray pointers and reset
+# handshakes, and the cross-domain reset synchronizers.
+set cdc_clocks [list s_axis_aclk core_clk s_axil_aclk]
+set async_regs [get_cells -quiet -hier -filter {ASYNC_REG == TRUE && IS_SEQUENTIAL}]
+if {[llength $async_regs] == 0} { error "No ASYNC_REG synchronizer registers found" }
+foreach dst_clk $cdc_clocks {
+  set dst_cells [get_cells -quiet [all_registers -clock [get_clocks $dst_clk] -cells] -filter {ASYNC_REG == TRUE}]
+  set other_clks [get_clocks -quiet [lsearch -all -inline -not -exact $cdc_clocks $dst_clk]]
+  if {[llength $dst_cells] && [llength $other_clks]} {
+    set bound [format %.3f [get_property PERIOD [get_clocks $dst_clk]]]
+    set_max_delay -datapath_only $bound -from $other_clks -to $dst_cells
+  }
+}
+# Multi-bit crossings: the drain snapshot is bundled data sampled at least two
+# core edges after the acknowledge changes; bound it to one core period and
+# its skew likewise. Gray pointers additionally get a bus-skew bound.
+set core_period [format %.3f [get_property PERIOD [get_clocks core_clk]]]
+set snap_src [get_cells -quiet -hier -filter {NAME =~ *drain_snap_s_reg*}]
+set snap_dst [get_cells -quiet -hier -filter {NAME =~ *drain_snap_c_reg*}]
+if {[llength $snap_src] == 0 || [llength $snap_dst] == 0} { error "Could not resolve drain snapshot bundle" }
+set_max_delay -datapath_only $core_period -from $snap_src -to $snap_dst
+set_bus_skew -from $snap_src -to $snap_dst $core_period
+foreach {gsrc gdst} {
+  *gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg* *gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0]*
+  *gen_cdc_pntr.wr_pntr_cdc_dc_inst/src_gray_ff_reg* *gen_cdc_pntr.wr_pntr_cdc_dc_inst/dest_graysync_ff_reg[0]*
+  *gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg* *gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0]*
+  *gen_cdc_pntr.rd_pntr_cdc_dc_inst/src_gray_ff_reg* *gen_cdc_pntr.rd_pntr_cdc_dc_inst/dest_graysync_ff_reg[0]*} {
+  set s_cells [get_cells -quiet -hier -filter "NAME =~ $gsrc"]
+  set d_cells [get_cells -quiet -hier -filter "NAME =~ $gdst"]
+  if {[llength $s_cells] && [llength $d_cells]} {
+    set_bus_skew -from $s_cells -to $d_cells [expr {min(1000.0/$source_mhz, 1000.0/$core_mhz)}]
+  }
+}
+# Fail closed: no inter-clock path may remain timed as a synchronous path.
+set unconstrained_cdc 0
+foreach a $cdc_clocks {
+  foreach b $cdc_clocks {
+    if {$a eq $b} continue
+    foreach p [get_timing_paths -quiet -from [get_clocks $a] -to [get_clocks $b] -max_paths 5000 -nworst 1 -unique_pins] {
+      if {[get_property EXCEPTION $p] eq ""} {
+        incr unconstrained_cdc
+        puts "THERMO5_UNCONSTRAINED_CDC $a->$b [get_property STARTPOINT_PIN $p] -> [get_property ENDPOINT_PIN $p]"
+      }
+    }
+  }
+}
+if {$unconstrained_cdc != 0} { error "$unconstrained_cdc inter-clock paths have no CDC exception" }
+puts "THERMO5_CDC_CONSTRAINTS_PASS per-path max_delay, no asynchronous clock groups"
 
 report_utilization -file [file join $out_dir synth_utilization.rpt]
 report_clocks -file [file join $out_dir clocks.rpt]

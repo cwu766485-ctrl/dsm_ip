@@ -19,7 +19,7 @@ module thermo5_dpd_pair1_harness (
   dpd_vector16_memory_poly #(
     .W(16), .LANES(16), .COEFF_W(16), .COEFF_FRAC(14), .MAX_TAPS(1)
   ) dut (
-    .clk, .rst_n, .active_taps,
+    .clk, .rst_n, .rdc_freeze_n(1'b1), .active_taps,
     .c1_re, .c1_im, .c3_re, .c3_im, .c5_re, .c5_im,
     .in_valid, .in_ready, .in_meta(2'b00), .in_i_vec, .in_q_vec,
     .out_valid, .out_ready, .out_meta, .out_i_vec, .out_q_vec

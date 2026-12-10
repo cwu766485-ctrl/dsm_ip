@@ -11,6 +11,10 @@ module dsm_async_fifo #(
 ) (
   input  wire logic              wr_clk,
   input  wire logic              wr_rst_n,
+  // Write-domain reset-sequencing hold (dsm_reset_seq); tie high when unused.
+  // It is the final term of the memory write enable and qualifies the write
+  // address, so the reset-less memory never loads while the domain is frozen.
+  input  wire logic              wr_freeze_n,
   input  wire logic [DATA_W-1:0] wr_data,
   input  wire logic              wr_valid,
   output wire logic              wr_ready,
@@ -47,6 +51,9 @@ module dsm_async_fifo #(
   endfunction
 
   wire wr_push = wr_valid && !wr_full_q;
+  // wr_rst_n keeps the original "no write while in reset" behavior exactly.
+  wire mem_write = wr_rst_n && wr_push && wr_freeze_n;
+  wire [ADDR_W-1:0] mem_waddr = wr_bin_q[ADDR_W-1:0] & {ADDR_W{wr_freeze_n}};
   wire rd_pop  = rd_ready && !rd_empty_q;
   wire [PTR_W-1:0] wr_bin_next  = wr_bin_q + wr_push;
   wire [PTR_W-1:0] rd_bin_next  = rd_bin_q + rd_pop;
@@ -83,12 +90,15 @@ module dsm_async_fifo #(
       wr_gray_q <= '0;
       wr_full_q <= 1'b0;
     end else begin
-      if (wr_push)
-        mem[wr_bin_q[ADDR_W-1:0]] <= wr_data;
       wr_bin_q  <= wr_bin_next;
       wr_gray_q <= wr_gray_next;
       wr_full_q <= wr_full_next;
     end
+  end
+
+  always_ff @(posedge wr_clk) begin
+    if (mem_write)
+      mem[mem_waddr] <= wr_data;
   end
 
   always_ff @(posedge rd_clk or negedge rd_rst_n) begin

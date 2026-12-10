@@ -9,7 +9,7 @@ module corrected_mash_ooc(
   output wire logic [63:0] pa0,pa1
 );
   thermo5_mash_backend #(.USE_ACCUMULATOR_RESIDUE(1'b1)) dut(
-    .clk(clk),.rst_n(rst_n),.stop_req(1'b0),.drain_done(),
+    .clk(clk),.rdc_freeze_n(1'b1), .rst_n(rst_n),.stop_req(1'b0),.drain_done(),
     .in_valid(in_valid),.in_ready(in_ready),.in_i_poly_vec(in_i_poly_vec),.in_q_poly_vec(in_q_poly_vec),
     .in_config_id(16'd0),.in_epoch(16'd0),.in_frame_start(1'b0),.in_frame_end(1'b0),.in_tail(1'b0),
     .out_valid(out_valid),.out_ready(out_ready),.out_stage1_data(),.out_stage2_data(),

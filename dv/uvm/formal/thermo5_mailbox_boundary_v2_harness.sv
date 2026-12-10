@@ -17,7 +17,7 @@ module thermo5_mailbox_boundary_v2_harness (
     .s_axil_bresp(), .s_axil_bvalid(), .s_axil_bready(bready),
     .s_axil_araddr(araddr), .s_axil_arvalid(arvalid), .s_axil_arready(),
     .s_axil_rdata(), .s_axil_rresp(), .s_axil_rvalid(), .s_axil_rready(rready),
-    .core_clk(core_clk), .core_aresetn(rst_n), .dpd_config_boundary(boundary),
+    .core_clk(core_clk), .core_freeze_n(1'b1), .core_aresetn(rst_n), .dpd_config_boundary(boundary),
     .core_tx_active(tx_active), .core_draining(draining), .core_enable(), .run_request(),
     .dpd_active_taps(), .c1_re(), .c1_im(), .c3_re(), .c3_im(), .c5_re(), .c5_im(),
     .cfg_busy(), .cfg_done(), .cfg_error()

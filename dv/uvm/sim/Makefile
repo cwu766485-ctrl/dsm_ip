@@ -569,11 +569,29 @@ thermo5-axil-stop-restart-vcs-run:
 	  THERMO5_VECTORS=$(THERMO5_STOP_RESTART_VECTORS) UVM_SEED=610215 \
 	  THERMO5_EXTRA_ARGS='+CORE_WORDS=112 +PACKET_BEATS=32'
 
+# thermo5_sku_fifo_empty_test drains a short frame and then checks sticky
+# underflow, so its oracle needs a frame boundary on the 7-word TID quantum
+# that it flushes (words 1..7). The shared regression vectors put a boundary
+# at word 15 instead, so this test uses its own quantum-aligned vectors
+# (same seed and settings, frame starts 1,8,15,36).
+THERMO5_FIFO_EMPTY_VECTORS ?= $(THERMO5_OUT)/fifo_empty_vectors
+thermo5-fifo-empty-vectors:
+	@mkdir -p $(THERMO5_FIFO_EMPTY_VECTORS)
+	@$(PYTHON) $(ROOT)/dv/uvm/refmodel/python/generate_thermo5_frontend_vectors.py \
+	  --output-dir $(THERMO5_FIFO_EMPTY_VECTORS) --words 56 --seed 271031 \
+	  --interp-mode $(if $(filter 1,$(THERMO5_CENTERED_CUBIC)),centered_cubic,causal) \
+	  --interp-taps 2 --tidsm-order $(THERMO5_TIDSM_ORDER) --step $(THERMO5_STEP) \
+	  --frame-start-words 1,8,15,36 --frame-gains 16384,16384,14336,12288 \
+	  > $(THERMO5_FIFO_EMPTY_VECTORS)/generate.log
+	@grep -q 'THERMO5_PYTHON_VECTORS=PASS' $(THERMO5_FIFO_EMPTY_VECTORS)/generate.log
+
 thermo5-vcs-regression: thermo5-vcs
 	@$(MAKE) thermo5-vcs-run-only UVM_SEED=1 THERMO5_TESTNAME=thermo5_sku_bittrue_test THERMO5_EXTRA_ARGS=+STRESS_PA_READY
 	@$(MAKE) thermo5-vcs-run-only UVM_SEED=2 THERMO5_TESTNAME=thermo5_sku_bubble_backpressure_test
 	@$(MAKE) thermo5-vcs-run-only UVM_SEED=2 THERMO5_TESTNAME=thermo5_sku_fifo_boundary_test
-	@$(MAKE) thermo5-vcs-run-only UVM_SEED=5 THERMO5_TESTNAME=thermo5_sku_fifo_empty_test
+	@$(MAKE) --no-print-directory thermo5-fifo-empty-vectors
+	@$(MAKE) thermo5-vcs-run-only UVM_SEED=5 THERMO5_TESTNAME=thermo5_sku_fifo_empty_test \
+	  THERMO5_VECTORS=$(THERMO5_FIFO_EMPTY_VECTORS)
 	@$(MAKE) thermo5-vcs-run-only UVM_SEED=3 THERMO5_TESTNAME=thermo5_sku_reset_test
 	@$(MAKE) thermo5-vcs-run-only UVM_SEED=6 THERMO5_TESTNAME=thermo5_sku_reset_sweep_test
 	@$(MAKE) thermo5-vcs-negative UVM_SEED=4

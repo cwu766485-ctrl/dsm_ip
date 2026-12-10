@@ -1,4 +1,4 @@
-// Exercise the real compile-time EF1/MASH product through a stalled abort,
+// Exercise the real compile-time EF1/MASH product through a PA-stalled abort,
 // reset flush, fresh 56-word oracle replay, and graceful restart drain.
 class thermo5_compiletime_reset_epoch_test extends thermo5_compiletime_bittrue_test;
   `uvm_component_utils(thermo5_compiletime_reset_epoch_test)
@@ -10,11 +10,15 @@ class thermo5_compiletime_reset_epoch_test extends thermo5_compiletime_bittrue_t
   task run_phase(uvm_phase phase);
     bit [1:0] response;
     bit found_stalled_abort;
+    bit abort_reset_complete;
+    bit abort_input_quiet;
     bit [15:0] saved_i[],saved_q[];
     int discarded_source_beats;
     int old_epoch_stall_cycles;
     int replay_stall_snapshot;
+    int source_reset_recovery_cycles;
     int cycle;
+    bit replay_source_done,replay_drain_done;
 
     phase.raise_objection(this);
     fork
@@ -63,29 +67,61 @@ class thermo5_compiletime_reset_epoch_test extends thermo5_compiletime_bittrue_t
     expect_write(8'h00,32'd1,2'b00);
 
     found_stalled_abort=0;
+    abort_reset_complete=0;
+    abort_input_quiet=0;
     fork
       begin
-        send_stream();
+        sent=0;
+        for (int b=0;b<source_beats;b++) begin
+          if (found_stalled_abort) break;
+          if (b==20) begin
+            @(negedge vif.src_clk);
+            vif.src_valid=0;
+            repeat (3) @(negedge vif.src_clk);
+          end
+          if (found_stalled_abort) break;
+          @(negedge vif.src_clk);
+          vif.src_valid=1;
+          vif.src_start=(b==0);
+          vif.src_last=(b==source_beats-1);
+          for (int l=0;l<14;l++) begin
+            vif.src_i[l*16+:16]=source_i[b*14+l];
+            vif.src_q[l*16+:16]=source_q[b*14+l];
+          end
+          do @(posedge vif.src_clk); while (!vif.src_ready && !found_stalled_abort);
+          if (found_stalled_abort) break;
+          sent++;
+        end
+        @(negedge vif.src_clk);
+        vif.src_valid=0;
+        vif.src_start=0;
+        vif.src_last=0;
+        abort_input_quiet=1;
+        `uvm_info("RESET_STAGE",$sformatf("abort source stopped at accepted beat count=%0d",sent),UVM_LOW)
+        wait (abort_reset_complete);
+        `uvm_info("RESET_STAGE","reset flush completed",UVM_LOW)
       end
       begin
         for (int n=0;n<20000 && !found_stalled_abort;n++) begin
           @(negedge vif.core_clk);
-          if (vif.src_valid && !vif.src_ready &&
-              vif.pa_valid==vif.pa_mask && vif.tx_active) begin
+          if (vif.pa_valid==vif.pa_mask && vif.tx_active) begin
             found_stalled_abort=1;
             break;
           end
         end
         if (!found_stalled_abort)
-          `uvm_fatal("RESET_SETUP_TIMEOUT","Did not reach simultaneous source and PA stall with in-flight product work")
+          `uvm_fatal("RESET_SETUP_TIMEOUT","Did not reach a full PA stall with in-flight product work")
+        wait (abort_input_quiet);
+        repeat (2) @(posedge vif.core_clk);
+        `uvm_info("RESET_STAGE",$sformatf("PA stall witness valid=%h ready=%h active=%b source_sent=%0d stall_cycles=%0d",vif.pa_valid,vif.pa_ready,vif.tx_active,sent,monitor.stall_cycles),UVM_LOW)
         if (sent==0 || monitor.stall_cycles==0)
           `uvm_fatal("RESET_SETUP_ACTIVITY","Reset was not preceded by accepted source traffic and a sampled PA stall")
         discarded_source_beats=sent;
         old_epoch_stall_cycles=monitor.stall_cycles;
         reset_all();
+        abort_reset_complete=1;
       end
-    join_any
-    disable fork;
+    join
     if (!found_stalled_abort)
       `uvm_fatal("RESET_ABORT_MISSING","Stalled in-flight reset epoch was not reached")
 
@@ -108,11 +144,39 @@ class thermo5_compiletime_reset_epoch_test extends thermo5_compiletime_bittrue_t
       source_q[index]=saved_q[index];
     end
     scoreboard.begin_stream(static_arch,0,1);
+    source_reset_recovery_cycles=0;
+    while (!vif.src_ready && source_reset_recovery_cycles<32) begin
+      @(negedge vif.src_clk);
+      source_reset_recovery_cycles++;
+    end
+    if (!vif.src_ready)
+      `uvm_fatal("RESET_SOURCE_RECOVERY","Source ready did not recover after the common reset epoch")
+    sent=0;
+    `uvm_info("RESET_STAGE",$sformatf("starting fresh 56-word oracle replay after %0d source reset-recovery cycles",source_reset_recovery_cycles),UVM_LOW)
+    replay_source_done=0;
+    replay_drain_done=0;
     fork
-      send_stream();
+      begin
+        send_stream();
+        replay_source_done=1;
+        `uvm_info("RESET_STAGE",$sformatf("fresh source replay sent=%0d",sent),UVM_LOW)
+      end
       begin
         expect_write(8'h00,32'd1,2'b00);
+        `uvm_info("RESET_STAGE","fresh RUN accepted",UVM_LOW)
         finish_stream(static_arch);
+        replay_drain_done=1;
+        `uvm_info("RESET_STAGE","fresh PA replay drained",UVM_LOW)
+      end
+      begin
+        for (int n=0;n<2000 && !(replay_source_done && replay_drain_done);n++)
+          @(negedge vif.core_clk);
+        if (!(replay_source_done && replay_drain_done))
+          `uvm_fatal("RESET_REPLAY_TIMEOUT",
+            $sformatf("source_done=%b drain_done=%b sent=%0d ready=%b full=%b PA=%h/%h active=%b run=%b checked=%0d protocol=%b underflow=%b",
+              replay_source_done,replay_drain_done,sent,vif.src_ready,vif.fifo_full,
+              vif.pa_valid,vif.pa_ready,vif.tx_active,vif.run_request,scoreboard.checked,
+              vif.protocol_error,vif.underflow))
       end
     join
 

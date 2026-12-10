@@ -7,7 +7,7 @@ module thermo5_gain_metadata_v2_harness (
 );
   dsm_frame_gain_vector #(.W(16), .LANES(8), .GAIN_W(16), .GAIN_FRAC(14),
     .HOLD_STATE_ON_DISABLE(1'b0)) dut (
-    .clk(clk), .rst_n(rst_n), .enable(enable), .in_valid(in_valid), .in_ready(),
+    .clk(clk), .rdc_freeze_n(1'b1), .rst_n(rst_n), .enable(enable), .in_valid(in_valid), .in_ready(),
     .in_frame_start(in_start), .in_frame_end(in_end), .in_frame_gain(gain),
     .in_i_vec(in_i), .in_q_vec(in_q), .out_valid(), .out_frame_start(),
     .out_frame_end(), .out_ready(out_ready), .out_i_vec(), .out_q_vec()

@@ -9,7 +9,7 @@ module tb_thermo5_generic_fifo_skew_epochs;
  always #2.286 rc=~rc;
  dsm_reset_sync wsync(.clk(wc),.arst_n(wa),.srst_n(ws));
  dsm_reset_sync rsync(.clk(rc),.arst_n(ra),.srst_n(rs));
- dsm_async_fifo #(.DATA_W(32),.ADDR_W(4)) dut(.wr_clk(wc),.wr_rst_n(ws),.wr_data(wd),.wr_valid(wv&&ws),.wr_ready(wr),.wr_full(full),.rd_clk(rc),.rd_rst_n(rs),.rd_data(rd),.rd_valid(rv),.rd_ready(rr&&rs),.rd_empty(empty),.rd_count(rd_count));
+ dsm_async_fifo #(.DATA_W(32),.ADDR_W(4)) dut(.wr_clk(wc),.wr_freeze_n(1'b1), .wr_rst_n(ws),.wr_data(wd),.wr_valid(wv&&ws),.wr_ready(wr),.wr_full(full),.rd_clk(rc),.rd_rst_n(rs),.rd_data(rd),.rd_valid(rv),.rd_ready(rr&&rs),.rd_empty(empty),.rd_count(rd_count));
  always @(posedge rc) if(rs && rr && rv)begin
   if(rd!==32'h10000000+expected)$fatal(1,"epoch leak/data mismatch epoch%0d index%0d got%h",epoch,expected,rd);
   expected++;received++;

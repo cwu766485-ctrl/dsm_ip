@@ -19,6 +19,9 @@ module dsm_frame_gain_vector #(
 ) (
   input  wire logic                       clk,
   input  wire logic                       rst_n,
+  // Reset-sequencing hold (dsm_reset_seq); tie high when unused. While low,
+  // every register holds and no input is accepted.
+  input  wire logic                       rdc_freeze_n,
   input  wire logic                       enable,
   input  wire logic                       in_valid,
   output wire logic                       in_ready,
@@ -48,7 +51,7 @@ module dsm_frame_gain_vector #(
   wire logic s1_ready = !s1_valid || s2_ready;
   wire logic s0_ready = !s0_valid || s1_ready;
 
-  assign in_ready = enable && s0_ready;
+  assign in_ready = enable && s0_ready && rdc_freeze_n;
 
   function automatic logic signed [W-1:0] round_sat(
     input logic signed [PROD_W-1:0] value
@@ -84,6 +87,8 @@ module dsm_frame_gain_vector #(
       s1_prod_q <= '0;
       out_i_vec <= '0;
       out_q_vec <= '0;
+    end else if (!rdc_freeze_n) begin
+      // Hold all state while the reset sequencer has the datapath frozen.
     end else if (!enable) begin
       s0_valid <= 1'b0;
       s0_frame_start <= 1'b0;
@@ -125,9 +130,9 @@ module dsm_frame_gain_vector #(
         if (s0_valid) begin
           for (int lane = 0; lane < LANES; lane = lane + 1) begin
             s1_prod_i[lane*PROD_W +: PROD_W] <=
-              $signed(s0_i_vec[lane*W +: W]) * $signed(s0_gain);
+              $signed(s0_i_vec[lane*W +: W]) * s0_gain;
             s1_prod_q[lane*PROD_W +: PROD_W] <=
-              $signed(s0_q_vec[lane*W +: W]) * $signed(s0_gain);
+              $signed(s0_q_vec[lane*W +: W]) * s0_gain;
           end
         end
       end

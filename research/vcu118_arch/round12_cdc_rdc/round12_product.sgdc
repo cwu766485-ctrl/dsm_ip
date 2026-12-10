@@ -1,0 +1,29 @@
+# Round 12 Product Top constraints: reset-sequenced AXI-Lite/source/core domains.
+# No waiver, reset_filter_path, quasi_static, black box, or false path is used.
+current_design tid32_thermo5_compiletime_tx
+clock -name s_axil_aclk -domain axil -period 10 -edge {0 5}
+clock -name s_axis_aclk -domain source -period 8 -edge {0 4}
+clock -name core_clk -domain core -period 4.571428571 -edge {0 2.285714286}
+# common_aresetn reaches no asynchronous reset pin: each dsm_reset_seq samples
+# it as data through a two-flop synchronizer.
+
+# dsm_reset_seq outputs. Each is a clock-synchronous (flop-driven) reset
+# that reaches asynchronous clear pins in its own domain.
+reset -name tid32_thermo5_compiletime_tx.u_product.axil_rst_n -value 0 -async
+reset -name tid32_thermo5_compiletime_tx.u_product.axis_rst_n -value 0 -async
+reset -name tid32_thermo5_compiletime_tx.u_product.core_rst_n -value 0 -async
+
+# dsm_reset_seq freeze outputs. By construction (and by the dsm_reset_seq
+# ordering assertions) freeze_n is low for HOLD cycles before rst_n asserts
+# and until one cycle after rst_n releases. It is ANDed into the load enable
+# of every reset-less register fed by that domain's reset-domain control.
+qualifier -name tid32_thermo5_compiletime_tx.u_product.axis_freeze_n -from_rst tid32_thermo5_compiletime_tx.u_product.axis_rst_n -rdc
+qualifier -name tid32_thermo5_compiletime_tx.u_product.core_freeze_n -from_rst tid32_thermo5_compiletime_tx.u_product.core_rst_n -rdc
+# AXI-Lite mailbox -> core capture: cfg_capture_ok = core_freeze_n && !axil_hold_c.
+# axil_hold_c is the AXI-Lite freeze request synchronized into core_clk
+# (dsm_freeze_handshake); the AXI-Lite reset asserts only after the core has
+# acknowledged it (four-phase), so no clock-ratio relation is required. The
+# only exception is the 32-cycle acknowledge timeout used when core_clk is
+# stopped, in which case the core cannot capture. Proven by the Round 13 F4
+# harness (dv/uvm/formal/thermo5_r13_reset_order_harness.sv).
+qualifier -name tid32_thermo5_compiletime_tx.u_product.cfg_capture_ok -from_rst tid32_thermo5_compiletime_tx.u_product.axil_rst_n -rdc

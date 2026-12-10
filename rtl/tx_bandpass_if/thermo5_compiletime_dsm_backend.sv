@@ -13,6 +13,9 @@ module thermo5_compiletime_dsm_backend #(
 ) (
   input wire logic clk,
   input wire logic rst_n,
+  // Reset-sequencing hold (dsm_reset_seq); tie high when unused. While low,
+  // no input is accepted, so the reset-less metadata banks never load.
+  input wire logic rdc_freeze_n,
   input wire logic in_valid,
   output wire logic in_ready,
   input wire logic signed [32*W-1:0] in_i_vec,
@@ -50,7 +53,7 @@ module thermo5_compiletime_dsm_backend #(
       assign channel_mask = 4'hf;
       assign weighted_contract = 1'b0;
       assign overflow_error = 1'b0;
-      assign in_ready = rst_n && core_ready && (count < META_DEPTH);
+      assign in_ready = rst_n && rdc_freeze_n && core_ready && (count < META_DEPTH);
       assign pa_valid = (rst_n && count != 0) ? core_valid : 4'b0;
       for (genvar p=0;p<4;p=p+1) assign pa_data[p] = core_data[p];
       assign {out_epoch,out_config_id,out_tail,out_frame_end,out_frame_start} = current_meta;
@@ -60,13 +63,18 @@ module thermo5_compiletime_dsm_backend #(
         .in_i_poly_vec(in_i_vec),.in_q_poly_vec(in_q_vec),
         .pa_valid(core_valid),.pa_ready(pa_ready),.pa_data(core_data));
 
+      // Reset-less metadata bank: rdc_freeze_n is the final write-enable term
+      // and qualifies the write address.
+      always_ff @(posedge clk) begin
+        if (push_meta && rdc_freeze_n)
+          meta[wr & {PTR_W{rdc_freeze_n}}] <= {in_epoch,in_config_id,in_tail,in_frame_end,in_frame_start};
+      end
+
       always_ff @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin rd <= '0; wr <= '0; count <= '0; end
         else begin
-          if (push_meta) begin
-            meta[wr] <= {in_epoch,in_config_id,in_tail,in_frame_end,in_frame_start};
+          if (push_meta)
             wr <= wr + 1'b1;
-          end
           if (pop_meta) rd <= rd + 1'b1;
           case ({push_meta,pop_meta})
             2'b10: count <= count + 1'b1;
@@ -90,7 +98,7 @@ module thermo5_compiletime_dsm_backend #(
       assign channel_mask = 4'hf;
       assign weighted_contract = 1'b0;
       assign overflow_error = 1'b0;
-      assign in_ready = rst_n && core_ready && (count < META_DEPTH);
+      assign in_ready = rst_n && rdc_freeze_n && core_ready && (count < META_DEPTH);
       assign pa_valid = (rst_n && count != 0) ? core_valid : 4'b0;
       for (genvar p=0;p<4;p=p+1) assign pa_data[p] = core_data[p];
       assign {out_epoch,out_config_id,out_tail,out_frame_end,out_frame_start} = current_meta;
@@ -100,13 +108,18 @@ module thermo5_compiletime_dsm_backend #(
         .in_i_poly_vec(in_i_vec),.in_q_poly_vec(in_q_vec),
         .pa_valid(core_valid),.pa_ready(pa_ready),.pa_data(core_data));
 
+      // Reset-less metadata bank: rdc_freeze_n is the final write-enable term
+      // and qualifies the write address.
+      always_ff @(posedge clk) begin
+        if (push_meta && rdc_freeze_n)
+          meta[wr & {PTR_W{rdc_freeze_n}}] <= {in_epoch,in_config_id,in_tail,in_frame_end,in_frame_start};
+      end
+
       always_ff @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin rd <= '0; wr <= '0; count <= '0; end
         else begin
-          if (push_meta) begin
-            meta[wr] <= {in_epoch,in_config_id,in_tail,in_frame_end,in_frame_start};
+          if (push_meta)
             wr <= wr + 1'b1;
-          end
           if (pop_meta) rd <= rd + 1'b1;
           case ({push_meta,pop_meta})
             2'b10: count <= count + 1'b1;
@@ -132,7 +145,7 @@ module thermo5_compiletime_dsm_backend #(
              {epoch,config_id,tail,frame_end,frame_start};
 
       thermo5_mash_backend #(.W(W),.USE_ACCUMULATOR_RESIDUE(1'b1)) u_core(
-        .clk(clk),.rst_n(rst_n),.stop_req(1'b0),.drain_done(),
+        .clk(clk),.rst_n(rst_n),.rdc_freeze_n(rdc_freeze_n),.stop_req(1'b0),.drain_done(),
         .in_valid(in_valid && in_ready),.in_ready(core_ready),
         .in_i_poly_vec(in_i_vec),.in_q_poly_vec(in_q_vec),
         .in_config_id(in_config_id),.in_epoch(in_epoch),
@@ -155,12 +168,15 @@ module thermo5_compiletime_dsm_backend #(
     end
   endgenerate
 
+  // Elaboration-time parameter check for simulation; not synthesized.
+  // synopsys translate_off
   initial begin
     if (DSM_ARCH < 0 || DSM_ARCH > 2)
       $error("DSM_ARCH must be 0, 1, or 2; got %0d", DSM_ARCH);
     if (META_DEPTH < 2 || (META_DEPTH & (META_DEPTH-1)) != 0)
       $error("META_DEPTH must be a power of two >= 2");
   end
+  // synopsys translate_on
 endmodule
 
 `default_nettype wire

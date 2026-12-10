@@ -254,7 +254,7 @@ module thermo5_ppa_frontend #(
     .s_axil_bresp(s_axil_bresp), .s_axil_bvalid(s_axil_bvalid), .s_axil_bready(s_axil_bready),
     .s_axil_araddr(s_axil_araddr), .s_axil_arvalid(s_axil_arvalid), .s_axil_arready(s_axil_arready),
     .s_axil_rdata(s_axil_rdata), .s_axil_rresp(s_axil_rresp), .s_axil_rvalid(s_axil_rvalid), .s_axil_rready(s_axil_rready),
-    .core_clk(core_clk), .core_aresetn(core_aresetn),
+    .core_clk(core_clk), .core_freeze_n(1'b1), .core_aresetn(core_aresetn),
     .dpd_config_boundary(dpd_config_boundary), .core_tx_active(tx_active_status_c),
     .core_draining(draining_status_c), .core_enable(core_enable),
     .run_request(run_request_async),
@@ -271,7 +271,7 @@ module thermo5_ppa_frontend #(
   dsm_axis14_to_core8_cdc #(
     .W(W), .GAIN_W(GAIN_W), .USE_XPM_FIFO(FPGA_USE_XPM_FIFO)
   ) u_cdc (
-    .s_axis_aclk(s_axis_aclk), .s_axis_aresetn(s_axis_aresetn),
+    .s_axis_aclk(s_axis_aclk), .s_axis_freeze_n(1'b1), .s_axis_aresetn(s_axis_aresetn),
     .s_axis_tvalid(cdc_s_valid), .s_axis_tready(cdc_s_ready),
     .s_axis_i_vec(s_axis_i_vec), .s_axis_q_vec(s_axis_q_vec),
     .s_axis_tuser_frame_start(s_axis_tuser_frame_start),
@@ -294,7 +294,7 @@ module thermo5_ppa_frontend #(
     .INTERP_CENTERED_CUBIC(INTERP_CENTERED_CUBIC), .BYPASS_DPD(BYPASS_DPD),
     .USE_EXTERNAL_DSM(ENABLE_RUNTIME_DSM)
   ) u_frontend (
-    .clk(core_clk), .rst_n(core_aresetn), .enable(core_datapath_enable),
+    .clk(core_clk), .rdc_freeze_n(1'b1), .rst_n(core_aresetn), .enable(core_datapath_enable),
     .in_valid(core_valid), .in_ready(core_ready), .in_frame_start(core_frame_start),
     .in_frame_end(core_frame_end),
     .in_config_id(runtime_config_id),.in_reset_epoch(16'd0),

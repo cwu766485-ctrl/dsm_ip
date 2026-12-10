@@ -19,6 +19,8 @@ module dpd_vector16_memory_poly #(
 ) (
   input  wire logic                                      clk,
   input  wire logic                                      rst_n,
+  // Reset-sequencing hold (dsm_reset_seq); tie high when unused.
+  input  wire logic                                      rdc_freeze_n,
   input  wire logic [2:0]                                active_taps,
   input  wire logic signed [MAX_TAPS*COEFF_W-1:0]        c1_re, c1_im,
   input  wire logic signed [MAX_TAPS*COEFF_W-1:0]        c3_re, c3_im,
@@ -90,7 +92,7 @@ module dpd_vector16_memory_poly #(
     if (!rst_n) begin
       for (int stage = 0; stage < PIPE_STAGES; stage = stage + 1)
         meta_pipe[stage] <= '0;
-    end else if (in_ready || !out_valid) begin
+    end else if ((in_ready || !out_valid) && rdc_freeze_n) begin
       meta_pipe[0] <= in_valid ? in_meta : '0;
       for (int stage = 1; stage < PIPE_STAGES; stage = stage + 1)
         meta_pipe[stage] <= meta_pipe[stage-1];
@@ -102,7 +104,7 @@ module dpd_vector16_memory_poly #(
       .W(W), .COEFF_W(COEFF_W), .COEFF_FRAC(COEFF_FRAC),
       .MAX_TAPS(MAX_TAPS), .USE_EXTERNAL_TAPS(1)
     ) u_dpd (
-      .clk(clk), .rst_n(rst_n), .active_taps(active_taps),
+      .clk(clk), .rst_n(rst_n), .rdc_freeze_n(rdc_freeze_n), .active_taps(active_taps),
       .c1_re(c1_re), .c1_im(c1_im), .c3_re(c3_re), .c3_im(c3_im),
       .c5_re(c5_re), .c5_im(c5_im),
       .i_in(in_i_vec[lane*W +: W]), .q_in(in_q_vec[lane*W +: W]),

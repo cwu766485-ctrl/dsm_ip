@@ -1,3 +1,89 @@
+# 2026-11-26 SGT — Round 14 CDC/RDC convergence: 0 unwaived Errors/Warnings (EF1, MASH), OPEN items listed
+
+- Same worktree/branch/HEAD (`336c1ce` + uncommitted Rounds 11–14). No commit, merge, or promotion.
+- SpyGlass V-2023.12-SP1 final (`v14w_*`): RDC 0/0 (only SYNTH_89 ×2 waived as W01; no RDC-rule waiver); CDC 0 unwaived, 34 messages waived per architecture by 22 per-object waivers (`research/vcu118_arch/round12_cdc_rdc/round14_product_waivers.awl`), each backed by VC Formal F1–F4 or a design decision in `docs/verification/thermo5-round14-cdc-rdc-waivers.md`. Unwaived diff shows no over-matching.
+- RTL cleanups: latch-free runtime-DSM constants in `thermo5_dpd_axi_lite_cfg`, simulation-only checks under `translate_off`, redundant `$signed` removed; synchronizers in separate `always_ff` blocks (async reset kept).
+- Reset_sync04 Option B (synchronous-reset synchronizers) implemented and measured: 11 RDC Errors by default, clean only with `sync_reset yes`; reverted (saved), W22 waiver instead. Needs user acceptance.
+- DV: bubble default gap moved to beat 6 (ECO `aad03a2` timing; all bins, 8 seeds); negative checker expects interp2 event absent under ECO timing (root cause traced); `fifo_empty` uses dedicated frame-aligned vectors. `thermo5-vcs-regression` and `thermo5-axil-vcs-regression` exit 0; compile-time EF1/MASH PASS. VC Formal final RTL: F1(AW2) 23/23, F2 4/4, F3 7/7, F4 11/11.
+- FPGA OOC: per-path `set_max_delay -datapath_only` replaces asynchronous clock groups (fail-closed check); RS=1 routed PASS WNS +0.381 / WHS +0.004; CDC-11 ×2 in XPM wrapper dispositioned.
+- Environment: SpyGlass built-in CDC formal reports Not-Analyzed / hangs since 2026-11-25 18:14 (also on git HEAD); restart environment before signoff rerun.
+- Next: user decision on Reset_sync04 (W22 vs `sync_reset yes` + Option B); DC synthesis plan; product-depth F1 full proof.
+
+# 2026-11-25 SGT — Round 13 clock-ratio-free reset/drain ordering: CDC 0 Errors, RDC 0/0, OPEN decisions
+
+- Same worktree/branch/HEAD (`/home/ray/workspace/dsm_ip_cdc_rdc_round10`, `work/thermo5-round10-eco`, `336c1ce` + uncommitted Rounds 11–13). No commit, merge, or promotion.
+- Step 1: AXI-Lite reset waits for a four-phase core freeze acknowledge (`dsm_freeze_handshake`, 2-bit Gray epoch; `dsm_reset_seq` `ACK_TIMEOUT=32` escape with `timed_out`). VC Formal F4 `thermo5_r13_reset_order_harness` (free resets, stoppable free-tick clocks, metastability models): 11/11 PROVEN, 4/4 covers. The clock-ratio contract `(AXIL_RESET_HOLD+1)·T_axil > 3·T_core` is retired.
+- Step 2: drain completion = acknowledge + source accepted-beat snapshot vs core pop count. F3 (ratio assumptions removed) 7/7 PROVEN, 3/3 covers including drain completion.
+- Step 3: MASH output banks use per-entry write enables (freeze final term). `Ac_fifo01` Errors 8→0 (10 Partially-Proved Warnings); RDC stays 0/0; MASH bit-true/reset-epoch PASS with identical end times. Rejected: unmasked address (130 RDC Errors), SGDC `fifo` constraint (no effect).
+- Step 4: 4 baseline failures root-caused. `axil_register_access` fixed in DV (midrange tap probe now cap-aware; PASS at cap 4 and 1). `bubble_backpressure` and `axil_negative` trace to interpolator ECO `aad03a2`; `fifo_empty` is a vector/frame-alignment mismatch (passes with frame starts 1,8,15,36). Those 3 need a user decision. Legacy list: 14/17 PASS.
+- SpyGlass final (v9 EF1, v11 MASH): RDC 0 Errors 0 Warnings; CDC 0 Errors, 22 Warnings per architecture (new: `Ac_conv03` on `timed_out_q`), all dispositioned except `Reset_sync04` ×3.
+- Step 5: XPM OOC (Vivado 2026.1, ZU15EG, 125/218.75/100 MHz, `full`, pre-board): baseline `336c1ce` PASS WNS +0.357; Round 13 RS=0 PASS +0.450; RS=1 PASS +0.548 (WHS +0.007). Registers −8.5%, LUTs +0.6%, BRAM/DSP unchanged. RS=1 has no Vivado `report_cdc` Critical (baseline 25.7k from raw reset ports). Drain snapshot bundle routed at 0.44 ns but only clock-group constrained (integration item). Vectorless power not comparable.
+- Report: `docs/verification/thermo5-round13-ratio-free-ordering.md`; manifest regenerated.
+- Next: user decisions on `Reset_sync04` (A filter / B RTL), on the 3 baseline-failure expectations, and on the product-depth AFIFO/MASH FIFO full proofs; XSim rerun on Windows; review before promotion.
+
+# 2026-11-25 00:11 SGT — Round 12b CDC Warning disposition: VC Formal proofs, drain race fixed, OPEN items remain
+
+- Same worktree/branch/HEAD as Round 12 (uncommitted). New VC Formal harnesses `dv/uvm/formal/thermo5_r12_{afifo_cdc,cfg_cdc,drain_order}_harness.sv` + `run_thermo5_r12_cdc_formal.tcl`: free-tick asynchronous clocks, snipped synchronizer first stages with per-bit metastability models, power-on reset.
+- F2 (AXI-Lite config): 4/4 PROVEN (`cfg_ack_core` hold, mailbox hold, capture after sync, req hold) → closes `Ac_cdc01a` and mailbox `Ac_datahold01a`. F1 (Generic AFIFO): 20/20 PROVEN at ADDR_W=2; at product 466×16, 9 PROVEN (Gray source, metastability coherence, lemmas) and 14 pointer/occupancy properties bounded to depth 219–220 with no counterexample (full proof OPEN).
+- F3 falsified the original drain logic: a stale `ingress_closed` pulse after RUN 1→0→1→0 could end graceful stop while a beat was still in the FIFO (baseline race). Fixed with a four-phase drain request/acknowledge FSM in `tid32_thermo5_axi_lite_axis_frontend_tx.sv` (registered request; sticky ack; CANCEL on RUN return). F3 PROVES `a_acked_empty_is_empty` under the clock-ratio contract (f_core ≥ 1.5 f_axis, ≥ 2 core edges per AXI-Lite period); `c_drain_completes` cover inconclusive (drain completion shown in simulation).
+- SpyGlass v7 (final RTL): RDC EF1/MASH 0 Errors 0 Warnings; CDC 0 Errors (a temporary `Ac_glitch03` Error from a decoded request was fixed), 21 Warnings per architecture all dispositioned: 12 partial proofs → VC Formal (PROVEN or PROVEN-SMALL), 6 convergences → 4 design decisions + 2 drain-handshake items proven by F3, 3 `Reset_sync04` OPEN pending a choice between the tool-checked filter `filter_reset_resync` (measured: removes exactly those 3) and an RTL change to synchronous-reset data synchronizers.
+- Regression after the drain change: compile-time EF1/MASH bit-true and reset-epoch PASS (0 SVA/UVM errors); 17-test legacy list identical to the clean `336c1ce` baseline (13 PASS, 4 baseline FAIL).
+- Report: `docs/verification/thermo5-round12b-cdc-warning-disposition.md`; manifest updated. Next: decide Reset_sync04 option; product-depth AFIFO full proof; document clock-ratio contract; timing/PPA, XSim, XPM build.
+
+# 2026-11-24 21:50 SGT — Round 12 reset sequencing: Product Top RDC 0, CDC Warnings OPEN
+
+- Worktree/branch/HEAD: `/home/ray/workspace/dsm_ip_cdc_rdc_round10`, `work/thermo5-round10-eco`, `336c1ce2a2f4a780cc586eb77173240c141b9bbd` plus uncommitted Round 11/12 changes. No commit, merge, or promotion.
+- Root cause of all Round 11 RDC Errors: async-reset control → reset-less payload/storage on the same clock. SpyGlass V-2023.12-SP1 resetless-skip parameters are unsupported (measured 2,979→2,979), so a structural fix was used: `dsm_reset_seq` per domain (freeze first, reset HOLD cycles later; release reset first, freeze one cycle later), with `freeze_n` as the final enable term and write-address qualifier of every reset-less bank. Enabled only in `tid32_thermo5_compiletime_tx` (`RESET_SEQUENCER=1`); all other instances tie freeze high. Canonical DPD (no E4).
+- SpyGlass (`round12_product.sgdc`, no waiver/rfp/quasi_static): RDC EF1 2,979→0 and MASH 3,687→0 Errors, 0 Warnings, 3,369/3,955 paths Synchronized. CDC 0 Errors; CDC-goal Warnings 20→19 per architecture (9 `Ac_datahold01a`, 1 `Ac_cdc01a`, 3 `Ac_conv01`, 1 `Ac_conv02`, 2 `Ac_conv03`, 3 `Reset_sync04`) remain OPEN. Exploratory FIFO-formal run: AFIFO `Ac_fifo01` Partially-Proved; MASH banks 8 `Ac_fifo01` FAILED due to freeze-qualified address inferred as write pointer (counterexample analyzed, OPEN).
+- VCS: compile-time EF1/MASH bit-true and reset-under-PA-stall PASS with 0 SVA errors. Legacy regression lists per test identical to clean HEAD baseline: 13 PASS, 4 baseline-existing FAIL (bubble coverage, fifo_empty BITTRUE, axil MIDRANGE commit, axil illegal-frame tail event).
+- Contract change (compile-time top only): clocks must run during reset; interfaces drop within ≤3 local edges; `(AXIL_RESET_HOLD+1)·T_axil > 3·T_core`. Report: `docs/verification/thermo5-round12-cdc-rdc-reset-sequencing.md`; manifest `thermo5-round12-evidence-manifest.json`.
+- Next: prove partial CDC checks (block/VC Formal), resolve `Ac_conv01/03` and `Reset_sync04`, MASH bank FIFO inference, formal proof of sequencer ordering, timing/PPA of the freeze terms, contract documentation and review before promotion.
+
+# 2026-11-24 20:12 SGT — Round 11 Product closure plus AFIFO E4.1 static experiment, OPEN
+
+- Worktree/branch/HEAD: `/home/ray/workspace/dsm_ip_cdc_rdc_round10`, `work/thermo5-round10-eco`, `336c1ce2a2f4a780cc586eb77173240c141b9bbd`. No commit, merge, or promotion. The DPD-only Product Top baseline keeps canonical `rtl/axis/dsm_async_fifo.sv`.
+- Product Top baseline remains EF1/MASH CDC 0 Errors and RDC 2,979/3,687 Errors after DPD E4 plus the static compile-time `runtime_idle` fix. DPD E4 contributes −1,400 RDC Errors per architecture from Round 9; all 2,979/3,687 native paths remain OPEN.
+- AFIFO E4.1 block SpyGlass rerun on 466×16 exits 0: RDC Error 0 and structural CDC crossings 0, but `Ac_datahold01a` is only partially proved at depth 59/200. Four Product Top substitutions (EF1/MASH CDC/RDC) also exit 0 using only the matched DPD SGDC declaration: CDC stays 0 Errors with four partial checks; RDC worsens 2,979→2,982 and 3,687→3,690. Native deltas are 118 removed / 121 new / 2,861 or 3,569 retained; all rows OPEN. An earlier candidate SGDC with four AFIFO `sync_cell` declarations was discarded because SpyGlass reported them unused at Product Top.
+- VCS startup probe with `VCS_ARCH_OVERRIDE=linux` exits 1 because `/opt/Synopsys/vcs/V-2023.12-SP1/linux/bin/vcs1` is missing. AFIFO E4.1 466×16 functional regression, runtime reset, epoch exclusion, and Product scoreboard are NOT RUN. Do not promote the research candidate. Existing Round 11 EF1/MASH Product Top Golden 56-word and reset-under-stall runs remain PASS; pending-configuration reset remains FAIL at 59 versus 57 on both E4 and original baseline.
+- Evidence: `docs/verification/thermo5-round11-product-error-closure.md`, `thermo5-round11-evidence-manifest.json`, and the AFIFO E4.1 native path delta CSV/JSON. Next, resolve or explain E4.1's new reset crossings and prove bundled-data/abort flushing with VCS or a supported formal/simulation platform; keep PPA, runtime-reset Formal, and Vivado closure OPEN/NOT RUN.
+
+# 2026-11-24 15:35 SGT — Round 10 DPD and Generic AFIFO ECOs, OPEN
+
+- Worktree/branch/HEAD: `/home/ray/workspace/dsm_ip_cdc_rdc_round10`,
+  `work/thermo5-round10-eco`, `336c1ce2a2f4a780cc586eb77173240c141b9bbd`.
+  Canonical Product RTL remains unchanged; ECOs are research candidates.
+- DPD block native SpyGlass: baseline 60 RDC Errors; E2 75; E3 11; E4 0.
+  E4 CDC also has 0 Errors. The exact E4 reset synchronizer is reported as one
+  synchronized-reset Info path; zero waivers/suppressions/black boxes.
+- VCS baseline/E4 reset pulse plus 56-word replay, counter contract, and
+  random ready/valid protocol all PASS. Formal POR has 0 setup reset
+  violations, 7/7 assertions and 2/2 covers. Runtime reset proves 8/8
+  assertions and hits 4/4 covers with free `epoch_n`, but setup retains one
+  dynamic-reset violation group; runtime Formal remains OPEN. Mutation
+  falsifies three intended payload provenance assertions.
+- Round 9 ASIC Generic AFIFO product baseline is separately classified: EF1
+  CDC 1 / RDC 4,379 Errors; MASH CDC 1 / RDC 5,087 Errors. Research-only
+  Generic AFIFO E4 block candidate uses 466x16; native RDC is 32 -> 0, CDC is
+  0 Error / 1 bundled-data Warning (native ID 43), 19 RDC `moresimple` Info
+  rows overall (12 in the RDC goal, four synchronized-reset paths), no reported
+  waived messages. Functional reset/epoch and startup-skew scoreboards pass.
+  F1/F2/F4 property suites prove all assertions and hit all covers but each
+  has three Formal reset-setup groups. F3 watched-data provenance is
+  inconclusive at depth 25; F5 proves 8/9 assertions and is inconclusive on
+  watched provenance at depth 27. F3/F5 covers hit. Formal and candidate
+  acceptance remain OPEN; no product-top run or promotion.
+- FPGA missing 5-bit read-extended Gray group remains OPEN: Round 9 DCP is not
+  accessible from WSL, and Vivado, DC, and Yosys are unavailable here. No P&R
+  was restarted. PPA and Product Top propagation are NOT RUN.
+- Report and artifacts: `docs/verification/thermo5-round10-rtl-eco-cdc-rdc.md`,
+  DPD and Generic AFIFO native closure CSV/JSON, Round 9 Generic baseline JSON,
+  and evidence manifest. Raw run outputs are under ignored
+  `runs/thermo5_round10/`.
+- Next: resolve reset setup without freezing runtime reset, prove full-width
+  watched-data provenance and bundled-data CDC,
+  obtain the routed DCP and prove `expected=matched+eliminated`, then run
+  candidate PPA and product-top regressions before any promotion.
+
 # 2026-11-23 22:28 SGT — Round 7 consolidated CDC/RDC report, OPEN
 
 - Worktree/branch: `/home/ray/workspace/dsm_ip_cdc_rdc`,

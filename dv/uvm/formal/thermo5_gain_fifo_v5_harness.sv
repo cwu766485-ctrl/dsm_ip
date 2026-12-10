@@ -11,12 +11,12 @@ module thermo5_gain_fifo_v5_harness (
  wire [17:0] meta;
  wire signed [127:0] fi, fq;
  thermo5_vector_registered_ready_fifo #(.W(16),.LANES(8),.META_W(18)) fifo (
- .clk(clk),.rst_n(rst_n),.in_valid(in_valid && enable),.in_ready(),
+ .clk(clk),.rdc_freeze_n(1'b1), .rst_n(rst_n),.in_valid(in_valid && enable),.in_ready(),
  .in_meta(in_meta),.in_i_vec(in_i),.in_q_vec(in_q),
  .out_valid(valid),.out_ready(ready),.out_meta(meta),.out_i_vec(fi),.out_q_vec(fq));
  dsm_frame_gain_vector #(.W(16),.LANES(8),.GAIN_W(16),.GAIN_FRAC(14),
  .HOLD_STATE_ON_DISABLE(1'b0)) gain (
- .clk(clk),.rst_n(rst_n),.enable(enable),.in_valid(valid),.in_ready(ready),
+ .clk(clk),.rdc_freeze_n(1'b1), .rst_n(rst_n),.enable(enable),.in_valid(valid),.in_ready(ready),
  .in_frame_start(meta[0]),.in_frame_end(meta[1]),.in_frame_gain(meta[17:2]),
  .in_i_vec(fi),.in_q_vec(fq),.out_valid(),.out_ready(out_ready),
  .out_frame_start(),.out_frame_end(),.out_i_vec(),.out_q_vec());

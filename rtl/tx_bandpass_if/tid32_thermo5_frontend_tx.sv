@@ -33,6 +33,8 @@ module tid32_thermo5_frontend_tx #(
 ) (
   input  wire logic                                      clk,
   input  wire logic                                      rst_n,
+  // Reset-sequencing hold (dsm_reset_seq); tie high when unused.
+  input  wire logic                                      rdc_freeze_n,
   input  wire logic                                      enable,
   input  wire logic                                      in_valid,
   output wire logic                                      in_ready,
@@ -99,7 +101,7 @@ module tid32_thermo5_frontend_tx #(
   thermo5_vector_registered_ready_fifo #(
     .W(W), .LANES(IN_LANES), .META_W(GAIN_W+2)
   ) u_cdc_to_frame_gain_fifo (
-    .clk(clk), .rst_n(rst_n),
+    .clk(clk), .rst_n(rst_n), .rdc_freeze_n(rdc_freeze_n),
     .in_valid(in_valid && enable && ctx_space), .in_ready(ingress_ready), .in_meta(ingress_meta),
     .in_i_vec(in_i_vec), .in_q_vec(in_q_vec),
     .out_valid(ingress_valid), .out_ready(gain_input_ready),
@@ -111,7 +113,7 @@ module tid32_thermo5_frontend_tx #(
     .W(W), .LANES(IN_LANES), .GAIN_W(GAIN_W), .GAIN_FRAC(GAIN_FRAC),
     .HOLD_STATE_ON_DISABLE(HOLD_STATE_ON_DISABLE)
   ) u_frame_gain (
-    .clk(clk), .rst_n(rst_n), .enable(enable),
+    .clk(clk), .rst_n(rst_n), .rdc_freeze_n(rdc_freeze_n), .enable(enable),
     .in_valid(ingress_valid), .in_ready(gain_input_ready),
     .in_frame_start(ingress_frame_start), .in_frame_end(ingress_frame_end),
     .in_frame_gain(ingress_frame_gain),
@@ -154,7 +156,7 @@ module tid32_thermo5_frontend_tx #(
   // This word-atomic register boundary is also retained in the bypass option
   // so both configurations share the same temporal and timing contract.
   thermo5_vector_registered_ready_fifo #(.W(W), .LANES(DPD_LANES), .META_W(2)) u_interp_to_dpd_elastic (
-    .clk(clk), .rst_n(rst_n),
+    .clk(clk), .rst_n(rst_n), .rdc_freeze_n(rdc_freeze_n),
     .in_valid(i1_valid), .in_ready(i1_ready), .in_meta({i1_tail, i1_frame_start}),
     .in_i_vec(i1_i), .in_q_vec(i1_q),
     .out_valid(i1_buf_valid), .out_meta(i1_buf_meta), .out_ready(i1_buf_ready),
@@ -178,7 +180,7 @@ module tid32_thermo5_frontend_tx #(
         .W(W), .LANES(DPD_LANES), .COEFF_W(COEFF_W), .COEFF_FRAC(COEFF_FRAC),
         .MAX_TAPS(MAX_TAPS)
       ) u_memory_dpd (
-        .clk(clk), .rst_n(rst_n), .active_taps(dpd_active_taps),
+        .clk(clk), .rst_n(rst_n), .rdc_freeze_n(rdc_freeze_n), .active_taps(dpd_active_taps),
         .c1_re(c1_re), .c1_im(c1_im), .c3_re(c3_re), .c3_im(c3_im),
         .c5_re(c5_re), .c5_im(c5_im),
         .in_valid(i1_buf_valid), .in_ready(i1_buf_ready), .in_meta(i1_buf_meta),
@@ -190,7 +192,7 @@ module tid32_thermo5_frontend_tx #(
   endgenerate
 
   thermo5_vector_registered_ready_fifo #(.W(W), .LANES(DPD_LANES), .META_W(2)) u_dpd_to_interp_elastic (
-    .clk(clk), .rst_n(rst_n),
+    .clk(clk), .rst_n(rst_n), .rdc_freeze_n(rdc_freeze_n),
     .in_valid(dpd_valid), .in_ready(dpd_ready), .in_meta(dpd_meta),
     .in_i_vec(dpd_i), .in_q_vec(dpd_q),
     .out_valid(dpd_buf_valid), .out_meta(dpd_buf_meta), .out_ready(dpd_buf_ready),
@@ -236,7 +238,7 @@ module tid32_thermo5_frontend_tx #(
   thermo5_vector_registered_ready_fifo #(
     .W(W), .LANES(2*DPD_LANES), .META_W(PRE_META_W)
   ) u_interp2_to_tid_fifo (
-    .clk(clk), .rst_n(rst_n),
+    .clk(clk), .rst_n(rst_n), .rdc_freeze_n(rdc_freeze_n),
     .in_valid(i2_valid), .in_ready(i2_ready),
     .in_meta(pre_input_meta),
     .in_i_vec(i2_i), .in_q_vec(i2_q),
@@ -306,6 +308,9 @@ module thermo5_vector_registered_ready_fifo #(
 ) (
   input  wire logic                         clk,
   input  wire logic                         rst_n,
+  // Reset-sequencing hold (dsm_reset_seq); tie high when unused. While low,
+  // no transfer is offered or accepted, so the reset-less banks never load.
+  input  wire logic                         rdc_freeze_n,
   input  wire logic                         in_valid,
   output wire logic                         in_ready,
   input  wire logic [META_W-1:0]            in_meta,
@@ -323,9 +328,15 @@ module thermo5_vector_registered_ready_fifo #(
   logic signed [LANES*W-1:0] data_i_mem [0:1];
   logic signed [LANES*W-1:0] data_q_mem [0:1];
   logic push, pop;
+  // Reset-less bank write: rdc_freeze_n is the final enable term and also
+  // qualifies the write address, so no reset-domain control can reach the
+  // bank while the reset sequencer has the datapath frozen.
+  // rst_n keeps the original "no write while in reset" behavior exactly.
+  wire logic store = rst_n && push && rdc_freeze_n;
+  wire logic store_ptr = wr_ptr_q && rdc_freeze_n;
 
-  assign in_ready = (count_q != 2'd2);
-  assign out_valid = (count_q != 2'd0);
+  assign in_ready = (count_q != 2'd2) && rdc_freeze_n;
+  assign out_valid = (count_q != 2'd0) && rdc_freeze_n;
   assign out_meta = out_valid ? meta_mem[rd_ptr_q] : '0;
   assign out_i_vec = data_i_mem[rd_ptr_q];
   assign out_q_vec = data_q_mem[rd_ptr_q];
@@ -338,12 +349,8 @@ module thermo5_vector_registered_ready_fifo #(
       rd_ptr_q <= 1'b0;
       wr_ptr_q <= 1'b0;
     end else begin
-      if (push) begin
-        data_i_mem[wr_ptr_q] <= in_i_vec;
-        data_q_mem[wr_ptr_q] <= in_q_vec;
-        meta_mem[wr_ptr_q] <= in_meta;
+      if (push)
         wr_ptr_q <= ~wr_ptr_q;
-      end
       if (pop)
         rd_ptr_q <= ~rd_ptr_q;
 
@@ -352,6 +359,14 @@ module thermo5_vector_registered_ready_fifo #(
         2'b01: count_q <= count_q - 2'd1;
         default: count_q <= count_q;
       endcase
+    end
+  end
+
+  always_ff @(posedge clk) begin
+    if (store) begin
+      data_i_mem[store_ptr] <= in_i_vec;
+      data_q_mem[store_ptr] <= in_q_vec;
+      meta_mem[store_ptr] <= in_meta;
     end
   end
 endmodule

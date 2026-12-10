@@ -22,7 +22,7 @@ module tb_dpd_memory_poly_bittrue;
   always #5 clk = ~clk;
 
   dpd_memory_poly dut (
-    .clk(clk), .rst_n(rst_n), .active_taps(active_taps),
+    .clk(clk), .rdc_freeze_n(1'b1), .rst_n(rst_n), .active_taps(active_taps),
     .c1_re(c1_re), .c1_im(c1_im), .c3_re(c3_re), .c3_im(c3_im),
     .c5_re(c5_re), .c5_im(c5_im), .i_in(i_in), .q_in(q_in),
     .in_valid(in_valid), .in_ready(in_ready), .i_out(i_out), .q_out(q_out),

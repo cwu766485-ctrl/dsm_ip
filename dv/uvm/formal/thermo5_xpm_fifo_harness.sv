@@ -75,7 +75,7 @@ module thermo5_xpm_cdc_residual_harness(
     end
   end
   dsm_axis14_to_core8_cdc #(.USE_XPM_FIFO(1'b1)) dut(
-    .s_axis_aclk(s_axis_aclk),.s_axis_aresetn(rst_n),
+    .s_axis_aclk(s_axis_aclk),.s_axis_freeze_n(1'b1), .s_axis_aresetn(rst_n),
     .s_axis_tvalid(axis_valid),.s_axis_tready(in_ready),
     .s_axis_i_vec(axis_i),.s_axis_q_vec(axis_q),
     .s_axis_tuser_frame_start(axis_frame_start),.s_axis_tlast(1'b0),

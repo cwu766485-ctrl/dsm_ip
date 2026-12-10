@@ -31,6 +31,11 @@ module thermo5_dpd_axi_lite_cfg #(
 
   input  wire logic         core_clk,
   input  wire logic         core_aresetn,
+  // Core-domain reset-sequencing hold (dsm_reset_seq); tie high when unused.
+  // It is the final term of the mailbox capture enable: when the AXI-Lite
+  // domain reset is sequenced to assert only after the core is frozen, the
+  // core can never capture a mailbox that is changing because of reset.
+  input  wire logic         core_freeze_n,
   input  wire logic         dpd_config_boundary,
   input  wire logic         core_tx_active,
   input  wire logic         core_draining,
@@ -223,6 +228,51 @@ module thermo5_dpd_axi_lite_cfg #(
     endcase
   end
 
+  // Two-flop data synchronizers (AXI-Lite and core domains).
+  always_ff @(posedge s_axil_aclk or negedge s_axil_aresetn) begin
+    if (!s_axil_aresetn) begin
+      cfg_ack_sync1 <= 1'b0;
+      cfg_ack_sync2 <= 1'b0;
+      tx_active_sync1 <= 1'b0;
+      tx_active_sync2 <= 1'b0;
+      draining_sync1 <= 1'b0;
+      draining_sync2 <= 1'b0;
+      arch_ack_a1 <= 1'b0;
+      arch_ack_a2 <= 1'b0;
+      arch_error_a1 <= 1'b0;
+      arch_error_a2 <= 1'b0;
+    end else begin
+      cfg_ack_sync1 <= cfg_ack_core;
+      cfg_ack_sync2 <= cfg_ack_sync1;
+      tx_active_sync1 <= core_tx_active;
+      tx_active_sync2 <= tx_active_sync1;
+      draining_sync1 <= core_draining;
+      draining_sync2 <= draining_sync1;
+      arch_ack_a1 <= arch_ack_core;
+      arch_ack_a2 <= arch_ack_a1;
+      arch_error_a1 <= arch_error_core;
+      arch_error_a2 <= arch_error_a1;
+    end
+  end
+
+  always_ff @(posedge core_clk or negedge core_aresetn) begin
+    if (!core_aresetn) begin
+      cfg_req_sync1 <= 1'b0;
+      cfg_req_sync2 <= 1'b0;
+      run_sync1 <= 1'b0;
+      run_sync2 <= 1'b0;
+      arch_req_c1 <= 1'b0;
+      arch_req_c2 <= 1'b0;
+    end else begin
+      cfg_req_sync1 <= cfg_req_q;
+      cfg_req_sync2 <= cfg_req_sync1;
+      run_sync1 <= run_request_q;
+      run_sync2 <= run_sync1;
+      arch_req_c1 <= arch_req_q;
+      arch_req_c2 <= arch_req_c1;
+    end
+  end
+
   // AXI-Lite slave and source-domain shadow register bank. AW and W are
   // independently buffered; one write response is outstanding at a time.
   always_ff @(posedge s_axil_aclk or negedge s_axil_aresetn) begin
@@ -248,28 +298,22 @@ module thermo5_dpd_axi_lite_cfg #(
       cfg_mailbox_q <= {3'd1,64'h0000_0000_0000_4000,64'd0,64'd0,64'd0,64'd0,64'd0};
       cfg_req_q <= 1'b0;
       cfg_seen_ack_q <= 1'b0;
-      cfg_ack_sync1 <= 1'b0;
-      cfg_ack_sync2 <= 1'b0;
-      tx_active_sync1 <= 1'b0;
-      tx_active_sync2 <= 1'b0;
-      draining_sync1 <= 1'b0;
-      draining_sync2 <= 1'b0;
       cfg_busy_q <= 1'b0;
       cfg_done_q <= 1'b0;
       cfg_error_q <= 1'b0;
       arch_mailbox<=1;arch_req_q<=0;arch_seen_ack<=0;
       arch_busy_q<=0;arch_done_q<=0;arch_error_q<=0;
-      arch_ack_a1<=0;arch_ack_a2<=0;arch_error_a1<=0;arch_error_a2<=0;
       arch_active_status<=1;
     end else begin
-      arch_ack_a1<=arch_ack_core;arch_ack_a2<=arch_ack_a1;
-      arch_error_a1<=arch_error_core;arch_error_a2<=arch_error_a1;
-      cfg_ack_sync1 <= cfg_ack_core;
-      cfg_ack_sync2 <= cfg_ack_sync1;
-      tx_active_sync1 <= core_tx_active;
-      tx_active_sync2 <= tx_active_sync1;
-      draining_sync1 <= core_draining;
-      draining_sync2 <= draining_sync1;
+      // Without the runtime DSM the architecture mailbox registers keep their
+      // reset values; assign them in the clocked branch too so they are not
+      // inferred as latches. (All other writes to them are guarded by
+      // ENABLE_RUNTIME_DSM.)
+      if (!ENABLE_RUNTIME_DSM) begin
+        arch_mailbox<=1;arch_req_q<=0;arch_seen_ack<=0;
+        arch_busy_q<=0;arch_done_q<=0;arch_error_q<=0;
+        arch_active_status<=1;
+      end
       if (s_axil_bvalid && s_axil_bready) s_axil_bvalid <= 1'b0;
       if (s_axil_rvalid && s_axil_rready) s_axil_rvalid <= 1'b0;
       if (aw_take) begin
@@ -374,24 +418,15 @@ module thermo5_dpd_axi_lite_cfg #(
   // bundle is applied to the very frame-start word as it enters the DPD.
   always_ff @(posedge core_clk or negedge core_aresetn) begin
     if (!core_aresetn) begin
-      cfg_req_sync1 <= 1'b0;
-      cfg_req_sync2 <= 1'b0;
-      run_sync1 <= 1'b0;
-      run_sync2 <= 1'b0;
       cfg_ack_core <= 1'b0;
       cfg_pending_valid <= 1'b0;
       cfg_pending_core <= {3'd1,64'h0000_0000_0000_4000,64'd0,64'd0,64'd0,64'd0,64'd0};
       cfg_active_core <= {3'd1,64'h0000_0000_0000_4000,64'd0,64'd0,64'd0,64'd0,64'd0};
     end else begin
-      cfg_req_sync1 <= cfg_req_q;
-      cfg_req_sync2 <= cfg_req_sync1;
-      run_sync1 <= run_request_q;
-      run_sync2 <= run_sync1;
-
       if (!cfg_req_sync2) begin
         cfg_ack_core <= 1'b0;
         cfg_pending_valid <= 1'b0;
-      end else if (!cfg_ack_core && !cfg_pending_valid) begin
+      end else if (!cfg_ack_core && !cfg_pending_valid && core_freeze_n) begin
         cfg_pending_core <= cfg_mailbox_q;
         cfg_pending_valid <= 1'b1;
       end
@@ -412,11 +447,10 @@ module thermo5_dpd_axi_lite_cfg #(
 
   always_ff @(posedge core_clk or negedge core_aresetn) begin
     if(!core_aresetn) begin
-      arch_req_c1<=0;arch_req_c2<=0;arch_phase<=0;
+      arch_phase<=0;
       arch_ack_core<=0;arch_error_core<=0;arch_pending_core<=1;
       dsm_arch<=1;dsm_reset_pulse<=0;dsm_config_id<=0;
     end else begin
-      arch_req_c1<=arch_req_q;arch_req_c2<=arch_req_c1;
       dsm_reset_pulse<=0;
       if(ENABLE_RUNTIME_DSM) begin
         case(arch_phase)
@@ -435,14 +469,23 @@ module thermo5_dpd_axi_lite_cfg #(
           3: if(!arch_req_c2) begin arch_ack_core<=0;arch_phase<=0;end
           default:arch_phase<=0;
         endcase
+      end else begin
+        // Without the runtime DSM these registers keep their reset values;
+        // assigning them here avoids latch inference on reset-only flops.
+        arch_phase<=0;
+        arch_ack_core<=0;arch_error_core<=0;arch_pending_core<=1;
+        dsm_arch<=1;dsm_config_id<=0;
       end
     end
   end
 
+  // Elaboration-time parameter check for simulation; not synthesized.
+  // synopsys translate_off
   initial begin
     if (MAX_TAPS < 1 || MAX_TAPS > 4)
       $error("MAX_TAPS must be in [1,4]; got %0d",MAX_TAPS);
   end
+  // synopsys translate_on
 
 `ifndef SYNTHESIS
   logic [1:0] arch_mailbox_hold,arch_previous;

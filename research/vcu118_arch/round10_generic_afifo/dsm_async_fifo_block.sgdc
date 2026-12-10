@@ -1,0 +1,7 @@
+current_design dsm_async_fifo
+clock -name wr_clk -domain wr -period 4.571428571 -edge {0 2.285714286}
+clock -name rd_clk -domain rd -period 3.333333333 -edge {0 1.666666667}
+reset -name wr_rst_n -value 0 -async
+reset -name rd_rst_n -value 0 -async
+sync_cell -name dsm_fifo_wr_reset_sync -to_clk dsm_async_fifo.wr_clk -rdc
+sync_cell -name dsm_fifo_rd_reset_sync -to_clk dsm_async_fifo.rd_clk -rdc

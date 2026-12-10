@@ -9,7 +9,7 @@ module tb_mash_ii;
   wire [63:0] pa0,pa1;
   integer accepted=0,received=0,cycle=0,first_in=-1,first_out=-1,last_out=-1;
   always #2285.714 clk=~clk;
-  thermo5_mash_backend dut(.clk(clk),.rst_n(rst_n),.stop_req(1'b0),.drain_done(),
+  thermo5_mash_backend dut(.clk(clk),.rdc_freeze_n(1'b1), .rst_n(rst_n),.stop_req(1'b0),.drain_done(),
     .in_valid(in_valid),.in_ready(in_ready),.in_i_poly_vec(512'd0),.in_q_poly_vec(512'd0),
     .in_config_id(transaction_id),.in_epoch(16'd1),.in_frame_start(1'b0),.in_frame_end(1'b0),.in_tail(1'b0),
     .out_valid(out_valid),.out_ready(out_ready),.out_stage1_data(),.out_stage2_data(),

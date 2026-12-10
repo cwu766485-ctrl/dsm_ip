@@ -115,7 +115,7 @@ module tid32_thermo5_axis_frontend_tx #(
   endgenerate
 
   dsm_axis14_to_core8_cdc #(.W(W), .GAIN_W(GAIN_W), .USE_XPM_FIFO(FPGA_USE_XPM_FIFO)) u_cdc (
-    .s_axis_aclk(s_axis_aclk), .s_axis_aresetn(s_axis_aresetn),
+    .s_axis_aclk(s_axis_aclk), .s_axis_freeze_n(1'b1), .s_axis_aresetn(s_axis_aresetn),
     .s_axis_tvalid(cdc_s_valid), .s_axis_tready(cdc_s_ready),
     .s_axis_i_vec(s_axis_i_vec), .s_axis_q_vec(s_axis_q_vec),
     .s_axis_tuser_frame_start(s_axis_tuser_frame_start),
@@ -134,7 +134,7 @@ module tid32_thermo5_axis_frontend_tx #(
     .STEP(STEP), .TIDSM_ORDER(TIDSM_ORDER), .MAX_TAPS(DPD_MAX_TAPS), .INTERP_TAPS(INTERP_TAPS),
     .INTERP_CENTERED_CUBIC(INTERP_CENTERED_CUBIC), .BYPASS_DPD(BYPASS_DPD),
     .HOLD_STATE_ON_DISABLE(ENABLE_LOW_POWER_CTRL)) u_frontend (
-    .clk(core_clk), .rst_n(core_aresetn), .enable(frontend_enable_q),
+    .clk(core_clk), .rdc_freeze_n(1'b1), .rst_n(core_aresetn), .enable(frontend_enable_q),
     .in_valid(core_valid), .in_ready(core_ready), .in_frame_start(core_frame_start),
     .in_frame_end(core_frame_end),
     .in_frame_gain(core_frame_gain), .in_i_vec(core_i_vec), .in_q_vec(core_q_vec),

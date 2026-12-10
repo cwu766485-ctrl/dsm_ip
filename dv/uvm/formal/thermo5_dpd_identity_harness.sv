@@ -11,7 +11,7 @@ module thermo5_identity_harness(
   logic [10:0] expected_valid;
   wire advance=out_ready || !out_valid;
   dpd_memory_poly #(.MAX_TAPS(1),.USE_EXTERNAL_TAPS(1)) dut(
-    .clk(clk),.rst_n(rst_n),.active_taps(3'd1),
+    .clk(clk),.rdc_freeze_n(1'b1), .rst_n(rst_n),.active_taps(3'd1),
     .c1_re(16'sd16384),.c1_im(16'sd0),.c3_re(16'sd0),.c3_im(16'sd0),
     .c5_re(16'sd0),.c5_im(16'sd0),.i_in(i_in),.q_in(q_in),
     .in_valid(in_valid),.in_ready(in_ready),.i_out(i_out),.q_out(q_out),

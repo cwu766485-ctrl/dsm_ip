@@ -17,7 +17,7 @@ module thermo5_fault_stale_fifo_tb;
   always #2.285714 rd_clk = ~rd_clk;
 
   dsm_async_fifo #(.DATA_W(DATA_W), .ADDR_W(3)) dut (
-    .wr_clk, .wr_rst_n, .wr_data, .wr_valid, .wr_ready, .wr_full,
+    .wr_clk, .wr_freeze_n(1'b1), .wr_rst_n, .wr_data, .wr_valid, .wr_ready, .wr_full,
     .rd_clk, .rd_rst_n, .rd_data, .rd_valid, .rd_ready, .rd_empty
   );
 

@@ -21,7 +21,7 @@ module tb_dpd_identity_exhaustive;
 
   dpd_memory_poly #(.W(16), .COEFF_W(16), .COEFF_FRAC(14),
                     .MAX_TAPS(1), .USE_EXTERNAL_TAPS(0)) dut (
-    .clk(clk), .rst_n(rst_n), .active_taps(3'd1),
+    .clk(clk), .rdc_freeze_n(1'b1), .rst_n(rst_n), .active_taps(3'd1),
     .c1_re(16'sd16384), .c1_im(16'sd0),
     .c3_re(16'sd0), .c3_im(16'sd0),
     .c5_re(16'sd0), .c5_im(16'sd0),

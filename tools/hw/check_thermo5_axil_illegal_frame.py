@@ -37,6 +37,16 @@ EXPECTED_EVENTS = (
         ),
         "centered cubic frame-end vector was followed by same-frame data",
     ),
+)
+
+# Since the centered-cubic pipeline timing ECO (aad03a2) the interpolator adds
+# two output pipeline stages. Interp1's output frame flags are unchanged apart
+# from that latency, but in this scenario the malformed frame-end/tail vector
+# now reaches interp2 as the last vector before the test stops the stream and
+# applies the public reset, so the same-frame vector that would trip interp2's
+# frame-tail assertion is flushed by the reset. The interp2 event is therefore
+# required to be ABSENT; its presence means the timing or stimulus changed.
+ABSENT_EVENTS = (
     (
         "centered_cubic_stage2_frame_tail",
         re.compile(
@@ -62,13 +72,20 @@ def audit_log_text(text: str) -> dict[str, object]:
                 f"{name}: expected one matching RTL event; found {len(events)}"
             )
         found[name] = len(events)
+    for name, event_re, _message in ABSENT_EVENTS:
+        events = event_re.findall(text)
+        if events:
+            raise ExpectedNegativeCheckError(
+                f"{name}: expected no matching RTL event under the ECO timing; "
+                f"found {len(events)}"
+            )
 
     cdc_message = EXPECTED_EVENTS[0][2]
     cubic_message = EXPECTED_EVENTS[1][2]
-    if text.count(cdc_message) != 1 or text.count(cubic_message) != 2:
+    if text.count(cdc_message) != 1 or text.count(cubic_message) != 1:
         raise ExpectedNegativeCheckError(
             "expected CDC assertion message once and centered-cubic frame-tail "
-            f"message twice; found {text.count(cdc_message)} and "
+            f"message once; found {text.count(cdc_message)} and "
             f"{text.count(cubic_message)}"
         )
 

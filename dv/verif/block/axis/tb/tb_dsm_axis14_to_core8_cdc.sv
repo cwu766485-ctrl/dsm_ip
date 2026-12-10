@@ -25,7 +25,7 @@ module tb_dsm_axis14_to_core8_cdc #(
   integer accepted_before_enable;
 
   dsm_axis14_to_core8_cdc #(.W(W), .GAIN_W(W), .FIFO_ADDR_W(4), .USE_XPM_FIFO(USE_XPM_FIFO)) dut (
-    .s_axis_aclk(s_clk), .s_axis_aresetn(s_rst_n), .s_axis_tvalid(s_valid), .s_axis_tready(s_ready),
+    .s_axis_aclk(s_clk), .s_axis_freeze_n(1'b1), .s_axis_aresetn(s_rst_n), .s_axis_tvalid(s_valid), .s_axis_tready(s_ready),
     .s_axis_i_vec(s_i), .s_axis_q_vec(s_q), .s_axis_tuser_frame_start(s_frame_start),
     .s_axis_tlast(1'b0),
     .s_axis_tuser_frame_gain(s_gain), .s_axis_fifo_full(fifo_full),

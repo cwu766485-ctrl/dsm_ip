@@ -45,7 +45,7 @@ module thermo5_cdc_frame_start_alignment_harness (
     .W(16), .GAIN_W(16), .FIFO_ADDR_W(4),
     .SRC_LANES(14), .CORE_LANES(8), .USE_XPM_FIFO(1'b0)
   ) dut (
-    .s_axis_aclk(s_axis_aclk), .s_axis_aresetn(rst_n),
+    .s_axis_aclk(s_axis_aclk), .s_axis_freeze_n(1'b1), .s_axis_aresetn(rst_n),
     .s_axis_tvalid(source_valid), .s_axis_tready(source_ready),
     .s_axis_i_vec('0), .s_axis_q_vec('0),
     .s_axis_tuser_frame_start(source_start), .s_axis_tlast(source_last),

@@ -3,8 +3,13 @@
 
 // Product top with one synthesis-time DSM selection. AXI-Lite retains RUN/STOP
 // and DPD coefficient configuration; runtime architecture registers are absent.
-// One common asynchronous reset aborts the complete transmitter epoch. Reset
-// release is synchronized independently to each clock domain.
+// One common asynchronous reset aborts the complete transmitter epoch. Each
+// clock domain (AXI-Lite, source, core) uses one dsm_reset_seq inside the
+// product wrapper: its interfaces and reset-less datapath are frozen before
+// the local reset asserts and released after it deasserts. The AXI-Lite
+// reset is ordered after the core freeze. All three clocks must run while
+// common_aresetn is asserted, held for at least eight local clock cycles of
+// the slowest clock.
 module tid32_thermo5_compiletime_tx #(
   parameter int DSM_ARCH = 0,
   parameter int W = 16,
@@ -63,24 +68,14 @@ module tid32_thermo5_compiletime_tx #(
   output wire logic pa_tail,
   output wire logic [15:0] pa_config_id
 );
-  wire logic s_axil_aresetn_local;
-  wire logic s_axis_aresetn_local;
-  wire logic core_aresetn_local;
 
-  dsm_reset_sync u_axil_reset_sync (
-    .clk(s_axil_aclk), .arst_n(common_aresetn), .srst_n(s_axil_aresetn_local)
-  );
-  dsm_reset_sync u_axis_reset_sync (
-    .clk(s_axis_aclk), .arst_n(common_aresetn), .srst_n(s_axis_aresetn_local)
-  );
-  dsm_reset_sync u_core_reset_sync (
-    .clk(core_clk), .arst_n(common_aresetn), .srst_n(core_aresetn_local)
-  );
-
+  // Elaboration-time parameter check for simulation; not synthesized.
+  // synopsys translate_off
   initial begin
     if (DSM_ARCH < 0 || DSM_ARCH > 2)
       $error("DSM_ARCH must be 0 (EF1), 1 (EF2), or 2 (MASH 1-1)");
   end
+  // synopsys translate_on
 
   tid32_thermo5_axi_lite_axis_frontend_tx #(
     .W(W),.GAIN_W(GAIN_W),.STEP(DSM_ARCH==0 ? 7168 : 5120),
@@ -88,19 +83,20 @@ module tid32_thermo5_compiletime_tx #(
     .INTERP_CENTERED_CUBIC(INTERP_CENTERED_CUBIC),.BYPASS_DPD(BYPASS_DPD),
     .FPGA_USE_XPM_FIFO(FPGA_USE_XPM_FIFO),.COMMON_RESET_EPOCH(1'b1),
     .TIDSM_ORDER(2),
-    .ENABLE_RUNTIME_DSM(1'b0),.STATIC_DSM_ARCH(DSM_ARCH)
+    .ENABLE_RUNTIME_DSM(1'b0),.STATIC_DSM_ARCH(DSM_ARCH),
+    .RESET_SEQUENCER(1'b1)
   ) u_product (
-    .s_axil_aclk(s_axil_aclk),.s_axil_aresetn(s_axil_aresetn_local),
+    .s_axil_aclk(s_axil_aclk),.s_axil_aresetn(common_aresetn),
     .s_axil_awaddr(s_axil_awaddr),.s_axil_awvalid(s_axil_awvalid),.s_axil_awready(s_axil_awready),
     .s_axil_wdata(s_axil_wdata),.s_axil_wstrb(s_axil_wstrb),.s_axil_wvalid(s_axil_wvalid),.s_axil_wready(s_axil_wready),
     .s_axil_bresp(s_axil_bresp),.s_axil_bvalid(s_axil_bvalid),.s_axil_bready(s_axil_bready),
     .s_axil_araddr(s_axil_araddr),.s_axil_arvalid(s_axil_arvalid),.s_axil_arready(s_axil_arready),
     .s_axil_rdata(s_axil_rdata),.s_axil_rresp(s_axil_rresp),.s_axil_rvalid(s_axil_rvalid),.s_axil_rready(s_axil_rready),
-    .s_axis_aclk(s_axis_aclk),.s_axis_aresetn(s_axis_aresetn_local),
+    .s_axis_aclk(s_axis_aclk),.s_axis_aresetn(common_aresetn),
     .s_axis_tvalid(s_axis_tvalid),.s_axis_tready(s_axis_tready),.s_axis_tlast(s_axis_tlast),
     .s_axis_i_vec(s_axis_i_vec),.s_axis_q_vec(s_axis_q_vec),
     .s_axis_tuser_frame_start(s_axis_tuser_frame_start),.s_axis_tuser_frame_gain(s_axis_tuser_frame_gain),
-    .s_axis_fifo_full(s_axis_fifo_full),.core_clk(core_clk),.core_aresetn(core_aresetn_local),
+    .s_axis_fifo_full(s_axis_fifo_full),.core_clk(core_clk),.core_aresetn(common_aresetn),
     .core_underflow(core_underflow),.core_protocol_error(core_protocol_error),
     .core_run_request(core_run_request),.core_tx_active(core_tx_active),
     .pa_valid(pa_valid),.pa_data(pa_data),.pa_ready(pa_ready),

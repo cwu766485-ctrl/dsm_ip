@@ -64,7 +64,7 @@ module thermo5_runtime_dsm_backend #(
     .in_ready(ef2_ready),.in_i_poly_vec(in_i_vec),.in_q_poly_vec(in_q_vec),
     .pa_valid(ef2_valid),.pa_ready(pa_ready),.pa_data(ef2_data));
   thermo5_mash_backend #(.W(W),.USE_ACCUMULATOR_RESIDUE(1'b1)) u_mash(
-    .clk(clk),.rst_n(live && arch==2),.stop_req(1'b0),.drain_done(),
+    .clk(clk),.rdc_freeze_n(1'b1), .rst_n(live && arch==2),.stop_req(1'b0),.drain_done(),
     .in_valid(in_valid && in_ready && arch==2),.in_ready(mash_ready),
     .in_i_poly_vec(in_i_vec),.in_q_poly_vec(in_q_vec),
     .in_config_id(in_config_id),.in_epoch(in_epoch),

@@ -1,0 +1,17 @@
+architecture,destination_family,round9_errors,round11_dpd_e4_errors_before_idle_eco,delta,remaining_status
+EF1,DPD memory lanes,3640,2304,-1336,OPEN
+EF1,DPD-to-interpolator elastic,154,90,-64,OPEN
+EF1,DSM Backend,72,72,0,OPEN
+EF1,Frame Gain,217,217,0,OPEN
+EF1,Frontend metadata FIFO,76,76,0,OPEN
+EF1,Generic AFIFO / ingress gearbox,96,96,0,OPEN
+EF1,Interpolator-to-DPD elastic,62,62,0,OPEN
+EF1,Interpolator-to-DSM FIFO,62,62,0,OPEN
+MASH,DPD memory lanes,3640,2304,-1336,OPEN
+MASH,DPD-to-interpolator elastic,154,90,-64,OPEN
+MASH,DSM Backend,780,780,0,OPEN
+MASH,Frame Gain,217,217,0,OPEN
+MASH,Frontend metadata FIFO,76,76,0,OPEN
+MASH,Generic AFIFO / ingress gearbox,96,96,0,OPEN
+MASH,Interpolator-to-DPD elastic,62,62,0,OPEN
+MASH,Interpolator-to-DSM FIFO,62,62,0,OPEN

@@ -16,7 +16,7 @@ module tb_thermo5_done_w1c_priority;
  .s_axil_aclk(ac),.s_axil_aresetn(rst),.s_axil_awaddr(awaddr),.s_axil_awvalid(awv),.s_axil_awready(awr),
  .s_axil_wdata(wd),.s_axil_wstrb(ws),.s_axil_wvalid(wv),.s_axil_wready(wr),.s_axil_bresp(bp),.s_axil_bvalid(bv),.s_axil_bready(br),
  .s_axil_araddr(araddr),.s_axil_arvalid(arv),.s_axil_arready(arready),.s_axil_rdata(rd),.s_axil_rresp(rp),.s_axil_rvalid(rv),.s_axil_rready(rr),
- .core_clk(cc),.core_aresetn(rst),.dpd_config_boundary(boundary),.core_tx_active(1'b0),.core_draining(1'b0),
+ .core_clk(cc),.core_freeze_n(1'b1), .core_aresetn(rst),.dpd_config_boundary(boundary),.core_tx_active(1'b0),.core_draining(1'b0),
  .core_enable(),.run_request(),.dpd_active_taps(),.c1_re(),.c1_im(),.c3_re(),.c3_im(),.c5_re(),.c5_im(),.cfg_busy(busy),.cfg_done(done),.cfg_error(err));
  covergroup priority_cg;
   option.per_instance=1;

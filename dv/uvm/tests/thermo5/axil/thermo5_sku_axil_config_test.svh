@@ -24,6 +24,15 @@ class thermo5_sku_axil_base_test extends thermo5_sku_bittrue_test;
     return 2;
   endfunction
 
+  // DPD_MAX_TAPS elaborated by thermo5_sku_uvm_tb (default 4).
+  function int unsigned elaborated_max_taps();
+`ifdef THERMO5_DPD_MAX_TAPS
+    return `THERMO5_DPD_MAX_TAPS;
+`else
+    return 4;
+`endif
+  endfunction
+
   virtual function bit [386:0] configured_payload();
     if (configured_active_taps()==1)
       return {3'd1,64'h0000_0000_0000_4000,64'd0,64'd0,64'd0,64'd0,64'd0};
@@ -177,29 +186,37 @@ class thermo5_sku_axil_base_test extends thermo5_sku_bittrue_test;
     axil_write(8'h04,32'h4,0,1,resp);
     if (resp!=2'b00) `uvm_fatal("AXIL_W1C","STATUS W1C write failed")
 
-    // Shadow TAPS remains software-writable even when MAX_TAPS=1. Preserve
-    // that behavior in coverage: the illegal value must read back, its COMMIT
-    // must be rejected, and the active product image must remain one tap.
-    axil_write(8'h08,32'd2,0,0,resp);
-    if (resp!=2'b00) `uvm_fatal("AXIL_TAPS_MIDRANGE","Shadow tap value 2 was not writable")
-    axil_read(8'h08,rdata,resp);
-    if (resp!=2'b00 || rdata[2:0]!=3'd2)
-      `uvm_fatal("AXIL_TAPS_MIDRANGE_READBACK","Illegal shadow tap value did not read back")
-    axil_write(8'h00,32'h2,0,0,resp);
-    if (resp!=2'b10) `uvm_fatal("AXIL_TAPS_MIDRANGE_COMMIT","Tap value 2 was not rejected by COMMIT")
-    axil_read(8'h04,rdata,resp);
-    if (resp!=2'b00 || rdata[2:0]!=3'b100 || rdata[4:3]!=2'b00 ||
-        vif.dpd_active_taps!==3'd1)
-      `uvm_fatal("AXIL_TAPS_MIDRANGE_ACTIVE",
-        $sformatf("Rejected tap count changed active image or STATUS: active=%0d status=%08x",
-          vif.dpd_active_taps,rdata))
-    axil_write(8'h04,32'h4,0,0,resp);
-    if (resp!=2'b00) `uvm_fatal("AXIL_TAPS_MIDRANGE_W1C","Could not clear rejected tap error")
-    axil_write(8'h08,32'd0,0,0,resp);
-    if (resp!=2'b00) `uvm_fatal("AXIL_TAPS_MIDRANGE_RESTORE","Could not restore shadow tap value")
-    axil_read(8'h08,rdata,resp);
-    if (resp!=2'b00 || rdata[2:0]!=3'd0)
-      `uvm_fatal("AXIL_TAPS_MIDRANGE_RESTORE_READBACK","Restored shadow tap value mismatch")
+    // Shadow TAPS remains software-writable above the elaborated cap. For
+    // caps below 4, probe the first value above the cap (2 for the MAX_TAPS=1
+    // product): it must read back, its COMMIT must be rejected, and the active
+    // image must not change. A cap of 4 is covered by the value-5 check below.
+    if (elaborated_max_taps() < 4) begin
+      bit [2:0] mid_taps, active_before;
+      mid_taps = elaborated_max_taps() + 1;
+      active_before = vif.dpd_active_taps;
+      axil_write(8'h08,32'(mid_taps),0,0,resp);
+      if (resp!=2'b00) `uvm_fatal("AXIL_TAPS_MIDRANGE",
+        $sformatf("Shadow tap value %0d was not writable",mid_taps))
+      axil_read(8'h08,rdata,resp);
+      if (resp!=2'b00 || rdata[2:0]!=mid_taps)
+        `uvm_fatal("AXIL_TAPS_MIDRANGE_READBACK","Illegal shadow tap value did not read back")
+      axil_write(8'h00,32'h2,0,0,resp);
+      if (resp!=2'b10) `uvm_fatal("AXIL_TAPS_MIDRANGE_COMMIT",
+        $sformatf("Tap value %0d was not rejected by COMMIT",mid_taps))
+      axil_read(8'h04,rdata,resp);
+      if (resp!=2'b00 || rdata[2:0]!=3'b100 || rdata[4:3]!=2'b00 ||
+          vif.dpd_active_taps!==active_before)
+        `uvm_fatal("AXIL_TAPS_MIDRANGE_ACTIVE",
+          $sformatf("Rejected tap count changed active image or STATUS: active=%0d status=%08x",
+            vif.dpd_active_taps,rdata))
+      axil_write(8'h04,32'h4,0,0,resp);
+      if (resp!=2'b00) `uvm_fatal("AXIL_TAPS_MIDRANGE_W1C","Could not clear rejected tap error")
+      axil_write(8'h08,32'd0,0,0,resp);
+      if (resp!=2'b00) `uvm_fatal("AXIL_TAPS_MIDRANGE_RESTORE","Could not restore shadow tap value")
+      axil_read(8'h08,rdata,resp);
+      if (resp!=2'b00 || rdata[2:0]!=3'd0)
+        `uvm_fatal("AXIL_TAPS_MIDRANGE_RESTORE_READBACK","Restored shadow tap value mismatch")
+    end
 
     axil_write(8'h08,32'd5,0,0,resp);
     if (resp!=2'b00) `uvm_fatal("AXIL_TAPS_UPPER","Upper-bound tap shadow write failed")

@@ -66,10 +66,13 @@ module thermo5_mash11_core #(
   logic [2*CHANNELS-1:0] pa_stage1_data_reg, pa_stage2_data_reg;
   integer d;
 
+  // Elaboration-time parameter check for simulation; not synthesized.
+  // synopsys translate_off
   initial begin
     if (CHANNELS < 2 || (CHANNELS % 2) != 0) $error("CHANNELS must be even and at least two");
     if (STAGE_DELAY_WORDS < 1) $error("STAGE_DELAY_WORDS must be positive");
   end
+  // synopsys translate_on
 
   // Both TID blocks accept one complete polyphase word each fabric clock.  The
   // internal GT-boundary registers are always drained into the next stage / PA
@@ -196,7 +199,9 @@ module thermo5_mash11_core #(
             output_fifo_count <= 2;
           end
         end else begin
+          // synopsys translate_off
           if (output_fifo_count == 0) $error("TID-MASH output FIFO underflow");
+          // synopsys translate_on
           pa_valid_reg <= 1'b1;
           pa_stage1_data_reg <= output_fifo_s1[0];
           pa_stage2_data_reg <= output_fifo_s2[0];

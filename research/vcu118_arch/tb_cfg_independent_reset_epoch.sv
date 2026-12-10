@@ -14,7 +14,7 @@ module tb_cfg_independent_reset_epoch;
     .s_axil_wstrb(4'hf),.s_axil_wvalid(wvalid),.s_axil_wready(wready),
     .s_axil_bresp(bresp),.s_axil_bvalid(bvalid),.s_axil_bready(1'b1),
     .s_axil_araddr(8'b0),.s_axil_arvalid(1'b0),.s_axil_rready(1'b1),
-    .core_clk(core_clk),.core_aresetn(core_rstn),.dpd_config_boundary(boundary),
+    .core_clk(core_clk),.core_freeze_n(1'b1), .core_aresetn(core_rstn),.dpd_config_boundary(boundary),
     .core_tx_active(1'b0),.core_draining(1'b0),.c1_re(c1_re),
     .dsm_switch_idle(1'b1),.dsm_source_locked(1'b0));
   task automatic write_reg(input [7:0] addr,input [31:0] data);

@@ -34,7 +34,7 @@ module tb_dpd_memory_poly_counter_contract;
   always #5 clk = ~clk;
 
   dpd_memory_poly #(.MAX_TAPS(1)) dut (
-    .clk(clk), .rst_n(rst_n), .active_taps(active_taps),
+    .clk(clk), .rdc_freeze_n(1'b1), .rst_n(rst_n), .active_taps(active_taps),
     .c1_re(c1_re), .c1_im(c1_im), .c3_re(c3_re), .c3_im(c3_im),
     .c5_re(c5_re), .c5_im(c5_im), .i_in(i_in), .q_in(q_in),
     .i_tap_vec(16'd0), .q_tap_vec(16'd0),

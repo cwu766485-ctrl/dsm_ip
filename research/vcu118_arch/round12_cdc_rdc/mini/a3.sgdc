@@ -1,0 +1,5 @@
+current_design mini_a3
+clock -name clk -domain core -period 4
+reset -name arst_n -value 0 -async
+reset -name mini_a3.u_seq.rst_q -value 0 -async
+qualifier -name mini_a3.u_seq.frz_q -from_rst mini_a3.u_seq.rst_q -rdc

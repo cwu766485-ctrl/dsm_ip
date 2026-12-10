@@ -1,0 +1,47 @@
+# Thermo5 Product Top (tid32_thermo5_compiletime_tx, EF1 and MASH 1-1)
+# SpyGlass CDC waivers, Round 14.
+#
+# Every waiver matches one rule and the exact objects of one native message
+# (or one family of identical-structure messages); none matches on the
+# SpyGlass formal status text, so a waiver cannot hide a status change.
+# Evidence for each ID (W01..W22) is in
+# docs/verification/thermo5-round14-cdc-rdc-waivers.md. RDC has no waivers
+# (0 Errors, 0 Warnings without any).
+
+# ---------------------------------------------------------------- SYNTH_89
+waive -rules SYNTH_89 -regexp -msg {.*Initial Assignment at Declaration for \( (r_q|p_q) \) is ignored by synthesis.*} -comment "W01 dsm_freeze_handshake declaration value is a simulation/formal start state only; the handshake converges from any power-up state (VC Formal F4)"
+
+# --------------------------------------------------------------- Ac_cdc01a
+waive -rules Ac_cdc01a -regexp -msg {.*from '[^']*u_async_fifo \.rd_gray_q\[4\]' to '[^']*u_async_fifo \.rd_gray_wr_sync1_q\[4\]'.*} -comment "W02 Gray read pointer into write domain: skipped intermediate values are allowed; F1 proves Gray one-hot, metastability coherence and no overflow"
+waive -rules Ac_cdc01a -regexp -msg {.*from '[^']*u_axil_core_freeze_hs \.p_q\[1\]' to '[^']*u_axil_core_freeze_hs \.a1_q\[1\]'.*} -comment "W03 freeze handshake echo: Gray state held until the request changes; F4 proves reset ordering through this path"
+waive -rules Ac_cdc01a -regexp -msg {.*from '[^']*u_cfg\.cfg_ack_core' to '[^']*u_cfg\.cfg_ack_sync1'.*} -comment "W04 four-phase configuration acknowledge: F2 a_ack_hold proves every level is held until it reaches cfg_ack_sync2, for any clock ratio"
+waive -rules Ac_cdc01a -regexp -msg {.*from '[^']*tx_active_status_c' to '[^']*u_cfg\.tx_active_sync1'.*} -comment "W05 diagnostic status level held >= 4 core clocks per change; coalescing allowed by design; product uses it only as STATUS read data"
+waive -rules Ac_cdc01a -regexp -msg {.*from '[^']*draining_status_c' to '[^']*u_cfg\.draining_sync1'.*} -comment "W06 diagnostic status level held >= 4 core clocks per change; coalescing allowed by design; product uses it only as STATUS read data"
+waive -rules Ac_cdc01a -regexp -msg {.*from '[^']*drain_req_c' to '[^']*drain_req_s1'.*} -comment "W07 four-phase drain request held until acknowledged; F3 (ratio-free) proves the drain protocol"
+
+# --------------------------------------------------------------- Ac_conv01
+waive -rules Ac_conv01 -regexp -msg {.*synchronizers \([^)]*u_cfg\.cfg_req_sync1,[^)]*u_cfg\.run_sync1\) converge on flop '[^']*u_cfg\.cfg_pending_valid'.*} -comment "W08 independent software controls; arrival order only selects which DPD frame boundary applies the configuration; F2 protocol unaffected"
+waive -rules Ac_conv01 -regexp -msg {.*synchronizers \([^)]*wr_gray_rd_sync1_q\[4:0\],[^)]*drain_ack_c1\) converge on combinational gate '[^']*drain_complete'.*} -comment "W09 drain decision uses acknowledge plus accepted-beat snapshot; F3 a_drain_complete_safe proven without clock-ratio assumption"
+waive -rules Ac_conv01 -regexp -msg {.*synchronizers \([^)]*wr_gray_rd_sync1_q\[4:0\],[^)]*source_error_c1\) converge on combinational gate '[^']*core_protocol_error'.*} -comment "W10 OR of sticky diagnostic error flags; no coherence requirement"
+
+# --------------------------------------------------------------- Ac_conv02
+waive -rules Ac_conv02 -regexp -msg {.*synchronizers \([^)]*rd_gray_wr_sync1_q\[4:0\]\) converge on combinational gate '[^']*u_async_fifo \.wr_full_next'.*} -comment "W11 Gray pointer: F1 a_rgray_onehot and a_wsync_coherent (proven), a_no_overflow"
+waive -rules Ac_conv02 -regexp -msg {.*synchronizers \([^)]*wr_gray_rd_sync1_q\[4:0\]\) converge on combinational gate '[^']*u_cdc\.fifo_rd_count\[4\]'.*} -comment "W12 Gray pointer: F1 a_wgray_onehot and a_rsync_coherent (proven), a_rd_count_legal"
+waive -rules Ac_conv02 -regexp -msg {.*synchronizers \([^)]*u_axil_core_freeze_hs \.c1_q\[1:0\]\) converge on flop '[^']*u_axil_core_freeze_hs \.p_q\[0\]'.*} -comment "W13 2-bit Gray request state, one bit changes per step; F4 proves ordering with per-bit metastability model"
+waive -rules Ac_conv02 -regexp -msg {.*synchronizers \([^)]*u_axil_core_freeze_hs \.a1_q\[1:0\]\) converge on combinational gate '[^']*axil_freeze_ack'.*} -comment "W14 2-bit Gray echo (peer steps one bit at a time); F4 proves ordering with per-bit metastability model"
+
+# --------------------------------------------------------------- Ac_conv03
+waive -rules Ac_conv03 -regexp -msg {.*synchronizers \([^)]*rd_gray_wr_sync1_q\[4:0\],[^)]*run_s1\) converge on combinational gate '[^']*u_async_fifo \.wr_full_next'.*} -comment "W15 RUN only gates whether a push is offered; F1 proves no overflow for unconstrained wr_valid"
+waive -rules Ac_conv03 -regexp -msg {.*synchronizers \([^)]*u_axil_reset_seq \.req_n_q\[0\],[^)]*u_axil_core_freeze_hs \.a1_q\[1:0\]\) converge on flop '[^']*u_axil_reset_seq \.timed_out_q'.*} -comment "W16 reset request and acknowledge echo are independent events; F4 a_axil_reset_core_blocked and a_timeout_needs_stopped_core"
+waive -rules Ac_conv03 -regexp -msg {.*synchronizers \([^)]*run_s1,[^)]*drain_req_s1\) converge on flop '[^']*drain_ack_s'.*} -comment "W17 drain acknowledge rises only for a request seen while ingress is closed; F3 a_ack_rise_closed and a_snapshot_is_true_count"
+waive -rules Ac_conv03 -regexp -msg {.*synchronizers \([^)]*wr_gray_rd_sync1_q\[4:0\],[^)]*u_cfg\.run_sync1\) converge on combinational gate '[^']*core_datapath_enable'.*} -comment "W18 both inputs are registered core-domain signals; order only shifts the start cycle; F1 rd_count never exceeds true occupancy"
+
+# ---------------------------------------------------------- Ac_datahold01a
+waive -rules Ac_datahold01a -regexp -msg {.*destination flop '[^']*u_cdc\.(out_frame_start_q|out_frame_end_q|out_frame_gain_q\[15:0\]|end_pending_q|end_remaining_q\[4:0\]|out_i_q\[127:0\]|out_q_q\[127:0\]|rem_i_q\[191:0\]|rem_q_q\[191:0\]|core_protocol_error)', clocked by '[^']*core_clk', source flop '[^']*u_async_fifo \.mem\[15:0\]\[[0-9:]+\]', clocked by '[^']*s_axis_aclk'.*} -comment "W19 AFIFO data consumed only while fifo_rd_valid (visible head); F1 proves the head entry is never written while visible (proven at ADDR_W=2, bounded at product depth)"
+waive -rules Ac_datahold01a -regexp -msg {.*destination flop '[^']*u_cfg\.cfg_pending_core\[386:0\]', clocked by '[^']*core_clk', source flop '[^']*u_cfg\.cfg_mailbox_q\[386:0\]'.*} -comment "W20 four-phase bundled mailbox: F2 a_mailbox_hold and a_capture_needs_sync proven"
+waive -rules Ac_datahold01a -regexp -msg {.*destination flop '[^']*drain_snap_c\[7:0\]', clocked by '[^']*core_clk', source flop '[^']*drain_snap_s\[7:0\]'.*} -comment "W21 snapshot bundled with the four-phase acknowledge: F3 a_snap_c_matches proven; OOC per-path max_delay and bus_skew = one core period"
+
+# ------------------------------------------------------------ Reset_sync04
+waive -rules Reset_sync04 -regexp -msg {.*Asynchronous reset signal '[^']*axis_rst_n' is synchronized at least twice \(at '[^']*u_async_fifo \.rd_gray_wr_sync1_q\[1\]' and '[^']*u_async_fifo \.rd_gray_wr_sync1_q\[0\]'\).*} -comment "W22 data (Gray pointer) synchronizer flops, not reset synchronizers; axis_rst_n is generated once by dsm_reset_seq in s_axis_aclk; tool filter filter_reset_resync confirms same-domain"
+waive -rules Reset_sync04 -regexp -msg {.*Asynchronous reset signal '[^']*core_rst_n' is synchronized at least twice \(at '[^']*u_async_fifo \.wr_gray_rd_sync1_q\[1\]' and '[^']*u_async_fifo \.wr_gray_rd_sync1_q\[0\]'\).*} -comment "W22 data (Gray pointer) synchronizer flops, not reset synchronizers; core_rst_n is generated once by dsm_reset_seq in core_clk; tool filter filter_reset_resync confirms same-domain"
+waive -rules Reset_sync04 -regexp -msg {.*Asynchronous reset signal '[^']*axil_rst_n' is synchronized at least twice \(at '[^']*u_cfg\.tx_active_sync1' and '[^']*u_cfg\.cfg_ack_sync1'\).*} -comment "W22 data synchronizer flops, not reset synchronizers; axil_rst_n is generated once by dsm_reset_seq in s_axil_aclk; tool filter filter_reset_resync confirms same-domain"

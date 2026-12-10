@@ -7,7 +7,7 @@ module thermo5_rdc_dpd_epoch_harness(
  wire ir,ov;wire signed[15:0] oi,oq;
  logic[10:0] initialized;
  dpd_memory_poly #(.MAX_TAPS(1),.USE_EXTERNAL_TAPS(1)) dut(
- .clk(clk),.rst_n(reset_n),.active_taps(3'd1),
+ .clk(clk),.rdc_freeze_n(1'b1), .rst_n(reset_n),.active_taps(3'd1),
  .c1_re(c1),.c1_im(16'sd0),.c3_re(c3),.c3_im(16'sd0),.c5_re(c5),.c5_im(16'sd0),
  .i_in(i),.q_in(q),.i_tap_vec(i),.q_tap_vec(q),
  .in_valid(in_valid&&reset_n),.in_ready(ir),.out_valid(ov),.out_ready(out_ready),

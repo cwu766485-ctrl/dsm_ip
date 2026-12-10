@@ -1,0 +1,91 @@
+{
+  "schema": "thermo5-round10-generic-afifo-baseline-v1",
+  "source": "Round 9 native SpyGlass product reports/logs; preserved as product-level baseline. Round 10 block-only ECO results are recorded in thermo5-round10-generic-afifo-native-closure.json.",
+  "config": "THERMO5_CTIME_XPM=0, compile-time EF1/MASH Generic AFIFO product tops",
+  "results": {
+    "EF1_CDC": {
+      "status": "OPEN",
+      "errors": 1,
+      "warnings": 29,
+      "infos": 4415,
+      "log": "/home/ray/workspace/dsm_ip_cdc_rdc/runs/linux_cdc_rdc_round9/asic_spyglass/ef1_cdc.log",
+      "log_sha256": "f887e943372a018668073574369ca94f8a64fbeaee4398d9d14c31f5f0d1b419",
+      "report": "/home/ray/workspace/dsm_ip_cdc_rdc/runs/linux_cdc_rdc_round9/asic_spyglass/ef1_cdc.run/moresimple.rpt",
+      "report_sha256": "085ead3ed5600b6d77ee448ab6aceb029243d2f980b6bf7383256631d1554d16"
+    },
+    "EF1_RDC": {
+      "status": "OPEN",
+      "errors": 4379,
+      "warnings": 11,
+      "infos": 4368,
+      "log": "/home/ray/workspace/dsm_ip_cdc_rdc/runs/linux_cdc_rdc_round9/asic_spyglass/ef1_rdc.log",
+      "log_sha256": "01a519d224778f4fd2efda9a39b263e81e1d1c812bb66295f4ee2999359261a2",
+      "report": "/home/ray/workspace/dsm_ip_cdc_rdc/runs/linux_cdc_rdc_round9/asic_spyglass/ef1_rdc.run/moresimple.rpt",
+      "report_sha256": "f1f6c8567c3f6e20c11db927271f69311f5742dd29c3a971b1cec3632ef9a25d"
+    },
+    "MASH_CDC": {
+      "status": "OPEN",
+      "errors": 1,
+      "warnings": 32,
+      "infos": 2475,
+      "log": "/home/ray/workspace/dsm_ip_cdc_rdc/runs/linux_cdc_rdc_round9/asic_spyglass/mash_cdc.log",
+      "log_sha256": "71ae94cb9fd91cdbaaba24b570eefafedb915e11feecc467df19b49a0e19aeef",
+      "report": "/home/ray/workspace/dsm_ip_cdc_rdc/runs/linux_cdc_rdc_round9/asic_spyglass/mash_cdc.run/moresimple.rpt",
+      "report_sha256": "179cfc822cac508e3ba2caefe21352c5aa87a414dd4ab5f14edf404cfe08a4ae"
+    },
+    "MASH_RDC": {
+      "status": "OPEN",
+      "errors": 5087,
+      "warnings": 13,
+      "infos": 2429,
+      "log": "/home/ray/workspace/dsm_ip_cdc_rdc/runs/linux_cdc_rdc_round9/asic_spyglass/mash_rdc.log",
+      "log_sha256": "3a7673b980a533a7ef52d1aee21ca06720ebb1b71c3b19f9b0acdc35c92f1c65",
+      "report": "/home/ray/workspace/dsm_ip_cdc_rdc/runs/linux_cdc_rdc_round9/asic_spyglass/mash_rdc.run/moresimple.rpt",
+      "report_sha256": "8223fde20e8c0257e8ae17acb09b5a0acc1ab50ff0873c7a85ecc8eb54f2b06c"
+    }
+  },
+  "totals": {
+    "CDC_errors": 2,
+    "RDC_errors": 9466,
+    "warnings": 85
+  },
+  "inspection": {
+    "wr_push_matches_external_write_handshake": "wr_valid && wr_ready, wr_ready=!wr_full_q",
+    "rd_pop_matches_external_read_handshake": "rd_valid && rd_ready, with rd_valid=!rd_empty_q",
+    "pointer_sync_register_ASYNC_REG": "absent in rtl/axis/dsm_async_fifo.sv",
+    "memory": "466-bit x 16 product instance; asynchronous read mem[rd_bin_q]",
+    "open": "product-top propagation, reset-complete qualification, dual-domain reset/flush, bundled-data hold, Formal F1-F5 closure, ASIC memory mapping and PPA"
+  },
+  "error_roots": {
+    "CDC": {
+      "rule": "Ac_conv02",
+      "native_error_count_per_architecture": 1,
+      "source": "wr_gray_rd_sync1_q[4:0] plus source_error_c1 synchronizer outputs",
+      "destination": "combinational runtime_idle gate",
+      "message": "six synchronizers converge; Gray encoding check FAILED",
+      "status": "OPEN"
+    },
+    "RDC": {
+      "rule": "Ar_resetcross01",
+      "native_error_counts": {
+        "EF1": 4379,
+        "MASH": 5087
+      },
+      "representative_sources": [
+        "wr_full_q",
+        "source_frame_open_q",
+        "run_seen_s",
+        "run_s2",
+        "wr_bin_q",
+        "u_s_reset.sync_q[1]"
+      ],
+      "destination": "unreset mem[0:15][465:0] write enable Q\u2192EN",
+      "status": "OPEN"
+    }
+  },
+  "status": {
+    "CDC": "OPEN",
+    "RDC": "OPEN",
+    "Round10_ECO": "BLOCK_ONLY_CANDIDATE; PRODUCT_TOP_NOT_RUN"
+  }
+}

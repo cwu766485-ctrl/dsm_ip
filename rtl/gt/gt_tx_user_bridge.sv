@@ -16,10 +16,13 @@ module gt_tx_user_bridge #(
   input  wire logic                    gt_ready,
   output logic [GT_USER_W-1:0]         gt_data
 );
+  // Elaboration-time parameter check for simulation; not synthesized.
+  // synopsys translate_off
   initial begin
     if (PARALLEL_W != GT_USER_W)
       $error("Current bridge requires PARALLEL_W == GT_USER_W; use a dedicated gearbox otherwise");
   end
+  // synopsys translate_on
 
   assign in_ready = !gt_valid || gt_ready;
 

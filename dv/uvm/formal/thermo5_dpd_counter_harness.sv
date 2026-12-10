@@ -16,7 +16,7 @@ module thermo5_counter_gap_harness #(
     if(!rst_n) accepted<=0;
     else if(in_valid && in_ready) accepted<=accepted+32'd1;
   dpd_memory_poly #(.MAX_TAPS(1), .USE_EXTERNAL_TAPS(1)) dut(
-    .clk(clk),.rst_n(rst_n),.active_taps(3'd1),
+    .clk(clk),.rdc_freeze_n(1'b1), .rst_n(rst_n),.active_taps(3'd1),
     .c1_re(16'sd16384),.c1_im(16'sd0),.c3_re(16'sd0),
     .c3_im(16'sd0),.c5_re(16'sd0),.c5_im(16'sd0),
     .i_in(i_in),.q_in(q_in),.in_valid(in_valid),.in_ready(in_ready),

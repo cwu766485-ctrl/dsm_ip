@@ -34,7 +34,7 @@ module tb_thermo5_fitted_dpd;
   always #5 clk = ~clk;
 
   dpd_vector16_memory_poly #(.W(W), .LANES(LANES), .MAX_TAPS(4)) dut (
-    .clk(clk), .rst_n(rst_n), .active_taps(active_taps),
+    .clk(clk), .rdc_freeze_n(1'b1), .rst_n(rst_n), .active_taps(active_taps),
     .c1_re(c1_re), .c1_im(c1_im), .c3_re(c3_re), .c3_im(c3_im),
     .c5_re(c5_re), .c5_im(c5_im),
     .in_valid(in_valid), .in_ready(in_ready), .in_meta(in_meta),

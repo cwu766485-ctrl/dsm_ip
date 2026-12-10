@@ -67,12 +67,15 @@ module tid32_cartesian_fs4_gt_tx #(
   integer q;
   integer bank;
 
+  // Elaboration-time parameter check for simulation; not synthesized.
+  // synopsys translate_off
   initial begin
     if (CHANNELS < 2 || (CHANNELS % 2) != 0 ||
         VALID_BANKS < 1 || (CHANNELS % VALID_BANKS) != 0) begin
       $error("CHANNELS must be even and divisible by VALID_BANKS");
     end
   end
+  // synopsys translate_on
 
   assign in_ready = tid_ready;
   assign accept_word = in_valid && in_ready;
