@@ -1,5 +1,8 @@
 # Thermo5 V1.8 final verification summary
 
+> **Frozen V1.8 snapshot (2026-12-05).** Where this page differs, the
+> current status is the [status reconciliation](../../../docs/verification/v110-review/STATUS_RECONCILIATION.md).
+
 The table records verification at the original academic freeze. The current
 RTL refresh is summarized in [Product Metrics](../../../docs/evidence/PRODUCT_METRICS.md).
 The subsequent R0 audit exported four matched pre-layout SDF candidates.

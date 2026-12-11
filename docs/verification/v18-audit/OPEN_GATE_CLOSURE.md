@@ -165,12 +165,14 @@ Pre-layout timed GLS.
 
 What this does not cover:
 
-- MASH11 functional-mode STA has a -0.010 ns setup slack at ssg0p81vm40c
-  (DPD lane 11 `q_gr_s7` endpoints). The timed GLS did not flag it, but
-  that does not clear it: Pre-layout SDF delays are estimates and the
-  scenarios need not sensitize the worst path. It stays an STA closure
-  item for the backend (ECO or P&R). The frozen R0 issue register does not
-  list it, so it is recorded here and in the execution frontier.
+- Correction (2026-12-11): an earlier version of this page gave MASH11 a
+  -0.010 ns functional setup slack at ssg0p81vm40c. That was the Round 1
+  state before the V1.7 ECO. A PrimeTime rerun with the frozen sized
+  netlist, `mode.sdc`, library and derate reproduces the frozen
+  **+0.009308 ns** at DPD lane 11 `q_gr_s7_reg_0__63_`
+  ([status reconciliation](../v110-review/STATUS_RECONCILIATION.md), F1).
+  The margin is pre-layout and covers two -40 °C corners only
+  (R2-COV-01).
 - Removal checks on asynchronous clear/set pins are not annotated (see
   above) and rest on PrimeTime.
 - Post-P&R SDF with routed parasitics is outside this release.

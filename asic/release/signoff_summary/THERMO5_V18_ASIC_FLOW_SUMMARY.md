@@ -1,5 +1,8 @@
 # Thermo5 V1.8 ASIC flow and implementation report
 
+> **Frozen V1.8 snapshot (2026-12-05).** Where this page differs, the
+> current status is the [status reconciliation](../../../docs/verification/v110-review/STATUS_RECONCILIATION.md).
+
 V1.8 follows V1.7 DFT Lite at 19deda4. It selects Round 1 EF1 Post-DFT
 and sized MASH11 Post-DFT at thermo5_asic_tx_top. The sizing changes a
 single DPD lane 11 mapped inverter. Functional LEC covers 307 functional

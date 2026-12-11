@@ -77,9 +77,15 @@
 - Owner accepted `SPYGLASS_DISPOSITION_LEDGER.csv` and the five parent RDC
   groups (RDC-01 to RDC-05) on 2026-12-11.
 - Project closed (2026-12-11, owner decision), tag `thermo5-vfinal`. No
-  active work. Backend items outside this repository's flows: MASH11
-  ssg setup slack -0.010 ns (DPD lane 11 `q_gr_s7`, not in the frozen R0
-  issue register), Post-P&R SDF, SoC implementation of the reset contract.
+  active work. Backend items outside this repository's flows: Post-P&R
+  SDF, SoC implementation of the reset contract.
+- Reopened 2026-12-11 as V1.10 review remediation after an external
+  read-only review (F1 to F13). Phase 1 (status and evidence) done:
+  [status reconciliation](../../verification/v110-review/STATUS_RECONCILIATION.md),
+  `docs/evidence/V110_EVIDENCE_MANIFEST.json`; F1 resolved by a PrimeTime
+  rerun (MASH11 ssg setup +0.009308 ns, the -0.010 ns was the pre-ECO
+  value). Next action: phase 2, constraints and reruns (F4 SDC/SGDC
+  bounds and CDC, F5 GLS classifier and scenarios, R2-COV-01 corners).
 
 ## Current execution state — V1.8 Verification Plan & Requirement Traceability Audit (2026-12-08)
 

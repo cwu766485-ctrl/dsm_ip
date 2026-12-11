@@ -57,7 +57,7 @@ Experimental **EF2** (`DSM_ARCH=2`), legacy **BP-EFDSM2** (`dsm_ip_axi_top`) and
 ## 5. Completeness Summary & Exit Criteria
 
 - **Audited Totals**: `12/12` high-level `REQ`s, `36` fine-grained `FEAT`s, `46` deduplicated applicable testpoints (`100.0%` checker-linked): **`13 PROVEN`, `30 PASS`, `3 APPROVED_WAIVER`, `0 OPEN`**.
-- **Exit Gates (`0 OPEN`, 2026-12-11)**: `V18-SYS-06` (Lint/CDC, reviewed line waivers), `V18-SYS-07` (reference parent reset, RDC and simulation) and `V18-SYS-11` (Pre-layout timed SDF GLS, 16/16) closed; see [OPEN_GATE_CLOSURE.md](verification/v18-audit/OPEN_GATE_CLOSURE.md). Backend residuals: MASH11 ssg setup slack -0.010 ns, Post-P&R SDF, SoC implementation of the reset contract.
+- **Exit Gates (`0 OPEN`, 2026-12-11)**: `V18-SYS-06` (Lint/CDC, reviewed line waivers), `V18-SYS-07` (reference parent reset, RDC and simulation) and `V18-SYS-11` (Pre-layout timed SDF GLS, 16/16) closed; see [OPEN_GATE_CLOSURE.md](verification/v18-audit/OPEN_GATE_CLOSURE.md). `0 OPEN` counts exit gates only; the release register keeps open backend, DFT and integration items ([status reconciliation](verification/v110-review/STATUS_RECONCILIATION.md)). Backend residuals: Post-P&R SDF, missing PVT corners, SoC implementation of the reset contract; MASH11 ssg setup slack is +0.009308 ns after the V1.7 ECO (EF1 +0.001548 ns), confirmed by a 2026-12-11 PrimeTime rerun.
 - **Automated Audit Command**: `python3 tools/hw/audit_v18_vplan_traceability.py --check` (`0` errors) and `make v15-infrastructure` (`50/50` PASS).
 
 ## 6. V1.9 Software-Driver Verification (branch `dsm_v1.9_sw_driver_dv`)

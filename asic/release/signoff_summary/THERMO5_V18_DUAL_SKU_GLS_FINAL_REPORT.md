@@ -1,5 +1,8 @@
 # Thermo5 V1.8 dual-SKU GLS final report
 
+> **Frozen V1.8 snapshot (2026-12-05).** Where this page differs, the
+> current status is the [status reconciliation](../../../docs/verification/v110-review/STATUS_RECONCILIATION.md).
+
 **Academic/Portfolio Release.** The functional runs target the frozen
 Round 1 EF1 Post-DFT and sized MASH11 Post-DFT netlists at
 `thermo5_asic_tx_top`. The inherited DFT status is

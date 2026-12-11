@@ -43,7 +43,7 @@ Sections between `GENERATED` markers are rebuilt from tracked files by
 | `asic/` | 69 | ASIC flows: synthesis, STA, LEC, power, DFT, GLS and the V1.8 release package |
 | `configs/` | 2 | Product SKU configurations (EF1, MASH11) |
 | `data/` | 1 | Policy placeholder for small redistributable regression inputs |
-| `docs/` | 748 | Specifications, plans, evidence reports and this map |
+| `docs/` | 749 | Specifications, plans, evidence reports and this map |
 | `dv/` | link to `verification/` | Link to verification/ kept for recorded evidence paths |
 | `filelists/` | 7 | Canonical RTL source lists per SKU and target (ASIC, FPGA, backend) |
 | `fpga/` | 16 | ZU15EG board integration and FPGA support flows |
@@ -52,9 +52,9 @@ Sections between `GENERATED` markers are rebuilt from tracked files by
 | `models/` | 27 | MATLAB fixed-point and bit-true reference models and vector generators |
 | `rtl/` | 41 | Canonical synthesizable RTL |
 | `sw/` | 18 | V1.9 C reference driver and its host checks |
-| `syn/` | 50 | FPGA OOC synthesis/implementation scripts, constraints and cited reports |
+| `syn/` | 49 | FPGA OOC synthesis/implementation scripts, constraints and cited reports |
 | `tests/` | 1 | Repository infrastructure tests (make v15-infrastructure) |
-| `tools/` | 52 | DV, hardware-evidence and EDA automation scripts |
+| `tools/` | 53 | DV, hardware-evidence and EDA automation scripts |
 | `verification/` | 394 | DV platform: UVM, formal, directed, regression, inventory |
 
 Top-level files: `.gitattributes`, `.gitignore`, `AGENTS.md`, `CHANGELOG.md`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `LICENSE`, `Makefile`, `README.md`, `SECURITY.md`.
@@ -92,12 +92,12 @@ Links inside the tree: `asic/dc` -> `synthesis`, `asic/fm` -> `lec`, `asic/gls/a
 - **RTL / HDL source** (31): `rtl/datapath` 18, `rtl/rf_interface` 3, `rtl/top` 3, `rtl/common` 2, `rtl/core` 2, `rtl/interface` 2, `rtl/control` 1
 - **build / EDA flow input** (77): `syn` 31, `asic/dft` 9, `filelists` 7, `asic/legacy_frozen` 6, `asic/power` 4, `asic/sta` 4, `asic/synthesis` 4, `asic/gls` 3, ...
 - **constraints / power intent** (5): `asic/legacy_frozen` 2, `asic/constraints` 1, `fpga/thermo5_lp` 1, `fpga/zu15eg` 1
-- **design / verification documentation** (224): `docs/verification` 92, `docs` 30, `verification/directed` 20, `docs/asic` 14, `docs/exec-plans` 12, `verification/uvm` 8, `asic/gls` 7, `fpga/zu15eg` 5, ...
-- **evidence and data** (615): `docs/verification` 390, `docs/evidence` 189, `syn/out` 12, `asic/release` 11, `docs/asic` 10, `docs/exec-plans` 2, `docs/ai-native` 1
+- **design / verification documentation** (225): `docs/verification` 93, `docs` 30, `verification/directed` 20, `docs/asic` 14, `docs/exec-plans` 12, `verification/uvm` 8, `asic/gls` 7, `fpga/zu15eg` 5, ...
+- **evidence and data** (614): `docs/verification` 390, `docs/evidence` 189, `asic/release` 11, `syn/out` 11, `docs/asic` 10, `docs/exec-plans` 2, `docs/ai-native` 1
 - **project artifact** (25): `asic/integration` 6, `fpga/zu15eg` 3, `syn/rtl` 3, `verification/inventory` 2, `.gitattributes` 1, `.gitignore` 1, `LICENSE` 1, `asic/constraints` 1, ...
 - **project manifest** (4): `.github/workflows` 2, `configs/sku` 2
 - **reference model** (27): `models/tx_bandpass_if` 14, `models/cartesian_dsm` 8, `models` 1, `models/bittrue` 1, `models/dpd` 1, `models/models` 1, `models/tx_analog_iq` 1
 - **software** (17): `sw/thermo5_driver` 17
-- **tool / automation script** (53): `tools/hw` 45, `tools/dv` 5, `tests/infrastructure` 1, `tools` 1, `tools/eda` 1
+- **tool / automation script** (54): `tools/hw` 46, `tools/dv` 5, `tests/infrastructure` 1, `tools` 1, `tools/eda` 1
 - **verification source** (367): `verification/uvm` 172, `verification/formal` 124, `verification/directed` 46, `verification/regression` 19, `integration/tests` 3, `asic/gls` 2, `integration/rf_stub` 1
 <!-- END GENERATED: roles -->

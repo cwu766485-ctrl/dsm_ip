@@ -1,5 +1,8 @@
 # Thermo5 R0 frontend baseline and signoff audit
 
+> **Frozen V1.8 snapshot (2026-12-05).** Where this page differs, the
+> current status is the [status reconciliation](../../../docs/verification/v110-review/STATUS_RECONCILIATION.md).
+
 The [current Product Metrics](../../../docs/evidence/PRODUCT_METRICS.md)
 bind the pipelined MASH datapath and its DV evidence. The 18-bit saturating
 recurrence is the legacy unrolled implementation. The table below retains

@@ -1,7 +1,7 @@
 # Thermo5 V1.8 Product Metrics
 
 **Audit entry `c4033e0` (V1.8 DV closure & VPLAN audit at `59b3655`). EF1 and Pipelined MASH11 are the product SKUs.**
-The product RTL (`rtl/`) matches `c4033e0` unmodified. Pre-layout ASIC/DFT qualification remains `DFT_QUALIFICATION_COMPLETE_OPEN`, Pre-layout timed SDF GLS passes on both SKUs and corners (V18-SYS-11); the SoC must implement the reference parent reset contract (V18-SYS-07); MASH11 keeps a -0.010 ns ssg setup slack for backend closure.
+The product RTL (`rtl/`) matches `c4033e0` unmodified. Pre-layout ASIC/DFT qualification remains `DFT_QUALIFICATION_COMPLETE_OPEN`, Pre-layout timed SDF GLS passes on both SKUs and corners (V18-SYS-11); the SoC must implement the reference parent reset contract (V18-SYS-07); MASH11 ssg setup slack is +0.009308 ns after the V1.7 ECO (EF1 +0.001548 ns), confirmed by a 2026-12-11 PrimeTime rerun. Current status of every open item: [status reconciliation](../verification/v110-review/STATUS_RECONCILIATION.md).
 [Source and configuration binding](PRODUCT_BASELINE.json)
 [Machine-readable metrics](PRODUCT_METRICS.json)
 [Evidence and SHA-256 manifest](EVIDENCE_MANIFEST.json)
@@ -16,6 +16,9 @@ The product RTL (`rtl/`) matches `c4033e0` unmodified. Pre-layout ASIC/DFT quali
 [V1.8 Coverage Closure Report](v18-cov100-closure/REPORT.md) · [Completeness Audit](../verification/v18-audit/COMPLETENESS_AUDIT.md)
 
 ## Historical Pre-Approval Functional Coverage Checkpoint (2026-12-07)
+
+> Superseded by the 2026-12-08 approved closure above. "Approved exclusions
+> are zero" describes this checkpoint only.
 
 The post-consolidation review reports 400/420 raw functional bins and
 192/210 raw cross bins across the four product configurations. The 38
@@ -43,6 +46,9 @@ tree is outside the delivered RTL.
 [Current raw coverage matrix](COVERAGE_FINAL_MATRIX.csv)
 
 ## Prior DV Portfolio Candidate
+
+> Superseded. Kept as history; "Approved exclusions are zero" and the open
+> items below describe this candidate only.
 
 The base VCS regression is 39/39 per SKU. The prior Gate 3 campaign is
 100/100 per SKU, and the new multistage software lifecycle campaign is
@@ -162,8 +168,9 @@ measured ASIC frequency have no supporting evidence here.
 | Stuck-at | 96.48% original ATPG | 97.26% original ATPG, 97.21% sized replay |
 
 These figures are inherited from their respective DC, PrimeTime,
-PrimePower, Formality, TestMAX and VCS stages. Final Post-DFT power,
-direct RTL-to-final LEC, timed GLS, electrical FIFO closure and physical
+PrimePower, Formality, TestMAX and VCS stages. Pre-layout timed GLS
+passed on 2026-12-11 (V18-SYS-11). Final Post-DFT power, direct
+RTL-to-final LEC, Post-P&R timed GLS, electrical FIFO closure and physical
 signoff remain open. See the stage report for all 12 STA rows and
 typical-corner dynamic/leakage power.
 [Frozen PPA comparison](../../asic/release/signoff_summary/THERMO5_V18_FINAL_PPA.md)

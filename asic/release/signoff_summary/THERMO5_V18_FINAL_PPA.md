@@ -1,5 +1,8 @@
 # Thermo5 V1.8 final PPA comparison
 
+> **Frozen V1.8 snapshot (2026-12-05).** Where this page differs, the
+> current status is the [status reconciliation](../../../docs/verification/v110-review/STATUS_RECONCILIATION.md).
+
 The comparison uses 28 nm HPC+ 7-track RVT, nominal 0.9 V, 218.75 MHz core,
 125 MHz ingress and 100 MHz AXI-Lite. Area is mapped cell area. Slack comes
 from pre-layout PrimeTime with ideal clocks and early/late 0.95/1.05

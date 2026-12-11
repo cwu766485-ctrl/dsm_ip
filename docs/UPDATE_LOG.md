@@ -1,3 +1,34 @@
+## 2026-12-11 — V1.10 review remediation, phase 1: one status, evidence binding
+
+- Trigger: an external read-only review (findings F1 to F13) found two
+  versions of the signoff status, a conflicting MASH11 slack and manifest
+  drift. Branch `dsm_vfinal_release`; RTL, `configs/` and `filelists/`
+  unchanged.
+- F1: PrimeTime rerun of the frozen MASH11 sized netlist at ssg0p81vm40c
+  (frozen `mode.sdc`, same library hash, derate 0.95/1.05) reproduces
+  setup +0.009308 ns and hold +0.107915 ns. The -0.010 ns in the
+  2026-12-11 documents was the pre-ECO Round 1 value; corrected in
+  README, CHANGELOG, VPLAN, PRODUCT_METRICS, COMPLETENESS_AUDIT, the
+  detailed testpoint matrix, OPEN_GATE_CLOSURE and the frontier.
+- F2: new `docs/verification/v110-review/STATUS_RECONCILIATION.md` is the
+  current status: authority table, all 15 V1.8 register items (1 closed,
+  4 partial, 10 open) and F1 to F13 with phase. Banners on the six frozen
+  V1.8 summaries/register; `asic/release/README.md` points to it;
+  superseded PRODUCT_METRICS sections marked; "0 OPEN" scoped to VPLAN
+  exit gates.
+- F3: new `tools/hw/build_v110_evidence_manifest.py` writes
+  `docs/evidence/V110_EVIDENCE_MANIFEST.json`: 64 frozen inputs (checked
+  by `make dv-check`), 62 snapshot sources, drift of the two older
+  manifests (12 and 28 entries) with the commits that changed them, and
+  SHA-256 of 129 private tool outputs (SpyGlass, SDF, timed GLS logs and
+  VCDs, frozen and rerun PT reports, V1.8 release package). Raw reports
+  stay private (foundry library content).
+- F13: removed the tracked `vivado.pid`.
+- Checks: manifest `--check` PASS (129/129 private files verified),
+  `make dv-check`, `git diff --check`.
+- Remaining: phases 2 and 3 in the reconciliation page; full coverage
+  rerun at the current TB (V1.9 predictor change after the closure).
+
 ## 2026-12-11 — Delete two redundant GitHub branches
 
 - Deleted `dsm_v1.9_dv_refactor` (identical to `dsm_v1.8_dv_consolidation`

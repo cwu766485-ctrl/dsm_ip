@@ -1,7 +1,7 @@
 {
  "generator": "tools/dv/build_ai_native_docs.py",
  "source": "git index (tracked files only)",
- "file_count": 1445,
+ "file_count": 1446,
  "links": {
   "asic/dc": "synthesis",
   "asic/fm": "lec",
@@ -56,16 +56,16 @@
   "asic": 69,
   "configs": 2,
   "data": 1,
-  "docs": 748,
+  "docs": 749,
   "filelists": 7,
   "fpga": 16,
   "integration": 4,
   "models": 27,
   "rtl": 41,
   "sw": 18,
-  "syn": 50,
+  "syn": 49,
   "tests": 1,
-  "tools": 52,
+  "tools": 53,
   "verification": 394
  },
  "top_files": [
@@ -624,7 +624,7 @@
    }
   },
   "design / verification documentation": {
-   "count": 224,
+   "count": 225,
    "directories": {
     ".github": 1,
     ".github/ISSUE_TEMPLATE": 2,
@@ -646,7 +646,7 @@
     "docs/exec-plans": 12,
     "docs/interface": 1,
     "docs/sw": 1,
-    "docs/verification": 92,
+    "docs/verification": 93,
     "fpga": 1,
     "fpga/thermo3_lp": 1,
     "fpga/thermo5_lp": 1,
@@ -666,7 +666,7 @@
    }
   },
   "evidence and data": {
-   "count": 615,
+   "count": 614,
    "directories": {
     "asic/release": 11,
     "docs/ai-native": 1,
@@ -674,7 +674,7 @@
     "docs/evidence": 189,
     "docs/exec-plans": 2,
     "docs/verification": 390,
-    "syn/out": 12
+    "syn/out": 11
    }
   },
   "project artifact": {
@@ -723,13 +723,13 @@
    }
   },
   "tool / automation script": {
-   "count": 53,
+   "count": 54,
    "directories": {
     "tests/infrastructure": 1,
     "tools": 1,
     "tools/dv": 5,
     "tools/eda": 1,
-    "tools/hw": 45
+    "tools/hw": 46
    }
   },
   "verification source": {

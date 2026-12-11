@@ -1,5 +1,8 @@
 # Thermo5 V1.8 open issue register
 
+> **Frozen V1.8 snapshot (2026-12-05).** Where this page differs, the
+> current status is the [status reconciliation](../../../docs/verification/v110-review/STATUS_RECONCILIATION.md).
+
 Release disposition is **Academic/Portfolio**. The DFT status remains
 `DFT_QUALIFICATION_COMPLETE_OPEN`. These items require evidence for
 formal ASIC handoff and sign-off.

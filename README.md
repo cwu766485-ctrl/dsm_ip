@@ -21,10 +21,14 @@ software driver.
 
 The three former open gates closed on 2026-12-11: Lint/CDC (`V18-SYS-06`,
 reviewed line waivers), parent reset/RDC (`V18-SYS-07`, on a reference
-parent) and timed SDF GLS (`V18-SYS-11`, Pre-layout SDF, 16/16). Stated,
-not hidden: MASH11 has a -0.010 ns ssg setup slack, there is no Post-P&R
-SDF, and the SoC must implement the reset contract. 10,829 code bins are
-waived with a written reason.
+parent) and timed SDF GLS (`V18-SYS-11`, Pre-layout SDF, 16/16). "0 OPEN"
+counts VPLAN exit gates only. All timing and GLS results are pre-layout;
+there is no Post-P&R SDF, and the SoC must implement the reset contract.
+The V1.8 release register still has 10 open and 4 partly closed backend,
+DFT and integration items, listed with a plan in the
+[status reconciliation](docs/verification/v110-review/STATUS_RECONCILIATION.md)
+after an external review. 10,829 code bins are waived with a written
+reason.
 
 Start here: [VPLAN](docs/VPLAN.md) ·
 [Completeness audit](docs/verification/v18-audit/COMPLETENESS_AUDIT.md) ·

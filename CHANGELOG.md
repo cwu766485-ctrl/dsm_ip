@@ -9,8 +9,9 @@
   (`asic/integration/thermo5_soc_reset_ref.sv`): RDC 0 unwaived, 32/32
   simulations with random release phase. The SoC keeps the contract.
 - `V18-SYS-11` PASS: timed GLS on the Pre-layout SDF, EF1 and MASH11
-  Max/Min 16/16 bit-true, every timing violation classified. MASH11 keeps
-  a -0.010 ns ssg setup slack for backend closure.
+  Max/Min 16/16 bit-true, every timing violation classified. MASH11 ssg
+  setup slack is +0.009308 ns (corrected on 2026-12-11; an earlier draft
+  carried the pre-ECO -0.010 ns).
 - [Closure report](docs/verification/v18-audit/OPEN_GATE_CLOSURE.md)
 
 ## Thermo5 V1.9 Software Driver and DV Release (2026-12-11, `thermo5-v1.9-final`)
