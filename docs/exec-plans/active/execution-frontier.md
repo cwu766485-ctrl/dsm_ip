@@ -2,6 +2,10 @@
 
 ## Repository state (2026-12-11)
 
+- Branches `dsm_v1.9_dv_refactor` (same commit as
+  `dsm_v1.8_dv_consolidation`, tag `thermo5-v1.9-dv-refactor`) and
+  `dsm_v1.9_slim` (contained in `dsm_vfinal_release`) were deleted from
+  GitHub on 2026-12-11; the entries below keep their names as history.
 - V1.8 signoff branch: `dsm_v1.8_dv_consolidation`, consolidated from
   `dsm_v1.8_asic_gls_final_release` and `refactor/thermo5-v1.8_dv_consolidation`
   by fast-forward. On 2026-12-10, at the owner's request, it was

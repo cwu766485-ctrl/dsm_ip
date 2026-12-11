@@ -1,3 +1,11 @@
+## 2026-12-11 — Delete two redundant GitHub branches
+
+- Deleted `dsm_v1.9_dv_refactor` (identical to `dsm_v1.8_dv_consolidation`
+  and tag `thermo5-v1.9-dv-refactor`) and `dsm_v1.9_slim` (an ancestor of
+  `dsm_vfinal_release`). No commit was lost. Frontier note added.
+- Checks: commit identity and ancestry verified before deletion;
+  `git diff --check`.
+
 ## 2026-12-11 — Parent RDC waiver groups accepted; project closed
 
 - The project owner reviewed and accepted the five parent RDC waiver groups
