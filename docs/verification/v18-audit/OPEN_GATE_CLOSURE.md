@@ -4,10 +4,10 @@ Date: 2026-12-11. RTL unchanged (frozen `c4033e0`). Netlists, SDF and
 libraries are the R0 inputs bound by
 `asic/release/signoff_summary/FRONTEND_SIGNOFF_MATRIX.md`.
 
-The waiver ledgers below were prepared during this closure, not by a
-second reviewer. The project owner should review
-[SPYGLASS_DISPOSITION_LEDGER.csv](SPYGLASS_DISPOSITION_LEDGER.csv) and the
-RDC groups before this is used as external signoff.
+The waivers were prepared during this closure. The project owner reviewed
+and accepted [SPYGLASS_DISPOSITION_LEDGER.csv](SPYGLASS_DISPOSITION_LEDGER.csv)
+(117 lint/CDC line waivers) on 2026-12-11. The five parent RDC groups
+(`asic/integration/thermo5_soc_reset_ref_rdc*.awl`) are reviewed separately.
 
 ## Summary
 

@@ -1,3 +1,12 @@
+## 2026-12-11 — SpyGlass waiver ledger accepted
+
+- The project owner reviewed and accepted
+  `docs/verification/v18-audit/SPYGLASS_DISPOSITION_LEDGER.csv` (117
+  lint/CDC line waivers, V18-SYS-06). Recorded in `OPEN_GATE_CLOSURE.md`,
+  the detailed testpoint matrix and the frontier. The five parent RDC
+  groups (V18-SYS-07) are reviewed separately.
+- Checks: `audit_v18_vplan_traceability.py --check`, `git diff --check`.
+
 ## 2026-12-11 — V18-SYS-11 closed: MASH11 timed SDF GLS
 
 - Branch: `dsm_vfinal_release`. RTL unchanged.
