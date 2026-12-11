@@ -70,8 +70,10 @@
   Deferred, not planned: D4 agent renames, the minimum gap-free window
   after a restart, the driver on a CPU model, regenerating the stale
   `dv-equivalence` software baseline.
-- Owner accepted `SPYGLASS_DISPOSITION_LEDGER.csv` on 2026-12-11.
-- Next action: owner review of the five parent RDC groups. Backend items outside this repository's flows: MASH11
+- Owner accepted `SPYGLASS_DISPOSITION_LEDGER.csv` and the five parent RDC
+  groups (RDC-01 to RDC-05) on 2026-12-11.
+- Project closed (2026-12-11, owner decision), tag `thermo5-vfinal`. No
+  active work. Backend items outside this repository's flows: MASH11
   ssg setup slack -0.010 ns (DPD lane 11 `q_gr_s7`, not in the frozen R0
   issue register), Post-P&R SDF, SoC implementation of the reset contract.
 

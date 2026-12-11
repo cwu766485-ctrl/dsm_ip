@@ -1,3 +1,17 @@
+## 2026-12-11 — Parent RDC waiver groups accepted; project closed
+
+- The project owner reviewed and accepted the five parent RDC waiver groups
+  RDC-01 to RDC-05 (`asic/integration/thermo5_soc_reset_ref_rdc*.awl`,
+  V18-SYS-07): por_n-reset flops driving non-reset datapath, coefficient,
+  gain, FIFO memory and MASH11 PA word state, each qualified by a reset
+  valid, pointer or epoch flag before use. Recorded in
+  `OPEN_GATE_CLOSURE.md`, the detailed testpoint matrix and the frontier.
+- Project closed by owner decision; final tag `thermo5-vfinal`.
+- Remaining limitations (outside this repository's flows): MASH11 ssg setup
+  slack -0.010 ns, Post-P&R SDF GLS, SoC implementation of the reset
+  contract.
+- Checks: `make dv-check`, `git diff --check`.
+
 ## 2026-12-11 — SpyGlass waiver ledger accepted
 
 - The project owner reviewed and accepted

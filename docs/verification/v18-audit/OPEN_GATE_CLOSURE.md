@@ -6,8 +6,9 @@ libraries are the R0 inputs bound by
 
 The waivers were prepared during this closure. The project owner reviewed
 and accepted [SPYGLASS_DISPOSITION_LEDGER.csv](SPYGLASS_DISPOSITION_LEDGER.csv)
-(117 lint/CDC line waivers) on 2026-12-11. The five parent RDC groups
-(`asic/integration/thermo5_soc_reset_ref_rdc*.awl`) are reviewed separately.
+(117 lint/CDC line waivers) on 2026-12-11, and on the same day reviewed and
+accepted the five parent RDC groups RDC-01 to RDC-05
+(`asic/integration/thermo5_soc_reset_ref_rdc*.awl`).
 
 ## Summary
 
