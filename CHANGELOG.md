@@ -8,8 +8,9 @@
 - `V18-SYS-07` PASS on a reference parent reset
   (`asic/integration/thermo5_soc_reset_ref.sv`): RDC 0 unwaived, 32/32
   simulations with random release phase. The SoC keeps the contract.
-- `V18-SYS-11` still OPEN: timed GLS on the Pre-layout SDF passes for EF1
-  Max/Min (8/8, violations classified); MASH11 not yet run.
+- `V18-SYS-11` PASS: timed GLS on the Pre-layout SDF, EF1 and MASH11
+  Max/Min 16/16 bit-true, every timing violation classified. MASH11 keeps
+  a -0.010 ns ssg setup slack for backend closure.
 - [Closure report](docs/verification/v18-audit/OPEN_GATE_CLOSURE.md)
 
 ## Thermo5 V1.9 Software Driver and DV Release (2026-12-11, `thermo5-v1.9-final`)

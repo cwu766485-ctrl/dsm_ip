@@ -13,10 +13,10 @@
 | Metric | Audited Count | Notes |
 | :--- | :---: | :--- |
 | High-level product requirements (`REQ-01..REQ-12`) | **12 / 12** | 100% mapped across RTM & Detailed Matrix |
-| Fine-grained functional features (`FEAT-01..FEAT-36`) | **36** | `12 PROVEN`, `21 PASS`, `2 APPROVED_WAIVER`, `1 OPEN` |
+| Fine-grained functional features (`FEAT-01..FEAT-36`) | **36** | `12 PROVEN`, `22 PASS`, `2 APPROVED_WAIVER`, `0 OPEN` |
 | Deduplicated applicable testpoints (`V18-*`) | **46** | `20 Block`, `14 Subsystem`, `12 IP/System` |
 | Testpoint-to-checker linkage rate | **46 / 46 (100.0%)** | Every testpoint binds an explicit scoreboard, RAL/predictor, SVA, or formal/signoff checker |
-| Testpoint status breakdown | `13 PROVEN`, `29 PASS`, `3 APPROVED_WAIVER`, `1 OPEN` | `42/46` (`91.30%`) directly proven/passed; `45/46` (`97.83%`) closed including approved waivers; `1/46` (`2.17%`) `OPEN` (2026-12-11, see [OPEN_GATE_CLOSURE.md](OPEN_GATE_CLOSURE.md)) |
+| Testpoint status breakdown | `13 PROVEN`, `30 PASS`, `3 APPROVED_WAIVER`, `0 OPEN` | `43/46` (`93.48%`) directly proven/passed; `46/46` (`100%`) closed including approved waivers (2026-12-11, see [OPEN_GATE_CLOSURE.md](OPEN_GATE_CLOSURE.md)) |
 
 ### 1.1 Breakdown by Level & Test Type
 
@@ -87,10 +87,10 @@ Official waiver signoff (`Project Owner`, `2026-12-08 09:12 SGT`, Plan A) closed
 
 ---
 
-## 6. Open Items (`1 / 46`) & Supplemental Verification Plan
+## 6. Open Items (`0 / 46`) & Supplemental Verification Plan
 
 Closure of the three former open gates on 2026-12-11 is recorded in
 [OPEN_GATE_CLOSURE.md](OPEN_GATE_CLOSURE.md):
 1. **`V18-SYS-06` (SpyGlass Lint & CDC) — PASS**: 0 errors and 0 unwaived warnings on both SKUs; each of the 105/115 lint and 17 CDC warnings carries a reviewed line-level waiver ([ledger](SPYGLASS_DISPOSITION_LEDGER.csv)). Parent CDC constraints stay an SoC integration item.
 2. **`V18-SYS-07` (Parent Common-Reset & RDC) — PASS on the reference parent**: `asic/integration/thermo5_soc_reset_ref.sv` removes the five cross-domain mailbox crossings; the remaining same-domain reset-to-non-reset crossings are waived in five groups; 32/32 reference-parent simulations. The SoC must implement the same reset contract.
-3. **`V18-SYS-11` (Timed SDF Min/Max GLS) — OPEN**: EF1 Pre-layout SDF Max and Min 8/8 bit-true with every timing violation classified; MASH11 Max/Min not yet run. Post-P&R SDF is outside this release.
+3. **`V18-SYS-11` (Timed SDF Min/Max GLS) — PASS (Pre-layout)**: EF1 and MASH11 Max/Min 16/16 bit-true with every timing violation classified and 0 unexplained. Residual: MASH11 ssg STA setup slack -0.010 ns stays a backend closure item; Post-P&R SDF is outside this release.

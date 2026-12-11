@@ -15,7 +15,7 @@ RDC groups before this is used as external signoff.
 | --- | --- | --- | --- |
 | V18-SYS-06 Lint/CDC | OPEN: 105/115 lint and 17 CDC warnings | PASS: 0 errors, 0 unwaived warnings, both SKUs | IP RTL; parent CDC constraints are an integration item |
 | V18-SYS-07 parent reset/RDC | OPEN: 10,364/10,492 `Ar_resetcross01` | PASS on the reference parent: 0 unwaived RDC errors; 32/32 simulations | Reference parent `thermo5_soc_reset_ref`; the real SoC must implement the same contract |
-| V18-SYS-11 timed GLS | OPEN: `NOT_RUN_NO_MATCHED_SDF` | Still OPEN: EF1 Max/Min 8/8 bit-true with every violation classified; MASH11 not run | Pre-layout SDF (no routed parasitics) |
+| V18-SYS-11 timed GLS | OPEN: `NOT_RUN_NO_MATCHED_SDF` | PASS: EF1 and MASH11 Max/Min 16/16 bit-true, every violation classified, 0 unexplained | Pre-layout SDF (no routed parasitics) |
 
 ## V18-SYS-06: SpyGlass lint and CDC
 
@@ -146,11 +146,33 @@ edges after the mid-stream reset falls (reset at 558.714 ns, checks at
 559.999 ns and 560.145 ns): clock-gate enables and TID feedback registers
 of the EF1 branches, then a bit-true epoch.
 
-Not done: MASH11 Max and Min. The tool license was unavailable when the
-runs were due. MASH11 functional-mode STA has a -0.010 ns setup slack at
-ssg0p81vm40c (DPD lane 11 `q_gr_s7` endpoints), so its Max run may show a
-real violation; it must be run before this gate closes. Post-P&R SDF is
-outside this release.
+MASH11 results (`runs/v18_sys11_gls2/mash11_{max,min}`, netlist
+`9b7f6142...`, run with the final classifier). SDF annotation 0 errors;
+329,440 conditional `$removal` checks unmatched, as for EF1:
+
+| Case | Max words | Max violations (class) | Min words | Min violations (class) |
+| --- | ---: | --- | ---: | --- |
+| config | 1,232 | 0 | 1,232 | 0 |
+| starvation | 1,203 | 0 | 1,203 | 0 |
+| reset_stream | 1,232 | 673 (672 reset_assertion, 1 sync_first_stage) | 1,232 | 0 |
+| scan_switch | 1,232 | 12 (11 scan_shift, 1 sync_first_stage) | 1,232 | 11 scan_shift |
+
+All 8 cases: bit-true, 0 UVM errors, 0 oracle mismatches, `other` = 0.
+
+Result: 16/16 cases on two SKUs and two corners. V18-SYS-11 is PASS for
+Pre-layout timed GLS.
+
+What this does not cover:
+
+- MASH11 functional-mode STA has a -0.010 ns setup slack at ssg0p81vm40c
+  (DPD lane 11 `q_gr_s7` endpoints). The timed GLS did not flag it, but
+  that does not clear it: Pre-layout SDF delays are estimates and the
+  scenarios need not sensitize the worst path. It stays an STA closure
+  item for the backend (ECO or P&R). The frozen R0 issue register does not
+  list it, so it is recorded here and in the execution frontier.
+- Removal checks on asynchronous clear/set pins are not annotated (see
+  above) and rest on PrimeTime.
+- Post-P&R SDF with routed parasitics is outside this release.
 
 ## Reproduce
 

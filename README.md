@@ -19,11 +19,12 @@ software driver.
 | Software | C driver in UVM via DPI-C: 160/160 VCS runs; found a latched `core_underflow` after a drained restart; example app from the guide, fault read-out and one-call recovery; bus errors absorbed with `thermo5_resync`; mid-call resets reported (`E_LOST`) |
 | DV refactor | V1.9 restructure checked by an 11-gate equivalence script (same RTL, same coverage text, 108 runs equal) |
 
-Open and stated, not hidden: timed SDF GLS (`V18-SYS-11`) has EF1 Max/Min
-bit-true on the Pre-layout SDF; MASH11 is not yet run. Lint/CDC
-(`V18-SYS-06`, reviewed line waivers) and the parent reset/RDC
-(`V18-SYS-07`, on a reference parent) closed on 2026-12-11. 10,829 code
-bins are waived with a written reason.
+The three former open gates closed on 2026-12-11: Lint/CDC (`V18-SYS-06`,
+reviewed line waivers), parent reset/RDC (`V18-SYS-07`, on a reference
+parent) and timed SDF GLS (`V18-SYS-11`, Pre-layout SDF, 16/16). Stated,
+not hidden: MASH11 has a -0.010 ns ssg setup slack, there is no Post-P&R
+SDF, and the SoC must implement the reset contract. 10,829 code bins are
+waived with a written reason.
 
 Start here: [VPLAN](docs/VPLAN.md) ·
 [Completeness audit](docs/verification/v18-audit/COMPLETENESS_AUDIT.md) ·
@@ -85,8 +86,8 @@ the frozen V1.8 baseline `c4033e0`.
   functional/cross bins.
 - **Traceability:** 12 requirements and 36 features trace to 46
   deduplicated testpoints (20 Block, 14 Subsystem, 12 IP/System), every
-  one linked to a checker. Status: 13 PROVEN, 29 PASS, 3 APPROVED_WAIVER
-  and 1 OPEN. The audit reconciles all 108 historical and 41 product
+  one linked to a checker. Status: 13 PROVEN, 30 PASS and 3 APPROVED_WAIVER;
+  0 OPEN. The audit reconciles all 108 historical and 41 product
   testpoints. Run `python3 tools/hw/audit_v18_vplan_traceability.py --check`.
 - **Regression:** each SKU passed 39 base cases, 100 Gate 3 seeds
   (692,715,520 checked output bits) and 24 stateful lifecycle seeds, all

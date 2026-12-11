@@ -1,3 +1,20 @@
+## 2026-12-11 — V18-SYS-11 closed: MASH11 timed SDF GLS
+
+- Branch: `dsm_vfinal_release`. RTL unchanged.
+- Changed: `OPEN_GATE_CLOSURE.md` (MASH11 results, residuals), V1.8 matrices
+  (SYS-11 PASS, FEAT-34 PASS, TP-DSM-108 PASS), COMPLETENESS_AUDIT, VPLAN,
+  README, PRODUCT_METRICS, RESUME_VERIFICATION, CHANGELOG, frontier.
+- Checks: `run_gls.py --sdf --delay` on MASH11 (netlist `9b7f6142`), R0
+  Pre-layout SDF, `runs/v18_sys11_gls2/mash11_{max,min}`: Max and Min 4/4
+  each, bit-true, 0 UVM errors, `other` violations 0 (Max: 672
+  reset_assertion, 11 scan_shift, 2 sync_first_stage; Min: 11 scan_shift).
+  SDF annotation 0 errors, 329,440 conditional `$removal` checks unmatched.
+  With the EF1 runs: 16/16. `audit_v18_vplan_traceability.py --check`: 0
+  errors; 13 PROVEN, 30 PASS, 3 APPROVED_WAIVER, 0 OPEN.
+- Limitations: Pre-layout SDF only; removal checks rest on PrimeTime;
+  MASH11 ssg setup slack -0.010 ns (DPD lane 11) is not cleared by the GLS
+  and stays a backend item; waiver ledgers await owner review.
+
 ## 2026-12-11 — V1.8 open gates: SYS-06 and SYS-07 closed, SYS-11 EF1 timed GLS; V1.9 closed
 
 - Branch: `dsm_vfinal_release`; tag `thermo5-v1.9-final`. RTL unchanged

@@ -61,28 +61,27 @@
 - V1.8 open gates (`dsm_vfinal_release`, 2026-12-11): `V18-SYS-06` PASS
   (SpyGlass lint/CDC 0 unwaived, 117 reviewed line waivers); `V18-SYS-07`
   PASS on the reference parent `asic/integration/thermo5_soc_reset_ref.sv`
-  (RDC 0 unwaived, 32/32 simulations, 128 reset epochs); `V18-SYS-11` OPEN:
-  timed GLS on the Pre-layout SDF, EF1 Max/Min 8/8 bit-true with every
-  violation classified, MASH11 not run because the tool license was
-  unavailable. Audit: 13 PROVEN, 29 PASS, 3 APPROVED_WAIVER, 1 OPEN.
+  (RDC 0 unwaived, 32/32 simulations, 128 reset epochs); `V18-SYS-11` PASS:
+  timed GLS on the Pre-layout SDF, EF1 and MASH11 Max/Min 16/16 bit-true
+  with every violation classified, 0 unexplained. Audit: 13 PROVEN,
+  30 PASS, 3 APPROVED_WAIVER, 0 OPEN.
   [Closure](../../verification/v18-audit/OPEN_GATE_CLOSURE.md)
 - V1.9 closed as-is (2026-12-11, owner decision). Tag `thermo5-v1.9-final`.
   Deferred, not planned: D4 agent renames, the minimum gap-free window
   after a restart, the driver on a CPU model, regenerating the stale
   `dv-equivalence` software baseline.
-- Next action: run MASH11 timed GLS (`make v18-gls-sdf GLS_SKU=mash11
-  GLS_DELAY=max|min ...`, R0 SDFs) with a licensed VCS; if the -0.010 ns
-  ssg setup path shows as an `other` violation, record it as a timing
-  finding rather than waiving it. Owner review of
-  `SPYGLASS_DISPOSITION_LEDGER.csv` and the five RDC groups.
+- Next action: owner review of `SPYGLASS_DISPOSITION_LEDGER.csv` and the
+  five RDC groups. Backend items outside this repository's flows: MASH11
+  ssg setup slack -0.010 ns (DPD lane 11 `q_gr_s7`, not in the frozen R0
+  issue register), Post-P&R SDF, SoC implementation of the reset contract.
 
 ## Current execution state — V1.8 Verification Plan & Requirement Traceability Audit (2026-12-08)
 
 - **SPEC & Hierarchical VPLAN Rebuilt**: Updated [SPEC.md](../../SPEC.md), [thermo5-tx-system-verification-spec.md](../../verification/thermo5-tx-system-verification-spec.md), [VPLAN.md](../../VPLAN.md), [PRODUCT_METRICS.md](../../evidence/PRODUCT_METRICS.md), and [RESUME_VERIFICATION.md](../../evidence/RESUME_VERIFICATION.md) to reflect frozen V1.8 **EF1** (`DSM_ARCH=1`) and **Pipelined MASH11** (`DSM_ARCH=3`) RTL (`c4033e0` / `59b3655`).
 - **Programmatic Traceability & Completeness Audit (`audit_v18_vplan_traceability.py --check`, 0 errors)**:
-  - `12/12` high-level requirements (`REQ-01..REQ-12`) and `36` fine-grained features (`FEAT-01..FEAT-36`) mapped across **46 deduplicated testpoints** (`20 Block`, `14 Subsystem`, `12 IP/System`; `100.0%` checker-linked): **`13 PROVEN`, `29 PASS`, `3 APPROVED_WAIVER`, `1 OPEN`** (after the 2026-12-11 closure).
+  - `12/12` high-level requirements (`REQ-01..REQ-12`) and `36` fine-grained features (`FEAT-01..FEAT-36`) mapped across **46 deduplicated testpoints** (`20 Block`, `14 Subsystem`, `12 IP/System`; `100.0%` checker-linked): **`13 PROVEN`, `30 PASS`, `3 APPROVED_WAIVER`, `0 OPEN`** (after the 2026-12-11 closure).
   - Reconciled **108/108** historical Excel testpoints (`94 IN_SCOPE_MAPPED`, `14 OUT_OF_SCOPE_NA`) and **41/41** product verification points in [THREE_WAY_PLAN_MAPPING.csv](../../verification/v18-audit/THREE_WAY_PLAN_MAPPING.csv).
-  - 2026-12-11: `V18-SYS-06` and `V18-SYS-07` closed; `V18-SYS-11` remains OPEN for MASH11 ([closure](../../verification/v18-audit/OPEN_GATE_CLOSURE.md)).
+  - 2026-12-11: `V18-SYS-06`, `V18-SYS-07` and `V18-SYS-11` closed ([closure](../../verification/v18-audit/OPEN_GATE_CLOSURE.md)).
 - **Evidence**: [Completeness Audit](../../verification/v18-audit/COMPLETENESS_AUDIT.md) · [Detailed Testpoint Matrix](../../verification/v18-audit/DETAILED_TESTPOINT_MATRIX.csv)
 
 ## History

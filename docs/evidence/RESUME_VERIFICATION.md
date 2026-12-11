@@ -1,6 +1,6 @@
 # Résumé Evidence — Verification (Thermo5 V1.8)
 
-- **Hierarchical VPLAN & Traceability Audit**: Traced **12** product-level requirements (`REQ-01..REQ-12`) and **36** fine-grained features (`FEAT-01..FEAT-36`) to **46** deduplicated applicable testpoints (`20 Block`, `14 Subsystem`, `12 IP/System`; **100.0%** checker-linked; `13 PROVEN`, `29 PASS`, `3 APPROVED_WAIVER`, `1 OPEN`), reconciling 108/108 historical testpoints and 41/41 product verification points with `0` audit errors.
+- **Hierarchical VPLAN & Traceability Audit**: Traced **12** product-level requirements (`REQ-01..REQ-12`) and **36** fine-grained features (`FEAT-01..FEAT-36`) to **46** deduplicated applicable testpoints (`20 Block`, `14 Subsystem`, `12 IP/System`; **100.0%** checker-linked; `13 PROVEN`, `30 PASS`, `3 APPROVED_WAIVER`, `0 OPEN`), reconciling 108/108 historical testpoints and 41/41 product verification points with `0` audit errors.
   [Completeness Audit](../verification/v18-audit/COMPLETENESS_AUDIT.md) · [VPLAN](../VPLAN.md)
 - **100.00% Approved Adjusted Code & Functional Coverage**: Achieved **100.00%** Approved Adjusted Line, Condition, Branch, Toggle, FSM, and Group coverage across all 4 product elaborations (`ef1/parallel`, `ef1/axi_lite`, `mash11/parallel`, `mash11/axi_lite`) validated via `urg -full64 -excl_strict` (0 errors, 0 warnings), while retaining Raw coverage (`400/420` 95.24% functional, `192/210` 91.43% cross) and `10,829` code + `38` functional/cross signed scoped waivers.
   [V1.8 Coverage Closure Report](v18-cov100-closure/REPORT.md)
