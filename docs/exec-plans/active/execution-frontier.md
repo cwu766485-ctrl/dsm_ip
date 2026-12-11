@@ -1,10 +1,12 @@
 # Execution frontier
 
-## Repository state (2026-12-09)
+## Repository state (2026-12-11)
 
 - V1.8 signoff branch: `dsm_v1.8_dv_consolidation`, consolidated from
   `dsm_v1.8_asic_gls_final_release` and `refactor/thermo5-v1.8_dv_consolidation`
-  by fast-forward. Use it for review and portfolio walkthroughs.
+  by fast-forward. On 2026-12-10, at the owner's request, it was
+  fast-forwarded to `dsm_v1.9_dv_refactor` (`5dd1d6f`); the previous tip
+  `8382d81` is tag `archive/dsm_v1.8_dv_consolidation-pre-v19-refactor`.
 - V1.9 (`dsm_v1.9_sw_driver_dv`, 2026-12-09): follow-up steps 1–6 complete
   and tagged `thermo5-v1.9-sw-driver`. 108/108 VCS runs, V1.9 covergroups
   100%, host quality gate PASS, testpoint check 0 errors, V1.8 stateful 4/4
@@ -12,8 +14,8 @@
   gaps after a drained restart latch `core_underflow`; the earlier
   attribution to the RUN toggle was corrected.
   [Report](../../verification/v19-sw/REPORT.md)
-- Decided (2026-12-09): V1.9 stays a separate branch and is not merged into
-  `dsm_v1.8_dv_consolidation`. No RTL guard for RUN during DRAINING: the
+- Decided (2026-12-09, superseded 2026-12-10 for the refactor branch): V1.9
+  stays a separate branch. No RTL guard for RUN during DRAINING: the
   frozen RTL stays unchanged and the driver enforces the contract. Any RTL
   fix needs explicit approval and its own branch.
 - V1.9 DV refactor (`dsm_v1.9_dv_refactor`, 2026-12-10): Phases 0, A,
@@ -23,7 +25,7 @@
   checker mutation and representative formal reruns. The fault-detection
   runner was fixed (stale mutant paths). Tagged `thermo5-v1.9-dv-refactor`.
   Next: D4 agent renames after the owner's pending agent/env edits are
-  committed. [Plan](v19-dv-refactor-plan.md)
+  committed. [Plan](../inactive/v19-dv-refactor-plan.md)
 - V1.9 slim (`dsm_v1.9_slim`, 2026-12-10, from tag
   `thermo5-v1.9-dv-refactor`): removed 38 unreferenced Vivado run
   directories that `.gitignore` already excluded, retired the DSM IP
@@ -56,18 +58,31 @@
   unreported (8/140 without readbacks). New `reset_midcall` family 16/16;
   160/160 V1.9 runs; five V1.9 covergroups 100%; mutation 40/40; testpoint
   check 20/20. Tag `thermo5-v1.9-sw-reset-midcall`.
-- Next action: close the three OPEN V1.8 gates (`V18-SYS-06`, `V18-SYS-07`,
-  `V18-SYS-11`) or record their dispositions. Optional V1.9 follow-ups:
-  bound the minimum gap-free window after a restart, and run the driver on a
-  CPU model.
+- V1.8 open gates (`dsm_vfinal_release`, 2026-12-11): `V18-SYS-06` PASS
+  (SpyGlass lint/CDC 0 unwaived, 117 reviewed line waivers); `V18-SYS-07`
+  PASS on the reference parent `asic/integration/thermo5_soc_reset_ref.sv`
+  (RDC 0 unwaived, 32/32 simulations, 128 reset epochs); `V18-SYS-11` OPEN:
+  timed GLS on the Pre-layout SDF, EF1 Max/Min 8/8 bit-true with every
+  violation classified, MASH11 not run because the tool license was
+  unavailable. Audit: 13 PROVEN, 29 PASS, 3 APPROVED_WAIVER, 1 OPEN.
+  [Closure](../../verification/v18-audit/OPEN_GATE_CLOSURE.md)
+- V1.9 closed as-is (2026-12-11, owner decision). Tag `thermo5-v1.9-final`.
+  Deferred, not planned: D4 agent renames, the minimum gap-free window
+  after a restart, the driver on a CPU model, regenerating the stale
+  `dv-equivalence` software baseline.
+- Next action: run MASH11 timed GLS (`make v18-gls-sdf GLS_SKU=mash11
+  GLS_DELAY=max|min ...`, R0 SDFs) with a licensed VCS; if the -0.010 ns
+  ssg setup path shows as an `other` violation, record it as a timing
+  finding rather than waiving it. Owner review of
+  `SPYGLASS_DISPOSITION_LEDGER.csv` and the five RDC groups.
 
 ## Current execution state — V1.8 Verification Plan & Requirement Traceability Audit (2026-12-08)
 
 - **SPEC & Hierarchical VPLAN Rebuilt**: Updated [SPEC.md](../../SPEC.md), [thermo5-tx-system-verification-spec.md](../../verification/thermo5-tx-system-verification-spec.md), [VPLAN.md](../../VPLAN.md), [PRODUCT_METRICS.md](../../evidence/PRODUCT_METRICS.md), and [RESUME_VERIFICATION.md](../../evidence/RESUME_VERIFICATION.md) to reflect frozen V1.8 **EF1** (`DSM_ARCH=1`) and **Pipelined MASH11** (`DSM_ARCH=3`) RTL (`c4033e0` / `59b3655`).
 - **Programmatic Traceability & Completeness Audit (`audit_v18_vplan_traceability.py --check`, 0 errors)**:
-  - `12/12` high-level requirements (`REQ-01..REQ-12`) and `36` fine-grained features (`FEAT-01..FEAT-36`) mapped across **46 deduplicated testpoints** (`20 Block`, `14 Subsystem`, `12 IP/System`; `100.0%` checker-linked): **`13 PROVEN`, `27 PASS`, `3 APPROVED_WAIVER`, `3 OPEN`**.
+  - `12/12` high-level requirements (`REQ-01..REQ-12`) and `36` fine-grained features (`FEAT-01..FEAT-36`) mapped across **46 deduplicated testpoints** (`20 Block`, `14 Subsystem`, `12 IP/System`; `100.0%` checker-linked): **`13 PROVEN`, `29 PASS`, `3 APPROVED_WAIVER`, `1 OPEN`** (after the 2026-12-11 closure).
   - Reconciled **108/108** historical Excel testpoints (`94 IN_SCOPE_MAPPED`, `14 OUT_OF_SCOPE_NA`) and **41/41** product verification points in [THREE_WAY_PLAN_MAPPING.csv](../../verification/v18-audit/THREE_WAY_PLAN_MAPPING.csv).
-  - Remaining `3 OPEN` gates are genuine SoC/backend signoffs: `V18-SYS-06` (SpyGlass Lint/CDC warnings), `V18-SYS-07` (SoC parent common-reset & RDC), and `V18-SYS-11` (Timed SDF GLS).
+  - 2026-12-11: `V18-SYS-06` and `V18-SYS-07` closed; `V18-SYS-11` remains OPEN for MASH11 ([closure](../../verification/v18-audit/OPEN_GATE_CLOSURE.md)).
 - **Evidence**: [Completeness Audit](../../verification/v18-audit/COMPLETENESS_AUDIT.md) · [Detailed Testpoint Matrix](../../verification/v18-audit/DETAILED_TESTPOINT_MATRIX.csv)
 
 ## History

@@ -19,9 +19,11 @@ software driver.
 | Software | C driver in UVM via DPI-C: 160/160 VCS runs; found a latched `core_underflow` after a drained restart; example app from the guide, fault read-out and one-call recovery; bus errors absorbed with `thermo5_resync`; mid-call resets reported (`E_LOST`) |
 | DV refactor | V1.9 restructure checked by an 11-gate equivalence script (same RTL, same coverage text, 108 runs equal) |
 
-Open and stated, not hidden: SpyGlass Lint/CDC warning disposition, SoC
-parent common-reset/RDC, and timed SDF GLS need a SoC parent or matched SDFs
-(`V18-SYS-06/07/11`). 10,829 code bins are waived with a written reason.
+Open and stated, not hidden: timed SDF GLS (`V18-SYS-11`) has EF1 Max/Min
+bit-true on the Pre-layout SDF; MASH11 is not yet run. Lint/CDC
+(`V18-SYS-06`, reviewed line waivers) and the parent reset/RDC
+(`V18-SYS-07`, on a reference parent) closed on 2026-12-11. 10,829 code
+bins are waived with a written reason.
 
 Start here: [VPLAN](docs/VPLAN.md) ·
 [Completeness audit](docs/verification/v18-audit/COMPLETENESS_AUDIT.md) ·
@@ -30,7 +32,7 @@ Start here: [VPLAN](docs/VPLAN.md) ·
 [Repository map](docs/ai-native/repository-map.md). The pre-2026-12
 multi-SKU tree is on branch `dsm_multi_sku_main`.
 
-## V1.9 software-driver verification (branch `dsm_v1.9_sw_driver_dv`)
+## V1.9 software-driver verification (closed 2026-12-11, tag `thermo5-v1.9-final`)
 
 A portable C reference driver runs inside the UVM environment through DPI-C
 and drives the real AXI-Lite agent, so the existing scoreboards and register
@@ -83,8 +85,8 @@ the frozen V1.8 baseline `c4033e0`.
   functional/cross bins.
 - **Traceability:** 12 requirements and 36 features trace to 46
   deduplicated testpoints (20 Block, 14 Subsystem, 12 IP/System), every
-  one linked to a checker. Status: 13 PROVEN, 27 PASS, 3 APPROVED_WAIVER
-  and 3 OPEN. The audit reconciles all 108 historical and 41 product
+  one linked to a checker. Status: 13 PROVEN, 29 PASS, 3 APPROVED_WAIVER
+  and 1 OPEN. The audit reconciles all 108 historical and 41 product
   testpoints. Run `python3 tools/hw/audit_v18_vplan_traceability.py --check`.
 - **Regression:** each SKU passed 39 base cases, 100 Gate 3 seeds
   (692,715,520 checked output bits) and 24 stateful lifecycle seeds, all

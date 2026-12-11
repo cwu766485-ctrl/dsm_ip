@@ -1,7 +1,7 @@
 {
  "generator": "tools/dv/build_ai_native_docs.py",
  "source": "git index (tracked files only)",
- "file_count": 1435,
+ "file_count": 1445,
  "links": {
   "asic/dc": "synthesis",
   "asic/fm": "lec",
@@ -53,10 +53,10 @@
  },
  "top_directories": {
   ".github": 5,
-  "asic": 61,
+  "asic": 69,
   "configs": 2,
   "data": 1,
-  "docs": 746,
+  "docs": 748,
   "filelists": 7,
   "fpga": 16,
   "integration": 4,
@@ -341,6 +341,9 @@
    "v18-gls-inputs",
    "v18-gls",
    "v18-baseline-audit",
+   "v18-gls-sdf",
+   "v18-signoff-spyglass",
+   "v18-soc-reset-ref",
    "v19-sw-unit",
    "v19-sw-quality",
    "v19-sw-regression",
@@ -592,12 +595,13 @@
    }
   },
   "build / EDA flow input": {
-   "count": 76,
+   "count": 77,
    "directories": {
     "Makefile": 1,
     "asic": 1,
     "asic/dft": 9,
     "asic/gls": 3,
+    "asic/integration": 1,
     "asic/lec": 2,
     "asic/legacy_frozen": 6,
     "asic/power": 4,
@@ -620,7 +624,7 @@
    }
   },
   "design / verification documentation": {
-   "count": 222,
+   "count": 224,
    "directories": {
     ".github": 1,
     ".github/ISSUE_TEMPLATE": 2,
@@ -632,7 +636,7 @@
     "SECURITY.md": 1,
     "asic": 1,
     "asic/dft": 1,
-    "asic/gls": 6,
+    "asic/gls": 7,
     "asic/legacy_frozen": 2,
     "data": 1,
     "docs": 30,
@@ -642,7 +646,7 @@
     "docs/exec-plans": 12,
     "docs/interface": 1,
     "docs/sw": 1,
-    "docs/verification": 91,
+    "docs/verification": 92,
     "fpga": 1,
     "fpga/thermo3_lp": 1,
     "fpga/thermo5_lp": 1,
@@ -662,24 +666,25 @@
    }
   },
   "evidence and data": {
-   "count": 614,
+   "count": 615,
    "directories": {
     "asic/release": 11,
     "docs/ai-native": 1,
     "docs/asic": 10,
     "docs/evidence": 189,
     "docs/exec-plans": 2,
-    "docs/verification": 389,
+    "docs/verification": 390,
     "syn/out": 12
    }
   },
   "project artifact": {
-   "count": 19,
+   "count": 25,
    "directories": {
     ".gitattributes": 1,
     ".gitignore": 1,
     "LICENSE": 1,
     "asic/constraints": 1,
+    "asic/integration": 6,
     "asic/power": 1,
     "fpga/zu15eg": 3,
     "rtl/axi": 1,

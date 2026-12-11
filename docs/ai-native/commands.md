@@ -338,6 +338,9 @@ Targets parsed from each tracked Makefile. Descriptions come from its `help` tex
 - `v18-gls-inputs`
 - `v18-gls`
 - `v18-baseline-audit`
+- `v18-gls-sdf`
+- `v18-signoff-spyglass`
+- `v18-soc-reset-ref`
 - `v19-sw-unit`
 - `v19-sw-quality`
 - `v19-sw-regression`

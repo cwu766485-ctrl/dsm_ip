@@ -1,5 +1,30 @@
 # Changelog
 
+## V1.8 open-gate closure (2026-12-11)
+
+- `V18-SYS-06` PASS: SpyGlass lint/CDC 0 errors and 0 unwaived warnings on
+  EF1 and MASH11; 117 reviewed line-level waivers
+  ([ledger](docs/verification/v18-audit/SPYGLASS_DISPOSITION_LEDGER.csv)).
+- `V18-SYS-07` PASS on a reference parent reset
+  (`asic/integration/thermo5_soc_reset_ref.sv`): RDC 0 unwaived, 32/32
+  simulations with random release phase. The SoC keeps the contract.
+- `V18-SYS-11` still OPEN: timed GLS on the Pre-layout SDF passes for EF1
+  Max/Min (8/8, violations classified); MASH11 not yet run.
+- [Closure report](docs/verification/v18-audit/OPEN_GATE_CLOSURE.md)
+
+## Thermo5 V1.9 Software Driver and DV Release (2026-12-11, `thermo5-v1.9-final`)
+
+- Portable C reference driver (`sw/thermo5_driver/`) verified in UVM through
+  DPI-C on the real AXI-Lite agent: 160/160 VCS runs, five covergroups
+  100%, host quality gate (39,359 checks, 100% driver lines, mutation 40/40).
+- Example application, fault read-out and one-call recovery, bus-error
+  resync and retry policy, and reset-during-call detection (`E_LOST`,
+  `thermo5_verify`).
+- DV refactor checked by an 11-gate equivalence script; formal moved to
+  `verification/formal/`.
+- RTL unchanged (`c4033e0`). [Report](docs/verification/v19-sw/REPORT.md) ·
+  [Programming guide](docs/sw/THERMO5_PROGRAMMING_GUIDE.md)
+
 ## Thermo5 V1.8 Academic/Portfolio Release
 
 - Select Round 1 EF1 and sized MASH11 Post-DFT from V1.7 commit `19deda4`.

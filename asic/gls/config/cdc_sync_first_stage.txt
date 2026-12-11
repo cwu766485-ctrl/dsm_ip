@@ -1,0 +1,13 @@
+# First flops of the CDC and reset synchronizers in the Post-DFT netlists
+# (V18-SYS-11). A timing-check violation on one of these flops is the
+# metastability window the synchronizer exists to absorb, so timed GLS
+# reports it in its own class instead of failing the case. One Python
+# regular expression per line, matched against the full instance path.
+# Source: SpyGlass cdc_verify_struct Ac_sync01 / Ar_sync01 destinations and
+# the Gray-pointer synchronizers of dsm_async_fifo (runs/v18_sys06_sg2).
+\.g_product_u_core\.(run_s1|core_active_s1|source_error_c1|run_s2_c1|ingress_closed_c1)_reg$
+\.g_product_u_core\.prefill_gray_c1_reg_\d+_$
+\.g_product_u_core\.u_cfg\.(cfg_ack|cfg_req|draining|run|tx_active)_sync1_reg$
+\.g_product_u_core\.u_cdc\.(core_protocol_error|end_pending_q|out_frame_start_q)_reg$
+\.g_product_u_core\.u_cdc\.g_generic_fifo_u_async_fifo\.(rd_gray_wr|wr_gray_rd)_sync1_q_reg_\d+_$
+\.g_product_u_core\.u_cdc\.u_[sc]_reset\.sync_q_reg_0_$

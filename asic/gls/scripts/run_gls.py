@@ -1,5 +1,20 @@
 #!/usr/bin/env python3
-"""Run zero-delay UVM GLS against the two frozen Post-DFT candidates."""
+"""Run UVM GLS against the two frozen Post-DFT candidates.
+
+Zero-delay by default. With --sdf FILE and --delay max|min the netlist is
+back-annotated from that SDF and specify blocks and timing checks stay on.
+Each timing-check violation is classified:
+  sync_first_stage  on a CDC/reset synchronizer first flop listed in
+                    config/cdc_sync_first_stage.txt (metastability window);
+  reset_assertion   within one core-clock period after the common reset
+                    falls (asynchronous assertion reaching non-reset state);
+  scan_shift        a check on the scan-in pin SI, armed only while scan
+                    enable is high: the TB shifts at the asynchronous
+                    functional clocks, shift timing is signed off by the
+                    V1.7 shift-mode STA at the test clock;
+  other             anything else, which fails the case.
+Either way the case must stay bit-true with zero UVM errors.
+"""
 
 import argparse
 import json
@@ -20,6 +35,45 @@ GLS_DIR = ROOT / "asic/gls"
 TB = GLS_DIR / "tb" / f"{TOP}.sv"
 TEST = GLS_DIR / "tests" / "thermo5_asic_gls_test.svh"
 VECTORS = ROOT / "integration/tests/make_qam_smoke_vectors.py"
+SYNC_FIRST_STAGE = GLS_DIR / "config" / "cdc_sync_first_stage.txt"
+CORE_PERIOD_FS = 4_571_000
+VIOLATION = re.compile(r"Timing violation in (\S+)\s*\n\s*\$(\w+)\(\s*\w+edge \w+[^:]*:(\d+),\s*\w+edge (\w+)")
+
+
+def reset_falls(vcd):
+    """Times (fs) at which the TB common reset axil_rst_n falls after time 0."""
+    code, time, falls = None, 0, []
+    with vcd.open(errors="replace") as stream:
+        for line in stream:
+            if code is None:
+                fields = line.split()
+                if fields[:1] == ["$var"] and fields[4:5] == ["axil_rst_n"]:
+                    code = fields[3]
+            elif line.startswith("#"):
+                time = int(line[1:])
+            elif line.strip() == "0" + code and time > 0:
+                falls.append(time)
+    return falls
+
+
+def classify_violations(log, vcd):
+    patterns = [re.compile(line) for line in SYNC_FIRST_STAGE.read_text().splitlines()
+                if line.strip() and not line.startswith("#")]
+    falls = reset_falls(vcd) if vcd.is_file() else []
+    counts = {"sync_first_stage": 0, "reset_assertion": 0, "scan_shift": 0, "other": 0}
+    others = []
+    for instance, check, time, data_pin in VIOLATION.findall(log):
+        time = int(time)
+        if data_pin == "SI":
+            counts["scan_shift"] += 1
+        elif any(p.search(instance) for p in patterns):
+            counts["sync_first_stage"] += 1
+        elif any(0 <= time - fall <= CORE_PERIOD_FS for fall in falls):
+            counts["reset_assertion"] += 1
+        else:
+            counts["other"] += 1
+            others.append(f"{check} {instance} @{time}")
+    return counts, others[:20]
 
 
 def source_list():
@@ -49,9 +103,16 @@ def run_sku(args, sku, manifest):
     )
     vector_command = [sys.executable, str(VECTORS), sku, str(out / "vectors")]
     words = int(subprocess.check_output(vector_command, cwd=out, text=True).strip())
+    if args.sdf:
+        timing = ["+neg_tchk", "-negdelay", "+sdfverbose",
+                  "-sdf", f"{args.delay}:{TOP}.dut:{args.sdf}"]
+        mode = f"sdf-{args.delay}"
+    else:
+        timing = ["+nospecify"]
+        mode = "zero-delay"
     compile_command = [
         *shlex.split(args.vcs), "-full64", "-sverilog", "-ntb_opts", "uvm",
-        "-timescale=1ns/1ps", "+nospecify", "+define+THERMO5_AXIL_CONTROL",
+        "-timescale=1ns/1ps", *timing, "+define+THERMO5_AXIL_CONTROL",
         "+define+THERMO5_CENTERED_CUBIC", "+define+THERMO5_DPD_MAX_TAPS=1",
         f"+incdir+{out}", f"+incdir+{TEST.parent}", *source_list(), "-v", str(args.cell_model),
         str(frozen["netlist"]), str(TB), "-top", TOP, "-o", str(out / "simv"),
@@ -59,7 +120,8 @@ def run_sku(args, sku, manifest):
     summary = {
         "netlist_sha256": file_hash(frozen["netlist"]),
         "cell_model_sha256": expected_model,
-        "mode": "zero-delay",
+        "mode": mode,
+        "sdf_sha256": file_hash(args.sdf) if args.sdf else None,
         "testbench_sha256": file_hash(TB),
         "test_sha256": file_hash(TEST),
         "vectors": {path.name: file_hash(path) for path in sorted((out / "vectors").glob("*.mem"))},
@@ -86,12 +148,19 @@ def run_sku(args, sku, manifest):
             marker = re.findall(r"THERMO5_GLS_PASS scenario=" + scenario + r" .*", log)
             errors = re.findall(r"^UVM_(?:ERROR|FATAL)\s*:\s*(\d+)", log, re.MULTILINE)
             waveform = case_dir / "boundary.vcd"
+            violations = len(re.findall(r"Timing violation in", log))
+            classes, others = classify_violations(log, waveform)
+            parsed = sum(classes.values()) == violations
             passed = (exit_code == 0 and len(marker) == 1 and errors == ["0", "0"]
+                      and parsed and classes["other"] == 0
                       and waveform.is_file() and waveform.stat().st_size > 0)
             case = {
                 "status": "PASS" if passed else "FAIL",
                 "exit": exit_code,
                 "result": marker[0] if marker else None,
+                "timing_violations": violations,
+                "timing_violation_classes": classes,
+                "unexplained_violations": others,
                 "observed_oracle_mismatches": len(re.findall(r"\[(?:BITTRUE|SOURCE_META|SOURCE_DATA|EXTRA_WORD|EXTRA_INPUT)\]", log)),
                 "wave_sha256": file_hash(waveform) if waveform.is_file() else None,
                 "log_sha256": file_hash(case_dir / "simulation.log"),
@@ -109,7 +178,13 @@ def main():
     parser.add_argument("--out-dir", required=True, type=lambda path: Path(path).resolve())
     parser.add_argument("--vcs", default="vcs")
     parser.add_argument("--handoff", type=lambda path: Path(path).resolve())
+    parser.add_argument("--sdf", type=lambda path: Path(path).resolve(),
+                        help="back-annotate this SDF (needs a single --sku)")
+    parser.add_argument("--delay", choices=("max", "min"), default="max",
+                        help="SDF triplet field used with --sdf")
     args = parser.parse_args()
+    if args.sdf and args.sku == "all":
+        parser.error("--sdf needs a single --sku: each SKU has its own SDF")
     manifest = json.loads(GLS_MANIFEST.read_text())
     try:
         return 0 if all([run_sku(args, sku, manifest) for sku in SKUS if args.sku in (sku, "all")]) else 1

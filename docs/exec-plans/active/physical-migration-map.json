@@ -11658,7 +11658,7 @@
   },
   "v19_dv_refactor": {
     "baseline": "13df63146337d7bc95e0d5628a3c086262f360aa",
-    "plan": "docs/exec-plans/active/v19-dv-refactor-plan.md",
+    "plan": "docs/exec-plans/inactive/v19-dv-refactor-plan.md",
     "moves": [
       {
         "from": "verification/uvm/formal/README.md",

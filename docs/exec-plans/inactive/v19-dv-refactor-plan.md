@@ -1,5 +1,9 @@
 # V1.9 DV refactor plan
 
+> Closed 2026-12-11 with V1.9 (tag `thermo5-v1.9-final`). Phases 0, A–E
+> done; D4 agent renames deferred. Kept for history; current state is in
+> `../active/execution-frontier.md`.
+
 Branch: `dsm_v1.9_dv_refactor`, based on `dsm_v1.9_sw_driver_dv` at
 `13df631` (tag `thermo5-v1.9-sw-driver`). The V1.8 branch stays frozen.
 

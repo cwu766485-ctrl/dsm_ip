@@ -41,6 +41,31 @@ v18-baseline-audit:
 	$(PYTHON) asic/gls/scripts/audit_baseline.py --cell-model "$(GLS_CELL_MODEL)" \
 		--output "$(GLS_OUT)/baseline.json" $(if $(GLS_HANDOFF),--handoff "$(GLS_HANDOFF)")
 
+# Timed (SDF) GLS for one SKU and corner (V18-SYS-11): GLS_SDF is the
+# Pre-layout PrimeTime SDF of that SKU, GLS_DELAY max (ssg) or min (ffg).
+GLS_DELAY ?= max
+.PHONY: v18-gls-sdf v18-signoff-spyglass v18-soc-reset-ref
+v18-gls-sdf:
+	$(PYTHON) asic/gls/scripts/run_gls.py --sku "$(GLS_SKU)" --cell-model "$(GLS_CELL_MODEL)" \
+		--out-dir "$(GLS_OUT)" --vcs "$(VCS)" --sdf "$(GLS_SDF)" --delay "$(GLS_DELAY)" \
+		$(if $(GLS_HANDOFF),--handoff "$(GLS_HANDOFF)")
+
+# SpyGlass lint/CDC/RDC with the reviewed waivers (V18-SYS-06/07).
+# SG_TOP=ip checks thermo5_asic_tx_top, SG_TOP=parent the reference parent.
+SG_SKU ?= ef1
+SG_TOP ?= parent
+SG_OUT ?= runs/v18_signoff_sg_$(shell date +%Y%m%d_%H%M%S)
+v18-signoff-spyglass:
+	@mkdir -p "$(SG_OUT)"
+	cd "$(SG_OUT)" && THERMO5_SG_SKU=$(SG_SKU) THERMO5_SG_TOP=$(SG_TOP) \
+		sg_shell -tcl $(CURDIR)/asic/integration/run_thermo5_signoff_spyglass.tcl > sg.log 2>&1
+
+# ASIC RTL smoke through the reference SoC parent reset (V18-SYS-07).
+SOC_RESET_SEEDS ?= 16
+v18-soc-reset-ref:
+	SOC_RESET_SEEDS=$(SOC_RESET_SEEDS) PYTHON=$(PYTHON) integration/tests/run_thermo5_asic_smoke.sh ef1 "$(V15_OUT)/parent_ef1" parent
+	SOC_RESET_SEEDS=$(SOC_RESET_SEEDS) PYTHON=$(PYTHON) integration/tests/run_thermo5_asic_smoke.sh mash11 "$(V15_OUT)/parent_mash11" parent
+
 # V1.9 C reference driver: host unit test (gcc) and VCS DPI-C regression.
 V19_SW_OUT ?= runs/v19_sw_driver_$(shell date +%Y%m%d_%H%M%S)
 v19-sw-unit:

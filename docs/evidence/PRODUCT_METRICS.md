@@ -1,7 +1,7 @@
 # Thermo5 V1.8 Product Metrics
 
 **Audit entry `c4033e0` (V1.8 DV closure & VPLAN audit at `59b3655`). EF1 and Pipelined MASH11 are the product SKUs.**
-The product RTL (`rtl/`) matches `c4033e0` unmodified. Pre-layout ASIC/DFT qualification remains `DFT_QUALIFICATION_COMPLETE_OPEN`, and SoC parent CDC/RDC and Timed SDF GLS remain open.
+The product RTL (`rtl/`) matches `c4033e0` unmodified. Pre-layout ASIC/DFT qualification remains `DFT_QUALIFICATION_COMPLETE_OPEN`, and Timed SDF GLS remains open for MASH11 (EF1 Max/Min PASS on the Pre-layout SDF); the SoC must implement the reference parent reset contract (V18-SYS-07).
 [Source and configuration binding](PRODUCT_BASELINE.json)
 [Machine-readable metrics](PRODUCT_METRICS.json)
 [Evidence and SHA-256 manifest](EVIDENCE_MANIFEST.json)
@@ -11,7 +11,7 @@ The product RTL (`rtl/`) matches `c4033e0` unmodified. Pre-layout ASIC/DFT quali
 
 - **Approved Adjusted Coverage (`urg -full64 -excl_strict`, 0 errors/warnings)**: **100.00%** Code (Line/Cond/Branch/Toggle/FSM) & Group across all 4 product configurations (`ef1/parallel`, `ef1/axi_lite`, `mash11/parallel`, `mash11/axi_lite`).
 - **Raw Coverage Retained**: `400/420 (95.24%)` functional bins and `192/210 (91.43%)` cross bins; `10,829` code exclusions and `38` functional/cross scoped waivers (`F001–F038`) approved by Project Owner (`2026-12-08 09:12 SGT`).
-- **Hierarchical VPLAN & Traceability Audit**: `12/12` high-level requirements, `36` fine-grained features, and `46` deduplicated applicable testpoints (`20 Block`, `14 Subsystem`, `12 IP/System`, `100.0%` checker-linked): `13 PROVEN`, `27 PASS`, `3 APPROVED_WAIVER`, `3 OPEN` (SpyGlass Lint/CDC warnings, SoC parent common-reset/RDC, Timed SDF GLS). Reconciled `108/108` historical Excel items (`94` in-scope mapped, `14` `N/A`) and `41/41` product VPs.
+- **Hierarchical VPLAN & Traceability Audit**: `12/12` high-level requirements, `36` fine-grained features, and `46` deduplicated applicable testpoints (`20 Block`, `14 Subsystem`, `12 IP/System`, `100.0%` checker-linked): `13 PROVEN`, `29 PASS`, `3 APPROVED_WAIVER`, `1 OPEN` (Timed SDF GLS for MASH11). Reconciled `108/108` historical Excel items (`94` in-scope mapped, `14` `N/A`) and `41/41` product VPs.
 - **Retained Obligations**: (1) SoC parent common-reset assertion check (`F012/F038`); (2) SW `RUN_ACTIVE`-before-`STOP` / `idle`-before-`RUN` driver contract (`F005–F010/F024–F029`, BMC depth-555 formal boundary).
 [V1.8 Coverage Closure Report](v18-cov100-closure/REPORT.md) · [Completeness Audit](../verification/v18-audit/COMPLETENESS_AUDIT.md)
 

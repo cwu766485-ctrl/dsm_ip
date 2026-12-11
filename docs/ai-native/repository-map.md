@@ -40,10 +40,10 @@ Sections between `GENERATED` markers are rebuilt from tracked files by
 | Path | Tracked files | Role |
 | --- | --- | --- |
 | `.github/` | 5 | CI workflows (DV syntax/compile checks, repository hygiene) |
-| `asic/` | 61 | ASIC flows: synthesis, STA, LEC, power, DFT, GLS and the V1.8 release package |
+| `asic/` | 69 | ASIC flows: synthesis, STA, LEC, power, DFT, GLS and the V1.8 release package |
 | `configs/` | 2 | Product SKU configurations (EF1, MASH11) |
 | `data/` | 1 | Policy placeholder for small redistributable regression inputs |
-| `docs/` | 746 | Specifications, plans, evidence reports and this map |
+| `docs/` | 748 | Specifications, plans, evidence reports and this map |
 | `dv/` | link to `verification/` | Link to verification/ kept for recorded evidence paths |
 | `filelists/` | 7 | Canonical RTL source lists per SKU and target (ASIC, FPGA, backend) |
 | `fpga/` | 16 | ZU15EG board integration and FPGA support flows |
@@ -90,11 +90,11 @@ Links inside the tree: `asic/dc` -> `synthesis`, `asic/fm` -> `lec`, `asic/gls/a
 
 <!-- BEGIN GENERATED: roles -->
 - **RTL / HDL source** (31): `rtl/datapath` 18, `rtl/rf_interface` 3, `rtl/top` 3, `rtl/common` 2, `rtl/core` 2, `rtl/interface` 2, `rtl/control` 1
-- **build / EDA flow input** (76): `syn` 31, `asic/dft` 9, `filelists` 7, `asic/legacy_frozen` 6, `asic/power` 4, `asic/sta` 4, `asic/synthesis` 4, `asic/gls` 3, ...
+- **build / EDA flow input** (77): `syn` 31, `asic/dft` 9, `filelists` 7, `asic/legacy_frozen` 6, `asic/power` 4, `asic/sta` 4, `asic/synthesis` 4, `asic/gls` 3, ...
 - **constraints / power intent** (5): `asic/legacy_frozen` 2, `asic/constraints` 1, `fpga/thermo5_lp` 1, `fpga/zu15eg` 1
-- **design / verification documentation** (222): `docs/verification` 91, `docs` 30, `verification/directed` 20, `docs/asic` 14, `docs/exec-plans` 12, `verification/uvm` 8, `asic/gls` 6, `fpga/zu15eg` 5, ...
-- **evidence and data** (614): `docs/verification` 389, `docs/evidence` 189, `syn/out` 12, `asic/release` 11, `docs/asic` 10, `docs/exec-plans` 2, `docs/ai-native` 1
-- **project artifact** (19): `fpga/zu15eg` 3, `syn/rtl` 3, `verification/inventory` 2, `.gitattributes` 1, `.gitignore` 1, `LICENSE` 1, `asic/constraints` 1, `asic/power` 1, ...
+- **design / verification documentation** (224): `docs/verification` 92, `docs` 30, `verification/directed` 20, `docs/asic` 14, `docs/exec-plans` 12, `verification/uvm` 8, `asic/gls` 7, `fpga/zu15eg` 5, ...
+- **evidence and data** (615): `docs/verification` 390, `docs/evidence` 189, `syn/out` 12, `asic/release` 11, `docs/asic` 10, `docs/exec-plans` 2, `docs/ai-native` 1
+- **project artifact** (25): `asic/integration` 6, `fpga/zu15eg` 3, `syn/rtl` 3, `verification/inventory` 2, `.gitattributes` 1, `.gitignore` 1, `LICENSE` 1, `asic/constraints` 1, ...
 - **project manifest** (4): `.github/workflows` 2, `configs/sku` 2
 - **reference model** (27): `models/tx_bandpass_if` 14, `models/cartesian_dsm` 8, `models` 1, `models/bittrue` 1, `models/dpd` 1, `models/models` 1, `models/tx_analog_iq` 1
 - **software** (17): `sw/thermo5_driver` 17

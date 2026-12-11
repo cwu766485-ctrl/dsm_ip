@@ -1,0 +1,15 @@
+# RDC waivers for the reference parent thermo5_soc_reset_ref (V18-SYS-07).
+# Loaded only for THERMO5_SG_TOP=parent. Under the common-reset contract the
+# five unsynchronized crossings between reset domains (cfg_mailbox_q to
+# cfg_pending_core, F012/F038) no longer occur. What remains are crossings
+# from por_n-reset flops to non-reset flops of the same clock domain. Each
+# group below is datapath or memory state that is written before it is
+# consumed after reset: every consumer is qualified by a reset valid,
+# pointer or epoch flag. Evidence: zero-delay Post-DFT GLS starts these
+# flops at X and found 0 post-reset Xs over 9,866 words (V18-SYS-10);
+# reference-parent ASIC simulation, 2 SKUs x 16 seeds, 128 reset epochs
+# bit-true (V18-SYS-07); core reset forces RF mute (boundary formal).
+waive -regexp -file {.*/rtl/core/tid32_thermo5_frontend_tx\.sv} -rules {Ar_resetcross01} -msg {.*\(Reset: 'NULL'\).*} -comment "RDC-01 NULL-reset payload pipeline in the frontend; stage valids are reset, payload is reloaded before the next valid."
+waive -regexp -file {.*/rtl/datapath/dpd/dpd_memory_poly_core\.v} -rules {Ar_resetcross01} -msg {.*\(Reset: 'NULL'\).*} -comment "RDC-02 NULL-reset DPD coefficient and arithmetic pipeline; refilled from the reset image or the committed bundle before a valid sample uses it."
+waive -regexp -file {.*/rtl/datapath/dsm_frame_gain_vector\.sv} -rules {Ar_resetcross01} -msg {.*\(Reset: 'NULL'\).*} -comment "RDC-03 NULL-reset gain pipeline; s0/s1/out valids are reset."
+waive -regexp -file {.*/rtl/common/fifo/dsm_async_fifo\.sv} -rules {Ar_resetcross01} -msg {.*\(Reset: 'NULL'\).*} -comment "RDC-04 FIFO memory is not reset by design; pointers reset to empty, so no entry is read before it is written again."

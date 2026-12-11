@@ -1,3 +1,42 @@
+## 2026-12-11 — V1.8 open gates: SYS-06 and SYS-07 closed, SYS-11 EF1 timed GLS; V1.9 closed
+
+- Branch: `dsm_vfinal_release`; tag `thermo5-v1.9-final`. RTL unchanged
+  (`git diff --stat rtl/` empty). On 2026-12-10 `dsm_v1.8_dv_consolidation`
+  was fast-forwarded to `dsm_v1.9_dv_refactor` at the owner's request (old
+  tip kept as `archive/dsm_v1.8_dv_consolidation-pre-v19-refactor`).
+- Changed:
+  - `asic/integration/`: reference parent reset `thermo5_soc_reset_ref.sv`
+    and SGDC; SpyGlass signoff script; per-SKU lint/CDC waivers
+    `thermo5_asic_tx_top_signoff_{ef1,mash11}.awl`; parent RDC waivers.
+  - `asic/gls/scripts/run_gls.py`: `--sdf/--delay` timed mode with
+    violation classification; `asic/gls/config/cdc_sync_first_stage.txt`.
+  - `integration/tests/tb_thermo5_asic_tx_top.sv` and
+    `run_thermo5_asic_smoke.sh`: optional `parent` mode
+    (`THERMO5_SOC_RESET_REF`, random release phase, release-order report).
+  - Makefile: `v18-gls-sdf`, `v18-signoff-spyglass`, `v18-soc-reset-ref`.
+  - Docs: `OPEN_GATE_CLOSURE.md`, `SPYGLASS_DISPOSITION_LEDGER.csv`, V1.8
+    matrices (SYS-06/07 PASS, SYS-11 OPEN), COMPLETENESS_AUDIT, VPLAN,
+    README, PRODUCT_METRICS, RESUME_VERIFICATION, CHANGELOG, frontier; V1.9
+    refactor plan moved to `docs/exec-plans/inactive/`.
+- Reason: owner request to close the three OPEN V1.8 gates and to close
+  V1.9 as-is.
+- Checks:
+  - SpyGlass V-2023.12-SP1 (`runs/v18_sys06_sg2`, `runs/v18_sys07_sg_parent`):
+    IP lint/CDC 0 unwaived (waived 105/17 EF1, 115/17 MASH11); parent
+    lint/CDC/RDC 0 unwaived (RDC waived 11,330 EF1, 11,490 MASH11).
+  - Reference-parent ASIC smoke, 16 seeds per SKU: 32/32 PASS, 128 epochs.
+    Original `make v15-asic-smoke`: PASS on both SKUs.
+  - Timed GLS, EF1, R0 Pre-layout SDF: Max and Min 8/8 bit-true, 0 UVM
+    errors, `other` violations 0 (Max: 623 reset_assertion, 15 scan_shift,
+    2 sync_first_stage; Min: 15 scan_shift). SDF annotation 0 errors;
+    597,084 conditional `$removal` checks unmatched.
+  - `audit_v18_vplan_traceability.py --check`: 0 errors; 13 PROVEN, 29 PASS,
+    3 APPROVED_WAIVER, 1 OPEN. `make dv-check` PASS (inventory, testpoints, infrastructure 50/50).
+- Limitations: MASH11 timed GLS not run (tool license unavailable at run
+  time); MASH11 ssg setup slack is -0.010 ns. Waiver ledgers were prepared
+  in this closure and await owner review. SYS-07 is closed on a reference
+  parent; the SoC must implement the same contract. No Post-P&R SDF.
+
 ## 2026-12-10 23:20 — Software mid-call reset: E_LOST, thermo5_verify, reset injection
 
 - Branch: `dsm_vfinal_release`; tag `thermo5-v1.9-sw-reset-midcall`. RTL

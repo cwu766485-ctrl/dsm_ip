@@ -33,12 +33,45 @@ module tb_thermo5_asic_tx_top;
   wire rf_payload, rf_mute_request, rf_stream_fault;
   wire core_underflow, core_protocol_error, cfg_busy, cfg_done, cfg_error;
 
+`ifdef THERMO5_SOC_RESET_REF
+  // V18-SYS-07: the reference parent drives the three IP resets from one
+  // por_n (the TB's common reset) with per-domain synchronized release.
+  wire ip_axil_rst_n, ip_src_rst_n, ip_core_rst_n;
+  thermo5_soc_reset_ref parent (
+    .por_n(s_axil_aresetn),
+    .s_axil_aclk, .s_axil_awaddr, .s_axil_awvalid, .s_axil_awready,
+    .s_axil_wdata, .s_axil_wstrb, .s_axil_wvalid, .s_axil_wready,
+    .s_axil_bresp, .s_axil_bvalid, .s_axil_bready,
+    .s_axil_araddr, .s_axil_arvalid, .s_axil_arready,
+    .s_axil_rdata, .s_axil_rresp, .s_axil_rvalid, .s_axil_rready,
+    .s_axis_aclk, .s_axis_tvalid, .s_axis_tready, .s_axis_tlast,
+    .s_axis_i_vec, .s_axis_q_vec, .s_axis_tuser_frame_start,
+    .s_axis_tuser_frame_gain, .s_axis_fifo_full,
+    .core_clk, .core_underflow, .core_protocol_error, .rf_link_ready,
+    .rf_parallel_data, .rf_payload, .rf_mute_request, .rf_stream_fault,
+    .cfg_busy, .cfg_done, .cfg_error,
+    .axil_rst_n(ip_axil_rst_n), .src_rst_n(ip_src_rst_n), .core_rst_n(ip_core_rst_n)
+  );
+  int release_orders[string];
+  // Record which domain leaves reset first in each epoch.
+  always @(posedge s_axil_aresetn) fork begin
+    automatic string order = "";
+    fork
+      begin wait (ip_axil_rst_n); order = {order, "A"}; end
+      begin wait (ip_src_rst_n);  order = {order, "S"}; end
+      begin wait (ip_core_rst_n); order = {order, "C"}; end
+    join
+    release_orders[order]++;
+  end join_none
+`else
+  wire ip_core_rst_n = core_aresetn;
   thermo5_asic_tx_top dut (.*);
+`endif
   wire [3:0] serial_data;
   wire serial_payload, sample_toggle;
   int serial_index;
   thermo5_rf_serializer_model rf (
-    .clk(core_clk), .rst_n(core_aresetn), .payload(rf_payload),
+    .clk(core_clk), .rst_n(ip_core_rst_n), .payload(rf_payload),
     .parallel_data(rf_parallel_data), .serial_data, .serial_payload,
     .sample_toggle, .bit_index(serial_index)
   );
@@ -64,7 +97,7 @@ module tb_thermo5_asic_tx_top;
     if (compare_payload && first_axis_ps == 0 && s_axis_tvalid && s_axis_tready)
       first_axis_ps = $realtime;
 
-  always @(posedge core_clk) if (core_aresetn) begin
+  always @(posedge core_clk) if (ip_core_rst_n) begin
     core_cycles++;
     if (rf_mute_request !== !rf_payload)
       $fatal(1, "parallel mute does not agree with payload");
@@ -89,7 +122,7 @@ module tb_thermo5_asic_tx_top;
   always @(sample_toggle) begin : p_serial_oracle
     logic [3:0] expected;
     #0.001;
-    if (core_aresetn && compare_payload && serial_payload) begin
+    if (ip_core_rst_n && compare_payload && serial_payload) begin
       if (serial_words >= words || serial_index != serial_bits % 64)
         $fatal(1, "unexpected serial word or within-word phase");
       for (int lane = 0; lane < 4; lane++)
@@ -156,7 +189,14 @@ module tb_thermo5_asic_tx_top;
     if (rf_mute_request !== 1 || rf_parallel_data !== {4{64'haaaa_aaaa_aaaa_aaaa}})
       $fatal(1, "common reset is not muted/idle");
     repeat (5) @(negedge s_axil_aclk);
+`ifdef THERMO5_SOC_RESET_REF
+    // Release por_n at a random phase of all three clocks.
+    #($urandom_range(0, 9999));
+`endif
     s_axil_aresetn=1; s_axis_aresetn=1; core_aresetn=1;
+`ifdef THERMO5_SOC_RESET_REF
+    wait (ip_axil_rst_n && ip_src_rst_n && ip_core_rst_n);
+`endif
     repeat (4) @(negedge core_clk);
     rf_link_ready=1;
   endtask
@@ -265,6 +305,11 @@ module tb_thermo5_asic_tx_top;
       if (rf_stream_fault) $fatal(1, "link fault did not clear on reset");
       $display("THERMO5_ASIC_LINK_LOSS_PASS");
     end
+`ifdef THERMO5_SOC_RESET_REF
+    foreach (release_orders[order])
+      $display("THERMO5_SOC_RESET_RELEASE order=%s epochs=%0d", order, release_orders[order]);
+    $display("THERMO5_SOC_RESET_REF_PASS epochs=%0d", release_orders.sum());
+`endif
     $finish;
   end
 

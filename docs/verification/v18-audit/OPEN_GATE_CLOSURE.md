@@ -1,0 +1,163 @@
+# V1.8 open-gate closure: V18-SYS-06, V18-SYS-07, V18-SYS-11
+
+Date: 2026-12-11. RTL unchanged (frozen `c4033e0`). Netlists, SDF and
+libraries are the R0 inputs bound by
+`asic/release/signoff_summary/FRONTEND_SIGNOFF_MATRIX.md`.
+
+The waiver ledgers below were prepared during this closure, not by a
+second reviewer. The project owner should review
+[SPYGLASS_DISPOSITION_LEDGER.csv](SPYGLASS_DISPOSITION_LEDGER.csv) and the
+RDC groups before this is used as external signoff.
+
+## Summary
+
+| Testpoint | Before | After | Scope of the closure |
+| --- | --- | --- | --- |
+| V18-SYS-06 Lint/CDC | OPEN: 105/115 lint and 17 CDC warnings | PASS: 0 errors, 0 unwaived warnings, both SKUs | IP RTL; parent CDC constraints are an integration item |
+| V18-SYS-07 parent reset/RDC | OPEN: 10,364/10,492 `Ar_resetcross01` | PASS on the reference parent: 0 unwaived RDC errors; 32/32 simulations | Reference parent `thermo5_soc_reset_ref`; the real SoC must implement the same contract |
+| V18-SYS-11 timed GLS | OPEN: `NOT_RUN_NO_MATCHED_SDF` | Still OPEN: EF1 Max/Min 8/8 bit-true with every violation classified; MASH11 not run | Pre-layout SDF (no routed parasitics) |
+
+## V18-SYS-06: SpyGlass lint and CDC
+
+Tool: SpyGlass V-2023.12-SP1, GuideWare 2021.09 `block/initial_rtl`, goals
+`lint/lint_rtl` and `cdc/cdc_verify_struct`, block SGDC
+`asic/constraints/thermo5_asic_tx_top_struct.sgdc`, the same setup as the
+V1.8 product refresh (`runs/v18_product_refresh.PFFJ5i`).
+
+Every warning was reviewed against the source line and given one waiver
+that names the rule and the line (`waive -file_line`), not a rule-wide
+waiver. 117 distinct sites, 99 for EF1 and 107 for MASH11:
+
+| Class | Sites | Meaning |
+| --- | ---: | --- |
+| STYLE | 82 | Coding idiom (default-then-override assignment, task-written state, redundant signed cast, FSM style, argument width with values that fit) |
+| NO_HW | 18 | Creates no hardware in this product (parameter-check initial block, unused diagnostic output or variable, enable folded to constant) |
+| CDC_REVIEWED | 13 | Convergence of independently synchronized levels/Gray pointers, and resets synchronized twice in one domain; see below |
+| BY_DESIGN | 4 | Reset used as a data qualifier (ingress gating, RF mute); fixed-point truncation that matches the bit-true model |
+
+The CDC sites, in detail:
+
+- `Ac_conv01/03`: single-bit levels (RUN, drain, source error, core
+  active) and 2-bit Gray prefill counts converge in one decision. Each is
+  a level that holds for many destination cycles around the event, so a
+  one-cycle skew delays the decision by one cycle. Existing evidence: the
+  CDC frame-start/end, restart-FIFO and mailbox formal proofs and the
+  restart regressions.
+- `Ac_conv02`: bits of one Gray pointer compared for full/empty. One bit
+  changes per step; the comparison is conservative.
+- `Reset_sync04`: a reset pin feeds both `dsm_reset_sync` and directly
+  reset synchronizer stages of the same domain. Ingress is gated by the
+  synchronized reset (`s_axis_tready = s_rst_n && fifo_wr_ready`), so the
+  one- or two-cycle release difference cannot accept a beat.
+
+Result, `runs/v18_sys06_sg2/{ef1,mash11}_ip`:
+
+| SKU | Lint waived | CDC waived | Unwaived lint/CDC | Fatal/error |
+| --- | ---: | ---: | ---: | ---: |
+| EF1 | 105 | 17 | 0 | 0 |
+| MASH11 | 115 | 17 | 0 | 0 |
+
+The waived counts equal the V1.8 totals, so no message was waived that was
+not reviewed. Parent clock constraints for the three asynchronous clocks
+remain an SoC integration item (the IP SGDC already declares them
+asynchronous).
+
+## V18-SYS-07: parent common reset and RDC
+
+`asic/integration/thermo5_soc_reset_ref.sv` is a reference parent, not
+product RTL. One `por_n` asserts all three IP resets asynchronously, and a
+`dsm_reset_sync` per domain releases them. This is the contract that
+V18-BLK-12 and F012/F038 require of the SoC.
+
+RDC, SpyGlass `rdc/rdc_verify_struct`:
+
+- On the IP alone (three independent resets) there are 10,364 (EF1) and
+  10,492 (MASH11) `Ar_resetcross01` errors. Five of them cross reset
+  domains: `cfg_mailbox_q` (AXI-Lite reset) to `cfg_pending_core` (core
+  reset), which is the F012/F038 independent-reset case.
+- On the reference parent those five do not occur. All remaining errors
+  (11,326 EF1, 11,486 MASH11) go from `por_n`-reset flops to non-reset
+  flops of the same clock domain: the frontend payload pipeline, the DPD
+  coefficient pipeline, the gain pipeline, FIFO memory and the MASH11 PA
+  word pipeline. They are waived in five groups
+  (`asic/integration/thermo5_soc_reset_ref_rdc*.awl`) because each
+  destination is rewritten before it is consumed after reset.
+- Result, `runs/v18_sys07_sg_parent/{ef1,mash11}`: 0 unwaived lint, CDC or
+  RDC messages; 11,330 and 11,490 RDC messages waived.
+
+Simulation, `integration/tests/tb_thermo5_asic_tx_top.sv` with
+`+define+THERMO5_SOC_RESET_REF` (`make v18-soc-reset-ref`): the ASIC RTL
+smoke (payload bit-true, reset during a pending AXI-Lite write, underflow
+recovery, link loss) runs through the reference parent with `por_n`
+released at a random phase. 16 seeds per SKU, 32/32 PASS, 128 reset
+epochs. Release orders seen (A AXI-Lite, S source, C core): EF1 CSA 44,
+CAS 20; MASH11 CSA 48, CAS 15, SCA 1.
+
+Gate-level support: zero-delay Post-DFT GLS starts the non-reset flops at
+X and found 0 post-reset Xs (V18-SYS-10). The timed GLS below shows the
+asynchronous reset assertion reaching non-reset state as timing-check
+violations on the first core edge, followed by a bit-true epoch.
+
+Integration requirement that remains with the SoC: drive the three reset
+pins from one source with common asynchronous assertion and per-domain
+synchronized release, as `thermo5_soc_reset_ref` does. A SoC that resets
+one domain alone is outside the contract (V18-BLK-12).
+
+## V18-SYS-11: timed SDF GLS
+
+Inputs: the R0 Pre-layout SDF candidates (PrimeTime V-2023.12-SP2, SDF 3.0,
+derates 0.95/1.05, no routed parasitics) exported from the same Post-DFT
+netlists the zero-delay GLS uses (EF1 `e46c77aa...`), with the RVT Verilog
+model `tcbn28hpcplusbwp7t40p140.v` (`e7c023f7...`). Max uses the ssg0p81vm40c
+SDF and its max triplet, Min the ffg0p99vm40c SDF and its min triplet.
+
+`asic/gls/scripts/run_gls.py --sdf FILE --delay max|min` drops
+`+nospecify`, annotates with `-sdf`, keeps timing checks (`+neg_tchk`) and
+classifies every timing-check violation:
+
+| Class | Rule | Why it is not a timing failure |
+| --- | --- | --- |
+| `sync_first_stage` | instance listed in `asic/gls/config/cdc_sync_first_stage.txt` (26 first flops of the CDC and reset synchronizers, from the SpyGlass `Ac_sync01`/`Ar_sync01` list) | metastability window the synchronizer absorbs |
+| `reset_assertion` | within one core period (4.571 ns) after the TB common reset falls | asynchronous reset assertion reaching non-reset state, the RDC class of V18-SYS-07 |
+| `scan_shift` | check on scan-in pin SI (armed only while SE=1) | the TB shifts at the asynchronous functional clocks; V1.7 shift-mode STA at the test clock is positive (setup 44.8 ns, hold 0.045 ns or more, both corners) |
+| `other` | anything else | fails the case |
+
+A case passes only if it is also bit-true with zero UVM errors.
+
+SDF annotation, both EF1 corners: 0 errors. All IOPATH, INTERCONNECT and
+setup/hold entries annotate. 597,084 conditional `$removal` checks on
+asynchronous clear/set pins find no matching condition in the Verilog
+model (`SDFCOM_CFTC`); removal timing therefore rests on PrimeTime, not on
+this simulation. 30 `SDFCOM_IWSBA` notes (interconnect still annotated).
+
+EF1 results (`runs/v18_sdf_gls_ef1_max2`, `runs/v18_sdf_gls_ef1_min`;
+classes recomputed from the logs with the final classifier):
+
+| Case | Max words | Max violations (class) | Min words | Min violations (class) |
+| --- | ---: | --- | ---: | --- |
+| config | 1,232 | 0 | 1,232 | 0 |
+| starvation | 1,207 | 0 | 1,207 | 0 |
+| reset_stream | 1,232 | 624 (623 reset_assertion, 1 sync_first_stage) | 1,232 | 0 |
+| scan_switch | 1,232 | 16 (15 scan_shift, 1 sync_first_stage) | 1,232 | 15 scan_shift |
+
+All 8 cases: bit-true, 0 UVM errors, 0 oracle mismatches, `other` = 0.
+The 623 reset-assertion violations are all on the first and second core
+edges after the mid-stream reset falls (reset at 558.714 ns, checks at
+559.999 ns and 560.145 ns): clock-gate enables and TID feedback registers
+of the EF1 branches, then a bit-true epoch.
+
+Not done: MASH11 Max and Min. The tool license was unavailable when the
+runs were due. MASH11 functional-mode STA has a -0.010 ns setup slack at
+ssg0p81vm40c (DPD lane 11 `q_gr_s7` endpoints), so its Max run may show a
+real violation; it must be run before this gate closes. Post-P&R SDF is
+outside this release.
+
+## Reproduce
+
+```bash
+make v18-signoff-spyglass SG_SKU=ef1 SG_TOP=ip     SG_OUT=runs/<new>
+make v18-signoff-spyglass SG_SKU=ef1 SG_TOP=parent SG_OUT=runs/<new>
+make v18-soc-reset-ref V15_OUT=runs/<new>
+make v18-gls-sdf GLS_SKU=ef1 GLS_DELAY=max GLS_CELL_MODEL=<RVT model> \
+  GLS_SDF=<R0 ssg SDF> GLS_OUT=runs/<new>
+```

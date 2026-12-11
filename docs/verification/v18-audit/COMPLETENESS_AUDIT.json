@@ -7,9 +7,9 @@
     "fine_grained_features_count": 36,
     "feature_status_counts": {
       "PROVEN": 12,
-      "PASS": 20,
-      "OPEN": 3,
-      "APPROVED_WAIVER": 1
+      "PASS": 21,
+      "OPEN": 1,
+      "APPROVED_WAIVER": 2
     }
   },
   "testpoints": {
@@ -41,9 +41,9 @@
     },
     "by_status": {
       "PROVEN": 13,
-      "PASS": 27,
+      "PASS": 29,
       "APPROVED_WAIVER": 3,
-      "OPEN": 3
+      "OPEN": 1
     },
     "checker_linked_count": 46,
     "checker_linkage_pct": 100.0

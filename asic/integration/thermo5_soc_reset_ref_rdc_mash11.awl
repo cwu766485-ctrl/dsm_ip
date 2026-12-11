@@ -1,0 +1,2 @@
+# MASH11-only addition to thermo5_soc_reset_ref_rdc.awl (V18-SYS-07).
+waive -regexp -file {.*/rtl/datapath/dsm/mash11/tid32_mash11_weighted_pa_tx\.sv} -rules {Ar_resetcross01} -msg {.*\(Reset: 'NULL'\).*} -comment "RDC-05 MASH11 NULL-reset PA word pipeline; word valid is reset."

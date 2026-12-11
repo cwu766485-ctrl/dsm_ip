@@ -1,0 +1,7 @@
+# Reference SoC parent reset (V18-SYS-07): one por_n, common asynchronous
+# assertion, release synchronized per domain inside thermo5_soc_reset_ref.
+current_design thermo5_soc_reset_ref
+clock -name s_axis_aclk -period 8.000
+clock -name s_axil_aclk -period 10.000
+clock -name core_clk -period 4.571
+reset -name por_n -value 0

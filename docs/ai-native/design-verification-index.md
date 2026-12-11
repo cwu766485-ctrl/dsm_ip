@@ -88,7 +88,7 @@ Constraints:
 - `fpga/thermo5_lp/constraints.xdc`
 - `fpga/zu15eg/constraints/thermo5_qsfp_gt14_parent.xdc`
 
-Flow scripts by area: `Makefile` 1, `asic` 1, `asic/dft` 9, `asic/gls` 3, `asic/lec` 2, `asic/legacy_frozen` 6, `asic/power` 4, `asic/sta` 4, `asic/synthesis` 4, `filelists` 7, `fpga/thermo5_lp` 2, `fpga/zu15eg` 1, `sw/thermo5_driver` 1, `syn` 31.
+Flow scripts by area: `Makefile` 1, `asic` 1, `asic/dft` 9, `asic/gls` 3, `asic/integration` 1, `asic/lec` 2, `asic/legacy_frozen` 6, `asic/power` 4, `asic/sta` 4, `asic/synthesis` 4, `filelists` 7, `fpga/thermo5_lp` 2, `fpga/zu15eg` 1, `sw/thermo5_driver` 1, `syn` 31.
 <!-- END GENERATED: flow -->
 
 ## Heuristic HDL tops
