@@ -18,7 +18,7 @@
   exit gates.
 - F3: new `tools/hw/build_v110_evidence_manifest.py` writes
   `docs/evidence/V110_EVIDENCE_MANIFEST.json`: 64 frozen inputs (checked
-  by `make dv-check`), 62 snapshot sources, drift of the two older
+  by `make dv-check`), 63 snapshot sources, drift of the two older
   manifests (12 and 28 entries) with the commits that changed them, and
   SHA-256 of 129 private tool outputs (SpyGlass, SDF, timed GLS logs and
   VCDs, frozen and rerun PT reports, V1.8 release package). Raw reports

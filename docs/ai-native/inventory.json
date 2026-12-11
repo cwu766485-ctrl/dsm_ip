@@ -1,7 +1,7 @@
 {
  "generator": "tools/dv/build_ai_native_docs.py",
  "source": "git index (tracked files only)",
- "file_count": 1446,
+ "file_count": 1447,
  "links": {
   "asic/dc": "synthesis",
   "asic/fm": "lec",
@@ -56,7 +56,7 @@
   "asic": 69,
   "configs": 2,
   "data": 1,
-  "docs": 749,
+  "docs": 750,
   "filelists": 7,
   "fpga": 16,
   "integration": 4,
@@ -666,12 +666,12 @@
    }
   },
   "evidence and data": {
-   "count": 614,
+   "count": 615,
    "directories": {
     "asic/release": 11,
     "docs/ai-native": 1,
     "docs/asic": 10,
-    "docs/evidence": 189,
+    "docs/evidence": 190,
     "docs/exec-plans": 2,
     "docs/verification": 390,
     "syn/out": 11

@@ -175,15 +175,21 @@ def superseded(files: set[str]) -> list[dict]:
         for path in sorted(entries):
             if path not in files or sha256(ROOT / path) == entries[path]:
                 continue
+            target = str((ROOT / path).resolve().relative_to(ROOT))
             commits = git("log", "--format=%h %ad %s", "--date=short",
-                          f"{written}..HEAD", "--", path).splitlines()
-            drift.append({
+                          f"{written}..HEAD", "--", target).splitlines()
+            entry = {
                 "path": path,
+                **({"resolves_to": target} if target != path else {}),
                 "recorded_sha256": entries[path],
                 "current_sha256": sha256(ROOT / path),
                 "class": "living" if select([path], LIVING) else "evidence_source",
                 "changed_by": commits,
-            })
+            }
+            if not commits:
+                entry["note"] = ("no commit since the manifest: the committed "
+                                 "file already differed from the recorded hash")
+            drift.append(entry)
         result.append({"manifest": manifest, "written_at_commit": written[:12],
                        "tracked_entries": sum(p in files for p in entries),
                        "drifted": drift})

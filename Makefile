@@ -105,6 +105,7 @@ dv-check:
 	$(PYTHON) tools/dv/build_ai_native_docs.py --check
 	$(PYTHON) tools/hw/audit_v18_vplan_traceability.py --check --no-write
 	$(PYTHON) tools/hw/check_v19_testpoints.py
+	$(PYTHON) tools/hw/build_v110_evidence_manifest.py --check
 	$(MAKE) --no-print-directory v15-infrastructure
 
 dv-regression:

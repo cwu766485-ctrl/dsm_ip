@@ -1,0 +1,825 @@
+{
+ "schema": "thermo5-v110-evidence-manifest/1",
+ "purpose": "Single evidence binding for the status in docs/verification/v110-review/STATUS_RECONCILIATION.md",
+ "frozen_inputs": {
+  "asic/constraints/thermo5_asic_tx_top.sdc": "0bef2d9c6277c47a11e5156c8097e5fef50902096cfaac3134618c20d562aea5",
+  "asic/constraints/thermo5_asic_tx_top_struct.sgdc": "988537d02b240feae7765d9925ae7c1280834e7722b191007b8581d0c499533a",
+  "asic/integration/run_thermo5_signoff_spyglass.tcl": "8477ca7a3d48386fe34c80ff2992821e13c12400413cffd425ca813027aa5d4a",
+  "asic/integration/thermo5_asic_tx_top_signoff_ef1.awl": "a79fbe2b505dee320ae8d7beadef36d96c353f142ea7f4e9ffa441c6161f9b24",
+  "asic/integration/thermo5_asic_tx_top_signoff_mash11.awl": "9f228d30ea9dbbc693516b06a9a8759fbb26458cc62d2a97f5b864c7372cc96a",
+  "asic/integration/thermo5_soc_reset_ref.sgdc": "332ad7d7d03bb7f34ded1425785a9741dd808f94dbe3aed0c35250a26391519d",
+  "asic/integration/thermo5_soc_reset_ref.sv": "196914fdd13f783ebe745cb51f16e2e007257002aa0bd432fa8481f856690b1b",
+  "asic/integration/thermo5_soc_reset_ref_rdc.awl": "84b7302b3b3f55555f7245fa036f864dc1861a580178146338f41e570eac1141",
+  "asic/integration/thermo5_soc_reset_ref_rdc_mash11.awl": "8fb59d9a307587a2cff883537e9e481a59a3052f15424f7925f9d03a54da45e7",
+  "configs/sku/ef1.yaml": "b9d05a9429ef41a9920903afc11cc2ad357c079842301d66e06f55308a2e5d1d",
+  "configs/sku/mash11.yaml": "be12c496a10b21471ab942c2013b2e5b51bd68d2ce9bbb64aab9ca56a446e96b",
+  "docs/evidence/v18-cov100-closure/approved_el/ef1_axi_lite_approved.el": "53411317c13a0c99c4b5d0d0b996c0f7f9beaf1cc03fe33a0663ff60c49c1be1",
+  "docs/evidence/v18-cov100-closure/approved_el/ef1_parallel_approved.el": "22c65667ff8c9b82a50a1f2a2e7931def260946db7444cdbaa0026cd5ffafcca",
+  "docs/evidence/v18-cov100-closure/approved_el/mash11_axi_lite_approved.el": "3350356c676e94acac30c3fed1b78536931a7d211d0ab9bff4d6cc94b3a21d06",
+  "docs/evidence/v18-cov100-closure/approved_el/mash11_parallel_approved.el": "2ce13c963530ae4d9b4dc785008f1212aa5c04206b6fab46321cd31343f47c92",
+  "docs/verification/v18-audit/SPYGLASS_DISPOSITION_LEDGER.csv": "76a0c1b4744c99b74cc1a29f967fa834112b4c60691ce488de43a0974e21fcba",
+  "filelists/common.f": "894086b9d3b29ec5c8b5bc3e1e3f019fe16f65d55dadeebc9f56b8dfe4deadc7",
+  "filelists/ef1_asic.f": "631eea579b33242a1fcf3e6459a7291d55a102c0b41096f333698f5e02972bd9",
+  "filelists/ef1_backend.f": "4af7f22aadf396a2370821936a2f6ba055c2fc2643644dce3adf179664de77d3",
+  "filelists/ef1_fpga.f": "159720da6f5bcb49e8fd7dae37c5a637cd68077e029043626e6f37c78ac6b190",
+  "filelists/mash11_asic.f": "491d2dde24ca56e9c39837ad73f64b702bff1fec9b403913df814d18fd37f6dc",
+  "filelists/mash11_backend.f": "976c356236bed6ec644ce364b08a8f230bc80c46170bd86e5ed57d9fb144ab65",
+  "filelists/mash11_fpga.f": "f435fe750fb93a3f96f1487cc1830fd175594961486826b997dba8fea61f1392",
+  "rtl/README.md": "ad02af28cecbb618fd4fc526bfd437e78c929148cd379e5c50cd0554463bd235",
+  "rtl/axi/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "rtl/axi/README.md": "6394d7eb07d850d3f2a8314308e38b9f4dc71761eb7635721eee7a8101c41833",
+  "rtl/common/fifo/dsm_async_fifo.sv": "3bc75fefda23b2661bd3c95a147191a02df7162fc0104c037ede6fca5a08c7fc",
+  "rtl/common/reset/dsm_reset_sync.sv": "106db4f838c8cc4274718c326c4637f149f41f473389b34bb034c58fe9b36e1f",
+  "rtl/control/dsm_frame_power_ctrl.sv": "52704291f8653e42fdb541df2017043618901137d86f53ba6a892623fad13fd7",
+  "rtl/core/tid32_thermo5_axi_lite_axis_frontend_tx.sv": "a10738afe51c382a662010f659393df8483561e5bc98254a5819fac985ac7b52",
+  "rtl/core/tid32_thermo5_frontend_tx.sv": "e881530aa651b24caf90f638897526f42d69bf4c3db6633560483d066b7ebda9",
+  "rtl/datapath/dpd/README.md": "9769409789692ebb2334ac3760f92643ad29d134f6a00961472a7309af8bd71b",
+  "rtl/datapath/dpd/dpd_memory_poly.v": "fd098db0237cfa33dfc5ca80f8e788e8cd84697ead27107b61b7bcfa33cb2ae1",
+  "rtl/datapath/dpd/dpd_memory_poly_core.v": "2d85bbaee2755d356a2773fa677ce17e0bec44ea1b7349e3e22d1a25743fe726",
+  "rtl/datapath/dpd/dpd_poly.v": "d694fcfd6a47f66f0e3fd23e3de84afc3092740ba8457d9df4abc576701a8e3a",
+  "rtl/datapath/dpd/dpd_vector16_memory_poly.sv": "6d43b2d132c47187aca87b1fe9365fe30c9966ecb1ecdc8f659689e0e2c49d4f",
+  "rtl/datapath/dpd/dpd_vector_elastic_buffer.sv": "f125e11aaa97b0ac52e5d013948dec32eb6587aaee883ec011bcb5544ea0d38d",
+  "rtl/datapath/dsm/ef1/tid32_cartesian_fs4_gt_tx.sv": "0ff8b1f6ddc0285bb61c068088b79dea3c0045402a7c0b451b78e9ea84cc19cf",
+  "rtl/datapath/dsm/experimental/ef2/tid32_cartesian_ef2_fs4_gt_tx.sv": "b0ad4044d73df7a5e3a5f622bedbe379d33d48c40438d50ce4b52b356c25388e",
+  "rtl/datapath/dsm/mash11/dsm_core_mash11.sv": "c0b490340c60a123491a4f2590856e3b0037b5232df68bd85058f2e4bdbdf9c9",
+  "rtl/datapath/dsm/mash11/thermo5_mash11_core.sv": "1628869010f44925670ed835ab082940536a510283421e10ef5d17f6c8251b7d",
+  "rtl/datapath/dsm/mash11/thermo5_mash_cartesian_stage.sv": "28019eca9478e76a4a1a183c3a14c6af9e147fd1c1c03cd1aee8c60b70039639",
+  "rtl/datapath/dsm/mash11/thermo5_mash_fourplane_encoder.sv": "154970306df41b974495e57f9c2fcb54fc5601474a2f21bf334bcf7c141c8060",
+  "rtl/datapath/dsm/mash11/tid32_mash11_weighted_pa_tx.sv": "85f327da5e2d95dcbde2b2bdfdcb10adbc9b4b0b464d44089c0413e38fb303f7",
+  "rtl/datapath/dsm/mash11/tid32_mash11_weighted_pa_tx_unrolled.sv": "4cde13b626fdc7133b2056645805ab02fae3436e3165a60b7487564099d39aee",
+  "rtl/datapath/dsm_frame_gain_vector.sv": "ca48484e0a3dace44fb2e2221ed2d9cc9951f54aed9136ae1ff764ae86a4f05f",
+  "rtl/datapath/gearbox/dsm_axis14_to_core8_cdc.sv": "b87a2a287f6311841131e96751fb6cdb61dcb44e1360c4d3966f91c2674d6a14",
+  "rtl/datapath/interpolation/dsm_interp_x2_centered_cubic_vector.sv": "4c39feb14530547f991e8dcbc9d8c063460d3e64347f4aa6d3a649fa93428926",
+  "rtl/datapath/interpolation/dsm_interp_x2_polyphase_vector.sv": "74dac42f69e8c8e5e859d3afddf9facaa66439398967984f1bc3001588977309",
+  "rtl/datapath/ti_duc/tid32_thermo5_fs4_multipa_tx.sv": "65dbc541221b304778066365e5c1cac37a94c5e4bc680cc4ca451b734e262ea4",
+  "rtl/dsm/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "rtl/duc/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "rtl/interface/axi_lite/thermo5_dpd_axi_lite_cfg.sv": "05ed22d75693a800630a183b1d3e60f4f97f5986df5282070586a4461c478cf3",
+  "rtl/interface/axis/tid32_thermo5_axis_frontend_tx.sv": "77aee80384f91f16aa232d7fc3b268740cfe312a8d896df4ae002259c0db0be3",
+  "rtl/pkg/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "rtl/rf_interface/gt_tx_raw64_boundary.sv": "9db0a4c767f7c8e0f496357d9b19785380c46af4ce77f568e0acbeeca46f4a4e",
+  "rtl/rf_interface/gt_tx_user_bridge.sv": "2b4ba81ead241aeede000886fe41640a90f54170935244de7eac33ab34ed2f98",
+  "rtl/rf_interface/thermo5_raw64_continuous_tx.sv": "c61dbddd070404a173744fbcce8d7cf1be5beac68695dcc897d9ca68025460fc",
+  "rtl/top/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "rtl/top/asic/thermo5_asic_tx_top.sv": "72dccdafb090112b75ec3c82e4775894c763bb3622d747b902d5cef7cd793a6f",
+  "rtl/top/fpga/dsm_xpm_async_fifo.sv": "53c6143ca99ac2743a64c9c1cf09b1463ef51262d8fcd82e89362eee70fa174b",
+  "rtl/top/fpga/thermo5_qsfp_gt14_parent.sv": "ea92cf734754c150232f98c3cf6b903c172d9e297f0c71e5c2da9902d25683e8",
+  "rtl/tx_analog_iq/README.md": "f0384425ed3e697628bd4470e1ebf4d156c5fd9034f6bc005352019c1d30b785",
+  "rtl/tx_bandpass_if/README.md": "bb524395228c6965b046c59947f943aafb0cb9ae0f4431acd2b436a762bf78d3"
+ },
+ "snapshot_sources": {
+  "asic/dft/scan_sta.tcl": "ef1e9720ab463d20b57414e83745e59559d190957c8870a4a8aed17ae12467e3",
+  "asic/gls/config/cdc_sync_first_stage.txt": "fe4d9540bba60c23a412178f69b389bd9b984d0e913355267463b68f6d9a0871",
+  "asic/gls/config/ef1/README.md": "c3dbd785c04622c3339200104a1f00f9c931eaa0ac5dad75ef259d3b4743bfc0",
+  "asic/gls/config/mash11/README.md": "c89b7c64db40b761eaa0ae20fa5a506d6b663b87231e8713d04995e2d6ad072d",
+  "asic/gls/scripts/audit_baseline.py": "4caad5a623ccaa50e22c19d4b77f78ce178d2fab62d7b2d7ab078b90c194a8f6",
+  "asic/gls/scripts/build_release.py": "1b6aa994e395cd72d972bd48672a4459bd9b5eedc1d7a7b610eb48498e96a05a",
+  "asic/gls/scripts/run_gls.py": "2eabb39cdd5a9a857f13815b51bc29256c1479ccfffac0f84da9548b26cb125e",
+  "asic/gls/tb/thermo5_asic_gls_tb.sv": "fa7e81ff14785688186afea46cc81cf2ce526f113ea7d043fdc9042730625eb9",
+  "asic/gls/tests/thermo5_asic_gls_test.svh": "c92952dcc8b53d636fd7805c1d9faac18e89e70f068a41b722d4c4fb54e04a12",
+  "asic/release/known_issues/OPEN_ISSUES_REGISTER.csv": "63096f596c8fd4c18e25c48c71bf5429442f851d6d97c5a6909a5e524b6a87d3",
+  "asic/release/known_issues/THERMO5_V18_OPEN_ISSUE_REGISTER.md": "f3ef6ea524f472d42c1dce85395b5c04c33733848c1768a88bedc0ca219682ac",
+  "asic/release/signoff_summary/FRONTEND_SIGNOFF_MATRIX.md": "4f7ad78ac1c0c90e2c50388c1427b7dcf6cdb4761e08cf2e7318e7944e0199dc",
+  "asic/release/signoff_summary/THERMO5_V18_ASIC_FLOW_SUMMARY.md": "8030af022226c226b9f0f5c126de50f6ff52f17a0234f9199e906bfcc13189c4",
+  "asic/release/signoff_summary/THERMO5_V18_DUAL_SKU_GLS_FINAL_REPORT.md": "ada888cc60005920d17819a80bca6e07a6bf321c9a4a21c3c0632998f07d079c",
+  "asic/release/signoff_summary/THERMO5_V18_FINAL_PPA.md": "9cad8f3364bf88787799d1c52c66fd2a2a340ebae3e9da3adadbc641b385698b",
+  "asic/release/signoff_summary/THERMO5_V18_FINAL_VERIFICATION_SUMMARY.md": "f9a0074de6e5ce64feaec4049fc790fb7d430d7d1dadc2ae00551d62fe9f49fa",
+  "asic/release/signoff_summary/THERMO5_V18_REPRODUCIBILITY_GUIDE.md": "b0f145afcb5f25c9ab1dfb9cf964f92b3490128295a9c2530cf779da1998b204",
+  "docs/verification/v110-review/STATUS_RECONCILIATION.md": "c7d977e119accfd32e23000a9a5ce6fe464725793cb8ca0f0249271d2231a654",
+  "docs/verification/v18-audit/OPEN_GATE_CLOSURE.md": "601b63198e530bb50c9cfe993d5ee6f27d86ffeabfac709b5abf14e1943c8bb0",
+  "integration/tests/make_qam_smoke_vectors.py": "c178f1710810bdc9b0196d92615e91bc5be1e75631c63b02cadc523d952707f2",
+  "integration/tests/run_thermo5_asic_smoke.sh": "22edcdf20758bfaaf0947bbfb0af311fa48c55f151713829ef8a3197645eff12",
+  "integration/tests/tb_thermo5_asic_tx_top.sv": "bea5d9655033421cb316ad35a0c2855222a144fa8318ee928b76103bf13604e7",
+  "verification/regression/thermo5_regression_lib.py": "77b626ff5e93495949962ed1525113444d6110bc9554cd8b8446b39bbd1151b2",
+  "verification/uvm/agent/README.md": "514fdd612d457a7976021b19a47bb708d63ea3c858e74d52b4a7b4361e6d9140",
+  "verification/uvm/agent/axi_lite_thermo5/thermo5_axil_agent.svh": "372854b0025b32a5a0fb81e7ce818ed3aa5fc8f640c72bc870e158a9d73e9561",
+  "verification/uvm/agent/axi_lite_thermo5/thermo5_axil_driver.svh": "c6025a0c756afddb8d6de642cb8595c95bb606a34199ea110f1d0a07a889a4f6",
+  "verification/uvm/agent/axi_lite_thermo5/thermo5_axil_item.svh": "3ae7c12ba6786d9e8912f6df2a9eb0fc1b0e2945dd6e6388c1f6863d1492c65b",
+  "verification/uvm/agent/axi_lite_thermo5/thermo5_axil_monitor.svh": "b73001ec85cebdbc35f87a3c2134f09eadf3ba45a9b7f1173e8f5e407dbb4764",
+  "verification/uvm/agent/axi_lite_thermo5/thermo5_axil_sequencer.svh": "8b478d5b6d24ae1628339c1b58ebd00c3067af276fe8f4b3dc59cdfa9de64ec8",
+  "verification/uvm/agent/axis/thermo5_source_agent.svh": "8d14b1bd9e5570961bf4498a0b035b4dc3f18b09668ee5cf96c01c354e8f0f60",
+  "verification/uvm/agent/axis/thermo5_source_driver.svh": "aeff35c8197714c0e869e7cdc18d7b5239c2cf8cd2b781140802b4ce406fc298",
+  "verification/uvm/agent/axis/thermo5_source_item.svh": "c28dcbaee11cb1cbd52cd7159c60266234a6ecdb95d46d0c9b15a09ca27f5a9d",
+  "verification/uvm/agent/axis/thermo5_source_monitor.svh": "c39ef3c3bc7d74b1cdad27eb86eee12280a4c5121b4c58d0c7eeb9f7787d39a2",
+  "verification/uvm/agent/axis/thermo5_source_sequencer.svh": "0fb0f8ddfd1942ae88816741efa217ca905648e4e2dd35f049769e6b3b1e82ba",
+  "verification/uvm/agent/control/thermo5_control_agent.svh": "62cd5c583d16718522780cf3b4757cb05c806d5958248a37ac3fb3ebbbbd84a3",
+  "verification/uvm/agent/interfaces/mash11_sku_if.sv": "9194bde18b25dcdc3c6ce4f34a3877834c58aead0397379cf074d3523826e2b0",
+  "verification/uvm/agent/interfaces/thermo5_axil_if.sv": "9e5e2c979e324de6ef8cffdc3f4ba316d551302cc837ba6d254f1a4a9d40e984",
+  "verification/uvm/agent/interfaces/thermo5_sku_if.sv": "e2e10c9839de86e75a27b8996e991fa80b3db8f801b0a66bc5947f424ea6cf36",
+  "verification/uvm/agent/rf/thermo5_pa_monitor.svh": "c98d83726bd24b9fa20f710a33ac3fc3998f05942edc772d27318f554c925adb",
+  "verification/uvm/agent/rf/thermo5_pa_sink_agent.svh": "b3674ffc69966b92e001a342731f5836e1d9ed08a8b037947f90eab87d8936b9",
+  "verification/uvm/agent/rf/thermo5_pa_sink_driver.svh": "cda1a32e88d7f7898e925bb8b9638e92c982c7181493bbd1debfe6ecbcf988ca",
+  "verification/uvm/env/README.md": "e514da05af64d1d79ba5355c5bd82ce50f4cbf647863fbd153169e6d589066ca",
+  "verification/uvm/env/mash11/mash11_sku_uvm_pkg.sv": "e7c6b12d94bc1b228199537d86de6b39152183f8df66340222d6eed71edbad00",
+  "verification/uvm/env/thermo5/coverage/thermo5_sku_coverage.svh": "6e47e2490aab21a6faf7b2a3a3dba43b233a3f3f86e4feb4b267229bcc7336b6",
+  "verification/uvm/env/thermo5/event_bus/thermo5_transaction_event.svh": "fc4f973e788ade752031e05ffeecc0bef46773fd750a8142e27b0041f9baba19",
+  "verification/uvm/env/thermo5/event_bus/thermo5_transaction_event_bus.svh": "4b2794a18e872f2f4b6305ec5aeddeff9c3b4aa6480c314f04de3228ae1803d3",
+  "verification/uvm/env/thermo5/monitors/thermo5_cdc_core_monitor.svh": "4fa0236e86206a5791a163b899ec3fff3911cfa55855eb0563ad3deadadfcdd0",
+  "verification/uvm/env/thermo5/monitors/thermo5_dsp_boundary_monitor.svh": "e69c0375cdab0b04195b28cd4049a63d09583aa07aaacee6de9ecb0c32462b6d",
+  "verification/uvm/env/thermo5/monitors/thermo5_ef2_input_monitor.svh": "1a89a06525a92c0258e6374d4e006cb63e169b4d08a2f8376eed25cd0d5d426b",
+  "verification/uvm/env/thermo5/predictor/thermo5_axil_register_predictor.svh": "15dadc0c63a6d0e471be070907d58bb096e9a72a3031d4a937edb9f2ad744bcd",
+  "verification/uvm/env/thermo5/ral/thermo5_axil_regmodel.svh": "e27fca108d625e7d044cc400b3d469fd777154d6d8ac0e9518437a624c92c0ab",
+  "verification/uvm/env/thermo5/scoreboard/thermo5_pa_scoreboard.svh": "b8e2c03390f13069e0fae036d592d58dbcf07acd102446f983b468034a5a0e21",
+  "verification/uvm/env/thermo5/scoreboard/thermo5_unified_scoreboard.svh": "866a9ccec737d574b467c5c4094479eae37e245cc1c32e6f3daf9028edf9beaf",
+  "verification/uvm/env/thermo5/sw/thermo5_sw_dpi.svh": "ee3d4a6607e84e97f75599985696df809b8f058818205b7475dc7c0b17f335d4",
+  "verification/uvm/env/thermo5/thermo5_sku_config.svh": "97e0d637e1b4a7bc787fa239a7db672ac0297bbebfc0c73dd35e97dc4d0fd6b3",
+  "verification/uvm/env/thermo5/thermo5_sku_env.svh": "b60df2a996dcb5e25dfd44723a6c62e1957505d8830f2c5d38305e7b1d2b6ec3",
+  "verification/uvm/env/thermo5/thermo5_sku_uvm_pkg.sv": "578b4e862453278c31c7257261166874c093fad2a8f677c573df1f7140d8bb65",
+  "verification/uvm/env/thermo5/thermo5_sku_virtual_sequencer.svh": "15219d1151fae4ac139c0dcc9f69d563f17b0160f19248ef7fcf45453bb06f32",
+  "verification/uvm/env/thermo5/trace/thermo5_trace_recorder.svh": "22ffa33779d22c2c1417f426c36efba6eadb07fabd02ee291aafb4736e32abef",
+  "verification/uvm/sim/thermo5_sku_filelist.f": "a87becae450e6cc8fae650dca8e4788ec0b7ca3a435957ecdcfae504aaae5db3",
+  "verification/uvm/tb/dsm_v13_mash11_uvm_tb.sv": "b26b7e4620855a9df6e7e70ad33f1146caf602ccfee754423b9841c1ec688e40",
+  "verification/uvm/tb/dsm_v13_multi_sku_uvm_tb.sv": "ab9f36cf3ae4c2430c2fb99a5507311ed555ba90fc5a5ce30f6417ffa58c416e",
+  "verification/uvm/tb/thermo5_sku_uvm_tb.sv": "c9d6799b150a80ed610b837a635c0219a69971485b90c8526386ad5b724a6403"
+ },
+ "superseded_manifests": [
+  {
+   "manifest": "asic/release/manifest/thermo5-v18-release-manifest.json",
+   "written_at_commit": "c5c44c36c409",
+   "tracked_entries": 18,
+   "drifted": [
+    {
+     "path": "Makefile",
+     "recorded_sha256": "90ca6e7589821a988c4f9a4e84a8032e02337875c4e9f6255bd1634b826bc0e0",
+     "current_sha256": "851586cab3c3621f851ba4a6374921a5eb9d1d460cbfaf7bda69013176db5040",
+     "class": "evidence_source",
+     "changed_by": [
+      "3f1ccb4 2026-12-11 feat(v18): close SYS-06/07, add timed SDF GLS for SYS-11; close V1.9",
+      "bfc142f 2026-12-10 feat(sw): detect resets during a driver call with E_LOST and thermo5_verify",
+      "059f314 2026-12-10 feat(sw): bus-error robustness with thermo5_resync and HAL fault injection",
+      "cd5e0d5 2026-12-10 feat(sw): example application, fault read-out, one-call recovery, portability",
+      "e92dbf4 2026-12-10 docs(ai-native): regenerate the agent maps from tracked files",
+      "23ea526 2026-12-10 feat(v19-dv): add dv-* make entry points and the strict coverage gate",
+      "13df631 2026-12-09 feat(v19): random firmware, quality gate, timing and restart root cause",
+      "ff709c3 2026-12-09 feat(v19): C reference driver over DPI-C and software-misuse verification"
+     ]
+    },
+    {
+     "path": "asic/gls/audit_baseline.py",
+     "resolves_to": "asic/gls/scripts/audit_baseline.py",
+     "recorded_sha256": "f293807ec69d999d542ab1ea50cae9a9c02cca8613b6cee11bd7365a5e27077d",
+     "current_sha256": "4caad5a623ccaa50e22c19d4b77f78ce178d2fab62d7b2d7ab078b90c194a8f6",
+     "class": "evidence_source",
+     "changed_by": [],
+     "note": "no commit since the manifest: the committed file already differed from the recorded hash"
+    },
+    {
+     "path": "asic/gls/build_release.py",
+     "resolves_to": "asic/gls/scripts/build_release.py",
+     "recorded_sha256": "7ae94e54478a6fa6727790ef32a57c5cd062ed1a485a4d7dd317337ec7ea5e28",
+     "current_sha256": "1b6aa994e395cd72d972bd48672a4459bd9b5eedc1d7a7b610eb48498e96a05a",
+     "class": "evidence_source",
+     "changed_by": [],
+     "note": "no commit since the manifest: the committed file already differed from the recorded hash"
+    },
+    {
+     "path": "asic/gls/run_gls.py",
+     "resolves_to": "asic/gls/scripts/run_gls.py",
+     "recorded_sha256": "d7500dc674fa21fc323432f6e03ca88d30569da01d1e4a62d1143252ba23fb44",
+     "current_sha256": "2eabb39cdd5a9a857f13815b51bc29256c1479ccfffac0f84da9548b26cb125e",
+     "class": "evidence_source",
+     "changed_by": [
+      "3f1ccb4 2026-12-11 feat(v18): close SYS-06/07, add timed SDF GLS for SYS-11; close V1.9"
+     ]
+    },
+    {
+     "path": "docs/asic/THERMO5_V18_ASIC_FLOW_SUMMARY.md",
+     "resolves_to": "asic/release/signoff_summary/THERMO5_V18_ASIC_FLOW_SUMMARY.md",
+     "recorded_sha256": "1cb22a3ed88f0fb8664cb75ad72e6b33bc3e3dfbf7a92421c22bd39481eaa7b5",
+     "current_sha256": "8030af022226c226b9f0f5c126de50f6ff52f17a0234f9199e906bfcc13189c4",
+     "class": "evidence_source",
+     "changed_by": [
+      "f20add0 2026-12-11 docs(v110): reconcile signoff status and correct the MASH11 slack"
+     ]
+    },
+    {
+     "path": "docs/asic/THERMO5_V18_DUAL_SKU_GLS_FINAL_REPORT.md",
+     "resolves_to": "asic/release/signoff_summary/THERMO5_V18_DUAL_SKU_GLS_FINAL_REPORT.md",
+     "recorded_sha256": "cfc4a05158abb397c169ec6e43533cc04d032e2a8dc662c821a0bcb2f070ff70",
+     "current_sha256": "ada888cc60005920d17819a80bca6e07a6bf321c9a4a21c3c0632998f07d079c",
+     "class": "evidence_source",
+     "changed_by": [
+      "f20add0 2026-12-11 docs(v110): reconcile signoff status and correct the MASH11 slack"
+     ]
+    },
+    {
+     "path": "docs/asic/THERMO5_V18_FINAL_PPA.md",
+     "resolves_to": "asic/release/signoff_summary/THERMO5_V18_FINAL_PPA.md",
+     "recorded_sha256": "66b4019b720c38c6306a4257d619aa5be6d77546eefe7b8958b8e690209ca50e",
+     "current_sha256": "9cad8f3364bf88787799d1c52c66fd2a2a340ebae3e9da3adadbc641b385698b",
+     "class": "evidence_source",
+     "changed_by": [
+      "f20add0 2026-12-11 docs(v110): reconcile signoff status and correct the MASH11 slack"
+     ]
+    },
+    {
+     "path": "docs/asic/THERMO5_V18_OPEN_ISSUE_REGISTER.md",
+     "resolves_to": "asic/release/known_issues/THERMO5_V18_OPEN_ISSUE_REGISTER.md",
+     "recorded_sha256": "f8c352a7e39bd4b110932b5a0fc8936fe0847fbca10db3e892ecd41a2260f1f3",
+     "current_sha256": "f3ef6ea524f472d42c1dce85395b5c04c33733848c1768a88bedc0ca219682ac",
+     "class": "evidence_source",
+     "changed_by": [
+      "f20add0 2026-12-11 docs(v110): reconcile signoff status and correct the MASH11 slack"
+     ]
+    },
+    {
+     "path": "docs/asic/THERMO5_V18_REPRODUCIBILITY_GUIDE.md",
+     "resolves_to": "asic/release/signoff_summary/THERMO5_V18_REPRODUCIBILITY_GUIDE.md",
+     "recorded_sha256": "d0b0fbe154c4b8c9e30044c1ebf6f99c79d27745452cfe439f35e4fc51e086e0",
+     "current_sha256": "b0f145afcb5f25c9ab1dfb9cf964f92b3490128295a9c2530cf779da1998b204",
+     "class": "evidence_source",
+     "changed_by": [],
+     "note": "no commit since the manifest: the committed file already differed from the recorded hash"
+    },
+    {
+     "path": "docs/interface/THERMO5_DIGITAL_RF_INTERFACE_SPEC.md",
+     "recorded_sha256": "a7191c5ee9afe183f47658ae17997e9410e9410c8ffa96007e5be67ddab75fc2",
+     "current_sha256": "19e280749a70f892a6a40cef18e3d7839cbd03e94dd0a52814567ace0a984e8a",
+     "class": "evidence_source",
+     "changed_by": [
+      "25eae6a 2026-12-06 Publish Thermo5 V1.8 product evidence and coverage disposition"
+     ]
+    },
+    {
+     "path": "docs/verification/THERMO5_V18_FINAL_VERIFICATION_SUMMARY.md",
+     "resolves_to": "asic/release/signoff_summary/THERMO5_V18_FINAL_VERIFICATION_SUMMARY.md",
+     "recorded_sha256": "f439ca234ded16736a08b9dfcf6f9ba23d373eeed5a0a45cdee94c13ac40f1f2",
+     "current_sha256": "f9a0074de6e5ce64feaec4049fc790fb7d430d7d1dadc2ae00551d62fe9f49fa",
+     "class": "evidence_source",
+     "changed_by": [
+      "f20add0 2026-12-11 docs(v110): reconcile signoff status and correct the MASH11 slack",
+      "25eae6a 2026-12-06 Publish Thermo5 V1.8 product evidence and coverage disposition"
+     ]
+    },
+    {
+     "path": "verification/uvm/sim/thermo5_sku_filelist.f",
+     "recorded_sha256": "3ccf97d03e997f4b150323cf9ba3aa27926fc40d9d320cfe046c32918608ebd8",
+     "current_sha256": "a87becae450e6cc8fae650dca8e4788ec0b7ca3a435957ecdcfae504aaae5db3",
+     "class": "evidence_source",
+     "changed_by": [
+      "850cff5 2026-12-07 Consolidate Thermo5 DV suites and product regression layout"
+     ]
+    }
+   ]
+  },
+  {
+   "manifest": "docs/evidence/EVIDENCE_MANIFEST.json",
+   "written_at_commit": "7e8f53808da3",
+   "tracked_entries": 140,
+   "drifted": [
+    {
+     "path": "CHANGELOG.md",
+     "recorded_sha256": "0b78a326c412b55de7fcdda11ec058427cc58b229b819b7d4bff10c0bcfd0aec",
+     "current_sha256": "069a22b50699689a650fec75e4ec599cdf1b74b086341155601cd9d80f588259",
+     "class": "living",
+     "changed_by": [
+      "f20add0 2026-12-11 docs(v110): reconcile signoff status and correct the MASH11 slack",
+      "ce982b1 2026-12-11 docs(v18): close V18-SYS-11 with MASH11 timed SDF GLS",
+      "3f1ccb4 2026-12-11 feat(v18): close SYS-06/07, add timed SDF GLS for SYS-11; close V1.9"
+     ]
+    },
+    {
+     "path": "README.md",
+     "recorded_sha256": "bc70faef0f4244fd7c6dcf486ba7150dd6ddc206cbd7aed7fa56582ac1a063fc",
+     "current_sha256": "31eca289e244bcfc7a9421fb8bc5788f633caa09d99c15704766a271b0ecc152",
+     "class": "living",
+     "changed_by": [
+      "f20add0 2026-12-11 docs(v110): reconcile signoff status and correct the MASH11 slack",
+      "ce982b1 2026-12-11 docs(v18): close V18-SYS-11 with MASH11 timed SDF GLS",
+      "3f1ccb4 2026-12-11 feat(v18): close SYS-06/07, add timed SDF GLS for SYS-11; close V1.9",
+      "bfc142f 2026-12-10 feat(sw): detect resets during a driver call with E_LOST and thermo5_verify",
+      "059f314 2026-12-10 feat(sw): bus-error robustness with thermo5_resync and HAL fault injection",
+      "cd5e0d5 2026-12-10 feat(sw): example application, fault read-out, one-call recovery, portability",
+      "e92c71b 2026-12-10 ci(release): prepare dsm_vfinal_release to become the default main",
+      "13df631 2026-12-09 feat(v19): random firmware, quality gate, timing and restart root cause",
+      "ff709c3 2026-12-09 feat(v19): C reference driver over DPI-C and software-misuse verification",
+      "8382d81 2026-12-09 docs(v18): consolidate V1.8 into dsm_v1.8_dv_consolidation",
+      "fe691f3 2026-12-09 docs(v18): add VPLAN traceability audit and refresh branch status",
+      "850cff5 2026-12-07 Consolidate Thermo5 DV suites and product regression layout"
+     ]
+    },
+    {
+     "path": "asic/release/README.md",
+     "recorded_sha256": "1a99bb350fe318daa979b16fa6b20e722cbd1f3f7a4c481c4525c9b0fd96ce74",
+     "current_sha256": "30a630d7b8bcbfcb7382d219a6da1e10129f5428f925cb2ba1717b0987b6ce88",
+     "class": "living",
+     "changed_by": [
+      "f20add0 2026-12-11 docs(v110): reconcile signoff status and correct the MASH11 slack",
+      "13df631 2026-12-09 feat(v19): random firmware, quality gate, timing and restart root cause",
+      "ff709c3 2026-12-09 feat(v19): C reference driver over DPI-C and software-misuse verification",
+      "8382d81 2026-12-09 docs(v18): consolidate V1.8 into dsm_v1.8_dv_consolidation",
+      "fe691f3 2026-12-09 docs(v18): add VPLAN traceability audit and refresh branch status"
+     ]
+    },
+    {
+     "path": "asic/release/signoff_summary/FRONTEND_SIGNOFF_MATRIX.md",
+     "recorded_sha256": "77fe3b8e0f7a4677014b3c7766e5ae0534ba13bb71b486d84a88da4fb996c07f",
+     "current_sha256": "4f7ad78ac1c0c90e2c50388c1427b7dcf6cdb4761e08cf2e7318e7944e0199dc",
+     "class": "evidence_source",
+     "changed_by": [
+      "f20add0 2026-12-11 docs(v110): reconcile signoff status and correct the MASH11 slack"
+     ]
+    },
+    {
+     "path": "asic/release/signoff_summary/THERMO5_V18_FINAL_VERIFICATION_SUMMARY.md",
+     "recorded_sha256": "8a85cd62745695ab4877be28dbf4d0da918751b6c049593b72b88e3ecd777005",
+     "current_sha256": "f9a0074de6e5ce64feaec4049fc790fb7d430d7d1dadc2ae00551d62fe9f49fa",
+     "class": "evidence_source",
+     "changed_by": [
+      "f20add0 2026-12-11 docs(v110): reconcile signoff status and correct the MASH11 slack"
+     ]
+    },
+    {
+     "path": "docs/SPEC.md",
+     "recorded_sha256": "70eb6a8c2161eeba83ce8fc8148a564c530fa7647cd97e172126dc1fc4e66d7e",
+     "current_sha256": "68048ddba4e59cfa7bfd99b0ba9664846a748cfedb0ab6d0953ffee33d258c9c",
+     "class": "living",
+     "changed_by": [
+      "fe691f3 2026-12-09 docs(v18): add VPLAN traceability audit and refresh branch status"
+     ]
+    },
+    {
+     "path": "docs/UPDATE_LOG.md",
+     "recorded_sha256": "c7311b1512ad0e32aa1e8138a0e72decc63078bcfe3ede34fad9fce2b74543bf",
+     "current_sha256": "65f03b838935b3031122a25dc3435ef0c0f41e40f5f0ca9a0d0ff3028d6c018d",
+     "class": "living",
+     "changed_by": [
+      "f20add0 2026-12-11 docs(v110): reconcile signoff status and correct the MASH11 slack",
+      "3c14d64 2026-12-11 docs: record deletion of the redundant v1.9 refactor and slim branches",
+      "8d5e651 2026-12-11 docs(v18): record owner acceptance of the parent RDC groups; close the project",
+      "09a7ad4 2026-12-11 docs(v18): record owner acceptance of the SpyGlass waiver ledger",
+      "ce982b1 2026-12-11 docs(v18): close V18-SYS-11 with MASH11 timed SDF GLS",
+      "3f1ccb4 2026-12-11 feat(v18): close SYS-06/07, add timed SDF GLS for SYS-11; close V1.9",
+      "bfc142f 2026-12-10 feat(sw): detect resets during a driver call with E_LOST and thermo5_verify",
+      "059f314 2026-12-10 feat(sw): bus-error robustness with thermo5_resync and HAL fault injection",
+      "cd5e0d5 2026-12-10 feat(sw): example application, fault read-out, one-call recovery, portability",
+      "1a7fdb5 2026-12-10 ci(thermo5-dv): check out full history for the infrastructure tests",
+      "e92c71b 2026-12-10 ci(release): prepare dsm_vfinal_release to become the default main",
+      "e92dbf4 2026-12-10 docs(ai-native): regenerate the agent maps from tracked files",
+      "caf6bb6 2026-12-10 chore(slim): remove stale top-level ip/, scripts/ and ads/",
+      "f029176 2026-12-10 docs(slim): archive the frontier history and record the slim pass",
+      "93ddfbc 2026-12-10 docs(v19-dv): record Phase C-E and Phase 5 signoff results",
+      "810a3c4 2026-12-10 fix(v19-dv): refresh inventory for the gate script's new caller",
+      "c4ea122 2026-12-10 fix(v19-dv): normalize software comparison and stabilize inventory check",
+      "13df631 2026-12-09 feat(v19): random firmware, quality gate, timing and restart root cause",
+      "ff709c3 2026-12-09 feat(v19): C reference driver over DPI-C and software-misuse verification",
+      "8382d81 2026-12-09 docs(v18): consolidate V1.8 into dsm_v1.8_dv_consolidation",
+      "fe691f3 2026-12-09 docs(v18): add VPLAN traceability audit and refresh branch status",
+      "59b3655 2026-12-08 feat(dv): close Thermo5 V1.8 code and functional coverage to 100% approved adjusted",
+      "482131e 2026-12-07 Verify Thermo5 Restart STATUS freshness and idle hold",
+      "54bcba4 2026-12-07 Extend Thermo5 coverage proof and signed-gain closure",
+      "55637b7 2026-12-07 Close targeted Thermo5 RTL coverage gaps and qualify fixed inputs",
+      "f01e699 2026-12-07 Audit Thermo5 restart and reset formal coverage evidence",
+      "e3286c0 2026-12-07 Disposition Thermo5 product coverage bins and audit legal regressions",
+      "7fe36b0 2026-12-07 Record Thermo5 DV consolidation and regression equivalence"
+     ]
+    },
+    {
+     "path": "docs/VPLAN.md",
+     "recorded_sha256": "29a9d14d22155791f49509af71b08d77417a7522f3b47132dff9618bc5da8ac1",
+     "current_sha256": "5bbef1fbbeaaec57a75f3d6b1d1ea7330be3d8ade8621b531d55db0f56a67fa6",
+     "class": "living",
+     "changed_by": [
+      "f20add0 2026-12-11 docs(v110): reconcile signoff status and correct the MASH11 slack",
+      "ce982b1 2026-12-11 docs(v18): close V18-SYS-11 with MASH11 timed SDF GLS",
+      "3f1ccb4 2026-12-11 feat(v18): close SYS-06/07, add timed SDF GLS for SYS-11; close V1.9",
+      "bfc142f 2026-12-10 feat(sw): detect resets during a driver call with E_LOST and thermo5_verify",
+      "059f314 2026-12-10 feat(sw): bus-error robustness with thermo5_resync and HAL fault injection",
+      "cd5e0d5 2026-12-10 feat(sw): example application, fault read-out, one-call recovery, portability",
+      "13df631 2026-12-09 feat(v19): random firmware, quality gate, timing and restart root cause",
+      "ff709c3 2026-12-09 feat(v19): C reference driver over DPI-C and software-misuse verification",
+      "fe691f3 2026-12-09 docs(v18): add VPLAN traceability audit and refresh branch status"
+     ]
+    },
+    {
+     "path": "docs/ai-native/commands.md",
+     "recorded_sha256": "147afe131685d84014f7c298cb42859ead283e061ad9efc6ad5d5751d1709b0e",
+     "current_sha256": "ab2e6a5819951b4d344d5be5beac062f5d81e9150ef19472819fca3023ee0725",
+     "class": "living",
+     "changed_by": [
+      "3f1ccb4 2026-12-11 feat(v18): close SYS-06/07, add timed SDF GLS for SYS-11; close V1.9",
+      "bfc142f 2026-12-10 feat(sw): detect resets during a driver call with E_LOST and thermo5_verify",
+      "059f314 2026-12-10 feat(sw): bus-error robustness with thermo5_resync and HAL fault injection",
+      "cd5e0d5 2026-12-10 feat(sw): example application, fault read-out, one-call recovery, portability",
+      "e92c71b 2026-12-10 ci(release): prepare dsm_vfinal_release to become the default main",
+      "e92dbf4 2026-12-10 docs(ai-native): regenerate the agent maps from tracked files",
+      "e6a183d 2026-12-10 chore(slim): retire the DSM IP commit-bug runner and dead formal hooks",
+      "850cff5 2026-12-07 Consolidate Thermo5 DV suites and product regression layout"
+     ]
+    },
+    {
+     "path": "docs/ai-native/design-verification-index.md",
+     "recorded_sha256": "2e4e62c8e3bbbb4d6e2d9a2a56feb7d59f3368c7e3a4392dc05d4d6ebcce4bf4",
+     "current_sha256": "4ffe345606ed0be7766d32743d4786747d207f9cc336706bab163d586e685acc",
+     "class": "living",
+     "changed_by": [
+      "3f1ccb4 2026-12-11 feat(v18): close SYS-06/07, add timed SDF GLS for SYS-11; close V1.9",
+      "e92dbf4 2026-12-10 docs(ai-native): regenerate the agent maps from tracked files",
+      "850cff5 2026-12-07 Consolidate Thermo5 DV suites and product regression layout"
+     ]
+    },
+    {
+     "path": "docs/ai-native/repository-map.md",
+     "recorded_sha256": "147ceed1440a87aedbf8b1f3ec8fd226bb9c47ec0a22286cada4cf1df30420a4",
+     "current_sha256": "38f45ffcd2b252fc48bc72cb0425196f142ae57f82600e0cd1b6e5420ad99473",
+     "class": "living",
+     "changed_by": [
+      "f20add0 2026-12-11 docs(v110): reconcile signoff status and correct the MASH11 slack",
+      "3f1ccb4 2026-12-11 feat(v18): close SYS-06/07, add timed SDF GLS for SYS-11; close V1.9",
+      "cd5e0d5 2026-12-10 feat(sw): example application, fault read-out, one-call recovery, portability",
+      "e92dbf4 2026-12-10 docs(ai-native): regenerate the agent maps from tracked files",
+      "caf6bb6 2026-12-10 chore(slim): remove stale top-level ip/, scripts/ and ads/",
+      "850cff5 2026-12-07 Consolidate Thermo5 DV suites and product regression layout"
+     ]
+    },
+    {
+     "path": "docs/asic/THERMO5_V18_ASIC_FLOW_SUMMARY.md",
+     "resolves_to": "asic/release/signoff_summary/THERMO5_V18_ASIC_FLOW_SUMMARY.md",
+     "recorded_sha256": "1cb22a3ed88f0fb8664cb75ad72e6b33bc3e3dfbf7a92421c22bd39481eaa7b5",
+     "current_sha256": "8030af022226c226b9f0f5c126de50f6ff52f17a0234f9199e906bfcc13189c4",
+     "class": "evidence_source",
+     "changed_by": [
+      "f20add0 2026-12-11 docs(v110): reconcile signoff status and correct the MASH11 slack"
+     ]
+    },
+    {
+     "path": "docs/asic/THERMO5_V18_DUAL_SKU_GLS_FINAL_REPORT.md",
+     "resolves_to": "asic/release/signoff_summary/THERMO5_V18_DUAL_SKU_GLS_FINAL_REPORT.md",
+     "recorded_sha256": "cfc4a05158abb397c169ec6e43533cc04d032e2a8dc662c821a0bcb2f070ff70",
+     "current_sha256": "ada888cc60005920d17819a80bca6e07a6bf321c9a4a21c3c0632998f07d079c",
+     "class": "evidence_source",
+     "changed_by": [
+      "f20add0 2026-12-11 docs(v110): reconcile signoff status and correct the MASH11 slack"
+     ]
+    },
+    {
+     "path": "docs/asic/THERMO5_V18_FINAL_PPA.md",
+     "resolves_to": "asic/release/signoff_summary/THERMO5_V18_FINAL_PPA.md",
+     "recorded_sha256": "66b4019b720c38c6306a4257d619aa5be6d77546eefe7b8958b8e690209ca50e",
+     "current_sha256": "9cad8f3364bf88787799d1c52c66fd2a2a340ebae3e9da3adadbc641b385698b",
+     "class": "evidence_source",
+     "changed_by": [
+      "f20add0 2026-12-11 docs(v110): reconcile signoff status and correct the MASH11 slack"
+     ]
+    },
+    {
+     "path": "docs/asic/THERMO5_V18_OPEN_ISSUE_REGISTER.md",
+     "resolves_to": "asic/release/known_issues/THERMO5_V18_OPEN_ISSUE_REGISTER.md",
+     "recorded_sha256": "f8c352a7e39bd4b110932b5a0fc8936fe0847fbca10db3e892ecd41a2260f1f3",
+     "current_sha256": "f3ef6ea524f472d42c1dce85395b5c04c33733848c1768a88bedc0ca219682ac",
+     "class": "evidence_source",
+     "changed_by": [
+      "f20add0 2026-12-11 docs(v110): reconcile signoff status and correct the MASH11 slack"
+     ]
+    },
+    {
+     "path": "docs/asic/THERMO5_V18_REPRODUCIBILITY_GUIDE.md",
+     "resolves_to": "asic/release/signoff_summary/THERMO5_V18_REPRODUCIBILITY_GUIDE.md",
+     "recorded_sha256": "d0b0fbe154c4b8c9e30044c1ebf6f99c79d27745452cfe439f35e4fc51e086e0",
+     "current_sha256": "b0f145afcb5f25c9ab1dfb9cf964f92b3490128295a9c2530cf779da1998b204",
+     "class": "evidence_source",
+     "changed_by": [],
+     "note": "no commit since the manifest: the committed file already differed from the recorded hash"
+    },
+    {
+     "path": "docs/evidence/PRODUCT_METRICS.json",
+     "recorded_sha256": "4343978b505bb37044924fc38415bf19bcb18b8a01b889e4076a3733057c5403",
+     "current_sha256": "22ead88f8f544ad43fa5e6000dd2581a152139392542a98e9e40afb47541e12d",
+     "class": "living",
+     "changed_by": [
+      "fe691f3 2026-12-09 docs(v18): add VPLAN traceability audit and refresh branch status"
+     ]
+    },
+    {
+     "path": "docs/evidence/PRODUCT_METRICS.md",
+     "recorded_sha256": "a7b53db9680ab0a3078f0d4dd49e50cf49d2d913abbb11a92daa1521bd6a1fc9",
+     "current_sha256": "dc077cf1d846a4fbe40f975460bb7a18b795bbcd656fd617490d10f84e38f3eb",
+     "class": "living",
+     "changed_by": [
+      "f20add0 2026-12-11 docs(v110): reconcile signoff status and correct the MASH11 slack",
+      "ce982b1 2026-12-11 docs(v18): close V18-SYS-11 with MASH11 timed SDF GLS",
+      "3f1ccb4 2026-12-11 feat(v18): close SYS-06/07, add timed SDF GLS for SYS-11; close V1.9",
+      "fe691f3 2026-12-09 docs(v18): add VPLAN traceability audit and refresh branch status",
+      "482131e 2026-12-07 Verify Thermo5 Restart STATUS freshness and idle hold",
+      "54bcba4 2026-12-07 Extend Thermo5 coverage proof and signed-gain closure",
+      "55637b7 2026-12-07 Close targeted Thermo5 RTL coverage gaps and qualify fixed inputs",
+      "f01e699 2026-12-07 Audit Thermo5 restart and reset formal coverage evidence",
+      "e3286c0 2026-12-07 Disposition Thermo5 product coverage bins and audit legal regressions"
+     ]
+    },
+    {
+     "path": "docs/evidence/RESUME_VERIFICATION.md",
+     "recorded_sha256": "70bbfaac11f24aa5134e18ea657e5ff46fb7d725a05ac5821526bdc2f115317a",
+     "current_sha256": "1fb5878934b019e1b4d29f8d182443e52d8e15d4a5de1c554d237e0931a11e3f",
+     "class": "living",
+     "changed_by": [
+      "ce982b1 2026-12-11 docs(v18): close V18-SYS-11 with MASH11 timed SDF GLS",
+      "3f1ccb4 2026-12-11 feat(v18): close SYS-06/07, add timed SDF GLS for SYS-11; close V1.9",
+      "fe691f3 2026-12-09 docs(v18): add VPLAN traceability audit and refresh branch status"
+     ]
+    },
+    {
+     "path": "docs/exec-plans/active/execution-frontier.md",
+     "recorded_sha256": "214d72412d13c2f02eac1bd28ba6ec709e63287794a846f6d7354afa0b6eb547",
+     "current_sha256": "b7948223b5c13bf9fd7fb4ac6fbb819514afa85b9817f7007abe7dc69f6d5f00",
+     "class": "living",
+     "changed_by": [
+      "f20add0 2026-12-11 docs(v110): reconcile signoff status and correct the MASH11 slack",
+      "3c14d64 2026-12-11 docs: record deletion of the redundant v1.9 refactor and slim branches",
+      "8d5e651 2026-12-11 docs(v18): record owner acceptance of the parent RDC groups; close the project",
+      "09a7ad4 2026-12-11 docs(v18): record owner acceptance of the SpyGlass waiver ledger",
+      "ce982b1 2026-12-11 docs(v18): close V18-SYS-11 with MASH11 timed SDF GLS",
+      "3f1ccb4 2026-12-11 feat(v18): close SYS-06/07, add timed SDF GLS for SYS-11; close V1.9",
+      "bfc142f 2026-12-10 feat(sw): detect resets during a driver call with E_LOST and thermo5_verify",
+      "059f314 2026-12-10 feat(sw): bus-error robustness with thermo5_resync and HAL fault injection",
+      "cd5e0d5 2026-12-10 feat(sw): example application, fault read-out, one-call recovery, portability",
+      "e92c71b 2026-12-10 ci(release): prepare dsm_vfinal_release to become the default main",
+      "f029176 2026-12-10 docs(slim): archive the frontier history and record the slim pass",
+      "5dd1d6f 2026-12-10 docs(v19-dv): record the tag and D4 deferral decisions",
+      "93ddfbc 2026-12-10 docs(v19-dv): record Phase C-E and Phase 5 signoff results",
+      "810a3c4 2026-12-10 fix(v19-dv): refresh inventory for the gate script's new caller",
+      "c4ea122 2026-12-10 fix(v19-dv): normalize software comparison and stabilize inventory check",
+      "13df631 2026-12-09 feat(v19): random firmware, quality gate, timing and restart root cause",
+      "a270106 2026-12-09 docs(v19): record branch and RTL-guard decisions",
+      "ff709c3 2026-12-09 feat(v19): C reference driver over DPI-C and software-misuse verification",
+      "8382d81 2026-12-09 docs(v18): consolidate V1.8 into dsm_v1.8_dv_consolidation",
+      "fe691f3 2026-12-09 docs(v18): add VPLAN traceability audit and refresh branch status",
+      "59b3655 2026-12-08 feat(dv): close Thermo5 V1.8 code and functional coverage to 100% approved adjusted",
+      "482131e 2026-12-07 Verify Thermo5 Restart STATUS freshness and idle hold",
+      "54bcba4 2026-12-07 Extend Thermo5 coverage proof and signed-gain closure",
+      "55637b7 2026-12-07 Close targeted Thermo5 RTL coverage gaps and qualify fixed inputs",
+      "f01e699 2026-12-07 Audit Thermo5 restart and reset formal coverage evidence",
+      "e3286c0 2026-12-07 Disposition Thermo5 product coverage bins and audit legal regressions",
+      "7fe36b0 2026-12-07 Record Thermo5 DV consolidation and regression equivalence"
+     ]
+    },
+    {
+     "path": "docs/interface/THERMO5_DIGITAL_RF_INTERFACE_SPEC.md",
+     "recorded_sha256": "a7191c5ee9afe183f47658ae17997e9410e9410c8ffa96007e5be67ddab75fc2",
+     "current_sha256": "19e280749a70f892a6a40cef18e3d7839cbd03e94dd0a52814567ace0a984e8a",
+     "class": "evidence_source",
+     "changed_by": [],
+     "note": "no commit since the manifest: the committed file already differed from the recorded hash"
+    },
+    {
+     "path": "docs/verification/THERMO5_V18_FINAL_VERIFICATION_SUMMARY.md",
+     "resolves_to": "asic/release/signoff_summary/THERMO5_V18_FINAL_VERIFICATION_SUMMARY.md",
+     "recorded_sha256": "f439ca234ded16736a08b9dfcf6f9ba23d373eeed5a0a45cdee94c13ac40f1f2",
+     "current_sha256": "f9a0074de6e5ce64feaec4049fc790fb7d430d7d1dadc2ae00551d62fe9f49fa",
+     "class": "evidence_source",
+     "changed_by": [
+      "f20add0 2026-12-11 docs(v110): reconcile signoff status and correct the MASH11 slack"
+     ]
+    },
+    {
+     "path": "integration/tests/tb_thermo5_asic_tx_top.sv",
+     "recorded_sha256": "637e9149be0e14a0497fc46c5481d8eb5f6f94b2acae816b4c752be32a9eb860",
+     "current_sha256": "bea5d9655033421cb316ad35a0c2855222a144fa8318ee928b76103bf13604e7",
+     "class": "evidence_source",
+     "changed_by": [
+      "3f1ccb4 2026-12-11 feat(v18): close SYS-06/07, add timed SDF GLS for SYS-11; close V1.9"
+     ]
+    },
+    {
+     "path": "tools/hw/review_v18_waivers.py",
+     "recorded_sha256": "4fd833ec4727e125ba369d11438e7375f0b38ec8c67d97430ba52613f07e855a",
+     "current_sha256": "77eed313840f19a2a7f111d4ce69d28e973ffff19b816a51d98f08a258601db1",
+     "class": "evidence_source",
+     "changed_by": [
+      "850cff5 2026-12-07 Consolidate Thermo5 DV suites and product regression layout"
+     ]
+    },
+    {
+     "path": "verification/uvm/agent/interfaces/thermo5_sku_if.sv",
+     "recorded_sha256": "08f50f39367f19afc336a4900fa07a88370d8f9a81e9d92ae3ff543b2c965a0e",
+     "current_sha256": "e2e10c9839de86e75a27b8996e991fa80b3db8f801b0a66bc5947f424ea6cf36",
+     "class": "evidence_source",
+     "changed_by": [
+      "482131e 2026-12-07 Verify Thermo5 Restart STATUS freshness and idle hold",
+      "55637b7 2026-12-07 Close targeted Thermo5 RTL coverage gaps and qualify fixed inputs"
+     ]
+    },
+    {
+     "path": "verification/uvm/agent/rf/thermo5_pa_monitor.svh",
+     "recorded_sha256": "e1002e117c3092b223be5b2f6141540d3543a98369f5105070c9b1d749ec3c96",
+     "current_sha256": "c98d83726bd24b9fa20f710a33ac3fc3998f05942edc772d27318f554c925adb",
+     "class": "evidence_source",
+     "changed_by": [
+      "62cc2a1 2026-12-10 style(uvm): space out the source, PA and AXI-Lite agent and env classes"
+     ]
+    },
+    {
+     "path": "verification/uvm/env/thermo5/thermo5_sku_uvm_pkg.sv",
+     "recorded_sha256": "097d698d2caf3a4e6996c0733d2ce32f5538b9ed90dcb76cb36354073ff954f6",
+     "current_sha256": "578b4e862453278c31c7257261166874c093fad2a8f677c573df1f7140d8bb65",
+     "class": "evidence_source",
+     "changed_by": [
+      "8d391d8 2026-12-10 refactor(v19-dv): split the 742-line AXI-Lite config test file",
+      "ff709c3 2026-12-09 feat(v19): C reference driver over DPI-C and software-misuse verification",
+      "850cff5 2026-12-07 Consolidate Thermo5 DV suites and product regression layout"
+     ]
+    },
+    {
+     "path": "verification/uvm/tb/thermo5_sku_uvm_tb.sv",
+     "recorded_sha256": "a6534af8f8e576cb2f00b36cb2d5a408811c957b270257f3b81363c37f4db78c",
+     "current_sha256": "c9d6799b150a80ed610b837a635c0219a69971485b90c8526386ad5b724a6403",
+     "class": "evidence_source",
+     "changed_by": [
+      "482131e 2026-12-07 Verify Thermo5 Restart STATUS freshness and idle hold",
+      "55637b7 2026-12-07 Close targeted Thermo5 RTL coverage gaps and qualify fixed inputs"
+     ]
+    }
+   ]
+  }
+ ],
+ "private_evidence": [
+  {
+   "group": "v18_release_package",
+   "purpose": "V1.8 academic release package; carries evidence/gls/ (8 VCDs and logs)",
+   "source_revision": "c4033e0",
+   "files": {
+    "release/thermo5-v1.8-academic.sha256": "2422139b7db2291e6d587f20dd9e6b362f1ae9c6f2900f76c884a6c27ea76e35",
+    "release/thermo5-v1.8-academic.tar.gz": "95686ec91cd16d99eb8a688fec5cfbfaffd3a0fe0406cf0ea57661b7ce9d4088"
+   }
+  },
+  {
+   "group": "v18_sys06_spyglass",
+   "purpose": "V18-SYS-06 SpyGlass lint/CDC/RDC on the IP and parent tops",
+   "source_revision": "3f1ccb4",
+   "files": {
+    "runs/v18_sys06_sg2/ef1_ip/cdc_verify_struct.rpt": "4a35b3d457173faa2a6850554e43287e991ad2988eab5f734481747330d25d46",
+    "runs/v18_sys06_sg2/ef1_ip/lint_rtl.rpt": "a8519b15e45549ffc48904c051f04c62c3e7ec9bc6bf034035b984e8511a7c3a",
+    "runs/v18_sys06_sg2/ef1_ip/rdc_verify_struct.rpt": "b5b70c036bd05d85319db7896edbec8b8a3cd85984bb8439ea20634cd8baa4b8",
+    "runs/v18_sys06_sg2/ef1_ip/sg.log": "d0138ca0627314871f797bcfd8744c6bef70852da8fc73695ff0d9f6c34b6d95",
+    "runs/v18_sys06_sg2/ef1_parent/cdc_verify_struct.rpt": "87c67a04963b6c6b491f250eb90cf2ce97ac23db2cf4d9e92118f702c08737c4",
+    "runs/v18_sys06_sg2/ef1_parent/lint_rtl.rpt": "36f36652d583c7fd42bfec8321d47be0b06e293553142ed2896e3c04473479b0",
+    "runs/v18_sys06_sg2/ef1_parent/rdc_verify_struct.rpt": "5b553c9b1758795329071803045f36344e1ed98d1cde2332380c94f99c89f1ca",
+    "runs/v18_sys06_sg2/ef1_parent/sg.log": "adf48925983a2eb05fc7dcdd68467ea5c8bbb80df134512a6fa4c0acffc141c7",
+    "runs/v18_sys06_sg2/mash11_ip/cdc_verify_struct.rpt": "47231d75b5d0ea70ff41f857557a7064fca7f7a2bb0db7002ca9837a53420513",
+    "runs/v18_sys06_sg2/mash11_ip/lint_rtl.rpt": "2e28926985390da20b95252ceb18f2e5a07f0b435a58fe37e641adfdff54b453",
+    "runs/v18_sys06_sg2/mash11_ip/rdc_verify_struct.rpt": "cd042896c14db4df6a92c22f9e3d82263388818fb4a1e871425dc3e7c84147ba",
+    "runs/v18_sys06_sg2/mash11_ip/sg.log": "14acc43aeb244e0ada58ddcfe303fdca4c7c32d63b2c6ee0ce8ff1bf9502bd78",
+    "runs/v18_sys06_sg2/mash11_parent/cdc_verify_struct.rpt": "212864b1a776482f094e3a064f2e293a2537984a636bb7e1a806bbe3efcd8923",
+    "runs/v18_sys06_sg2/mash11_parent/lint_rtl.rpt": "aac2eaeebc23ccb80d08ff4a97e2ad53c804a4b2b14700b066cdee2454468bb2",
+    "runs/v18_sys06_sg2/mash11_parent/rdc_verify_struct.rpt": "07fc27b5753cfcffc269ee16145ae4b1d2b563897f969bcf8bc9d6de0035869c",
+    "runs/v18_sys06_sg2/mash11_parent/sg.log": "699c5463f648439f1a2fc2cd8755d7a2b7e8dd24c0dd7c6747f706f34fb00896"
+   }
+  },
+  {
+   "group": "v18_sys07_spyglass_parent",
+   "purpose": "V18-SYS-07 SpyGlass on the reference parent",
+   "source_revision": "3f1ccb4",
+   "files": {
+    "runs/v18_sys07_sg_parent/ef1/cdc_verify_struct.rpt": "df18dc435da0917f08a3b13861429c483dedcf23d587844e8278d4dea113856b",
+    "runs/v18_sys07_sg_parent/ef1/lint_rtl.rpt": "a83cc95621a2b18f905b0edf4462459ab9eb034f03ec3eb8b76e729839ef84c1",
+    "runs/v18_sys07_sg_parent/ef1/rdc_verify_struct.rpt": "2953f58f583b618f8d4f8799563cca52b855a38e9a548ee5bdb040ed537059aa",
+    "runs/v18_sys07_sg_parent/ef1/sg.log": "908d47898eff51b251a80be084e0f4f4b81aed833a6298fa1ee8c05a2bf465ad",
+    "runs/v18_sys07_sg_parent/mash11/cdc_verify_struct.rpt": "7ce30ef0b8de74c3303203ce7bf5cce2c90aa93aae5ee26e16040510e7b59fae",
+    "runs/v18_sys07_sg_parent/mash11/lint_rtl.rpt": "cab01d911b985e572c69044e8d8c166a88287ae3961c3fb9bcd331a2263a72c5",
+    "runs/v18_sys07_sg_parent/mash11/rdc_verify_struct.rpt": "618bfc7aa8ffd9e1f9aa484d43db7d9374b33890a9df217853fc953cecd9388e",
+    "runs/v18_sys07_sg_parent/mash11/sg.log": "51c30f3ca480c80dc3e20cda2226964c1ef3c5a8e120a523d382d9f573121832"
+   }
+  },
+  {
+   "group": "v18_sys07_parent_sim",
+   "purpose": "V18-SYS-07 reference-parent simulation, 16 seeds per SKU",
+   "source_revision": "3f1ccb4",
+   "files": {
+    "runs/v18_sys07_parent16_ef1/compile.log": "1fde24302757e2f2aa445f408b74a2caa1d16fadc9b58f1eeb28c829bca527dd",
+    "runs/v18_sys07_parent16_ef1/parent_seed1.log": "d94919a9c2b0b66c2ec6b861810fbc4ce846aff444d06bc4970ac2d24b35a5e4",
+    "runs/v18_sys07_parent16_ef1/parent_seed10.log": "5044dfe2c7edb01b2c3b4918aafb67ad6f0f8fecb9b69d28d8b5cd2be17b77bb",
+    "runs/v18_sys07_parent16_ef1/parent_seed11.log": "698a5c0f277ee02cba8fdfc0adf6bf74acf38e4882e28b4769f4ecd7c174362f",
+    "runs/v18_sys07_parent16_ef1/parent_seed12.log": "5b6fa849879a34ddba19b167161ac41766a63adb6679a1153bda2da70406469d",
+    "runs/v18_sys07_parent16_ef1/parent_seed13.log": "ba17b2550d73f0b68b3348323c1572bdf15ff9276556efab2043b627e2865130",
+    "runs/v18_sys07_parent16_ef1/parent_seed14.log": "936a59c212c2f52e5d72a81419efd3c39bfb0e7683704e5d8c562f1bcb205d63",
+    "runs/v18_sys07_parent16_ef1/parent_seed15.log": "b6cf571ebfcea5bd52ecea2080880d2295fbc6bc91377ffb7b133589686e9b6f",
+    "runs/v18_sys07_parent16_ef1/parent_seed16.log": "46906287a77378422e3b9168c41c8053eab2bd4c369b47a94fb72a57fab450c2",
+    "runs/v18_sys07_parent16_ef1/parent_seed2.log": "89ff589ef61649e31abf0f24114890f18d83ea7a1ceed1f5d4b656b28db82580",
+    "runs/v18_sys07_parent16_ef1/parent_seed3.log": "69c480643beca6ce29416930bafe06016d5a3b8a97b969fc03eabadf54c100a3",
+    "runs/v18_sys07_parent16_ef1/parent_seed4.log": "15f3789d96c43759ce9c55804f3d8ea690ff855e0af85a774053fc9d8a1ac322",
+    "runs/v18_sys07_parent16_ef1/parent_seed5.log": "7435de486fb0121b49bc2c0b883da54413fe7d5758d457dac085af873dedffa0",
+    "runs/v18_sys07_parent16_ef1/parent_seed6.log": "703a1ed1316b64fe490c9ed6a1c27bd6a6436ffb9a1cfca7b0626615480b975a",
+    "runs/v18_sys07_parent16_ef1/parent_seed7.log": "c26d4767fa5b8fec7f489d064db99c46c8d9928caeb97d932e9adcbd08a3362d",
+    "runs/v18_sys07_parent16_ef1/parent_seed8.log": "3ae6514ebea3aaded466a876c53c880d2a5aa898b2f1fe4400517a2bce3fe17d",
+    "runs/v18_sys07_parent16_ef1/parent_seed9.log": "4733483c00a6c02432f82a7dced4edaa21bb89b620d9c17cc12ffb7e45f570c5",
+    "runs/v18_sys07_parent16_mash11/compile.log": "4691fb0502921704b517bdfa9db9c58986dc6ad7435c7d165b9e86b11290bffc",
+    "runs/v18_sys07_parent16_mash11/parent_seed1.log": "df9d68f51ceeabb98c286138cfbec89dcbf3109632d9683b293c5e84c7a7a4b3",
+    "runs/v18_sys07_parent16_mash11/parent_seed10.log": "285b28f13cfadda4473cbcf7d0b9c3d780a13155f72696f0b4726f72ff24bc6b",
+    "runs/v18_sys07_parent16_mash11/parent_seed11.log": "a8463cfc19036f09aa0e6ba0fb72adac435495e40ddf395be145f4f763a746cf",
+    "runs/v18_sys07_parent16_mash11/parent_seed12.log": "0f056b6fe2833055b7a40da4154c410ae0b6f5f9da5c91793bb8cdab42c82322",
+    "runs/v18_sys07_parent16_mash11/parent_seed13.log": "e2f66ec1fe386394ab44978a3c3128ab15b49c07dd0879fa63907d8b16f9e7a3",
+    "runs/v18_sys07_parent16_mash11/parent_seed14.log": "0ea1872a766d27755c1d7e4262d3f2e0f8ea02990987427c237a85efc21638ae",
+    "runs/v18_sys07_parent16_mash11/parent_seed15.log": "10002eca6f3d1396be3dec015ce2948e13524f7611e713541af7aaf9fc3514fc",
+    "runs/v18_sys07_parent16_mash11/parent_seed16.log": "c72d831f4a5cb22466192ae7a3427710ff84c3deff015a27109447913f839951",
+    "runs/v18_sys07_parent16_mash11/parent_seed2.log": "8182fec81bdfb13fd45fe2d7d71fddb5d58f958b92f8884b2eac5f937fad4918",
+    "runs/v18_sys07_parent16_mash11/parent_seed3.log": "4f8c54ddce892cf0022fd5f5464e304a6bfa32ad6ca46e943517e10d327b9a05",
+    "runs/v18_sys07_parent16_mash11/parent_seed4.log": "3b0ba2e1fff8eca1eb5aab638711eb0898ddce3fa1488dc5e38eb7d57def05af",
+    "runs/v18_sys07_parent16_mash11/parent_seed5.log": "eb56d288bd44c0fd326da36a35547029e4ff8ab8e1f42258cb6bd3ffbc02c320",
+    "runs/v18_sys07_parent16_mash11/parent_seed6.log": "dc5bfd46bb91ef93afd41a4fbb7da7e8ed7c90d373e6b27f4ff6c81ed9caf4ff",
+    "runs/v18_sys07_parent16_mash11/parent_seed7.log": "48152b970494c64367255ad76a6ef9268c5ea3ca66bd0caff0a7430b6d8af87a",
+    "runs/v18_sys07_parent16_mash11/parent_seed8.log": "338788b94a514449e40643a40037fd730e9268735afa6b36c91c0acfc2a99dee",
+    "runs/v18_sys07_parent16_mash11/parent_seed9.log": "8bbf25dbd3d4d3164fc1574fe3d60b8b12fdad9a17e29ffcec6d7fa1ef0e80e3"
+   }
+  },
+  {
+   "group": "v18_sys11_sdf",
+   "purpose": "V18-SYS-11 Pre-layout SDF export (PrimeTime write_sdf)",
+   "source_revision": "3f1ccb4",
+   "files": {
+    "runs/v18_r0_baseline.1TnnZu/sdf/ef1/ffg0p99vm40c/candidate.sdf": "d2940c1ab3be14b201bfeb75610d17e06df65ab406082c7301fcaddf402d8369",
+    "runs/v18_r0_baseline.1TnnZu/sdf/ef1/ffg0p99vm40c/inputs.json": "0258622e6cd931e58cc5c6e3428ec64af28a909037b38aaed0d753581807f473",
+    "runs/v18_r0_baseline.1TnnZu/sdf/ef1/ffg0p99vm40c/pt.log": "b027c1dfc56856fa279f04fcad0927f2b07d98720b40bbe6f6678d8e461ec59f",
+    "runs/v18_r0_baseline.1TnnZu/sdf/ef1/ssg0p81vm40c/candidate.sdf": "8e50b8e2673a7d1bb6e0eb72e7e72926196a02e1cc331f00393d5122ec496be3",
+    "runs/v18_r0_baseline.1TnnZu/sdf/ef1/ssg0p81vm40c/inputs.json": "0827e5de0969cb806282b2acac306d58d711146a175586b461bd27f9a2d64bde",
+    "runs/v18_r0_baseline.1TnnZu/sdf/ef1/ssg0p81vm40c/pt.log": "7e76d4d935219bd5d286c6dc25c1be1fb84de273e970864ce0f7457299ac06f3",
+    "runs/v18_r0_baseline.1TnnZu/sdf/mash11/ffg0p99vm40c/candidate.sdf": "c696cc278b7731af74687ae1026f7d97d292800c762fd0eb2568bd33ebbed9f4",
+    "runs/v18_r0_baseline.1TnnZu/sdf/mash11/ffg0p99vm40c/inputs.json": "5dd0176d8ce8a173cb5ec5c53d824baf71d61b097c1f9a2f28e771079b1f1a5a",
+    "runs/v18_r0_baseline.1TnnZu/sdf/mash11/ffg0p99vm40c/pt.log": "6c66015c2e20857692d7d3c3bc125deeda8735268f658506ddb2e7dca47f7869",
+    "runs/v18_r0_baseline.1TnnZu/sdf/mash11/ssg0p81vm40c/candidate.sdf": "2ad7b0be5173a00bf72175453c99aa85958ab78d9ea3064747d2491f1043893d",
+    "runs/v18_r0_baseline.1TnnZu/sdf/mash11/ssg0p81vm40c/inputs.json": "dc9780ec95bd4ea5920bc64b119c101cd2ac60d6cc1fac5f4ad04a6f50e5d6df",
+    "runs/v18_r0_baseline.1TnnZu/sdf/mash11/ssg0p81vm40c/pt.log": "4c04b29cadbb95a1c13cf13681895d3cf7985a0365d1eee18f379dd5bff48cb1"
+   }
+  },
+  {
+   "group": "v18_sys11_gls",
+   "purpose": "V18-SYS-11 timed SDF GLS, EF1 and MASH11 Max/Min",
+   "source_revision": "3f1ccb4",
+   "files": {
+    "runs/v18_sdf_gls_ef1_max2/ef1/commands.json": "a23b5e6b1989623f03dcfac63158371da7b45a75d10692a507eb0b827795d802",
+    "runs/v18_sdf_gls_ef1_max2/ef1/config/boundary.vcd": "c6dfeecbeed0902c364d1784ebd8233b7f2c140d4e9d09005318f1a55fdb1e77",
+    "runs/v18_sdf_gls_ef1_max2/ef1/config/simulation.log": "64e709df3e17f09f697fbab8c33b863905e5410418277012511d50dbc5e0fee5",
+    "runs/v18_sdf_gls_ef1_max2/ef1/reset_stream/boundary.vcd": "8dbc215f2ba0fc65322d4b1bbc3cdb5e237428dac1dc33722ef16c47579fd39b",
+    "runs/v18_sdf_gls_ef1_max2/ef1/reset_stream/simulation.log": "166ef4dc4edfff3048fba4ff0687674d4126ea549863d520095ce3129e84dced",
+    "runs/v18_sdf_gls_ef1_max2/ef1/scan_switch/boundary.vcd": "772e9c24fbffd7c4c33ede442b7453ab3589759930c9f2864fbe1a09ad967a4a",
+    "runs/v18_sdf_gls_ef1_max2/ef1/scan_switch/simulation.log": "04e17cad52d120b87c259520de323f398d7c26e7419dbd4b5472499ee20d4539",
+    "runs/v18_sdf_gls_ef1_max2/ef1/sdfAnnotateInfo": "f59399d863e162b919a176198d124ad61d8ef289a26e1894f5b60a1331762806",
+    "runs/v18_sdf_gls_ef1_max2/ef1/starvation/boundary.vcd": "a8d506a4b7e1ce94ff240bc9c883ca135401f8f5b7286ff2e62525c5861c79ea",
+    "runs/v18_sdf_gls_ef1_max2/ef1/starvation/simulation.log": "3d3546b1ab2d47df84056ac08104416df601de4bb28c41834834a0d6d7b37119",
+    "runs/v18_sdf_gls_ef1_max2/ef1/summary.json": "d1fb094f4e72143ffece5da99d61491a1be506c863dada25aa37b087e595f9ce",
+    "runs/v18_sdf_gls_ef1_min/ef1/commands.json": "3232d32ac9a4977013a862e5fa7a42045e75c205d958be7689df85c241454bba",
+    "runs/v18_sdf_gls_ef1_min/ef1/config/boundary.vcd": "2692b2ec6e430be071f53d083dece9a1e4a04d2e81b95856fb096c8f13f4a0ef",
+    "runs/v18_sdf_gls_ef1_min/ef1/config/simulation.log": "cf6e35f2903988635339aaa43b9278aaf90b2dc02585069c47695ea21800717b",
+    "runs/v18_sdf_gls_ef1_min/ef1/reset_stream/boundary.vcd": "e61c17694715742565d78df2b0364ed3a804021277753ae3cd79ce8e333a539c",
+    "runs/v18_sdf_gls_ef1_min/ef1/reset_stream/simulation.log": "0279053aed58b3aa23db9fd5072e26d6d4d5769c2b944c0e11c2a3a1a325cf05",
+    "runs/v18_sdf_gls_ef1_min/ef1/scan_switch/boundary.vcd": "a5af4bd28016a897714850b961b155b6fa2d5b2519ff05df290e43732ce0c301",
+    "runs/v18_sdf_gls_ef1_min/ef1/scan_switch/simulation.log": "dcb13d174902868b955e9765449567c100366e553d67e9fea3a79b4bcf88cb84",
+    "runs/v18_sdf_gls_ef1_min/ef1/sdfAnnotateInfo": "f59399d863e162b919a176198d124ad61d8ef289a26e1894f5b60a1331762806",
+    "runs/v18_sdf_gls_ef1_min/ef1/starvation/boundary.vcd": "70b9ab095f1a282c83a94db75652b80442a762a4e4569174759566d23b74e577",
+    "runs/v18_sdf_gls_ef1_min/ef1/starvation/simulation.log": "c1370c25ae101a3167cb46aa2642a65a06ae869340ecfb4be31ae6c8001164d2",
+    "runs/v18_sdf_gls_ef1_min/ef1/summary.json": "6a0ef414ef7282b7344eb241542fa5cbba59379e667aaf8d06ca18bdab724a83",
+    "runs/v18_sys11_gls2/mash11_max/mash11/commands.json": "287b86c73b965f24a6a9872dc605a9ca7757e5723d2e6af02b3b67926dfd4609",
+    "runs/v18_sys11_gls2/mash11_max/mash11/config/boundary.vcd": "de2f9e7e734e4e5322651d2e2259b99e5a3d85c5e95da78b5034c473d8eed53b",
+    "runs/v18_sys11_gls2/mash11_max/mash11/config/simulation.log": "35b498dce2700615add2abbbafc41131271f015ef6967b69f1cb9adc3810f6e8",
+    "runs/v18_sys11_gls2/mash11_max/mash11/reset_stream/boundary.vcd": "6c8d23b4b297517e6f18cda6171df387eeb5c579c4fcb36637a5eef6de1e88c6",
+    "runs/v18_sys11_gls2/mash11_max/mash11/reset_stream/simulation.log": "ea874203f31b549c3780f7d9fde2474409f92903e605f9c8494bc178f82703f1",
+    "runs/v18_sys11_gls2/mash11_max/mash11/scan_switch/boundary.vcd": "2ff5f2cedd4a4bae688cbd9cda392505feb8764daf92fc9ee9a94c53f8a66c00",
+    "runs/v18_sys11_gls2/mash11_max/mash11/scan_switch/simulation.log": "7ac231ad3fb0080c538c3f64543e06443957003447a57c4b2546e4f4039fd88a",
+    "runs/v18_sys11_gls2/mash11_max/mash11/sdfAnnotateInfo": "5adbd112fcde6271cc95b1c11f9a6828ba5823aa83e859aa37e7bb0f0229f1ff",
+    "runs/v18_sys11_gls2/mash11_max/mash11/starvation/boundary.vcd": "4b2c3b09ee4e9e0f7c69c529be1067075e1b1e74df6f6435513667ada3006d3b",
+    "runs/v18_sys11_gls2/mash11_max/mash11/starvation/simulation.log": "6844fa3ad75dc45b4c9445a953703f349129efdb7ac6361e3ed94dd2c5d3905b",
+    "runs/v18_sys11_gls2/mash11_max/mash11/summary.json": "72eca49cc542e99a7f052a78315f334deb90ea8e4b92748ede69e7472cf999e0",
+    "runs/v18_sys11_gls2/mash11_min/mash11/commands.json": "fe6c84e66e75609db8aec09d7685266f93cc4ae171585f7f6215f65842082c42",
+    "runs/v18_sys11_gls2/mash11_min/mash11/config/boundary.vcd": "c4faf10a49386857990647acae7b9d75608a2a257150b947dbfd78fac9bd6997",
+    "runs/v18_sys11_gls2/mash11_min/mash11/config/simulation.log": "45e6f68a2be92b456590734e52aa020127a9295e7e8076eac95d1bb334126801",
+    "runs/v18_sys11_gls2/mash11_min/mash11/reset_stream/boundary.vcd": "85e721a22e123311db450d812193145d2ec9197976ea5e2457aa36d4b7e20da7",
+    "runs/v18_sys11_gls2/mash11_min/mash11/reset_stream/simulation.log": "2c93ab52b9a5ffbba372c063c5f75d92e960820a96dc91e30e0e1287ecd797b8",
+    "runs/v18_sys11_gls2/mash11_min/mash11/scan_switch/boundary.vcd": "d38a1139de5f3a52c37d42ba8c86a77c1cc53e33a3ac5ecdc7e792e311dd29aa",
+    "runs/v18_sys11_gls2/mash11_min/mash11/scan_switch/simulation.log": "2611461dcf3327fdc3aed4eeecc32df4aca2ac514774a752a643765d84141849",
+    "runs/v18_sys11_gls2/mash11_min/mash11/sdfAnnotateInfo": "5adbd112fcde6271cc95b1c11f9a6828ba5823aa83e859aa37e7bb0f0229f1ff",
+    "runs/v18_sys11_gls2/mash11_min/mash11/starvation/boundary.vcd": "3117e74f62ffd9d70956231ff2c4a07bc1675dcd73c03b17ce06e7695f267b34",
+    "runs/v18_sys11_gls2/mash11_min/mash11/starvation/simulation.log": "d30cd3fa0afeff2a19702ca18f08d8a26b43081603b38d6f7c4e0cfbfb6d1300",
+    "runs/v18_sys11_gls2/mash11_min/mash11/summary.json": "b844fe08669968398b19e51b109c9221afbe91d296780f686e4f6ad2d6654878"
+   }
+  },
+  {
+   "group": "v17_frozen_sta_ssg",
+   "purpose": "Frozen functional STA at ssg0p81vm40c (EF1 Round 1, MASH11 sized)",
+   "source_revision": "c4033e0",
+   "files": {
+    "runs/v17_qualification.1OqJl9/ef1/sta/functional/ssg0p81vm40c/mode.sdc": "adc45539b1564d650722a799ee0cb64834cdd0b3018ac5b1202780ec227df661",
+    "runs/v17_qualification.1OqJl9/ef1/sta/functional/ssg0p81vm40c/setup.rpt": "4dbf49831b056305f71b5429f011beb6e2dc45c0f44e52235e345063c574f604",
+    "runs/v17_qualification.1OqJl9/ef1/sta/functional/ssg0p81vm40c/timing_summary.txt": "7189506bfdd674a01a944f003f63eb9bd9903d4af3641b8aa5622fe5d6ad5757",
+    "runs/v17_round2/mash11_sized/replay/scan.v": "9b7f614295203396d2a0f6c20f3af5fa021a62b31a4fc144036197893745025e",
+    "runs/v17_round2/mash11_sized/sta/functional/ssg0p81vm40c/mode.sdc": "77a2391f4f3e61f40f888d41faf9ed00a9d7354b054ddfaeafbafb39310bd801",
+    "runs/v17_round2/mash11_sized/sta/functional/ssg0p81vm40c/setup.rpt": "f5131a4030c9293b308e3f6f802e4f28f1fdbfcfb706016d7cec1987c8904ed2",
+    "runs/v17_round2/mash11_sized/sta/functional/ssg0p81vm40c/timing_summary.txt": "b2d2def4d9eef590135a3c519e8069f5b6407e8b06a3b898353edbc393da0017",
+    "runs/v17_round2/mash11_sized/sta/functional/ssg0p81vm40c/violations.rpt": "07965139f8f68740c7b92ace19d2af3d0148418d3600b2b01e03217e6706e2e8"
+   }
+  },
+  {
+   "group": "v110_f1_pt_rerun",
+   "purpose": "2026-12-11 PrimeTime rerun of the frozen MASH11 ssg setup (review F1)",
+   "source_revision": "3c14d64",
+   "files": {
+    "runs/v110_f1_pt_rerun/mash11_ssg/pt.log": "399f02c711e103b5aa3067d911b1fa5d2487825c87c2303964314727e67ca23e",
+    "runs/v110_f1_pt_rerun/mash11_ssg/rerun.tcl": "7bf5d0b4c8915b990af0d8a70019573024b649d0c468780ff6698ce690d24d9a",
+    "runs/v110_f1_pt_rerun/mash11_ssg/setup.rpt": "dda681fe7bd29e876ba7bc9bbe51059cc88f651ffc1db1163dcff98acd95cbf7",
+    "runs/v110_f1_pt_rerun/mash11_ssg/setup_violators.rpt": "c51b30039a694c07784abeedff89876e27c7e11898cfaaeba5c752da0d2b3289",
+    "runs/v110_f1_pt_rerun/mash11_ssg/timing_summary.txt": "a62739a0c4877b52122eb746175f861223841bdb31eeef269ffe19e16a560389"
+   }
+  }
+ ],
+ "timing_libraries": {
+  "tcbn28hpcplusbwp7t40p140ssg0p81vm40c.db": "a4dea6a632cf0f65792a73d3a96f7e1c71b90e62c9aa05fb122dd1abae8f3771"
+ }
+}
