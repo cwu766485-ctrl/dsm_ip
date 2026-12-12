@@ -1,7 +1,7 @@
 {
  "generator": "tools/dv/build_ai_native_docs.py",
  "source": "git index (tracked files only)",
- "file_count": 1447,
+ "file_count": 1454,
  "links": {
   "asic/dc": "synthesis",
   "asic/fm": "lec",
@@ -53,7 +53,7 @@
  },
  "top_directories": {
   ".github": 5,
-  "asic": 69,
+  "asic": 76,
   "configs": 2,
   "data": 1,
   "docs": 750,
@@ -595,17 +595,18 @@
    }
   },
   "build / EDA flow input": {
-   "count": 77,
+   "count": 81,
    "directories": {
     "Makefile": 1,
     "asic": 1,
+    "asic/constraints": 1,
     "asic/dft": 9,
-    "asic/gls": 3,
+    "asic/gls": 4,
     "asic/integration": 1,
     "asic/lec": 2,
     "asic/legacy_frozen": 6,
     "asic/power": 4,
-    "asic/sta": 4,
+    "asic/sta": 6,
     "asic/synthesis": 4,
     "filelists": 7,
     "fpga/thermo5_lp": 2,
@@ -624,7 +625,7 @@
    }
   },
   "design / verification documentation": {
-   "count": 225,
+   "count": 227,
    "directories": {
     ".github": 1,
     ".github/ISSUE_TEMPLATE": 2,
@@ -635,8 +636,9 @@
     "README.md": 1,
     "SECURITY.md": 1,
     "asic": 1,
+    "asic/constraints": 1,
     "asic/dft": 1,
-    "asic/gls": 7,
+    "asic/gls": 8,
     "asic/legacy_frozen": 2,
     "data": 1,
     "docs": 30,
@@ -678,12 +680,12 @@
    }
   },
   "project artifact": {
-   "count": 25,
+   "count": 26,
    "directories": {
     ".gitattributes": 1,
     ".gitignore": 1,
     "LICENSE": 1,
-    "asic/constraints": 1,
+    "asic/constraints": 2,
     "asic/integration": 6,
     "asic/power": 1,
     "fpga/zu15eg": 3,

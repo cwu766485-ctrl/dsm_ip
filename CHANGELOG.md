@@ -1,5 +1,19 @@
 # Changelog
 
+## V1.10 review remediation, phase 2 (2026-12-12)
+
+- Five-corner PrimeTime on both Post-DFT netlists, 3 modes: 30/30 positive
+  (R2-COV-01). Worst setup stays ssg -40 °C (EF1 +0.001548 ns, MASH11
+  +0.009308 ns); recovery/removal 0 violated.
+- Bounded CDC crossing STA: 780 classified crossings per SKU, worst slack
+  +3.870 ns (CDC-01, CDC-FIFO-01). Port-domain SGDC for SpyGlass.
+- Timed GLS classifier moved into `run_gls.py` with RDC destinations from the
+  accepted parent waivers; new `backpressure` and `gated_wakeup` scenarios.
+  Zero-delay 12/12, timed Max/Min 24/24, `other` = 0 (GLS-01, R5-MATRIX-01).
+- DFT closure (DFT-02, DFT-04, DFT-05, R1-ICG-01) out of scope by owner
+  decision. Pre-layout evidence only; RTL unchanged.
+- [Status reconciliation](docs/verification/v110-review/STATUS_RECONCILIATION.md)
+
 ## V1.8 open-gate closure (2026-12-11)
 
 - `V18-SYS-06` PASS: SpyGlass lint/CDC 0 errors and 0 unwaived warnings on

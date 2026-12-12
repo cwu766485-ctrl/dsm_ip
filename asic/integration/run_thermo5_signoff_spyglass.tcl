@@ -63,6 +63,11 @@ if {$top eq "parent"} {
 }
 current_methodology $::env(SPYGLASS_HOME)/GuideWare/2021.09/block/initial_rtl
 read_file -type sgdc $sgdc
+if {$top eq "ip"} {
+  # V1.10 (review F4): port clock domains, so crossings from primary
+  # inputs and to primary outputs are analyzed too.
+  read_file -type sgdc $ROOT/asic/constraints/thermo5_asic_tx_top_ports.sgdc
+}
 foreach goal {lint/lint_rtl cdc/cdc_verify_struct rdc/rdc_verify_struct} {
   current_goal $goal
   run_goal

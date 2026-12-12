@@ -1,0 +1,11 @@
+# Expected clock-domain crossings of thermo5_asic_tx_top (V1.10, review F4).
+# One line per class: name<TAB>max combinational cells<TAB>endpoint regex.
+# run_v110_cdc_sta.py fails on a crossing that matches no class, on a
+# class with more combinational cells than allowed, or on negative slack.
+# Bit indices appear as _<n>_ in the netlist.
+sync_2ff	0	/u_cfg/(cfg_ack|cfg_req|draining|run|tx_active)_sync1_reg/D$
+sync_2ff	0	(^|/)g_product_u_core/(run_s1|core_active_s1|source_error_c1|run_s2_c1|ingress_closed_c1)_reg/D$
+gray_pointer	0	/g_generic_fifo_u_async_fifo/(rd_gray_wr|wr_gray_rd)_sync1_q_reg_\d+_/D$
+gray_pointer	0	(^|/)g_product_u_core/prefill_gray_c1_reg_\d+_/D$
+mailbox_held_data	0	/u_cfg/cfg_pending_core_reg_\d+_/D$
+fifo_memory_read	64	/u_cdc/(rem_[iq]_q_reg_\d+_|out_[iq]_q_reg_\d+_|out_frame_gain_q_reg_\d+_|core_protocol_error_reg|end_pending_q_reg|out_frame_start_q_reg)/D$

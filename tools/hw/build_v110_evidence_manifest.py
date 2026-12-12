@@ -111,6 +111,23 @@ PRIVATE_EVIDENCE = [
                  "runs/v110_f1_pt_rerun/mash11_ssg/setup.rpt",
                  "runs/v110_f1_pt_rerun/mash11_ssg/setup_violators.rpt",
                  "runs/v110_f1_pt_rerun/mash11_ssg/pt.log"]),
+    ("v110_corner_sta", "Five-corner PrimeTime STA, 3 modes x 2 SKUs (review F4, R2-COV-01)",
+     "phase-2 commit", [f"runs/v110_corner_sta/*/*/*/{f}" for f in
+                        ("timing_summary.txt", "setup.rpt", "hold.rpt", "violations.rpt",
+                         "global_timing.rpt", "check_timing.rpt", "analysis_coverage.rpt",
+                         "mode.sdc", "sta.tcl", "pt.log", "untested_recrem.rpt")]
+     + ["runs/v110_corner_sta/summary.json"]),
+    ("v110_cdc_sta", "Bounded CDC crossing STA on the scan netlists (review F5, CDC-FIFO-01)",
+     "phase-2 commit", [f"runs/v110_cdc_sta/bounded/*/*/{f}" for f in
+                        ("crossings.tsv", "exceptions.rpt", "worst_axis_to_core.rpt",
+                         "mode.sdc", "cdc.tcl", "pt.log")]
+     + ["runs/v110_cdc_sta/bounded/summary.json"]),
+    ("v110_sys06_ports", "SpyGlass lint/CDC/RDC on the IP top with the port-domain SGDC",
+     "phase-2 commit", ["runs/v110_sys06_ports/*/*.rpt", "runs/v110_sys06_ports/*/sg.log"]),
+    ("v110_gls", "Zero-delay and timed SDF GLS with the in-tool violation classifier",
+     "phase-2 commit", [f"runs/v110_gls/{d}/*/*/{f}" for d in ("zero", "timed")
+                        for f in ("summary.json", "commands.json", "sdfAnnotateInfo",
+                                  "*/simulation.log", "*/boundary.vcd")]),
 ]
 
 # Timing libraries are recorded by name only; their location is private.

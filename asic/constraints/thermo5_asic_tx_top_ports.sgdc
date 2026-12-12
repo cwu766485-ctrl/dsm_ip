@@ -1,0 +1,43 @@
+# Port clock domains of thermo5_asic_tx_top for SpyGlass CDC (V1.10, review F4).
+# Read together with thermo5_asic_tx_top_struct.sgdc. The domains match the
+# port groups and I/O delays of thermo5_asic_tx_top.sdc. rf_link_ready is
+# synchronous to core_clk: the RF/clock owner synchronizes it (see the
+# THERMO5_DIGITAL_RF_INTERFACE_SPEC). Resets are declared in the struct SGDC.
+# The RTL top has no test or static configuration ports, so no quasi_static
+# constraint applies; DFT ports exist only in the Post-DFT netlist.
+current_design thermo5_asic_tx_top
+input -name s_axil_awaddr -clock s_axil_aclk
+input -name s_axil_awvalid -clock s_axil_aclk
+input -name s_axil_wdata -clock s_axil_aclk
+input -name s_axil_wstrb -clock s_axil_aclk
+input -name s_axil_wvalid -clock s_axil_aclk
+input -name s_axil_bready -clock s_axil_aclk
+input -name s_axil_araddr -clock s_axil_aclk
+input -name s_axil_arvalid -clock s_axil_aclk
+input -name s_axil_rready -clock s_axil_aclk
+output -name s_axil_awready -clock s_axil_aclk
+output -name s_axil_wready -clock s_axil_aclk
+output -name s_axil_bresp -clock s_axil_aclk
+output -name s_axil_bvalid -clock s_axil_aclk
+output -name s_axil_arready -clock s_axil_aclk
+output -name s_axil_rdata -clock s_axil_aclk
+output -name s_axil_rresp -clock s_axil_aclk
+output -name s_axil_rvalid -clock s_axil_aclk
+output -name cfg_busy -clock s_axil_aclk
+output -name cfg_done -clock s_axil_aclk
+output -name cfg_error -clock s_axil_aclk
+input -name s_axis_tvalid -clock s_axis_aclk
+input -name s_axis_tlast -clock s_axis_aclk
+input -name s_axis_i_vec -clock s_axis_aclk
+input -name s_axis_q_vec -clock s_axis_aclk
+input -name s_axis_tuser_frame_start -clock s_axis_aclk
+input -name s_axis_tuser_frame_gain -clock s_axis_aclk
+output -name s_axis_tready -clock s_axis_aclk
+output -name s_axis_fifo_full -clock s_axis_aclk
+input -name rf_link_ready -clock core_clk
+output -name core_underflow -clock core_clk
+output -name core_protocol_error -clock core_clk
+output -name rf_parallel_data -clock core_clk
+output -name rf_payload -clock core_clk
+output -name rf_mute_request -clock core_clk
+output -name rf_stream_fault -clock core_clk

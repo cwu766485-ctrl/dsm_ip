@@ -119,7 +119,10 @@ classifies every timing-check violation:
 | Class | Rule | Why it is not a timing failure |
 | --- | --- | --- |
 | `sync_first_stage` | instance listed in `asic/gls/config/cdc_sync_first_stage.txt` (26 first flops of the CDC and reset synchronizers, from the SpyGlass `Ac_sync01`/`Ar_sync01` list) | metastability window the synchronizer absorbs |
-| `reset_assertion` | within one core period (4.571 ns) after the TB common reset falls | asynchronous reset assertion reaching non-reset state, the RDC class of V18-SYS-07 |
+| `reset_assertion` (V1.8 only; split in V1.10, see below) | within one core period (4.571 ns) after the TB common reset falls | asynchronous reset assertion reaching non-reset state, the RDC class of V18-SYS-07 |
+| `reset_flop` (V1.10) | same window, on a flop with an asynchronous clear or set pin (from the cell model) | the reset overwrites what the flop captured |
+| `rdc_destination` (V1.10) | same window, on a non-reset flop listed in `asic/gls/config/rdc_destinations.txt` (44 signatures, RDC-01 to RDC-05) | an owner-accepted RDC destination, rewritten before use |
+| `icg_gating` (V1.10) | same window, on a clock-gate enable whose gated registers are all reset flops or RDC destinations | the gated registers are reset or rewritten |
 | `scan_shift` | check on scan-in pin SI (armed only while SE=1) | the TB shifts at the asynchronous functional clocks; V1.7 shift-mode STA at the test clock is positive (setup 44.8 ns, hold 0.045 ns or more, both corners) |
 | `other` | anything else | fails the case |
 
@@ -171,11 +174,43 @@ What this does not cover:
   netlist, `mode.sdc`, library and derate reproduces the frozen
   **+0.009308 ns** at DPD lane 11 `q_gr_s7_reg_0__63_`
   ([status reconciliation](../v110-review/STATUS_RECONCILIATION.md), F1).
-  The margin is pre-layout and covers two -40 °C corners only
-  (R2-COV-01).
+  The margin is pre-layout. V1.10 extends STA to five corners
+  (R2-COV-01, see below); ssg -40 °C stays the worst setup corner.
 - Removal checks on asynchronous clear/set pins are not annotated (see
-  above) and rest on PrimeTime.
+  above) and rest on PrimeTime (V1.10: 0 recovery/removal violations at
+  five corners).
 - Post-P&R SDF with routed parasitics is outside this release.
+
+## V1.10 update (2026-12-12)
+
+Review findings F4 and F5 ([status reconciliation](../v110-review/STATUS_RECONCILIATION.md)):
+
+- Timed GLS reruns with the classifier inside `asic/gls/scripts/run_gls.py`
+  (the V1.8 classes above were recomputed after the runs) and two more
+  scenarios, `backpressure` and `gated_wakeup`. Same netlists, SDF and
+  cell model. Zero-delay 12/12, Max 12/12, Min 12/12; all bit-true,
+  0 UVM errors, `other` = 0. Max violations by class:
+
+| SKU | reset_stream | scan_switch | other cases |
+| --- | --- | --- | --- |
+| EF1 | 165 reset_flop, 458 icg_gating, 1 sync_first_stage | 15 scan_shift, 1 sync_first_stage | 0 |
+| MASH11 | 18 reset_flop, 654 icg_gating, 1 sync_first_stage | 11 scan_shift, 1 sync_first_stage | 0 |
+
+  Min: only `scan_switch` (15 and 11 scan_shift). No violation lands on an
+  RDC destination or in the `other` class.
+- Five-corner PrimeTime (`asic/sta/run_v110_corner_sta.py`): 30/30 runs
+  positive; recovery and removal 0 violated.
+- Bounded CDC crossing STA (`asic/sta/run_v110_cdc_sta.py`): 780 classified
+  crossings per SKU, 0 unclassified, worst slack +3.870 ns.
+
+Commands:
+
+```bash
+python3 asic/gls/scripts/run_gls.py --sku ef1 --cell-model $GLS_CELL_MODEL \
+  --out-dir runs/<new> --sdf <ssg0p81vm40c candidate.sdf> --delay max
+python3 asic/sta/run_v110_corner_sta.py --nldm-dir $TSMC28_STD_NLDM
+python3 asic/sta/run_v110_cdc_sta.py --nldm-dir $TSMC28_STD_NLDM
+```
 
 ## Reproduce
 

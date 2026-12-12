@@ -6,8 +6,14 @@ back-annotated from that SDF and specify blocks and timing checks stay on.
 Each timing-check violation is classified:
   sync_first_stage  on a CDC/reset synchronizer first flop listed in
                     config/cdc_sync_first_stage.txt (metastability window);
-  reset_assertion   within one core-clock period after the common reset
-                    falls (asynchronous assertion reaching non-reset state);
+  reset_flop        within one core-clock period after the common reset
+                    falls, on a flop with an asynchronous clear or set pin
+                    (the reset overwrites whatever it captured);
+  rdc_destination   in the same window, on a non-reset flop that is an
+                    accepted RDC destination (config/rdc_destinations.txt,
+                    groups RDC-01 to RDC-05, rewritten before use);
+  icg_gating        in the same window, on the enable of a clock gate whose
+                    gated registers are reset flops or RDC destinations;
   scan_shift        a check on the scan-in pin SI, armed only while scan
                     enable is high: the TB shifts at the asynchronous
                     functional clocks, shift timing is signed off by the
@@ -29,13 +35,15 @@ from audit_baseline import model_digest, selected_inputs
 from release_inputs import GLS_MANIFEST, ROOT, file_hash
 
 SKUS = {"ef1": 48, "mash11": 32}
-SCENARIOS = ("config", "starvation", "reset_stream", "scan_switch")
+SCENARIOS = ("config", "starvation", "reset_stream", "scan_switch", "backpressure", "gated_wakeup")
 TOP = "thermo5_asic_gls_tb"
 GLS_DIR = ROOT / "asic/gls"
 TB = GLS_DIR / "tb" / f"{TOP}.sv"
 TEST = GLS_DIR / "tests" / "thermo5_asic_gls_test.svh"
 VECTORS = ROOT / "integration/tests/make_qam_smoke_vectors.py"
 SYNC_FIRST_STAGE = GLS_DIR / "config" / "cdc_sync_first_stage.txt"
+RDC_DESTINATIONS = GLS_DIR / "config" / "rdc_destinations.txt"
+NETLIST_TOP = "thermo5_asic_tx_top"
 CORE_PERIOD_FS = 4_571_000
 VIOLATION = re.compile(r"Timing violation in (\S+)\s*\n\s*\$(\w+)\(\s*\w+edge \w+[^:]*:(\d+),\s*\w+edge (\w+)")
 
@@ -56,24 +64,102 @@ def reset_falls(vcd):
     return falls
 
 
-def classify_violations(log, vcd):
-    patterns = [re.compile(line) for line in SYNC_FIRST_STAGE.read_text().splitlines()
-                if line.strip() and not line.startswith("#")]
-    falls = reset_falls(vcd) if vcd.is_file() else []
-    counts = {"sync_first_stage": 0, "reset_assertion": 0, "scan_shift": 0, "other": 0}
-    others = []
-    for instance, check, time, data_pin in VIOLATION.findall(log):
-        time = int(time)
-        if data_pin == "SI":
-            counts["scan_shift"] += 1
-        elif any(p.search(instance) for p in patterns):
-            counts["sync_first_stage"] += 1
-        elif any(0 <= time - fall <= CORE_PERIOD_FS for fall in falls):
-            counts["reset_assertion"] += 1
-        else:
-            counts["other"] += 1
-            others.append(f"{check} {instance} @{time}")
-    return counts, others[:20]
+def signature(path):
+    """Normalized register name, shared with extract_rdc_destinations.py."""
+    text = re.sub(r"\[[^\]]*\]", "", path.lower())
+    text = re.sub(r"_\d+_", "", text)
+    return re.sub(r"[^a-z]", "", text)
+
+
+def async_reset_cells(cell_model):
+    """Library cells with an asynchronous clear or set pin."""
+    text = Path(cell_model).read_text(errors="replace")
+    return {name for name, ports in re.findall(r"^\s*module\s+(\w+)\s*\(([^)]*)\)", text, re.M)
+            if re.search(r"\b(CDN|SDN)\b", ports)}
+
+
+def netlist_index(netlist):
+    """Map each leaf instance path below the top (dot separated) to its cell."""
+    modules, current = {}, None
+    instance = re.compile(r"^\s*([A-Za-z_]\w*)\s+(\\\S+|[A-Za-z_][\w$]*)\s*\(")
+    header = re.compile(r"^\s*module\s+([A-Za-z_][\w$]*)")
+    with Path(netlist).open(errors="replace") as stream:
+        for line in stream:
+            opened = header.match(line)
+            if opened:
+                current = opened.group(1)
+                modules[current] = []
+            elif line.lstrip().startswith("endmodule"):
+                current = None
+            elif current is not None:
+                match = instance.match(line)
+                if match and match.group(1) not in ("input", "output", "inout", "wire", "assign"):
+                    modules[current].append((match.group(1), match.group(2)))
+    index, stack = {}, [(NETLIST_TOP, "")]
+    while stack:
+        module, prefix = stack.pop()
+        for cell, name in modules.get(module, []):
+            path = f"{prefix}{name.lstrip(chr(92))}"
+            if cell in modules:
+                stack.append((cell, path + "."))
+            else:
+                index[path] = cell
+    return index
+
+
+class Classifier:
+    """Violation classes, fixed before any timed run (see module docstring)."""
+
+    def __init__(self, netlist, cell_model):
+        self.sync = [re.compile(line) for line in SYNC_FIRST_STAGE.read_text().splitlines()
+                     if line.strip() and not line.startswith("#")]
+        self.rdc = {line.split("\t")[0] for line in RDC_DESTINATIONS.read_text().splitlines()
+                    if line.strip() and not line.startswith("#")}
+        self.cells = netlist_index(netlist)
+        self.reset_cells = async_reset_cells(cell_model)
+
+    def is_reset_flop(self, path):
+        return self.cells.get(path) in self.reset_cells
+
+    def is_rdc(self, path):
+        return signature(re.sub(r"_reg(_\d+_)*$", "", path)) in self.rdc
+
+    def window_class(self, path):
+        gate = re.match(r"^(.*)\.clk_gate_(\w+?)_reg\w*\.latch$", path)
+        if gate:
+            module, base = gate.groups()
+            gated = [p for p in self.cells
+                     if p.startswith(f"{module}.{base}_reg")]
+            if gated and all(self.is_reset_flop(p) or self.is_rdc(p) for p in gated):
+                return "icg_gating"
+            return None
+        if self.is_reset_flop(path):
+            return "reset_flop"
+        if self.is_rdc(path):
+            return "rdc_destination"
+        return None
+
+    def classify(self, log, vcd):
+        falls = reset_falls(vcd) if vcd.is_file() else []
+        counts = {"sync_first_stage": 0, "scan_shift": 0, "reset_flop": 0,
+                  "rdc_destination": 0, "icg_gating": 0, "other": 0}
+        others = []
+        for instance, check, time, data_pin in VIOLATION.findall(log):
+            time = int(time)
+            path = instance.split(".dut.", 1)[-1]
+            in_window = any(0 <= time - fall <= CORE_PERIOD_FS for fall in falls)
+            label = None
+            if data_pin == "SI":
+                label = "scan_shift"
+            elif any(p.search(instance) for p in self.sync):
+                label = "sync_first_stage"
+            elif in_window:
+                label = self.window_class(path)
+            if label is None:
+                label = "other"
+                others.append(f"{check} {instance} @{time}")
+            counts[label] += 1
+        return counts, others[:20]
 
 
 def source_list():
@@ -138,6 +224,11 @@ def run_sku(args, sku, manifest):
     }, indent=2) + "\n")
     commands = json.loads((out / "commands.json").read_text())
     summary["compile_exit"] = run(compile_command, out, "compile.log")
+    classifier = Classifier(frozen["netlist"], args.cell_model) if args.sdf else None
+    summary["classifier_inputs"] = {
+        "cdc_sync_first_stage_sha256": file_hash(SYNC_FIRST_STAGE),
+        "rdc_destinations_sha256": file_hash(RDC_DESTINATIONS),
+    }
     for scenario, command in commands["simulations"].items():
         case = {"status": "NOT_RUN"}
         if summary["compile_exit"] == 0:
@@ -149,7 +240,11 @@ def run_sku(args, sku, manifest):
             errors = re.findall(r"^UVM_(?:ERROR|FATAL)\s*:\s*(\d+)", log, re.MULTILINE)
             waveform = case_dir / "boundary.vcd"
             violations = len(re.findall(r"Timing violation in", log))
-            classes, others = classify_violations(log, waveform)
+            if classifier:
+                classes, others = classifier.classify(log, waveform)
+            else:
+                classes = {"other": violations}
+                others = ["timing violation in a zero-delay run"] if violations else []
             parsed = sum(classes.values()) == violations
             passed = (exit_code == 0 and len(marker) == 1 and errors == ["0", "0"]
                       and parsed and classes["other"] == 0

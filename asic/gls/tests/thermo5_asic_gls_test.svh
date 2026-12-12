@@ -104,6 +104,54 @@
         `uvm_fatal("STREAM","Source, stall, TLAST or underflow outcome mismatch")
     endtask
 
+    // FIFO back-pressure: fill the ingress FIFO before RUN, hold it full,
+    // and require TREADY low with the source stalled for the whole hold.
+    task backpressure();
+      int stalls_start=source.monitor.stall_cycles;
+      expect_underflow=0;
+      fork
+        send(cfg.source_beats,1);
+        begin
+          wait (bus.fifo_full===1'b1);
+          // 33 low phases cover 32 rising edges after the filling edge; the
+          // filling edge itself still samples TREADY high.
+          repeat (33) begin
+            @(negedge src_clk);
+            if (bus.fifo_full!==1'b1 || bus.src_ready!==1'b0)
+              `uvm_fatal("BACKPRESSURE","Full ingress FIFO must hold TREADY low before RUN")
+          end
+          if (source.monitor.stall_cycles-stalls_start < 32)
+            `uvm_fatal("BACKPRESSURE",$sformatf("Source stalled %0d cycles while the FIFO was full",
+              source.monitor.stall_cycles-stalls_start))
+          write_reg(0,1);
+          wait (bus.accepted_beats>=cfg.source_beats-12);
+          write_reg(0,0);
+        end
+      join
+      wait (scoreboard.checked==cfg.core_words);
+      repeat (16) @(negedge core_clk);
+      require_muted();
+      if ({bus.underflow,rf_stream_fault} !== 2'b00 ||
+          scoreboard.source_checked!=cfg.source_beats || source.monitor.accepted_last_count!=1)
+        `uvm_fatal("BACKPRESSURE","Back-pressure stream outcome mismatch")
+    endtask
+
+    // Gated wake-up: the ingress FIFO entry-0 write clock gate stays closed
+    // while idle and opens once per FIFO wrap during the stream; the stream
+    // stays bit-true through the wake-up.
+    task gated_wakeup();
+      int edges_at_start;
+      repeat (4) @(negedge core_clk);
+      edges_at_start=fifo_gate_edges;
+      repeat (256) @(negedge core_clk);
+      if (fifo_gate_edges!=edges_at_start || fifo_gate_clk!==1'b0)
+        `uvm_fatal("GATE_IDLE","Ingress FIFO write clock gate toggled while idle")
+      stream(0);
+      if (fifo_gate_edges-edges_at_start < cfg.source_beats/16)
+        `uvm_fatal("GATE_WAKE",$sformatf("Ingress FIFO write clock gate opened %0d times for %0d beats",
+          fifo_gate_edges-edges_at_start,cfg.source_beats))
+    endtask
+
     task check_scan_switch();
       int edges_at_start;
       @(negedge axil_clk);
@@ -171,12 +219,16 @@
           check_scan_switch();
           stream(0);
         end
+        "backpressure": backpressure();
+        "gated_wakeup": gated_wakeup();
         default: `uvm_fatal("SCENARIO",scenario)
       endcase
       `uvm_info("GLS_RESULT",$sformatf(
         "THERMO5_GLS_PASS scenario=%s beats=%0d words=%0d stalls=%0d gate_edges=%0d abort_beats=%0d abort_words=%0d underflow=%b",
         scenario,scoreboard.source_checked,scoreboard.checked,source.monitor.stall_cycles,
         gate_edges,aborted_beats,aborted_words,bus.underflow),UVM_NONE)
+      `uvm_info("GLS_RESULT",$sformatf("THERMO5_GLS_GATES axil_wdata=%0d fifo_entry0=%0d",
+        gate_edges,fifo_gate_edges),UVM_NONE)
       phase.drop_objection(this);
     endtask
   endclass

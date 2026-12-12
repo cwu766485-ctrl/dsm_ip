@@ -27,6 +27,12 @@ module thermo5_asic_gls_tb;
                             axil.rvalid,axil.rready,axil.rresp};
   int gate_edges;
   always @(posedge gate_clk) gate_edges++;
+  // Ingress async FIFO entry-0 write clock gate (same instance in both SKUs):
+  // it opens only when a source beat is written to entry 0.
+  wire fifo_gate_clk =
+    dut.g_product_u_core.u_cdc.g_generic_fifo_u_async_fifo.clk_gate_mem_reg_0_.ENCLK;
+  int fifo_gate_edges;
+  always @(posedge fifo_gate_clk) fifo_gate_edges++;
 
   thermo5_asic_tx_top dut (
     .s_axil_aclk(axil_clk), .s_axil_aresetn(axil_rst_n),

@@ -1,3 +1,36 @@
+## 2026-12-12 — V1.10 review remediation, phase 2: corners, CDC bounds, GLS classifier
+
+- Branch `dsm_vfinal_release`; RTL, `configs/` and `filelists/` unchanged.
+  Netlists, SDF and libraries are the frozen V1.7/V1.8 ones (hashes in the
+  V1.10 manifest).
+- New `asic/sta/run_v110_corner_sta.py`: five corners × functional/shift/
+  capture × EF1/MASH11 from the frozen `mode.sdc` files; calibration
+  against the two frozen corners matches to 5e-7 ns. 30/30 positive; worst
+  setup ssg0p81vm40c (EF1 +0.001548, MASH11 +0.009308 ns), worst hold
+  +0.030 ns; recovery/removal 0 violated (R2-COV-01).
+- New `asic/constraints/thermo5_asic_tx_top_cdc_bounds.pt.tcl`,
+  `thermo5_cdc_crossing_classes.txt` and `asic/sta/run_v110_cdc_sta.py`:
+  every crossing bounded by the faster clock period and classified; 780 per
+  SKU at ssg -40 °C and 125 °C, 0 unclassified, worst slack +3.870 ns
+  (F4, CDC-01, CDC-FIFO-01).
+- New `asic/constraints/thermo5_asic_tx_top_ports.sgdc`, read by
+  `run_thermo5_signoff_spyglass.tcl` for the IP top. SpyGlass rerun on
+  both SKUs: message counts unchanged, 0 not fully constrained ports.
+- `asic/gls/scripts/run_gls.py`: classifier inside the run (reset_flop,
+  rdc_destination, icg_gating, scan_shift, sync_first_stage, other);
+  `asic/gls/config/rdc_destinations.txt` from
+  `asic/gls/scripts/extract_rdc_destinations.py` (44 signatures).
+  TB/test: `backpressure` and `gated_wakeup` scenarios (F5, GLS-01,
+  R5-MATRIX-01).
+- Owner decision 2026-12-12: DFT closure is out of scope (DFT-02, DFT-04,
+  DFT-05, R1-ICG-01). LEC stays (R4-LEC-01, next).
+- Checks: zero-delay GLS 12/12 (`runs/v110_gls/zero`), timed SDF GLS Max
+  12/12 and Min 12/12 (`runs/v110_gls/timed`), all bit-true, `other` = 0;
+  corner STA 30/30; CDC STA 4/4; SpyGlass IP 2/2; manifest `--check`;
+  `make dv-check`; `git diff --check`.
+- Remaining: R4-LEC-01, phase 3 (F6 to F10, coverage rerun), PPA-01 and
+  PHY-01 outside this repository.
+
 ## 2026-12-11 — V1.10 review remediation, phase 1: one status, evidence binding
 
 - Trigger: an external read-only review (findings F1 to F13) found two

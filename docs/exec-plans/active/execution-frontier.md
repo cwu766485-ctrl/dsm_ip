@@ -84,8 +84,11 @@
   [status reconciliation](../../verification/v110-review/STATUS_RECONCILIATION.md),
   `docs/evidence/V110_EVIDENCE_MANIFEST.json`; F1 resolved by a PrimeTime
   rerun (MASH11 ssg setup +0.009308 ns, the -0.010 ns was the pre-ECO
-  value). Next action: phase 2, constraints and reruns (F4 SDC/SGDC
-  bounds and CDC, F5 GLS classifier and scenarios, R2-COV-01 corners).
+  value). Phase 2 done 2026-12-12: five-corner STA 30/30, bounded CDC
+  STA 780 crossings per SKU, port SGDC, in-run GLS classifier with
+  backpressure and gated_wakeup (zero-delay 12/12, timed 24/24). Owner
+  scoped DFT out (DFT-02/04/05, R1-ICG-01). Next action: R4-LEC-01, frozen
+  RTL to the functional pre-DFT netlist per SKU, then phase 3.
 
 ## Current execution state — V1.8 Verification Plan & Requirement Traceability Audit (2026-12-08)
 
