@@ -1,5 +1,12 @@
 # Changelog
 
+## V1.10 close (2026-12-12)
+
+- Review findings F6 to F10 dispositioned in the status reconciliation
+  (documented scope and legacy targets; no RTL or `configs/` change).
+  GLS-02 closed for the ASIC scope; FPGA refresh out of scope by owner
+  decision. Release position: pre-layout digital IP.
+
 ## V1.10 review remediation, phase 2 (2026-12-12)
 
 - Five-corner PrimeTime on both Post-DFT netlists, 3 modes: 30/30 positive

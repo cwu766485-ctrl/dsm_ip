@@ -1,3 +1,18 @@
+## 2026-12-12 — V1.10 close: F6 to F10 dispositions, FPGA refresh out of scope
+
+- Owner decisions: FPGA refresh is out of scope (the release targets the
+  ASIC IP); the project closes as a pre-layout digital IP release.
+- STATUS_RECONCILIATION: GLS-02 closed (ASIC scope), F3 resolved with the
+  stated coverage-rerun limit, F6 to F10 accepted and documented, PPA-01
+  and PHY-01 outside the repository, release position section. Register:
+  7 closed, 2 partial, 4 out of scope, 2 open outside the repository.
+- README: coverage scope (frontend, not the ASIC top) and the V1.10 ASIC
+  pre-layout row; CHANGELOG; frontier closed.
+- No RTL, `configs/`, `filelists/` or tool-flow change; no new tool run.
+- Checks: manifest `--check`; `make dv-check`; `git diff --check`.
+- Remaining: F11 (design level, needs an RTL change), coverage rerun at
+  the current TB, physical implementation outside this repository.
+
 ## 2026-12-12 — V1.10: RTL-to-netlist LEC (R4-LEC-01)
 
 - Owner direction: run LEC without the DFT netlist. Formality

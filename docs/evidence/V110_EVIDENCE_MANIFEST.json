@@ -90,7 +90,7 @@
   "asic/release/signoff_summary/THERMO5_V18_FINAL_PPA.md": "9cad8f3364bf88787799d1c52c66fd2a2a340ebae3e9da3adadbc641b385698b",
   "asic/release/signoff_summary/THERMO5_V18_FINAL_VERIFICATION_SUMMARY.md": "f9a0074de6e5ce64feaec4049fc790fb7d430d7d1dadc2ae00551d62fe9f49fa",
   "asic/release/signoff_summary/THERMO5_V18_REPRODUCIBILITY_GUIDE.md": "b0f145afcb5f25c9ab1dfb9cf964f92b3490128295a9c2530cf779da1998b204",
-  "docs/verification/v110-review/STATUS_RECONCILIATION.md": "eb44b366e874c6ff19fc8f7000aafd604eb21e93fce0c57a0abbde3c26d9bb5c",
+  "docs/verification/v110-review/STATUS_RECONCILIATION.md": "8cdb15672ad68f74b8834d570605955ffdd0eabb881ac55aab0ad90b16448c12",
   "docs/verification/v18-audit/OPEN_GATE_CLOSURE.md": "149557f544dc0f33819b28d871d032f9a6275eb882c9a664b4ed6ff5d53acd25",
   "integration/tests/make_qam_smoke_vectors.py": "c178f1710810bdc9b0196d92615e91bc5be1e75631c63b02cadc523d952707f2",
   "integration/tests/run_thermo5_asic_smoke.sh": "22edcdf20758bfaaf0947bbfb0af311fa48c55f151713829ef8a3197645eff12",
@@ -277,9 +277,10 @@
     {
      "path": "CHANGELOG.md",
      "recorded_sha256": "0b78a326c412b55de7fcdda11ec058427cc58b229b819b7d4bff10c0bcfd0aec",
-     "current_sha256": "8cd165168daf2ba2093339437bf4a2ce50322b065bf37d9644ff78f7ec46bb72",
+     "current_sha256": "1b9e249fafc91442672676a466700fd7ff7612efeb55d8f956ef9c6dd8413b90",
      "class": "living",
      "changed_by": [
+      "da464c8 2026-12-12 docs(v110): close R4-LEC-01 with RTL-to-functional-netlist LEC",
       "acd8e8c 2026-12-12 feat(v110): five-corner STA, bounded CDC STA and in-run GLS classifier",
       "f20add0 2026-12-11 docs(v110): reconcile signoff status and correct the MASH11 slack",
       "ce982b1 2026-12-11 docs(v18): close V18-SYS-11 with MASH11 timed SDF GLS",
@@ -289,9 +290,10 @@
     {
      "path": "README.md",
      "recorded_sha256": "bc70faef0f4244fd7c6dcf486ba7150dd6ddc206cbd7aed7fa56582ac1a063fc",
-     "current_sha256": "6a80039f039c99e5986b2e8bb4ee86669174a5b5186904af77f090fa964664f5",
+     "current_sha256": "90b07883672756377261b37aff175e4332f48efe955ee82f08b61fb402f8f36a",
      "class": "living",
      "changed_by": [
+      "da464c8 2026-12-12 docs(v110): close R4-LEC-01 with RTL-to-functional-netlist LEC",
       "acd8e8c 2026-12-12 feat(v110): five-corner STA, bounded CDC STA and in-run GLS classifier",
       "f20add0 2026-12-11 docs(v110): reconcile signoff status and correct the MASH11 slack",
       "ce982b1 2026-12-11 docs(v18): close V18-SYS-11 with MASH11 timed SDF GLS",
@@ -350,9 +352,10 @@
     {
      "path": "docs/UPDATE_LOG.md",
      "recorded_sha256": "c7311b1512ad0e32aa1e8138a0e72decc63078bcfe3ede34fad9fce2b74543bf",
-     "current_sha256": "babf8d001bcd0c0ba7241a6671522bb2a1a672b6fb6af10e038501bc30353c2c",
+     "current_sha256": "72d5fde8d6e74b16850f41ad20b0e145090fa7bc6dc43614591c6349d796ab87",
      "class": "living",
      "changed_by": [
+      "da464c8 2026-12-12 docs(v110): close R4-LEC-01 with RTL-to-functional-netlist LEC",
       "acd8e8c 2026-12-12 feat(v110): five-corner STA, bounded CDC STA and in-run GLS classifier",
       "d1768cf 2026-12-11 feat(v110): freeze the evidence manifest and check it in dv-check",
       "f20add0 2026-12-11 docs(v110): reconcile signoff status and correct the MASH11 slack",
@@ -535,9 +538,10 @@
     {
      "path": "docs/exec-plans/active/execution-frontier.md",
      "recorded_sha256": "214d72412d13c2f02eac1bd28ba6ec709e63287794a846f6d7354afa0b6eb547",
-     "current_sha256": "a96ae174a0e2380b720431683eb83d3c76dc6afe8cf8d2b2e9fcd0dd56e3cee0",
+     "current_sha256": "975fe8936593edf1168637c7ad9c149400558c1b2e9cd78a4fdc18e28c4aef94",
      "class": "living",
      "changed_by": [
+      "da464c8 2026-12-12 docs(v110): close R4-LEC-01 with RTL-to-functional-netlist LEC",
       "acd8e8c 2026-12-12 feat(v110): five-corner STA, bounded CDC STA and in-run GLS classifier",
       "f20add0 2026-12-11 docs(v110): reconcile signoff status and correct the MASH11 slack",
       "3c14d64 2026-12-11 docs: record deletion of the redundant v1.9 refactor and slim branches",

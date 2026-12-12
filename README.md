@@ -12,10 +12,10 @@ software driver.
 | Area | Result |
 | --- | --- |
 | Regression | 39 base cases per SKU, 100 Gate 3 seeds (692,715,520 checked output bits) and 24 lifecycle seeds, 0 mismatches |
-| Coverage | 100% approved adjusted code and group coverage on 4 builds; raw 400/420 functional and 192/210 cross bins, with signed scoped waivers |
+| Coverage | 100% approved adjusted code and group coverage on 4 builds of the frontend (`tid32_thermo5_axi_lite_axis_frontend_tx`); raw 400/420 functional and 192/210 cross bins, with signed scoped waivers. The ASIC top boundary is checked by smoke, GLS and LEC, without code coverage |
 | Formal | 66 VC Formal harnesses; 13 testpoints closed by proof |
 | Traceability | 12 requirements → 36 features → 46 testpoints, each linked to a checker |
-| ASIC GLS | Zero-delay Post-DFT GLS 8/8 PASS, 9,866 four-plane words, 0 mismatches |
+| ASIC (pre-layout) | Five-corner Post-DFT STA 30/30 positive; 780 bounded CDC crossings per SKU; RTL-to-netlist LEC (EF1 183,039 / MASH11 116,128 points); GLS 6 scenarios × 2 SKUs zero-delay and SDF Max/Min, 36/36 bit-true |
 | Software | C driver in UVM via DPI-C: 160/160 VCS runs; found a latched `core_underflow` after a drained restart; example app from the guide, fault read-out and one-call recovery; bus errors absorbed with `thermo5_resync`; mid-call resets reported (`E_LOST`) |
 | DV refactor | V1.9 restructure checked by an 11-gate equivalence script (same RTL, same coverage text, 108 runs equal) |
 
@@ -26,9 +26,10 @@ counts VPLAN exit gates only. All timing and GLS results are pre-layout;
 there is no Post-P&R SDF, and the SoC must implement the reset contract.
 V1.10 (2026-12-12) adds five-corner STA, bounded CDC crossing STA and
 24/24 timed GLS with six scenarios. Of the 15 V1.8 release register items,
-6 are closed (including RTL-to-netlist LEC), 3 partly closed, 4 (DFT) out
-of scope by owner decision and 2 open (final power, physical
-implementation); see the
+7 are closed, 2 partly closed (SoC reset contract, Post-P&R SDF), 4 (DFT)
+out of scope by owner decision and 2 open outside this repository (final
+power, physical implementation). This is a pre-layout IP release, not an
+ASIC tape-out signoff; see the
 [status reconciliation](docs/verification/v110-review/STATUS_RECONCILIATION.md). 10,829 code bins are waived with a written
 reason.
 
