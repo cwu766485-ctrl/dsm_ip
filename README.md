@@ -26,8 +26,9 @@ counts VPLAN exit gates only. All timing and GLS results are pre-layout;
 there is no Post-P&R SDF, and the SoC must implement the reset contract.
 V1.10 (2026-12-12) adds five-corner STA, bounded CDC crossing STA and
 24/24 timed GLS with six scenarios. Of the 15 V1.8 release register items,
-5 are closed, 3 partly closed, 4 (DFT) out of scope by owner decision and
-3 open (LEC, final power, physical implementation); see the
+6 are closed (including RTL-to-netlist LEC), 3 partly closed, 4 (DFT) out
+of scope by owner decision and 2 open (final power, physical
+implementation); see the
 [status reconciliation](docs/verification/v110-review/STATUS_RECONCILIATION.md). 10,829 code bins are waived with a written
 reason.
 

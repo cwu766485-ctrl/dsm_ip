@@ -124,6 +124,19 @@ PRIVATE_EVIDENCE = [
      + ["runs/v110_cdc_sta/bounded/summary.json"]),
     ("v110_sys06_ports", "SpyGlass lint/CDC/RDC on the IP top with the port-domain SGDC",
      "phase-2 commit", ["runs/v110_sys06_ports/*/*.rpt", "runs/v110_sys06_ports/*/sg.log"]),
+    ("v110_lec", "Formality LEC, frozen RTL to the functional (pre-DFT) clock-gated netlists, "
+                 "and the V1.7 clock-gated to scan proofs it chains to (R4-LEC-01)",
+     "LEC commit", [f"runs/v110_lec/{s}_run/{s}/{f}" for s in ("ef1", "mash11")
+                    for f in ("fm.log", "summary.txt", "reports/fm_status.rpt",
+                              "reports/fm_unmatched.rpt", "reports/fm_failing.rpt",
+                              "reports/fm_aborted.rpt", "reports/fm_black_boxes.rpt")]
+     + ["runs/v110_lec/*_run/fm_dual_sku_summary.json",
+        "runs/v17_qualification.1OqJl9/ef1/lec/lec/status.rpt",
+        "runs/v17_qualification.1OqJl9/ef1/lec/lec/run.log",
+        "runs/v17_round2/mash11_sized/lec/status.rpt",
+        "runs/v17_round2/mash11_sized/lec/run.log",
+        "runs/v16p1_cg/dc/*/netlist/thermo5_asic_*_cg_syn.v",
+        "runs/v16p1_cg/dc/*/netlist/thermo5_asic_*_cg.svf"]),
     ("v110_gls", "Zero-delay and timed SDF GLS with the in-tool violation classifier",
      "phase-2 commit", [f"runs/v110_gls/{d}/*/*/{f}" for d in ("zero", "timed")
                         for f in ("summary.json", "commands.json", "sdfAnnotateInfo",

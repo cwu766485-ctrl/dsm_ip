@@ -25,8 +25,8 @@ extracted parasitics.
 ## V1.8 release register, current status
 
 The register is frozen at 2026-12-05 with all 15 items OPEN. Current
-status after V1.10 phase 2 (2026-12-12): 5 closed, 3 partially closed,
-4 out of scope by owner decision, 3 open.
+status after V1.10 phase 2 and LEC (2026-12-12): 6 closed, 3 partially
+closed, 4 out of scope by owner decision, 2 open.
 
 | ID | Current | Basis | What remains, and when |
 | --- | --- | --- | --- |
@@ -39,7 +39,7 @@ status after V1.10 phase 2 (2026-12-12): 5 closed, 3 partially closed,
 | R2-COV-01 | CLOSED (pre-layout) | V1.10 five-corner PrimeTime (ssg0p81vm40c, ssg0p81v125c, tt0p9v25c, ffg0p99vm40c, ffg0p99v125c) × functional/shift/capture × 2 SKUs: 30/30 setup and hold positive; the frozen corners reproduce to 5e-7 ns. ssg -40 °C is the worst setup corner (EF1 +0.001548 ns, MASH11 +0.009308 ns); worst hold +0.030 ns. Recovery and removal: 597,084 (EF1) and 329,440 (MASH11) checks each, 0 violated; the untested half are the scan-enable conditional arcs that functional mode disables | Electrical rows stay with DFT-04 |
 | DFT-02 | OUT OF SCOPE (owner, 2026-12-12) | DFT closure is not part of this release (owner decision) | 811 Post-DFT DRC warnings per SKU (C17, C18, C26), for the integrator's DFT flow |
 | DFT-05 | OUT OF SCOPE (owner, 2026-12-12) | DFT closure is not part of this release (owner decision); the scan netlists reach EF1 96.48% and MASH11 97.26% stuck-at | The original 99% stuck-at target, for the integrator's DFT flow |
-| R4-LEC-01 | OPEN | V1.6.1 RTL to CG and V1.7 CG to scan pass; the RTL side predates the pipelined MASH11 | LEC from the frozen RTL to the functional (pre-DFT) netlist of each SKU, chained to the existing CG-to-scan proof (owner direction 2026-12-12): next |
+| R4-LEC-01 | CLOSED (functional netlist) | Owner direction 2026-12-12: prove the frozen RTL against the functional (pre-DFT) netlist; DFT is out of scope. Formality V-2023.12-SP3, frozen RTL from `filelists/{sku}_asic.f` against the clock-gated netlists that the scan netlists were built from (`runs/v16p1_cg`, EF1 `a6a4bf08…`) with their SVF: EF1 183,039 and MASH11 116,128 passing points, 0 failing, 0 aborted, 0 black boxes. Unmatched: the ICG latches (implementation) and the 4 MASH11 `core_pending_q_reg[3:0]` that DC removes (OPT-1207). The V1.7 clock-gated to scan proofs (test inputs held at their functional constants) pass for both SKUs, so the STA and GLS netlists chain to the frozen RTL | Direct RTL to scan proof not run (DFT out of scope) |
 | GLS-01 | PARTIAL | V1.10: Pre-layout SDF timed GLS 24/24 bit-true (6 scenarios × 2 SKUs × Max/Min) with the violation classifier inside `run_gls.py`; `other` = 0 in every case; removal timing from five-corner PrimeTime | Post-P&R SDF (PHY-01) |
 | R5-MATRIX-01 | CLOSED (pre-layout) | V1.10: 6 scenarios (config, starvation, reset_stream, scan_switch, backpressure, gated_wakeup) × 2 SKUs × zero-delay/Max/Min, 36/36 bit-true. `backpressure` holds the ingress FIFO full for 32 cycles with TREADY low and the beat stable; `gated_wakeup` requires the FIFO entry-0 write clock gate to stay closed for 256 idle cycles and to open once per FIFO wrap | None |
 | GLS-02 | PARTIAL | Pipelined MASH11: 100% approved adjusted coverage, live-alignment formal, CDC/RDC through `V18-SYS-06/07` | XSim and FPGA OOC refresh of the pipelined core (the archived OOC top has no source here): phase 3 (F10) |
@@ -61,7 +61,7 @@ status after V1.10 phase 2 (2026-12-12): 5 closed, 3 partially closed,
 | F9 | SKU selection spread over four sources with silent defaults | OPEN | Phase 3 consistency test. Failing the ASIC top without an explicit SKU changes RTL: design-level item |
 | F10 | Legacy MASH source revision in a regression target; register versus metrics on pipelined MASH11 | OPEN | Phase 3 |
 | F11 | Sticky `core_underflow` after a source gap at restart | OPEN, design level | Recorded by V1.9 (finding 2). A fix changes the frozen RTL and restarts the signoff chain; not planned for this release |
-| F12 | DFT and LEC not closed; no native ATPG on the sized MASH11 netlist | PARTIAL | DFT closure is out of scope by owner decision on 2026-12-12 (R1-ICG-01, DFT-02, DFT-04, DFT-05). LEC stays open (R4-LEC-01) |
+| F12 | DFT and LEC not closed; no native ATPG on the sized MASH11 netlist | RESOLVED | DFT closure is out of scope by owner decision on 2026-12-12 (R1-ICG-01, DFT-02, DFT-04, DFT-05). LEC closed on the functional netlist (R4-LEC-01) |
 | F13 | Tracked `vivado.pid` | RESOLVED | Removed. The thermo3 OOC reports stay: `docs/THERMO3_THERMO5_ROUTED_PPA.md` cites them |
 
 ## Reproduce

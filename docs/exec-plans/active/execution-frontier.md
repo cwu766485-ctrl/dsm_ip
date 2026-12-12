@@ -87,8 +87,10 @@
   value). Phase 2 done 2026-12-12: five-corner STA 30/30, bounded CDC
   STA 780 crossings per SKU, port SGDC, in-run GLS classifier with
   backpressure and gated_wakeup (zero-delay 12/12, timed 24/24). Owner
-  scoped DFT out (DFT-02/04/05, R1-ICG-01). Next action: R4-LEC-01, frozen
-  RTL to the functional pre-DFT netlist per SKU, then phase 3.
+  scoped DFT out (DFT-02/04/05, R1-ICG-01). R4-LEC-01 closed the same day:
+  frozen RTL to the functional pre-DFT netlists, EF1 183,039 and MASH11
+  116,128 points equivalent. Next action: phase 3 (F6 to F10, coverage
+  rerun at the current TB).
 
 ## Current execution state — V1.8 Verification Plan & Requirement Traceability Audit (2026-12-08)
 

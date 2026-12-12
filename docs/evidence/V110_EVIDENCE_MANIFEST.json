@@ -90,7 +90,7 @@
   "asic/release/signoff_summary/THERMO5_V18_FINAL_PPA.md": "9cad8f3364bf88787799d1c52c66fd2a2a340ebae3e9da3adadbc641b385698b",
   "asic/release/signoff_summary/THERMO5_V18_FINAL_VERIFICATION_SUMMARY.md": "f9a0074de6e5ce64feaec4049fc790fb7d430d7d1dadc2ae00551d62fe9f49fa",
   "asic/release/signoff_summary/THERMO5_V18_REPRODUCIBILITY_GUIDE.md": "b0f145afcb5f25c9ab1dfb9cf964f92b3490128295a9c2530cf779da1998b204",
-  "docs/verification/v110-review/STATUS_RECONCILIATION.md": "ab83078df1066917b02d9cdcab20016fa41a467eda149c9a9838ada5b04d1213",
+  "docs/verification/v110-review/STATUS_RECONCILIATION.md": "eb44b366e874c6ff19fc8f7000aafd604eb21e93fce0c57a0abbde3c26d9bb5c",
   "docs/verification/v18-audit/OPEN_GATE_CLOSURE.md": "149557f544dc0f33819b28d871d032f9a6275eb882c9a664b4ed6ff5d53acd25",
   "integration/tests/make_qam_smoke_vectors.py": "c178f1710810bdc9b0196d92615e91bc5be1e75631c63b02cadc523d952707f2",
   "integration/tests/run_thermo5_asic_smoke.sh": "22edcdf20758bfaaf0947bbfb0af311fa48c55f151713829ef8a3197645eff12",
@@ -185,6 +185,7 @@
      "current_sha256": "44421780f876607f0b3edc62c979ee87a63cff44752157f4e41f4cea7616b43e",
      "class": "evidence_source",
      "changed_by": [
+      "acd8e8c 2026-12-12 feat(v110): five-corner STA, bounded CDC STA and in-run GLS classifier",
       "3f1ccb4 2026-12-11 feat(v18): close SYS-06/07, add timed SDF GLS for SYS-11; close V1.9"
      ]
     },
@@ -276,9 +277,10 @@
     {
      "path": "CHANGELOG.md",
      "recorded_sha256": "0b78a326c412b55de7fcdda11ec058427cc58b229b819b7d4bff10c0bcfd0aec",
-     "current_sha256": "15cfbb3033027be2db87cb8adff5517e00c7b4d75f7fec88be753931f500bd1f",
+     "current_sha256": "8cd165168daf2ba2093339437bf4a2ce50322b065bf37d9644ff78f7ec46bb72",
      "class": "living",
      "changed_by": [
+      "acd8e8c 2026-12-12 feat(v110): five-corner STA, bounded CDC STA and in-run GLS classifier",
       "f20add0 2026-12-11 docs(v110): reconcile signoff status and correct the MASH11 slack",
       "ce982b1 2026-12-11 docs(v18): close V18-SYS-11 with MASH11 timed SDF GLS",
       "3f1ccb4 2026-12-11 feat(v18): close SYS-06/07, add timed SDF GLS for SYS-11; close V1.9"
@@ -287,9 +289,10 @@
     {
      "path": "README.md",
      "recorded_sha256": "bc70faef0f4244fd7c6dcf486ba7150dd6ddc206cbd7aed7fa56582ac1a063fc",
-     "current_sha256": "a0ee44ff0796d40379225bc79abc50fac4119167bfbd366c47f4ee9290a3e41c",
+     "current_sha256": "6a80039f039c99e5986b2e8bb4ee86669174a5b5186904af77f090fa964664f5",
      "class": "living",
      "changed_by": [
+      "acd8e8c 2026-12-12 feat(v110): five-corner STA, bounded CDC STA and in-run GLS classifier",
       "f20add0 2026-12-11 docs(v110): reconcile signoff status and correct the MASH11 slack",
       "ce982b1 2026-12-11 docs(v18): close V18-SYS-11 with MASH11 timed SDF GLS",
       "3f1ccb4 2026-12-11 feat(v18): close SYS-06/07, add timed SDF GLS for SYS-11; close V1.9",
@@ -347,9 +350,10 @@
     {
      "path": "docs/UPDATE_LOG.md",
      "recorded_sha256": "c7311b1512ad0e32aa1e8138a0e72decc63078bcfe3ede34fad9fce2b74543bf",
-     "current_sha256": "0d562385a63f8c88e149fcc82b1f1969ce3889fe19c6c8483bdf82bff7dea2de",
+     "current_sha256": "babf8d001bcd0c0ba7241a6671522bb2a1a672b6fb6af10e038501bc30353c2c",
      "class": "living",
      "changed_by": [
+      "acd8e8c 2026-12-12 feat(v110): five-corner STA, bounded CDC STA and in-run GLS classifier",
       "d1768cf 2026-12-11 feat(v110): freeze the evidence manifest and check it in dv-check",
       "f20add0 2026-12-11 docs(v110): reconcile signoff status and correct the MASH11 slack",
       "3c14d64 2026-12-11 docs: record deletion of the redundant v1.9 refactor and slim branches",
@@ -417,9 +421,10 @@
     {
      "path": "docs/ai-native/design-verification-index.md",
      "recorded_sha256": "2e4e62c8e3bbbb4d6e2d9a2a56feb7d59f3368c7e3a4392dc05d4d6ebcce4bf4",
-     "current_sha256": "4ffe345606ed0be7766d32743d4786747d207f9cc336706bab163d586e685acc",
+     "current_sha256": "89f3bf2fa369067ab8c507794ecba289b177a7971f988d0798173cfdd456ae5e",
      "class": "living",
      "changed_by": [
+      "acd8e8c 2026-12-12 feat(v110): five-corner STA, bounded CDC STA and in-run GLS classifier",
       "3f1ccb4 2026-12-11 feat(v18): close SYS-06/07, add timed SDF GLS for SYS-11; close V1.9",
       "e92dbf4 2026-12-10 docs(ai-native): regenerate the agent maps from tracked files",
       "850cff5 2026-12-07 Consolidate Thermo5 DV suites and product regression layout"
@@ -428,9 +433,10 @@
     {
      "path": "docs/ai-native/repository-map.md",
      "recorded_sha256": "147ceed1440a87aedbf8b1f3ec8fd226bb9c47ec0a22286cada4cf1df30420a4",
-     "current_sha256": "2258b2c7a8a4c2c7d13af73d2d013aadfe74b67875ff2a06c8955c044837d980",
+     "current_sha256": "7cd22b9ddd562c58507af47a6829b00cbbd2ba135800aaff39b60d8b92cd217d",
      "class": "living",
      "changed_by": [
+      "acd8e8c 2026-12-12 feat(v110): five-corner STA, bounded CDC STA and in-run GLS classifier",
       "d1768cf 2026-12-11 feat(v110): freeze the evidence manifest and check it in dv-check",
       "f20add0 2026-12-11 docs(v110): reconcile signoff status and correct the MASH11 slack",
       "3f1ccb4 2026-12-11 feat(v18): close SYS-06/07, add timed SDF GLS for SYS-11; close V1.9",
@@ -529,9 +535,10 @@
     {
      "path": "docs/exec-plans/active/execution-frontier.md",
      "recorded_sha256": "214d72412d13c2f02eac1bd28ba6ec709e63287794a846f6d7354afa0b6eb547",
-     "current_sha256": "ecaf828646281b59c91807efd243e9f333a178382d3ee20a2a237300de62d5f6",
+     "current_sha256": "a96ae174a0e2380b720431683eb83d3c76dc6afe8cf8d2b2e9fcd0dd56e3cee0",
      "class": "living",
      "changed_by": [
+      "acd8e8c 2026-12-12 feat(v110): five-corner STA, bounded CDC STA and in-run GLS classifier",
       "f20add0 2026-12-11 docs(v110): reconcile signoff status and correct the MASH11 slack",
       "3c14d64 2026-12-11 docs: record deletion of the redundant v1.9 refactor and slim branches",
       "8d5e651 2026-12-11 docs(v18): record owner acceptance of the parent RDC groups; close the project",
@@ -1180,6 +1187,37 @@
     "runs/v110_sys06_ports/mash11_ip/lint_rtl.rpt": "d6e9b9eaaa0dade83a44a4c0e3c8b4223d7c575a5a6c032913ac7a1b677a10cf",
     "runs/v110_sys06_ports/mash11_ip/rdc_verify_struct.rpt": "b1020b02a10b5706d1caafa98e9db87abab99af5cce80568bd3a4b04c7865df6",
     "runs/v110_sys06_ports/mash11_ip/sg.log": "a64f22f5d7696450daabf027f8556002190cd0deb686c612dabfdb6e64b7a987"
+   }
+  },
+  {
+   "group": "v110_lec",
+   "purpose": "Formality LEC, frozen RTL to the functional (pre-DFT) clock-gated netlists, and the V1.7 clock-gated to scan proofs it chains to (R4-LEC-01)",
+   "source_revision": "LEC commit",
+   "files": {
+    "runs/v110_lec/ef1_run/ef1/fm.log": "c7b14f5499a9b2c8e7e22c01d997c7081a78bae50a581b68deebdd271e70c5e2",
+    "runs/v110_lec/ef1_run/ef1/reports/fm_aborted.rpt": "53606b9fc0ac7656ab420c987aebcb28b1653b45d607e6e335ce0f143285b613",
+    "runs/v110_lec/ef1_run/ef1/reports/fm_black_boxes.rpt": "2788c72988906c89bd941cd73f161484172b8d04080cf2e566901561ab7f0e56",
+    "runs/v110_lec/ef1_run/ef1/reports/fm_failing.rpt": "74c09083610124089c713a74a309df42cd2281dee4a9c260d6aef71b07234e7c",
+    "runs/v110_lec/ef1_run/ef1/reports/fm_status.rpt": "6938007c89f9de0cd3ec854f219945dee83870b67aa9da7a0ea72788028dbcc7",
+    "runs/v110_lec/ef1_run/ef1/reports/fm_unmatched.rpt": "2994eeee356d3770e6cf40f1f10836823deb3c2a14bcae4886b587e22a4d67ca",
+    "runs/v110_lec/ef1_run/ef1/summary.txt": "f93361907b5f65e54d54a5d43eaba6c75c644916f62feee7da5745227f218c27",
+    "runs/v110_lec/ef1_run/fm_dual_sku_summary.json": "bbc67f42838e1e56dfd6876014b211405541367bc074b076a1a2a89320c5fd54",
+    "runs/v110_lec/mash11_run/fm_dual_sku_summary.json": "d916ed1e1ff3f5642e6a6c8f7e6fca07a7ed3fd9c4bffe8a23fe83c7d77ac1e9",
+    "runs/v110_lec/mash11_run/mash11/fm.log": "c72c57c537c91d6f6f5fc1df1ab47ca29043410dee7bbcaae43bfb668f154eb9",
+    "runs/v110_lec/mash11_run/mash11/reports/fm_aborted.rpt": "34b5247a54c147f05d0f63d345f2fefdce30da9d8e75d87f435c2889c7acacbb",
+    "runs/v110_lec/mash11_run/mash11/reports/fm_black_boxes.rpt": "9c42870679d5feedf35f7aa6462d2ffa72cee37e43ef3ff7cf646795adbc5194",
+    "runs/v110_lec/mash11_run/mash11/reports/fm_failing.rpt": "e7183148cfb6c495d66fb4ca4560f6c12824950a2a5fbd2531946cd6719e3627",
+    "runs/v110_lec/mash11_run/mash11/reports/fm_status.rpt": "43ffd6edf7c582de59d6caa72daad9c129feefbfe60349aa7b86f59253eb0bff",
+    "runs/v110_lec/mash11_run/mash11/reports/fm_unmatched.rpt": "09c364e9b36e58003fa631d5b59d1393763c501c8930c91e1b09a82826961645",
+    "runs/v110_lec/mash11_run/mash11/summary.txt": "9550f172f0bf41aeb61748b4a10c0067279bdca676699613ae28e91f41d30821",
+    "runs/v16p1_cg/dc/ef1/netlist/thermo5_asic_ef1_cg.svf": "fede6a3543f5dfe3e513a4ad20986f74bb4e04bd9115b90d5712741d58f05ee5",
+    "runs/v16p1_cg/dc/ef1/netlist/thermo5_asic_ef1_cg_syn.v": "a6a4bf0897ef0764603ba32c6d7677e7320b851b3d45a9ec750b20616d47c741",
+    "runs/v16p1_cg/dc/mash11/netlist/thermo5_asic_mash11_cg.svf": "cde770b0d461004e71f8efef5e26109a6e350bb9522e69e39c2200163ede983c",
+    "runs/v16p1_cg/dc/mash11/netlist/thermo5_asic_mash11_cg_syn.v": "3cc60f44cdbddc17064c6efcb16e23d37acdd7e72103736b77b057b1652f7957",
+    "runs/v17_qualification.1OqJl9/ef1/lec/lec/run.log": "ecb2b9398e62d6721a37737f901b5aa688fc6cb4e4bc316cfbe5d11fcc7df7f1",
+    "runs/v17_qualification.1OqJl9/ef1/lec/lec/status.rpt": "a11b7b9af72ad26b07bee4d87b4b16e82bac105626b4d60fae5d2315bd0105d7",
+    "runs/v17_round2/mash11_sized/lec/run.log": "5ef7459d5e8cdc7798c476db65d6d8836de03b22ebee439d98a153b15a145850",
+    "runs/v17_round2/mash11_sized/lec/status.rpt": "57c910b2af97bfa6eab09cc2c49a70091616f3be2584900df1e14419ed038d6a"
    }
   },
   {

@@ -1,3 +1,21 @@
+## 2026-12-12 — V1.10: RTL-to-netlist LEC (R4-LEC-01)
+
+- Owner direction: run LEC without the DFT netlist. Formality
+  V-2023.12-SP3 via `asic/lec/run_fm_dual_sku.py` (unchanged), frozen RTL
+  from `filelists/{sku}_asic.f` against the clock-gated functional
+  netlists the V1.7 scan netlists were built from, with their SVF.
+- Result: EF1 183,039 and MASH11 116,128 passing points, 0 failing,
+  0 aborted, 0 black boxes; unmatched are ICG latches and the four MASH11
+  `core_pending_q_reg[3:0]` removed by DC. With the V1.7 clock-gated to
+  scan proofs (both PASS) the STA/GLS netlists chain to the frozen RTL.
+- Files: STATUS_RECONCILIATION (R4-LEC-01 closed, F12 resolved), README,
+  CHANGELOG, frontier, manifest group `v110_lec`.
+- Checks: `python3 asic/lec/run_fm_dual_sku.py --skus {ef1,mash11}
+  --out-dir runs/v110_lec/{sku}_run` PASS; manifest `--check`;
+  `make dv-check`; `git diff --check`.
+- Remaining: phase 3 (F6 to F10, coverage rerun); PPA-01 and PHY-01
+  outside this repository.
+
 ## 2026-12-12 — V1.10 review remediation, phase 2: corners, CDC bounds, GLS classifier
 
 - Branch `dsm_vfinal_release`; RTL, `configs/` and `filelists/` unchanged.

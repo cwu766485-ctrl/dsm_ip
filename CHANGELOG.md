@@ -12,6 +12,9 @@
   Zero-delay 12/12, timed Max/Min 24/24, `other` = 0 (GLS-01, R5-MATRIX-01).
 - DFT closure (DFT-02, DFT-04, DFT-05, R1-ICG-01) out of scope by owner
   decision. Pre-layout evidence only; RTL unchanged.
+- Formality LEC from the frozen RTL to the functional netlists: EF1
+  183,039 and MASH11 116,128 points equivalent, chained to the V1.7
+  clock-gated to scan proofs (R4-LEC-01).
 - [Status reconciliation](docs/verification/v110-review/STATUS_RECONCILIATION.md)
 
 ## V1.8 open-gate closure (2026-12-11)
