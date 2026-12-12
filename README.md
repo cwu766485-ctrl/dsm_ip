@@ -40,6 +40,39 @@ Start here: [VPLAN](docs/VPLAN.md) ·
 [Repository map](docs/ai-native/repository-map.md). The pre-2026-12
 multi-SKU tree is on branch `dsm_multi_sku_main`.
 
+## Naming
+
+`thermo5` is the platform namespace of this repository. It comes from the
+first SKU, a four-branch thermometer-coded five-level transmitter, and does
+not name the modulation of every SKU.
+
+| SKU | Datapath | Output levels | PA combining |
+| --- | --- | --- | --- |
+| EF1 | Four independent first-order EF1 DSM branches with offsets {+3, +1, -1, -3} × `STEP` (`tid32_thermo5_fs4_multipa_tx`) | Five: {-4, -2, 0, +2, +4} (thermometer, "Thermo5") | Equal weights [1, 1, 1, 1] |
+| MASH11 | Two cascaded first-order stages with digital noise cancellation, y = q1 + q2 - q2[n-1] (`thermo5_mash_fourplane_encoder`) | Four: {-3, -1, +1, +3}, no zero level | Signed weights [-3, -1, +1, +3], one-hot code plane per level |
+
+Both SKUs drive the same 4 × 64-bit digital/RF interface, so the PA monitor
+and the DV platform are shared. The analog PA combining contract differs:
+the SKUs are not interchangeable at the RF back end.
+
+Names that read as a modulation but are platform names:
+
+| Current name | Meaning | Name a future revision could use |
+| --- | --- | --- |
+| `thermo5_mash11_core` | MASH11 SKU core (four-level, weighted) | `mash11_tid_core` |
+| `thermo5_mash_fourplane_encoder` | MASH11 weighted four-plane encoder | `mash11_weighted_pa_encoder` |
+| `thermo5_mash_cartesian_stage` | Pipelined first-order Cartesian TIDSM stage (L = 32), used twice by MASH11 | `tid32_cartesian_stage` |
+| `thermo5_source_agent`, `thermo5_axil_agent`, `thermo5_pa_sink_agent`, `thermo5_control_agent` | Shared AXI-Stream, AXI-Lite, PA sink and control agents | `tx_axis_agent`, `tx_axil_agent`, `tx_pa_sink_agent`, `tx_control_agent` |
+| `thermo5_sku_env`, `thermo5_sku_config` | Shared UVM environment and its SKU configuration | `tx_env`, `tx_env_config` |
+| `thermo5_pa_scoreboard`, `thermo5_unified_scoreboard` | Bit-true PA scoreboard and transaction scoreboard | `tx_bittrue_scoreboard`, `tx_transaction_scoreboard` |
+| `thermo5_trace_recorder`, `thermo5_transaction_event_bus`, `thermo5_dsp_boundary_monitor` | Shared DV infrastructure | `tx_trace_recorder`, `tx_event_bus`, `tx_dsp_boundary_monitor` |
+
+`tid32_thermo5_fs4_multipa_tx` keeps its name: it is the five-level
+thermometer datapath. The names are not changed in this release. RTL module
+names are bound to the frozen netlists, LEC, SDF instance paths, SpyGlass
+waivers and coverage exclusions, and a DV rename would need the full
+regression and coverage closure again.
+
 ## V1.9 software-driver verification (closed 2026-12-11, tag `thermo5-v1.9-final`)
 
 A portable C reference driver runs inside the UVM environment through DPI-C

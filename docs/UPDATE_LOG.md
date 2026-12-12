@@ -1,3 +1,17 @@
+## 2026-12-12 — README naming note
+
+- Added a Naming section to README: `thermo5` is the platform namespace
+  from the first (five-level thermometer, EF1) SKU; MASH11 is a weighted
+  four-level SKU (y = q1 + q2 - q2[n-1], levels {-3, -1, +1, +3}). Table of
+  misleading names with their meaning and names a future revision could
+  use. Owner decision: document only, no RTL or DV rename (frozen
+  netlists, LEC, SDF paths, waivers and coverage exclusions depend on the
+  names).
+- Checks: levels and offsets verified against
+  `rtl/datapath/ti_duc/tid32_thermo5_fs4_multipa_tx.sv` and
+  `rtl/datapath/dsm/mash11/thermo5_mash_fourplane_encoder.sv`;
+  `make dv-check`; `git diff --check`.
+
 ## 2026-12-12 — V1.10 close: F6 to F10 dispositions, FPGA refresh out of scope
 
 - Owner decisions: FPGA refresh is out of scope (the release targets the
