@@ -10,7 +10,8 @@ Run everything from the repository root with the unified targets
 | `make dv-random DV_OUT=<dv-regression output>` | Five-family constrained-random campaign on the same builds |
 | `make dv-sw` | V1.9 C-driver quality gate and 108-run DPI-C regression |
 | `make dv-formal` | Scoped production-RTL formal proofs |
-| `make dv-checker` | Scoreboard mutation, fault injection and PA sample qualification |
+| `make dv-checker` | Stimulus and scoreboard mutation, fault injection and PA sample qualification |
+| `make dv-stimulus` | Standalone stimulus integrity qualification with real UVM agents and pin monitors |
 | `make dv-coverage DV_OUT=<dv-regression output>` | Approved V1.8 exclusions in strict URG mode |
 | `make dv-signoff` | check, regression, coverage, software and checker gates |
 | `make dv-equivalence` | Refactor gate against `DV_BASELINE` |

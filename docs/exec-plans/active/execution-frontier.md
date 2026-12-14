@@ -93,6 +93,30 @@
   a pre-layout digital IP release: F6 to F10 dispositioned in the status
   reconciliation, FPGA refresh out of scope. No active work. Optional
   later: coverage rerun at the current TB; F11 needs an RTL change.
+- Ingress FIFO depth study (2026-12-14): 91,136 Generic-FIFO/gearbox
+  RTL cases across depths 8, 16 and 32. At two-beat prefill, the
+  all-sampled-phase, zero-source-backpressure limits are 4, 18 and 46
+  core cycles respectively. Keep the frozen depth 16. Increasing depth
+  alone leaves the startup gap sensitivity at fixed prefill. The study
+  measures nominal-ratio block behavior and sequential area, with no
+  new DC signoff. [Results](../../architecture/thermo5-datapath.md#depth-comparison)
+- Synopsys follow-up (2026-12-14): VCS reproduced the full matrix byte
+  for byte, passed 336/336 ASIC RTL cases and matched 303/303
+  zero-delay gate replays. The DC depth-16 block is 19,092.948 µm²,
+  47.75% below depth 32. Matched typical-corner PrimePower estimates
+  are 1.809 mW active for depth 16 and 2.557 mW for depth 32.
+  Five-corner PrimeTime found positive setup and bounded CDC slack
+  for every depth, with small hold and electrical violations on
+  the standalone pre-hold-repair mappings. Production depth stays
+  16. [Synopsys results](../../architecture/thermo5-datapath.md#synopsys-reproduction-and-asic-rtl-behavior)
+- UVM stimulus integrity (2026-12-14): active AXIS and AXI-Lite agents
+  now check sequencer intent against monitored pins and account for
+  driver retirement, backpressure and reset. VCS qualification passed
+  16/16 cases, including real driver mutations. Product base,
+  supplementary, constrained-random and DPI regressions passed, as
+  did both source-reset release cases and 12/12 zero-delay GLS cases.
+  The RTL and frozen signoff inputs retain their previous revision.
+  [Usage and scope](../../../verification/uvm/README.md#stimulus-integrity)
 
 ## Current execution state — V1.8 Verification Plan & Requirement Traceability Audit (2026-12-08)
 

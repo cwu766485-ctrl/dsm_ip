@@ -1,7 +1,7 @@
 {
  "generator": "tools/dv/build_ai_native_docs.py",
  "source": "git index (tracked files only)",
- "file_count": 1454,
+ "file_count": 1458,
  "links": {
   "asic/dc": "synthesis",
   "asic/fm": "lec",
@@ -66,7 +66,7 @@
   "syn": 49,
   "tests": 1,
   "tools": 53,
-  "verification": 394
+  "verification": 398
  },
  "top_files": [
   ".gitattributes",
@@ -152,6 +152,7 @@
   "verification/regression/report_v18_code_closure.py": "Compare four raw URG populations and qualify exact, unapproved code waivers.",
   "verification/regression/report_v18_product_functional_coverage.py": "Compare the frozen and refreshed native product covergroups without exclusions.",
   "verification/regression/run_product_scenarios.py": "Run the five Thermo5 randomized scenario families with separate native URG evidence.",
+  "verification/regression/run_stimulus_integrity_qualification.py": "Qualify the stimulus checker with real sequencers, drivers, and pins.",
   "verification/regression/run_supplementary_cases.py": "Run product tests that sit outside the 78-case base suite.",
   "verification/regression/run_v18_candidate_targets.py": "Replay scoped code-coverage targets and a separate negative control.",
   "verification/regression/run_v18_cov100_targets.py": "Run targeted legal VCS/UVM scenarios to close remaining reachable code bins.",
@@ -162,7 +163,7 @@
   "verification/regression/run_v18_stateful_lifecycle.py": "Run the dual-SKU, multi-epoch software lifecycle against bit-true vectors.",
   "verification/regression/run_v19_sw_driver.py": "Run the V1.9 C reference-driver suite on both product SKUs."
  },
- "uvm_tests": 52,
+ "uvm_tests": 53,
  "formal_harnesses": [
   "verification/formal/dsm_v13_mash11_reachability_harness.sv",
   "verification/formal/thermo5_axil_cfg_coverage_harness.sv",
@@ -353,6 +354,7 @@
    "dv-random",
    "dv-sw",
    "dv-formal",
+   "dv-stimulus",
    "dv-checker",
    "dv-coverage",
    "dv-equivalence",
@@ -735,15 +737,15 @@
    }
   },
   "verification source": {
-   "count": 367,
+   "count": 371,
    "directories": {
     "asic/gls": 2,
     "integration/rf_stub": 1,
     "integration/tests": 3,
     "verification/directed": 46,
     "verification/formal": 124,
-    "verification/regression": 19,
-    "verification/uvm": 172
+    "verification/regression": 20,
+    "verification/uvm": 175
    }
   }
  }

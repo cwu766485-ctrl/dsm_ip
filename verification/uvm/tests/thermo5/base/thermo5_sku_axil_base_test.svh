@@ -98,6 +98,9 @@ class thermo5_sku_axil_base_test extends thermo5_sku_bittrue_test;
 
   task automatic probe_arvalid_during_rstall(input logic [2:0] expected_taps);
     virtual thermo5_axil_if avif;
+    thermo5_stimulus_plan_t probe='0;
+    probe.channels[SI_AR]=1;
+    probe.channels[SI_R]=1;
     avif=env.axil.monitor.vif;
 
     // Hold the first response, then legally present the next address while
@@ -105,12 +108,16 @@ class thermo5_sku_axil_base_test extends thermo5_sku_bittrue_test;
     // accepted and the second address handshakes.
     @(negedge avif.aclk);
     avif.rready<=1'b0;
+    probe.payload[SI_AR]=466'(8'h0c);
+    env.axil.sequencer.stimulus_plan_ap.write(probe);
     avif.araddr<=8'h0c;
     avif.arvalid<=1'b1;
     @(posedge avif.aclk);
     if (avif.arready!==1'b1)
       `uvm_fatal("AXIL_AR_PROBE","First AR was not accepted")
     @(negedge avif.aclk);
+    probe.payload[SI_AR]=466'(8'h08);
+    env.axil.sequencer.stimulus_plan_ap.write(probe);
     avif.araddr<=8'h08;
     @(posedge avif.aclk);
     if (avif.rvalid!==1'b1 || avif.arready!==1'b0 || avif.rdata!==32'h5448_3501)
@@ -119,6 +126,7 @@ class thermo5_sku_axil_base_test extends thermo5_sku_bittrue_test;
     @(negedge avif.aclk);
     avif.rready<=1'b1;
     @(posedge avif.aclk); // consume ID response
+    env.axil.sequencer.stimulus_done_ap.write(1'b1);
     @(negedge avif.aclk);
     avif.rready<=1'b0;
     @(posedge avif.aclk); // accept the still-pending TAPS address
@@ -132,6 +140,7 @@ class thermo5_sku_axil_base_test extends thermo5_sku_bittrue_test;
     @(negedge avif.aclk);
     avif.rready<=1'b1;
     @(posedge avif.aclk); // consume TAPS response
+    env.axil.sequencer.stimulus_done_ap.write(1'b1);
     @(negedge avif.aclk);
     avif.rready<=1'b0;
   endtask

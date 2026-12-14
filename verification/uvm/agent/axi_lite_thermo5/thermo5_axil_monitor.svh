@@ -1,6 +1,7 @@
 class thermo5_axil_monitor extends uvm_monitor;
   `uvm_component_utils(thermo5_axil_monitor)
   virtual thermo5_axil_if vif;
+  uvm_analysis_port#(thermo5_stimulus_pins_t) stimulus_pins_ap;
   uvm_analysis_port #(thermo5_axil_item) ap;
   uvm_analysis_port #(thermo5_axil_item) write_fire_ap;
   uvm_analysis_port #(thermo5_axil_item) read_address_ap;
@@ -66,6 +67,7 @@ class thermo5_axil_monitor extends uvm_monitor;
   function new(string name, uvm_component parent);
     super.new(name, parent);
     ap = new("ap", this);
+    stimulus_pins_ap=new("stimulus_pins_ap",this);
     write_fire_ap = new("write_fire_ap", this);
     read_address_ap = new("read_address_ap", this);
     cycle_ap = new("cycle_ap", this);
@@ -112,13 +114,30 @@ class thermo5_axil_monitor extends uvm_monitor;
 
   task run_phase(uvm_phase phase);
     thermo5_axil_item tr;
+    thermo5_stimulus_pins_t pins;
     cycle_count = 0;
     aw_seen = 0; w_seen = 0; read_seen = 0;
     write_fire_seen = 0;
     next_write_id = 0; next_read_id = 0;
     b_stall_cycles = 0; r_stall_cycles = 0;
+    fork
+      forever begin
+        thermo5_stimulus_pins_t reset_pins='0;
+        @(negedge vif.aresetn);
+        stimulus_pins_ap.write(reset_pins);
+      end
+    join_none
     forever begin
       @(posedge vif.aclk);
+      pins='0;
+      pins.reset_n=(vif.aresetn === 1'b1);
+      pins.valid={vif.rvalid && vif.rready,vif.bvalid && vif.bready,
+                  vif.arvalid,vif.wvalid,vif.awvalid};
+      pins.ready={2'b11,vif.arready,vif.wready,vif.awready};
+      pins.payload[SI_AW]=466'(vif.awaddr);
+      pins.payload[SI_W]=466'({vif.wdata,vif.wstrb});
+      pins.payload[SI_AR]=466'(vif.araddr);
+      stimulus_pins_ap.write(pins);
       cycle_count++;
       reset_cg.sample(vif.aresetn === 1'b1);
       begin

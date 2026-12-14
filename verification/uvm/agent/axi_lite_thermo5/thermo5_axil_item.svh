@@ -16,6 +16,7 @@ class thermo5_axil_item extends uvm_sequence_item;
   int unsigned reset_epoch;
   bit [31:0] rdata;
   bit [1:0] resp;
+  bit reset_aborted;
 
   constraint c_delays {
     aw_delay inside {[0:4]};
@@ -41,6 +42,7 @@ class thermo5_axil_item extends uvm_sequence_item;
     `uvm_field_int(reset_epoch, UVM_DEFAULT)
     `uvm_field_int(rdata, UVM_DEFAULT)
     `uvm_field_int(resp, UVM_DEFAULT)
+    `uvm_field_int(reset_aborted, UVM_DEFAULT)
   `uvm_object_utils_end
 
   function new(string name = "thermo5_axil_item");

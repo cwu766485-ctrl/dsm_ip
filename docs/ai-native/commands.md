@@ -350,7 +350,8 @@ Targets parsed from each tracked Makefile. Descriptions come from its `help` tex
 - `dv-random`: Five-family product campaign on the dv-regression builds (DV_SEEDS per family)
 - `dv-sw`: V1.9 C-driver host checks and 160-run DPI-C regression
 - `dv-formal`: Scoped production-RTL formal proofs (VC Formal)
-- `dv-checker`: Checker qualification: scoreboard mutation, fault injection, PA sampling
+- `dv-stimulus`: Stimulus integrity qualification on real UVM drivers and pin monitors
+- `dv-checker`: Checker qualification: stimulus and scoreboard mutation, fault injection, PA sampling
 - `dv-coverage`: Approved V1.8 exclusions in strict URG mode on a dv-regression run
 - `dv-equivalence`: Refactor gate against DV_BASELINE for DV_REV
 - `dv-signoff`: dv-check, dv-regression, dv-coverage, dv-sw and dv-checker

@@ -26,6 +26,36 @@ factory names remain stable. Scenario inputs describe stimulus. Monitors
 and scoreboards check accepted requests, handshake ordering, FIFO state
 and bit-true outputs.
 
+## Stimulus integrity
+
+The active AXIS and AXI-Lite agents compare sequencer intent against
+independent pin samples. The intent tap takes a packed value snapshot
+before handing the item to the driver. Driver retirement is checked
+against the observed handshakes after both sides of the clock edge have
+been sampled. The existing DUT and RF scoreboards still consume the
+monitored stream.
+
+- AXIS checks I/Q, frame marker, gain, TLAST and the requested minimum idle
+  gap before launch. A VALID held against backpressure stays outstanding
+  until accepted. An in-flight source beat carries across source reset
+  under the existing source driver contract.
+- AXI-Lite matches AW, W, AR and the retirement handshakes on B/R in
+  channel order, including independent AW/W timing and an AR held behind
+  an earlier read response. An active request interrupted by bus reset
+  is canceled and the next access starts with a fresh plan. The access
+  sequence exposes `reset_aborted` for that result.
+- Each agent owns its pending ledger. The qualification exercises
+  concurrent AXIS and AXI-Lite sequences, legal stalls, reset, and real
+  driver mutations for corrupt fields, early launch, missing, duplicate
+  and withdrawn offers, and an unfinished request at test end. The
+  hand-driven register protocol probe publishes its planned reads to
+  the same checker. The standalone counter soak and PA ready policies
+  use their own pin-driving and checks.
+
+Run `make dv-stimulus` for this qualification alone. It also runs as part
+of `make dv-checker`. The checker covers the fields, handshakes and timing
+obligations that these agents expose.
+
 ## Historical Make recipes
 
 Use the listed SKU parameters and evidence scope when reproducing these

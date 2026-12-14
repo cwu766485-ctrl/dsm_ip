@@ -1,3 +1,59 @@
+## 2026-12-14 21:48 CST — UVM stimulus integrity
+
+- Added the stimulus checker and fixture under `verification/uvm/`.
+  The active source and AXI-Lite agents compare sequencer value snapshots
+  against pin offers, handshakes, and driver retirement. The register
+  protocol probe publishes intent for both overlapping reads.
+- AXIS retains its in-flight beat across source reset. AXI-Lite cancels
+  an interrupted request, clears the master pins, and reports
+  `reset_aborted` through the access sequence. No product RTL was edited.
+- Added `make dv-stimulus` to the checker gate, with an independent
+  pin fixture and injected driver faults. Updated the UVM README,
+  DV inventories and AI-native command index.
+- VCS checks passed: 16/16 stimulus qualifications, 78/78 product base
+  cases, 8/8 supplementary cases, 50/50 random cases, and 160/160 DPI
+  driver cases. Both source-reset release cases and all 12 zero-delay
+  GLS cases passed. `make dv-checker`, `make dv-check` and
+  `git diff --check` passed.
+- Evidence is under `runs/stimulus_integrity_20261214/`.
+- Scope: Thermo5 active AXIS and AXI-Lite agents. The direct counter soak
+  and PA-ready policies retain their own verification paths.
+
+## 2026-12-14 21:26 CST — Synopsys FIFO depth evidence
+
+- Added the Synopsys reproduction and mapped comparisons to
+  `docs/architecture/thermo5-datapath.md` and updated the execution
+  frontier. Only the isolated experiment overlays changed depth.
+- VCS reproduced 91,136 RTL case records byte for byte and passed
+  336/336 dual-SKU ASIC RTL cases plus 303/303 selected zero-delay
+  netlist replays. DC completed all three ICG mappings. PrimeTime
+  completed 15/15 corner analyses and PrimePower completed six
+  matched active/idle runs with 100% leaf-cell activity annotation.
+- The five-corner setup and bounded CDC results were positive.
+  Fast-corner hold and hot-slow max-transition violations remain
+  in the standalone pre-hold-repair mappings. The power results
+  use the matched block test workloads and ideal clocks.
+- Reproduction, compact results and input fingerprints are under
+  `runs/fifo_depth_synopsys_20261214/`. Checks: `make dv-check`;
+  `git diff --check`.
+
+## 2026-12-14 21:05 CST — Ingress FIFO depth study
+
+- Updated `docs/architecture/thermo5-datapath.md` and the execution
+  frontier with the depth 8/16/32 comparison. Corrected the entry-width
+  calculation to include TLAST. The product depth stays at 16.
+- Icarus Verilog 12.0 recorded 91,136 scored RTL cases, including 87,360
+  downstream-stall cases out to 64 core cycles. All stall cases preserved
+  stream order and metadata, with zero underflows and zero output bubbles
+  when ready. Yosys 0.71 structural checks and sequential Liberty mapping
+  completed for all three depths. Results, replay sources and area
+  summary are under the ignored `runs/fifo_depth_study_20261214/` directory.
+- Limits: block-level simulation at the nominal clock ratio and
+  sequential-area subtotal. VCS could not connect to its license server
+  and DC reported that Design Compiler was not enabled. Full ASIC-top
+  timing and power for the depth variants remain unmeasured.
+- Checks: `make dv-check`; `git diff --check`.
+
 ## 2026-12-12 — README naming note
 
 - Added a Naming section to README: `thermo5` is the platform namespace

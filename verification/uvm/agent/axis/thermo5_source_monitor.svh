@@ -1,6 +1,7 @@
 class thermo5_source_monitor extends uvm_component;
   `uvm_component_utils(thermo5_source_monitor)
   virtual thermo5_sku_if vif;
+  uvm_analysis_port#(thermo5_stimulus_pins_t) stimulus_pins_ap;
   uvm_analysis_port#(thermo5_source_item) ap;
   int accepted_beats, accepted_last_count, stall_cycles;
   int unsigned reset_epoch;
@@ -16,6 +17,7 @@ class thermo5_source_monitor extends uvm_component;
   logic signed [15:0] held_gain;
   function new(string name, uvm_component parent);
     super.new(name,parent); ap=new("ap",this);
+    stimulus_pins_ap=new("stimulus_pins_ap",this);
   endfunction
   function void build_phase(uvm_phase phase);
     super.build_phase(phase);
@@ -30,8 +32,15 @@ class thermo5_source_monitor extends uvm_component;
   endfunction
   task run_phase(uvm_phase phase);
     thermo5_source_item tr;
+    thermo5_stimulus_pins_t pins;
     forever begin
       @(posedge vif.src_clk);
+      pins='0;
+      pins.reset_n=(vif.src_rst_n === 1'b1);
+      pins.valid[SI_AXIS]=vif.src_valid;
+      pins.ready[SI_AXIS]=vif.src_ready;
+      pins.payload[SI_AXIS]={vif.src_i,vif.src_q,vif.frame_start,vif.src_last,vif.frame_gain};
+      stimulus_pins_ap.write(pins);
       if (!vif.src_rst_n) begin
         if (!reset_active) reset_epoch++;
         reset_active=1;

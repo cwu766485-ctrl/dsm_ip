@@ -87,7 +87,7 @@ DV_REV ?= HEAD
 URG ?= $(if $(VCS_HOME),$(VCS_HOME)/bin/urg,urg)
 
 .PHONY: dv-help dv-check dv-regression dv-random dv-sw dv-formal dv-checker \
-	dv-coverage dv-equivalence dv-signoff
+	dv-coverage dv-equivalence dv-signoff dv-stimulus
 
 dv-help:
 	@echo "make dv-check        Static gates: DV inventory, ai-native maps, V1.8 traceability, V1.9 testpoints, unit tests"
@@ -95,7 +95,8 @@ dv-help:
 	@echo "make dv-random       Five-family product campaign on the dv-regression builds (DV_SEEDS per family)"
 	@echo "make dv-sw           V1.9 C-driver host checks and 160-run DPI-C regression"
 	@echo "make dv-formal       Scoped production-RTL formal proofs (VC Formal)"
-	@echo "make dv-checker      Checker qualification: scoreboard mutation, fault injection, PA sampling"
+	@echo "make dv-checker      Checker qualification: stimulus and scoreboard mutation, fault injection, PA sampling"
+	@echo "make dv-stimulus     Stimulus integrity qualification on real UVM drivers and pin monitors"
 	@echo "make dv-coverage     Approved V1.8 exclusions in strict URG mode on a dv-regression run"
 	@echo "make dv-equivalence  Refactor gate against DV_BASELINE for DV_REV"
 	@echo "make dv-signoff      dv-check, dv-regression, dv-coverage, dv-sw and dv-checker"
@@ -127,7 +128,10 @@ dv-formal:
 	@mkdir -p "$(DV_OUT)"
 	$(PYTHON) verification/formal/run_thermo5_scoped_formal.py --out-dir "$(abspath $(DV_OUT))/formal"
 
-dv-checker:
+dv-stimulus:
+	$(PYTHON) verification/regression/run_stimulus_integrity_qualification.py "$(abspath $(DV_OUT))/checker/stimulus"
+
+dv-checker: dv-stimulus
 	@mkdir -p "$(DV_OUT)"
 	$(MAKE) -C verification/uvm/sim thermo5-unified-scoreboard-mutation-vcs PYTHON=$(PYTHON) \
 		THERMO5_OUT="$(abspath $(DV_OUT))/checker/mutation"

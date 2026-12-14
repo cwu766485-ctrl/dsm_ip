@@ -8,6 +8,7 @@ class thermo5_axil_access_sequence extends uvm_sequence #(thermo5_axil_item);
   bit ready_before_response;
   bit [31:0] rdata;
   bit [1:0] resp;
+  bit reset_aborted;
 
   function new(string name = "thermo5_axil_access_sequence");
     super.new(name);
@@ -27,5 +28,6 @@ class thermo5_axil_access_sequence extends uvm_sequence #(thermo5_axil_item);
     finish_item(req);
     rdata = req.rdata;
     resp = req.resp;
+    reset_aborted = req.reset_aborted;
   endtask
 endclass

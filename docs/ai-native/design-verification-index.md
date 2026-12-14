@@ -60,6 +60,7 @@ Regression entry points (`verification/regression/`):
 - `verification/regression/report_v18_code_closure.py`: Compare four raw URG populations and qualify exact, unapproved code waivers.
 - `verification/regression/report_v18_product_functional_coverage.py`: Compare the frozen and refreshed native product covergroups without exclusions.
 - `verification/regression/run_product_scenarios.py`: Run the five Thermo5 randomized scenario families with separate native URG evidence.
+- `verification/regression/run_stimulus_integrity_qualification.py`: Qualify the stimulus checker with real sequencers, drivers, and pins.
 - `verification/regression/run_supplementary_cases.py`: Run product tests that sit outside the 78-case base suite.
 - `verification/regression/run_v18_candidate_targets.py`: Replay scoped code-coverage targets and a separate negative control.
 - `verification/regression/run_v18_cov100_targets.py`: Run targeted legal VCS/UVM scenarios to close remaining reachable code bins.
@@ -70,7 +71,7 @@ Regression entry points (`verification/regression/`):
 - `verification/regression/run_v18_stateful_lifecycle.py`: Run the dual-SKU, multi-epoch software lifecycle against bit-true vectors.
 - `verification/regression/run_v19_sw_driver.py`: Run the V1.9 C reference-driver suite on both product SKUs.
 
-- UVM: 52 test classes in `verification/inventory/DV_TEST_INVENTORY.csv`; sources in `verification/uvm/sim/thermo5_sku_filelist.f`.
+- UVM: 53 test classes in `verification/inventory/DV_TEST_INVENTORY.csv`; sources in `verification/uvm/sim/thermo5_sku_filelist.f`.
 - Formal: 66 harness files and 56 runners under `verification/formal/`.
 - Directed: 23 testbenches under `verification/directed/`.
 - Gate level: `asic/gls/` (testbench, tests, scripts).

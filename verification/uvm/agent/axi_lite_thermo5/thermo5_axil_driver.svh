@@ -14,18 +14,38 @@ class thermo5_axil_driver extends uvm_driver #(thermo5_axil_item);
 
   task run_phase(uvm_phase phase);
     thermo5_axil_item req;
+    bit response_seen;
     wait (vif.aresetn === 1'b1);
     forever begin
       seq_item_port.get_next_item(req);
 
-      if (req.is_write) drive_write(req);
-      else drive_read(req);
+      wait (vif.aresetn === 1'b1);
+      response_seen=0;
+      req.reset_aborted=0;
+      fork : transfer
+        if (req.is_write) drive_write(req,response_seen);
+        else drive_read(req,response_seen);
+        wait (vif.aresetn !== 1'b1);
+      join_any
+      disable transfer;
+      if (vif.aresetn !== 1'b1) begin
+        vif.awvalid <= 1'b0;
+        vif.wvalid <= 1'b0;
+        vif.arvalid <= 1'b0;
+        vif.bready <= 1'b0;
+        vif.rready <= 1'b0;
+        if (!response_seen) begin
+          req.reset_aborted=1;
+          req.resp=2'b10;
+          req.rdata='0;
+        end
+      end
 
       seq_item_port.item_done();
     end
   endtask
 
-  task drive_write(thermo5_axil_item req);
+  virtual task automatic drive_write(input thermo5_axil_item req, ref bit response_seen);
     int unsigned timeout;
     @(negedge vif.aclk);
     vif.bready <= req.ready_before_response;
@@ -67,11 +87,12 @@ class thermo5_axil_driver extends uvm_driver #(thermo5_axil_item);
       if (++timeout > 1000) `uvm_fatal("AXIL_TIMEOUT", "B response timeout")
     end while (!vif.bvalid);
     req.resp = vif.bresp;
+    response_seen=1;
     @(negedge vif.aclk);
     vif.bready <= 1'b0;
   endtask
 
-  task drive_read(thermo5_axil_item req);
+  virtual task automatic drive_read(input thermo5_axil_item req, ref bit response_seen);
     int unsigned timeout;
     @(negedge vif.aclk);
     vif.rready <= req.ready_before_response;
@@ -96,6 +117,7 @@ class thermo5_axil_driver extends uvm_driver #(thermo5_axil_item);
     end while (!vif.rvalid);
     req.rdata = vif.rdata;
     req.resp = vif.rresp;
+    response_seen=1;
     @(negedge vif.aclk);
     vif.rready <= 1'b0;
   endtask
