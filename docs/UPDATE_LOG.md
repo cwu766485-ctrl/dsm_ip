@@ -1,3 +1,19 @@
+## 2026-12-15 23:36 CST - V1.11 FPGA prototyping Gate 0
+
+- Added `fpga/zu15eg/ZU15EG_BOARD_RESOURCE_MAP.md`,
+  `fpga/zu15eg/ZU15EG_CLOCK_TREE_SPEC.md`,
+  `fpga/zu15eg/ZU15EG_PIN_MAPPING.xdc` and
+  `docs/architecture/DSM_V111_FPGA_ARCHITECTURE.md`.
+- Added board and execution-frontier links. The branch starts from
+  `2c81f4b` and preserves all V1.10 product and ASIC sources.
+- Vivado 2026.1 checked the target package pins and the PL-only, 125 MHz
+  QSFP and 156.25 MHz QSFP constraint profiles on elaborated fixtures.
+  Sourcing the XDC rejected an incomplete QSFP port group.
+  The hardware probe reported zero JTAG targets.
+- Confirmed the Si5341B I2C route from board documentation. The physical
+  part marking, power, JTAG, live I2C access and reference frequencies
+  remain open. No restricted board collateral is included.
+
 ## 2026-12-14 21:48 CST — UVM stimulus integrity
 
 - Added the stimulus checker and fixture under `verification/uvm/`.

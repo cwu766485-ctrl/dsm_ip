@@ -7,6 +7,9 @@ bring-up targets `xczu15eg-ffvb1156-2-i`.
 Private board schematics, board files, vendor examples, license files, server
 addresses, and local capture data must stay outside the public repository.
 
+The [V1.11 Gate 0 architecture](../../docs/architecture/DSM_V111_FPGA_ARCHITECTURE.md)
+indexes the board resource map, clock tree and pin mapping.
+
 ## First Board Goal
 
 Build the smallest PS-to-PL validation loop:

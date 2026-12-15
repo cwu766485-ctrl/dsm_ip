@@ -1,5 +1,18 @@
 # Execution frontier
 
+## V1.11 XCZU15EG Gate 0 (2026-12-15)
+
+`dsm_v1.11_fpga_prototyping_software_validation` starts at frozen ASIC
+release branch tip `2c81f4b`. The
+[Gate 0 architecture](../../architecture/DSM_V111_FPGA_ARCHITECTURE.md)
+indexes the board resource, clock and pin specifications. The local
+schematic shows a Si5341B management path through PS MIO24/25 and
+TCA9548A channel 1. The board configuration and installed part marking
+still need hardware confirmation. Vivado checked the XCZU15EG package
+functions and reported zero JTAG targets during the read-only probe.
+Next board action is to confirm post-repair power, JTAG and the installed
+part, then read back the clock generator and verify its reference clocks.
+
 ## Repository state (2026-12-11)
 
 - Branches `dsm_v1.9_dv_refactor` (same commit as
