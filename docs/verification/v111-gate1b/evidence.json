@@ -75,7 +75,9 @@
       "simulation_directory": "mqs3",
       "golden_cases_passed": 6,
       "simulation": "PASS",
-      "build_artifacts_sha256": {},
+      "build_artifacts_sha256": {
+        "profile.tsv": "fb7e46dc968540c111ba3a2e2cad6d3786c3f274662aac447b419017fafbcd43"
+      },
       "simulation_evidence_sha256": {
         "profile.tsv": "fb7e46dc968540c111ba3a2e2cad6d3786c3f274662aac447b419017fafbcd43",
         "golden_compare.log": "df493ed16bcce12bba6b9fdcf38ef236b25da8cfc8ec0d48c8fa0aa7d69d968f",
@@ -153,6 +155,18 @@
     "mash11_xpm_restart_quarter": {
       "path": "sxml/vivado.log",
       "sha256": "138f0ddcd55f9fd22f1d6c3e82f8198f06fac23bf53d1413b3b0121455bc6aa9"
+    },
+    "ef1_xpm_prearmed_restart": {
+      "path": "prearm_e/result.log",
+      "sha256": "8f4c854a5ebf9868d5303c758d6ceefa5058f219913c9fbcc4098722d148c2a3"
+    },
+    "mash11_xpm_prearmed_restart": {
+      "path": "prearm_m/result.log",
+      "sha256": "9122192a02b5756f062e30c13956ad5d591649bc373c27ae7b2d70d80ace594e"
+    },
+    "vcs_axil_skus": {
+      "path": "vcs-skus.runner.log",
+      "sha256": "feed72d0156df4d6348fbc83baabd4a4b65f6548b363eeb01cb699c8e63184b6"
     },
     "vcs_baseline": {
       "path": "vcs.runner.log",

@@ -113,6 +113,9 @@ def main():
         "ef1_xpm_restart": "sxe/vivado.log",
         "mash11_xpm_restart_half": "sm/vivado.log",
         "mash11_xpm_restart_quarter": "sxml/vivado.log",
+        "ef1_xpm_prearmed_restart": "prearm_e/result.log",
+        "mash11_xpm_prearmed_restart": "prearm_m/result.log",
+        "vcs_axil_skus": "vcs-skus.runner.log",
         "vcs_baseline": "vcs.runner.log",
         "negative_checker": "negative.runner.log",
     }

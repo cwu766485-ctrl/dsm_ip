@@ -46,7 +46,8 @@ Underflow at the second RUN after completed STOP/DRAIN. The trace shows
 accepted=35, capture=56, prefill=1 and rem=0 at the first empty observation.
 The two-beat product prefill permits progress before the XPM FWFT read
 side becomes visible on that restart, while the prior run has already
-set the gearbox's sticky stream-start history. The full frame still
+set the gearbox's sticky stream-start history. Holding the first restart beat valid before RUN reproduces the same observation
+for both half-rate SKUs. The full frame still
 drains to 112 total captured words. This XPM configuration is ineligible
 for a diagnostic image. Compatibility work needs a read-domain startup
 qualification that is correct for both FIFO read latencies and preserves
@@ -70,7 +71,8 @@ delay and skew and review every RUN/status crossing separately. See the
   transfers and wraparound, FWFT stability under stall, and reset with
   queued writes. The XPM test also observed both busy signals and checked
   their respective handshakes were blocked.
-- The frozen VCS baseline regression passed. The EF1 checker rejected
+- The frozen VCS baseline and both SKU AXI-Lite configuration regressions
+  passed. The EF1 checker rejected
   an intentionally corrupted PA word.
 
 ## Implementation
