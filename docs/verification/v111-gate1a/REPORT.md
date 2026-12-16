@@ -80,17 +80,35 @@ uses `RuntimeOptimized` to limit iterations. The source build remains
 available for a clean synthesis, optimization and default route.
 [AMD Vivado UG835](https://docs.amd.com/r/2026.1-English/ug835-vivado-tcl-commands/route_design)
 
-The full-rate runs started after the two low-rate reports completed. Results
-are pending.
+Both full-rate profiles routed at 125 MHz AXIS and 218.75 MHz core. They
+have zero DRC errors, zero routing errors, zero unconstrained internal
+endpoints, and positive worst hold slack. Both fail setup.
+
+| SKU | Setup WNS / TNS (ns) | Setup failing endpoints | Hold WHS (ns) | CLB LUTs / CLB registers | BRAM tiles / DSPs |
+| --- | --- | ---: | ---: | --- | --- |
+| EF1 | -3.156 / -5477.230 | 4,617 | +0.010 | 52,032 / 65,161 | 20.5 / 668 |
+| Pipelined MASH11 | -2.834 / -4800.554 | 3,477 | +0.008 | 37,726 / 54,746 | 20.5 / 668 |
+
+| Path family | EF1 worst slack (ns) | MASH11 worst slack (ns) | Evidence |
+| --- | ---: | ---: | --- |
+| Same-clock centered cubic to downstream elastic storage | -3.156 | -2.834 | Both worst paths run from stage 2 `q0_i_reg` to `u_interp2_to_tid_fifo`. The worst data delay is 7.595 ns for EF1 (4.709 ns logic, 2.886 ns routing) and 7.347 ns for MASH11 (4.875 ns logic, 2.472 ns routing). Of the 50 worst setup paths, stage 2 accounts for 29 and 44 respectively. Stage 1 to the DPD elastic buffer accounts for the other 21 and 6. |
+| AXIS to core, generic FIFO payload into gearbox | -1.787 | -1.896 | The launch/capture requirement is 1.143 ns, with 2.536 ns and 2.763 ns data delays. Each profile has 573 failing endpoints in this group. Reverse crossings include the read Gray pointer and VIO source control. |
+| AXI-Lite to core, DPD mailbox | -1.368 | -1.288 | The 0.286 ns edge requirement remains at full rate. Core status going back to AXI-Lite also violates setup at -1.072 ns and -1.044 ns. |
+| Core to AXI-Lite, asynchronous reset checks | -1.621 | -1.238 | VIO-driven release reaches the AXI-domain reset synchronizers. The associated CDC-10 checks remain open. |
+
+None of the four routed profiles qualifies for bitstream release. The
+manifest indexes utilization, timing summary, setup and hold paths, CDC,
+clock interaction, clocks, DRC, unconstrained checks, exception reports,
+route status and debug probe files for each profile.
 
 ### Clock crossings and DRC
 
-The low-rate reports each flag two CDC-10 endpoints on the VIO-to-AXI reset
+All four reports flag two CDC-10 endpoints on the VIO-to-AXI reset
 synchronizers. The combination of VIO reset release and MMCM lock occurs
 before the first synchronizer stage. The JTAG-AXI IP also reports one CDC-6
-warning and the report contains 135 CDC-15 warnings. Review generated debug IP
+warning and the report contains 135 CDC-15 warnings per profile. Review generated debug IP
 warnings separately from the wrapper reset paths and the timed product
-mailbox. DSP pipelining advisories dominate the low-rate DRC findings.
+mailbox. DSP pipelining advisories dominate the DRC findings in all four profiles.
 
 ### Optimization plan
 
@@ -104,11 +122,15 @@ mailbox. DSP pipelining advisories dominate the low-rate DRC findings.
 2. Review the VIO/LOCKED reset release in the wrapper. Qualify lock and the
    operator's release command in each destination domain, preserve asynchronous
    assertion where required, and recheck recovery, removal and CDC-10.
-3. Once the clock and reset issues are accounted for, optimize the same-clock
-   datapath using a placement and physical-optimization comparison, and inspect
-   the DSP packing and interpolator-to-FIFO placement. If the remaining path
-   requires a pipeline boundary inside frozen product RTL, document the
-   latency, valid/ready, frame-boundary and bit-true impacts for release review.
+3. Qualify the FPGA wrapper with the existing selectable XPM FIFO or another
+   supported FPGA FIFO implementation. Verify the pointer and payload crossing,
+   receive latency, TLAST, and backpressure bit for bit in both SKUs. Keep
+   port-scoped clock and bus requirements visible in STA.
+4. Measure same-clock improvements from DSP packing, localized
+   interpolator/FIFO placement and physical optimization. When logic delay
+   alone exceeds the 4.571 ns core period, evaluate structural pipelining.
+   Document impacts to latency, ready/valid, and frame boundaries before any
+   product RTL change, and tie the proposed change to bit-true qualification.
 
 The Gate 1A wrapper adds no project timing exceptions. The reports retain
 the scoped timing exceptions provided by the generated debug IP.

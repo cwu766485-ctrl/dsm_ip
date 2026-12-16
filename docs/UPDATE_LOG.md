@@ -1,4 +1,4 @@
-## 2026-12-16 13:13 CST - V1.11 FPGA prototyping Gate 1A
+## 2026-12-16 13:50 CST - V1.11 FPGA prototyping Gate 1A
 
 - Added the dual-SKU harness, PL-only top, build and resume Tcl, independent
   Python comparison, AXI-Lite simulation fixture, and operation guide under
@@ -9,7 +9,12 @@
 - Passed four Gate 1A XSim runs with 336 matching PA words each. The frozen
   directed XSim and VCS regression also passed, including both SKU AXI-Lite
   configuration targets. A deliberately changed PA word was rejected.
-- Both Vivado low-rate implementations routed with zero DRC errors. Setup failed at -1.193 ns for EF1 and -1.272 ns for MASH11. The full-rate implementations started after the low-rate reports completed.
+- Both diagnostic and both full-rate implementations routed with zero DRC
+  errors and zero unconstrained internal endpoints. Full-rate setup WNS was
+  -3.156 ns (EF1) and -2.834 ns (MASH11), with positive hold slack in both.
+  The initial paths to address are the AXI-Lite mailbox, FIFO CDC, reset
+  release, and centered-cubic stages. The supplemental OOC rerun was stopped
+  to release host memory for the active FPGA implementation.
 - JTAG target count is zero. Programming, hardware capture, and board
   validation are pending. The [acceptance report](verification/v111-gate1a/REPORT.md)
   and [manifest](verification/v111-gate1a/evidence.json) record the results.

@@ -8,7 +8,11 @@ full-rate XSim protocol checks and Python comparison of 336 PA words per
 profile. The two low-rate Vivado implementations resumed from their
 optimized checkpoints after the original placement processes stopped.
 
-Both diagnostic profiles routed, with setup failing at -1.193 ns (EF1) and -1.272 ns (MASH11). The 125/218.75 MHz implementations are running.
+Both low-rate profiles and both AXIS 125 MHz / core 218.75 MHz profiles
+routed. All four meet hold and fail setup. Full-rate setup WNS is -3.156 ns
+for EF1 and -2.834 ns for MASH11. Start the next build by addressing the
+AXI-Lite clock, FPGA FIFO CDC, and reset release in the wrapper. Evaluate
+centered-cubic timing separately before requesting any product RTL change.
 
 JTAG target count is zero. Programming, physical readout, and ILA capture
 remain blocked. See the [Gate 1A acceptance report](../../verification/v111-gate1a/REPORT.md)

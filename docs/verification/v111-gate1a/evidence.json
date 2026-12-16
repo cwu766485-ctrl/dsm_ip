@@ -48,8 +48,14 @@
         "project/gate1a.runs/synth_1/thermo5_gate1a_top.dcp": "ce905cd3b973ec321d7b823bbc7740e2dd598d5ee3870f3b46684a347099dd31"
       },
       "wns_ns": -1.193,
+      "tns_ns": -139.747,
+      "setup_failing_endpoints": 417,
       "whs_ns": 0.01,
-      "drc_errors": 0
+      "ths_ns": 0.0,
+      "hold_failing_endpoints": 0,
+      "drc_errors": 0,
+      "cdc_critical": 2,
+      "unconstrained_internal_endpoints": 0
     },
     "mash11_low": {
       "local_directory": "runs/g1a/ml",
@@ -79,30 +85,100 @@
         "project/gate1a.runs/synth_1/thermo5_gate1a_top.dcp": "2d32606c6f83aca201193c8bbc8fc9ef564b738dbda3226ae3a02c0d9ef2d0d3"
       },
       "wns_ns": -1.272,
+      "tns_ns": -121.674,
+      "setup_failing_endpoints": 108,
       "whs_ns": 0.005,
-      "drc_errors": 0
+      "ths_ns": 0.0,
+      "hold_failing_endpoints": 0,
+      "drc_errors": 0,
+      "cdc_critical": 2,
+      "unconstrained_internal_endpoints": 0
     },
     "ef1_full": {
       "local_directory": "runs/g1a/ef",
       "axis_mhz": 125,
       "core_mhz": 218.75,
       "axil_mhz": 100,
-      "synthesis": "NOT_RUN",
-      "implementation": "RUNNING",
-      "post_route_reports": "NOT_RUN",
-      "clock_timing": "NOT_RUN",
-      "artifacts_sha256": {}
+      "synthesis": "REUSED",
+      "implementation": "ROUTED",
+      "post_route_reports": "COMPLETE",
+      "clock_timing": "FAIL",
+      "artifacts_sha256": {
+        "cdc.rpt": "f7d7cf3cf1c13d82218218e46d7fee072721ef08f78e3e1a5245eb20696af49b",
+        "clocks.rpt": "52fd4f9921aa2db1350222c718c0fcfd6aef96df5f60e1f77ba0ddd258907c59",
+        "clock_interaction.rpt": "eb8c87750438ff596ec1bb7b9ddfd6dc02853d4be943f934b76c7665a081b07c",
+        "critical_hold.rpt": "121b604d739f9d1ff31a26ee16ea7b0ae2c7108a488bb4292c652d3b9efad6e0",
+        "critical_setup.rpt": "20df5ce319704626a125f3127d91fbca51c8ad92fcbb44d22e5f899437ac9e1e",
+        "drc.rpt": "f7b38fe962fedaefe8c7124a2795f2c1891777327d8acf9e85b39cf4529e1e03",
+        "exceptions.rpt": "abb75cd5ad4a39e4961bb73fdd3d42c5be4886af69d34cea0731f595d2942117",
+        "route.rpt": "f95ba096126441d13fde3bcabbabd5abd01b2430d050ae5e004a92a299dee3b8",
+        "timing.rpt": "f594aaeaf19c51283986a029a9d49f79238ef3cba09ccad2c69401da7dc96967",
+        "unconstrained.rpt": "b42d40d7f4c22239fdcd6ef06a50256c31eaf3c25a6c82be48d7d758a4a4b974",
+        "utilization.rpt": "d449993df800316f2467cec10a6de7a6a098994f0d95a00fbbb4e2961acfb18f",
+        "status.tsv": "c225f5d302f2b6f9ea2c31e13c9627c9aa2fe3334633ce1b8d6a4a03d2553dc4",
+        "gate1a.ltx": "27b5fa3fd4f3c90fc13a02d2ea2b1af12d6ea7ec1869d4d5fe73125bbdb6cbfe",
+        "project/gate1a.runs/impl_1/thermo5_gate1a_top_routed.dcp": "f99b8810ea8e7f292b13e207217376bd4ac32e27d1a0c7454aebdcf5f09d33f2"
+      },
+      "full_rate_input": {
+        "low_profile": "el",
+        "unplaced_optimized_checkpoint": "thermo5_gate1a_top_opt.dcp",
+        "sha256": "4d8af84c44c3b00e2fe548ea3a1bb9c4f9d72539ab9fb3b6e41924524320870b",
+        "optimizations_at": "low-rate",
+        "placement_and_routing_at": "full-rate",
+        "route_directive": "RuntimeOptimized"
+      },
+      "wns_ns": -3.156,
+      "tns_ns": -5477.23,
+      "setup_failing_endpoints": 4617,
+      "whs_ns": 0.01,
+      "ths_ns": 0.0,
+      "hold_failing_endpoints": 0,
+      "drc_errors": 0,
+      "cdc_critical": 2,
+      "unconstrained_internal_endpoints": 0
     },
     "mash11_full": {
       "local_directory": "runs/g1a/mf",
       "axis_mhz": 125,
       "core_mhz": 218.75,
       "axil_mhz": 100,
-      "synthesis": "NOT_RUN",
-      "implementation": "RUNNING",
-      "post_route_reports": "NOT_RUN",
-      "clock_timing": "NOT_RUN",
-      "artifacts_sha256": {}
+      "synthesis": "REUSED",
+      "implementation": "ROUTED",
+      "post_route_reports": "COMPLETE",
+      "clock_timing": "FAIL",
+      "artifacts_sha256": {
+        "cdc.rpt": "684b0d3b3cdf15295b61b0bb400c73d3d1afaf951ac61b5ccad7cc349ac801da",
+        "clocks.rpt": "423b75e45eadea60f7a693ff39ed9ee2cef26562e0673a74c214d7a99d74d61c",
+        "clock_interaction.rpt": "ed9a11b60623b9cb8a276457397d1d9daac1b7143c9cfc508bc6f1c1c0e459fa",
+        "critical_hold.rpt": "ada2fcfcb31c0c642264d6227f92da3c869c3905044553cf34b72faebd8b881b",
+        "critical_setup.rpt": "d9d67324652cddf6e51fe12de449d09a876901522a5751c622e996190d5b9d10",
+        "drc.rpt": "edb8dcdfce759f6d5922e1a4a19b3b04a17bce3b8f70052f00d5ed82baa7aa72",
+        "exceptions.rpt": "c5fc486177207744382f4fcc958556f37432606e2477d3553fae3dbb6f493fd1",
+        "route.rpt": "577ea987d914203db3479d8159b94df8d6c3d80a5fceaa9a9394dfb487717347",
+        "timing.rpt": "162b7e0b91240dd775a02d039cd1b40be2acb430b7e3094ce813b8bc8d5f51d1",
+        "unconstrained.rpt": "095868bb1d39ee9084498d31e2d29aebc065c2a1b0336d2723d4be64def308a9",
+        "utilization.rpt": "afde8cc307463ceec252c66a7a696746c2ef0717a424fa30d981de280683fb29",
+        "status.tsv": "13c3b1437c67b8a04729b52f92c2b524c407af73cdeca86968a1219e28bcb9ba",
+        "gate1a.ltx": "27b5fa3fd4f3c90fc13a02d2ea2b1af12d6ea7ec1869d4d5fe73125bbdb6cbfe",
+        "project/gate1a.runs/impl_1/thermo5_gate1a_top_routed.dcp": "5eebc8c8790390066ec965ed6d7bd106910d5081fac9b21b292fd2b9451fcb39"
+      },
+      "full_rate_input": {
+        "low_profile": "ml",
+        "unplaced_optimized_checkpoint": "thermo5_gate1a_top_opt.dcp",
+        "sha256": "616ba9b55c1c4c5c7c7a396e9ebf7043b4c5cd50044daf7221ae1f1936dbb52d",
+        "optimizations_at": "low-rate",
+        "placement_and_routing_at": "full-rate",
+        "route_directive": "RuntimeOptimized"
+      },
+      "wns_ns": -2.834,
+      "tns_ns": -4800.554,
+      "setup_failing_endpoints": 3477,
+      "whs_ns": 0.008,
+      "ths_ns": 0.0,
+      "hold_failing_endpoints": 0,
+      "drc_errors": 0,
+      "cdc_critical": 2,
+      "unconstrained_internal_endpoints": 0
     }
   },
   "xsim": {
@@ -216,6 +292,10 @@
     "directed_baseline.log": "09f12d611f139dd399dda72b8599a1b7ac804ba8b4921d65f6ef0e57d1f16714",
     "vcs_skus.log": "5fc21da004646425745c5bda719af37abb917548830b751a813de9f930358e8a",
     "golden_negative.log": "88614877a8b196f1e0885d6227222301756c9b4b62855652d47abdec9b4d8a8c"
+  },
+  "legacy_ooc_rerun": {
+    "status": "ABORTED",
+    "reason": "Host commit headroom prioritized for Gate 1A routes"
   },
   "hardware": {
     "jtag_target_count": 0,
