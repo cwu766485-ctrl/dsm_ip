@@ -1,5 +1,19 @@
 # Execution frontier
 
+## V1.11 XCZU15EG Gate 1A (2026-12-16)
+
+The dual-SKU PL-only wrapper and reproducible Vivado 2026.1 flow are in
+`fpga/zu15eg/gate1a/`. EF1 and Pipelined MASH11 each passed the low- and
+full-rate XSim protocol checks and Python comparison of 336 PA words per
+profile. The two low-rate Vivado implementations resumed from their
+optimized checkpoints after the original placement processes stopped.
+
+Both diagnostic profiles routed, with setup failing at -1.193 ns (EF1) and -1.272 ns (MASH11). The 125/218.75 MHz implementations are running.
+
+JTAG target count is zero. Programming, physical readout, and ILA capture
+remain blocked. See the [Gate 1A acceptance report](../../verification/v111-gate1a/REPORT.md)
+and [evidence manifest](../../verification/v111-gate1a/evidence.json).
+
 ## V1.11 XCZU15EG Gate 0 (2026-12-15)
 
 `dsm_v1.11_fpga_prototyping_software_validation` starts at frozen ASIC

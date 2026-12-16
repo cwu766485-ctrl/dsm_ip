@@ -1,0 +1,227 @@
+{
+  "gate": "V1.11 Gate 1A",
+  "gate0_revision": "5b49ff66",
+  "frozen_v1_10_revision": "2c81f4b",
+  "vivado": "2026.1 (SW Build 6511674)",
+  "part": "xczu15eg-ffvb1156-2-i",
+  "gate0_xdc_sha256": "8dd66faf8367a4feb7ce0b7ca4e81d1630faf7512d39c18bdbcddde8ec206d24",
+  "integration_sources_sha256": {
+    "apply_gate0.tcl": "78f0ac973a662cc3c70c2bbeb99c5159412012d9e92e585fd814b099ddf52a9e",
+    "golden.py": "7db86a5c97e823ba08798446870530fcd924a40a4a6b6aa755af95f26e54ca74",
+    "image.tcl": "b98a5938ac4a4da3559a9b4738c92d430a4fed1fc7aeda007376c53529c94d85",
+    "project.tcl": "28b5644b0dbd94acad49b2b1523c77973157fc3762928c925b4f8c05eb70b72d",
+    "report.tcl": "8e6bd80b59797dea0019b9cd17308a7a815b05d4dabe64997f223c106fbae1b9",
+    "resume.tcl": "ec099c7ef2536e5c4c5a00ce1ee07b3db30aa8c8e5af41d5d92b24774333edd8",
+    "retarget_full.tcl": "3d8f088dc222fae27587e92a90d44411ae7ec3e2a57626b748c101d94c09f69f",
+    "run.ps1": "1e45fab3920576c5fde804421a0fe149b903ca223131a3b3b5dfa9f209eae93c",
+    "synth_pre.tcl": "a1e21670bfef360fcbc8c8e86148998e3844e3a24104fd006b284f84391d4857",
+    "tb_gate1a.sv": "cd110cc0b2d04265afbc047f5954afd038b3c13e1048a062b1c22b36b2aa0cfc",
+    "thermo5_gate1a_harness.sv": "bb2f7c4bb74da07cc60b67fcaac3d986a24417393b4cd2a5f2fea4a1d7b416c2",
+    "thermo5_gate1a_top.sv": "72b767d8f5d0221ef8e2b3dfbe8a6ea17cf4922355ada58911c0c72a645bc6c1"
+  },
+  "builds": {
+    "ef1_low": {
+      "local_directory": "runs/g1a/el",
+      "axis_mhz": 62.5,
+      "core_mhz": 109.375,
+      "axil_mhz": 100,
+      "synthesis": "COMPLETE",
+      "implementation": "ROUTED",
+      "post_route_reports": "COMPLETE",
+      "clock_timing": "FAIL",
+      "artifacts_sha256": {
+        "cdc.rpt": "d8ed0204972ce68b409ec6be71b1410fbd590b2f860f563147fd3b5e9235d01f",
+        "clocks.rpt": "a1e14de80d1d16eebd214b22998743248dafc280ac22ad8b42e405236b14045b",
+        "clock_interaction.rpt": "7c40d4257fa8f3185e416ec2e10e579bd36b596764bb2b2d10c8b203dcc1bbc6",
+        "critical_hold.rpt": "c501e60e79fd89661a5ccafb272aa92138afc2a3841340f162b2506d201d5338",
+        "critical_setup.rpt": "d132b75ad8c4c2e4169e3982d907106bcdecffd68c9f0960aeea8c7dce95f261",
+        "drc.rpt": "90f27bb346880077f93861e446d896db3edc90c134e8aab073a4355042dd216c",
+        "exceptions.rpt": "43d059661b87c502a5bf5a9a62bf67729287fdad4e122df86e6875b57a9a0d56",
+        "route.rpt": "5c75a53b611c9d6fcaf90bb127bc3287a29f0ce51ed770807bae58abf8563a74",
+        "timing.rpt": "e180d66d3894185b1122a8931b8ee5b3e2e1711842bf7173f865f8c1213a55d0",
+        "unconstrained.rpt": "a3fd4fa0fef9c372a29aa339d860eef42a3aed7515b37462b88e60d3b5243aad",
+        "utilization.rpt": "42e9503db794816a60ee68fa339f88168ca5c4b977319d9c4d208affd222ca2c",
+        "status.tsv": "f9ebb46f340974cf7223e923d2a68d77a89fb6afad31c6a39dae37b60ac9580e",
+        "gate1a.ltx": "9e879deef9847f17788faa1c73731efb19bc1819f375b8a282e9a6abb97725b2",
+        "stimulus.mem": "dd1c3d2dd46d5ceaa2f10947fc4fb972eb6eb77d65b9cf23aa5705b9daf13be9",
+        "project/gate1a.runs/impl_1/thermo5_gate1a_top_routed.dcp": "4facf50fd147afdec7df6f0981044aa61cc1fa1a8a2fc45dced72e3ea9058793",
+        "project/gate1a.runs/synth_1/thermo5_gate1a_top.dcp": "ce905cd3b973ec321d7b823bbc7740e2dd598d5ee3870f3b46684a347099dd31"
+      },
+      "wns_ns": -1.193,
+      "whs_ns": 0.01,
+      "drc_errors": 0
+    },
+    "mash11_low": {
+      "local_directory": "runs/g1a/ml",
+      "axis_mhz": 31.25,
+      "core_mhz": 54.6875,
+      "axil_mhz": 100,
+      "synthesis": "COMPLETE",
+      "implementation": "ROUTED",
+      "post_route_reports": "COMPLETE",
+      "clock_timing": "FAIL",
+      "artifacts_sha256": {
+        "cdc.rpt": "3dd7c1b2300f3e9e192b274ae7e8ab42e288d0aa8a0a01ed3110fb2ede8e30c3",
+        "clocks.rpt": "c8f9484655ddc410c2987b93a61d744a3901b115492e18a5bc068b2a130bc5ac",
+        "clock_interaction.rpt": "f944db66ca301029359150828682cdc70dc25700727aea90ffb5675ddc4fd396",
+        "critical_hold.rpt": "275d9c64884bf5bf6ebc00e6fa7fe1950b9927a1ecb8bcb0e54d609d79c0304a",
+        "critical_setup.rpt": "9f380c84921fa8f634a847c35dff3ae381f0c6c1117da85bca4c83e036aca61b",
+        "drc.rpt": "cf3b0fe8513cfa14c29ecb64782bcd7d83a0d6e21da08e967c44b21b5370212d",
+        "exceptions.rpt": "88bce2892fb2e64332497a0ef3d11a26c50051d48b0d5b1083b417afab6658c8",
+        "route.rpt": "021583b2bd3a6957b6b78c6d43f4c04411f806fd47a0ab65170dcc3035508307",
+        "timing.rpt": "1f62cc313906a8cbe1ade3369075db1b17a834dbfd84904e637e4a30f95a4d29",
+        "unconstrained.rpt": "ac31a66379f715a04ab30d3cb4a9138e48243a05037e802f90585bf14408758e",
+        "utilization.rpt": "1c43d87e3aaaab574787019694a5ed6b748c0b495a8cb2211a1770957fcf215c",
+        "status.tsv": "95419365088ec038f019df1dbbaacaa80ceaea720fb4de2470fe425110900c91",
+        "gate1a.ltx": "59cd67ee2e910bc46dfc5ef1a547c144f2d4abd3519a1e27c4dcb47eada24093",
+        "stimulus.mem": "dd1c3d2dd46d5ceaa2f10947fc4fb972eb6eb77d65b9cf23aa5705b9daf13be9",
+        "project/gate1a.runs/impl_1/thermo5_gate1a_top_routed.dcp": "0d1d44dbc0eee1e2383363b9eeae38947fc1bdf63d1bb1f307cad91e4a8f2f9b",
+        "project/gate1a.runs/synth_1/thermo5_gate1a_top.dcp": "2d32606c6f83aca201193c8bbc8fc9ef564b738dbda3226ae3a02c0d9ef2d0d3"
+      },
+      "wns_ns": -1.272,
+      "whs_ns": 0.005,
+      "drc_errors": 0
+    },
+    "ef1_full": {
+      "local_directory": "runs/g1a/ef",
+      "axis_mhz": 125,
+      "core_mhz": 218.75,
+      "axil_mhz": 100,
+      "synthesis": "NOT_RUN",
+      "implementation": "RUNNING",
+      "post_route_reports": "NOT_RUN",
+      "clock_timing": "NOT_RUN",
+      "artifacts_sha256": {}
+    },
+    "mash11_full": {
+      "local_directory": "runs/g1a/mf",
+      "axis_mhz": 125,
+      "core_mhz": 218.75,
+      "axil_mhz": 100,
+      "synthesis": "NOT_RUN",
+      "implementation": "RUNNING",
+      "post_route_reports": "NOT_RUN",
+      "clock_timing": "NOT_RUN",
+      "artifacts_sha256": {}
+    }
+  },
+  "xsim": {
+    "ef1_low": {
+      "local_directory": "runs/g1a/final-ef1-low",
+      "protocol": "PASS",
+      "golden_comparison": "PASS",
+      "matched_cases": [
+        "normal",
+        "random",
+        "backpressure",
+        "commit",
+        "restart",
+        "reset"
+      ],
+      "artifacts_sha256": {
+        "stimulus.mem": "5903a44c760715566bd41da5dd64280a99a7ba367645f0ec1af5047a0a45c219",
+        "oracle.json": "9efe35e0567fffef6cb4f1223b08b4eab352b4380b2d9abf390a245c2c6a2214",
+        "expected_backpressure.mem": "d3ba117b73fbb2cb7abd131763414fc274cec9a5313014b23d8fa79e1c7bade5",
+        "expected_commit.mem": "975a23f9f5e204ae5f33ab3ca36c3adac0a3fb73afbb53920dfedfb4ca2b8902",
+        "expected_normal.mem": "1ed73c4e84ac07007d5d1acc4797d7e22972aa5004454b07fd4ce59ba253a3c2",
+        "expected_random.mem": "d3ba117b73fbb2cb7abd131763414fc274cec9a5313014b23d8fa79e1c7bade5",
+        "expected_reset.mem": "d3ba117b73fbb2cb7abd131763414fc274cec9a5313014b23d8fa79e1c7bade5",
+        "expected_restart.mem": "c125f4f485b09b79850b6e644be4790b076547378e3b447c2466901fb14abab1",
+        "project/gate1a.sim/sim_1/behav/xsim/simulate.log": "0934f142bd513b17939f3e51d9e1703efa4d53de6b17a693bef057eb7bf97c3e",
+        "project/gate1a.sim/sim_1/behav/xsim/capture.csv": "4b190b48be464671b410483cda790faebc6b68b869f052d7ea6330edc6afa28e",
+        "golden_compare.log": "df493ed16bcce12bba6b9fdcf38ef236b25da8cfc8ec0d48c8fa0aa7d69d968f"
+      }
+    },
+    "mash11_low": {
+      "local_directory": "runs/g1a/final-mash11-low",
+      "protocol": "PASS",
+      "golden_comparison": "PASS",
+      "matched_cases": [
+        "normal",
+        "random",
+        "backpressure",
+        "commit",
+        "restart",
+        "reset"
+      ],
+      "artifacts_sha256": {
+        "stimulus.mem": "5903a44c760715566bd41da5dd64280a99a7ba367645f0ec1af5047a0a45c219",
+        "oracle.json": "84221a2768061c131cb02fb2961245812d310e0395dd4dab25d2ebe1ef056dee",
+        "expected_backpressure.mem": "a6ed4f2d9abf08103b2e0f4d894a183148aca515ad2c5f8e73be415d8cdc294a",
+        "expected_commit.mem": "a6ed4f2d9abf08103b2e0f4d894a183148aca515ad2c5f8e73be415d8cdc294a",
+        "expected_normal.mem": "a6ed4f2d9abf08103b2e0f4d894a183148aca515ad2c5f8e73be415d8cdc294a",
+        "expected_random.mem": "a6ed4f2d9abf08103b2e0f4d894a183148aca515ad2c5f8e73be415d8cdc294a",
+        "expected_reset.mem": "a6ed4f2d9abf08103b2e0f4d894a183148aca515ad2c5f8e73be415d8cdc294a",
+        "expected_restart.mem": "2528fcd6c17e85f5125f6a239f1958162703eb1e17558a3953d68c5d1e888f45",
+        "project/gate1a.sim/sim_1/behav/xsim/simulate.log": "bffdde68e66f23e7866b2a50e8ea612c07a042ebeb39e6d4e9d6aae360dd21cf",
+        "project/gate1a.sim/sim_1/behav/xsim/capture.csv": "72b28c5420c75a632a1e36409c32889cc49813dace01e6724bc3100846f2b55a",
+        "golden_compare.log": "df493ed16bcce12bba6b9fdcf38ef236b25da8cfc8ec0d48c8fa0aa7d69d968f"
+      }
+    },
+    "ef1_full": {
+      "local_directory": "runs/g1a/final-ef1-full",
+      "protocol": "PASS",
+      "golden_comparison": "PASS",
+      "matched_cases": [
+        "normal",
+        "random",
+        "backpressure",
+        "commit",
+        "restart",
+        "reset"
+      ],
+      "artifacts_sha256": {
+        "stimulus.mem": "5903a44c760715566bd41da5dd64280a99a7ba367645f0ec1af5047a0a45c219",
+        "oracle.json": "9efe35e0567fffef6cb4f1223b08b4eab352b4380b2d9abf390a245c2c6a2214",
+        "expected_backpressure.mem": "d3ba117b73fbb2cb7abd131763414fc274cec9a5313014b23d8fa79e1c7bade5",
+        "expected_commit.mem": "975a23f9f5e204ae5f33ab3ca36c3adac0a3fb73afbb53920dfedfb4ca2b8902",
+        "expected_normal.mem": "1ed73c4e84ac07007d5d1acc4797d7e22972aa5004454b07fd4ce59ba253a3c2",
+        "expected_random.mem": "d3ba117b73fbb2cb7abd131763414fc274cec9a5313014b23d8fa79e1c7bade5",
+        "expected_reset.mem": "d3ba117b73fbb2cb7abd131763414fc274cec9a5313014b23d8fa79e1c7bade5",
+        "expected_restart.mem": "c125f4f485b09b79850b6e644be4790b076547378e3b447c2466901fb14abab1",
+        "project/gate1a.sim/sim_1/behav/xsim/simulate.log": "822670fe416e722cf82eeb407123b402ee7f82f2a9c4fee8d8149ab63e188037",
+        "project/gate1a.sim/sim_1/behav/xsim/capture.csv": "4b190b48be464671b410483cda790faebc6b68b869f052d7ea6330edc6afa28e",
+        "golden_compare.log": "df493ed16bcce12bba6b9fdcf38ef236b25da8cfc8ec0d48c8fa0aa7d69d968f"
+      }
+    },
+    "mash11_full": {
+      "local_directory": "runs/g1a/final-mash11-full",
+      "protocol": "PASS",
+      "golden_comparison": "PASS",
+      "matched_cases": [
+        "normal",
+        "random",
+        "backpressure",
+        "commit",
+        "restart",
+        "reset"
+      ],
+      "artifacts_sha256": {
+        "stimulus.mem": "5903a44c760715566bd41da5dd64280a99a7ba367645f0ec1af5047a0a45c219",
+        "oracle.json": "84221a2768061c131cb02fb2961245812d310e0395dd4dab25d2ebe1ef056dee",
+        "expected_backpressure.mem": "a6ed4f2d9abf08103b2e0f4d894a183148aca515ad2c5f8e73be415d8cdc294a",
+        "expected_commit.mem": "a6ed4f2d9abf08103b2e0f4d894a183148aca515ad2c5f8e73be415d8cdc294a",
+        "expected_normal.mem": "a6ed4f2d9abf08103b2e0f4d894a183148aca515ad2c5f8e73be415d8cdc294a",
+        "expected_random.mem": "a6ed4f2d9abf08103b2e0f4d894a183148aca515ad2c5f8e73be415d8cdc294a",
+        "expected_reset.mem": "a6ed4f2d9abf08103b2e0f4d894a183148aca515ad2c5f8e73be415d8cdc294a",
+        "expected_restart.mem": "2528fcd6c17e85f5125f6a239f1958162703eb1e17558a3953d68c5d1e888f45",
+        "project/gate1a.sim/sim_1/behav/xsim/simulate.log": "201161a7870d713191c5afc16a4ee41170e777bcb3a92158c4b9b74a00f52264",
+        "project/gate1a.sim/sim_1/behav/xsim/capture.csv": "72b28c5420c75a632a1e36409c32889cc49813dace01e6724bc3100846f2b55a",
+        "golden_compare.log": "df493ed16bcce12bba6b9fdcf38ef236b25da8cfc8ec0d48c8fa0aa7d69d968f"
+      }
+    }
+  },
+  "baseline_regressions_sha256": {
+    "vcs_baseline.log": "9b493b2b1c3fe883d8cb8af28f2aadffb362375ac31dcad07fb5f472bf3d1a26",
+    "directed_baseline.log": "09f12d611f139dd399dda72b8599a1b7ac804ba8b4921d65f6ef0e57d1f16714",
+    "vcs_skus.log": "5fc21da004646425745c5bda719af37abb917548830b751a813de9f930358e8a",
+    "golden_negative.log": "88614877a8b196f1e0885d6227222301756c9b4b62855652d47abdec9b4d8a8c"
+  },
+  "hardware": {
+    "jtag_target_count": 0,
+    "board_available": "BLOCKED",
+    "programming": "NOT_RUN",
+    "ila_capture": "NOT_RUN",
+    "bram_readout": "NOT_RUN"
+  }
+}

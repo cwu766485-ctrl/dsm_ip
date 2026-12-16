@@ -31,6 +31,19 @@ The Tcl flow uses the canonical FPGA filelist for each SKU and records the route
 
 Python generates stimulus and independent numeric oracle words via the frozen bit-true model. XSim exports accepted words from the BRAM read port for the Python checker to validate all four PA planes. Intentional underflow has a protocol assertion and a subsequent reset/recovery check. All comparisons use actual transfer order.
 
+The full-rate implementation can also reuse the corresponding SKU's low-rate
+unplaced optimized checkpoint after the low build completes. The command adjusts
+the MMCM dividers, verifies 125 and 218.75 MHz, then runs placement and routing
+at those frequencies with the RuntimeOptimized routing directive. Use a fresh
+output directory for each SKU. The source
+build above also runs synthesis and optimization from scratch.
+
+```powershell
+$vivado = 'D:/AMDDesignTools/2026.1/Vivado/bin/vivado.bat'
+& $vivado -mode batch -nojournal -nolog -source fpga/zu15eg/gate1a/retarget_full.tcl -tclargs ef1 runs/g1a/el runs/g1a/ef
+& $vivado -mode batch -nojournal -nolog -source fpga/zu15eg/gate1a/retarget_full.tcl -tclargs mash11 runs/g1a/ml runs/g1a/mf
+```
+
 If implementation was interrupted, resume from the latest completed
 checkpoint. This preserves the original synthesis and optimization outputs.
 
