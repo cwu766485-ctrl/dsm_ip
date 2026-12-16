@@ -87,15 +87,15 @@ def crosscheck_route(root, label, config):
 
 def crosscheck_synthesis(root, folder):
     out = root / folder
-    finished = re.search(r"(?m)^GATE1B_SYNTH_REPORTS_COMPLETE\s*$",
-                         markers(out / "vivado.log")) is not None
-    reports = (*SYNTH_REPORTS, CHECKPOINTS[0], "profile.tsv")
+    finished = any(re.search(r"(?m)^GATE1B_SYNTH_REPORTS_COMPLETE\s*$", markers(out / log))
+                   for log in ("vivado.log", "synth_report.log"))
+    reports = (*SYNTH_REPORTS, CHECKPOINTS[0], "profile.tsv", "primary_synthesis.xdc")
     return {
         "output_directory": folder,
         "axis_mhz": 125, "core_mhz": 218.75, "axil_mhz": 218.75,
         "synthesis": "COMPLETE" if finished and all((out / p).is_file() for p in reports)
                      else "PENDING",
-        "artifacts_sha256": artifacts(out, reports),
+        "artifacts_sha256": artifacts(out, (*reports, "synth_report.log")),
     }
 
 
@@ -121,7 +121,10 @@ def main():
         "vcs_baseline": "vcs.runner.log",
         "negative_checker": "negative.runner.log",
         "directed_axis_data_baseline": "directed-baseline.runner.log",
-        "legacy_ooc": "ooc.runner.log",
+        "legacy_ooc_runner": "ooc.runner.log",
+        "legacy_ooc_tool": "vivado.log",
+        "legacy_ooc_timing_result": "ooc/summary.csv",
+        "legacy_ooc_cdc": "ooc/cdc.rpt",
     }
     output = {
         "gate1a_revision": "86923d9d",

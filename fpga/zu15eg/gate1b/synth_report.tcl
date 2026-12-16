@@ -1,4 +1,8 @@
 # Synthesis evidence only. Interconnect delays require implementation.
+# A reopened synthesis run can omit constraints marked synthesis-only.
+if {![llength [get_clocks -quiet board_refclk]]} {
+  read_xdc [file join $out primary_synthesis.xdc]
+}
 foreach {pin period} {CLKOUT0 8.0 CLKOUT1 4.57142857} {
   set clk [get_clocks -of_objects [get_pins clocks/$pin]]
   if {[llength $clk] != 1 || abs([get_property PERIOD $clk] - $period) > 0.005} {
