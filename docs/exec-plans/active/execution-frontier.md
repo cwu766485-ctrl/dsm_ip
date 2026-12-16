@@ -2,11 +2,7 @@
 
 ## V1.11 XCZU15EG Gate 1B (2026-12-16)
 
-EF1 half-rate routed at AXIS 62.5 MHz and core 109.375 MHz. Its setup
-WNS improved from -1.193 ns to +0.301 ns, WHS is +0.010 ns, and both
-TNS and THS are zero. The route has zero DRC errors, unconstrained
-internal endpoints and CDC critical findings. Vivado generated the EF1 half-rate image.
-MASH11 and full-rate synthesis profiles are in the serial queue.
+Both half-rate profiles and MASH11 quarter-rate qualified for images. Half-rate WNS is +0.301 ns (EF1) and +0.262 ns (MASH11). Clean full-rate syntheses and critical path estimates are available. Gate 1C can evaluate the centered-cubic pipeline and placement plan.
 
 The matched Generic FIFO simulations pass both half-rate SKUs and
 MASH11 quarter-rate, including reset during an active partial frame.
