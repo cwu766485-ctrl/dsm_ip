@@ -21,6 +21,7 @@ module thermo5_stimulus_integrity_tb;
   logic [31:0] committed_data, captured_data;
 
   assign bus.src_ready=bus.core_enable && bus.src_rst_n;
+  assign bus.pa_valid=4'h0;
   assign axil.awready=axil.aresetn && !seen_aw && !axil.bvalid;
   assign axil.wready=axil.aresetn && !seen_w && !axil.bvalid;
   assign axil.arready=axil.aresetn && !axil.rvalid;

@@ -107,12 +107,44 @@ class thermo5_stimulus_axil_mutant extends thermo5_axil_driver;
   endtask
 endclass
 
+class thermo5_stimulus_pa_sink_mutant extends thermo5_pa_sink_driver;
+  `uvm_component_utils(thermo5_stimulus_pa_sink_mutant)
+  string mode;
+  bit fault_injected;
+  function new(string name, uvm_component parent); super.new(name,parent); endfunction
+  virtual task drive_ready(input logic [3:0] ready);
+    void'($value$plusargs("STIM_QUAL=%s",mode));
+    if (!fault_injected && ready === 4'b0101) begin
+      case (mode)
+        "pa_ready_mask": begin
+          fault_injected=1'b1;
+          super.drive_ready(4'b0100);
+          return;
+        end
+        "pa_ready_unknown": begin
+          fault_injected=1'b1;
+          super.drive_ready(4'b10x1);
+          return;
+        end
+        "pa_ready_stale": begin
+          fault_injected=1'b1;
+          return;
+        end
+        default: ;
+      endcase
+    end
+    super.drive_ready(ready);
+  endtask
+endclass
+
 class thermo5_stimulus_integrity_test extends uvm_test;
   `uvm_component_utils(thermo5_stimulus_integrity_test)
   virtual thermo5_sku_if bus;
   virtual thermo5_axil_if axil_vif;
   thermo5_source_agent source;
   thermo5_axil_agent axil;
+  thermo5_pa_sink_agent pa_sink;
+  thermo5_sku_config pa_cfg;
   thermo5_stimulus_fault_catcher catcher;
   string mode;
 
@@ -124,11 +156,19 @@ class thermo5_stimulus_integrity_test extends uvm_test;
         !uvm_config_db#(virtual thermo5_axil_if)::get(this,"","axil_vif",axil_vif) ||
         !$value$plusargs("STIM_QUAL=%s",mode))
       `uvm_fatal("STIM_QUAL_CONFIG","Qualification requires both pin interfaces and a case name")
+    pa_cfg=thermo5_sku_config::type_id::create("pa_cfg");
+    pa_cfg.pa_sink_active=1'b1;
+    pa_cfg.manual_pa_ready=1'b1;
+    pa_cfg.random_pa_ready=1'b0;
+    pa_cfg.core_words=0;
+    uvm_config_db#(thermo5_sku_config)::set(this,"pa_sink*","cfg",pa_cfg);
     uvm_config_db#(virtual thermo5_axil_if)::set(this,"axil.*","vif",axil_vif);
     thermo5_source_driver::type_id::set_type_override(thermo5_stimulus_source_mutant::get_type());
     thermo5_axil_driver::type_id::set_type_override(thermo5_stimulus_axil_mutant::get_type());
+    thermo5_pa_sink_driver::type_id::set_type_override(thermo5_stimulus_pa_sink_mutant::get_type());
     source=thermo5_source_agent::type_id::create("source",this);
     axil=thermo5_axil_agent::type_id::create("axil",this);
+    pa_sink=thermo5_pa_sink_agent::type_id::create("pa_sink",this);
   endfunction
 
   task send_axis();
@@ -168,12 +208,15 @@ class thermo5_stimulus_integrity_test extends uvm_test;
       "source_early": catcher.expected["STIM_TIMING"]=1;
       "axil_payload": catcher.expected["STIM_PAYLOAD"]=2;
       "axil_duplicate": catcher.expected["STIM_EXTRA"]=3;
-      "clean", "axis_reset", "axil_reset", "axil_reset_response": begin end
+      "pa_ready_mask", "pa_ready_stale": catcher.expected["PA_STIM_MASK"]=1;
+      "pa_ready_unknown": catcher.expected["PA_STIM_UNKNOWN"]=1;
+      "clean", "axis_reset", "axil_reset", "axil_reset_response", "pa_ready_random_clean": begin end
       default: `uvm_fatal("STIM_QUAL_CONFIG",{"Unknown case ",mode})
     endcase
     uvm_report_cb::add(source.stimulus_checker,catcher);
     uvm_report_cb::add(source.monitor,catcher);
     uvm_report_cb::add(axil.stimulus_checker,catcher);
+    uvm_report_cb::add(pa_sink.ready_stimulus_checker,catcher);
     repeat(4) @(negedge bus.src_clk);
     bus.src_rst_n=1;
     bus.core_rst_n=1;
@@ -236,11 +279,31 @@ class thermo5_stimulus_integrity_test extends uvm_test;
         seq=make_write();
         seq.start(axil.sequencer);
       end
+      "pa_ready_random_clean": begin
+        pa_sink.set_ready(4'b1010);
+        pa_sink.set_ready(4'b0000);
+        pa_sink.set_ready(4'b1111);
+        pa_cfg.manual_pa_ready=1'b0;
+        pa_cfg.random_pa_ready=1'b1;
+        pa_cfg.random_partial_pa_ready=1'b1;
+        pa_cfg.pa_stall_percent=50;
+        repeat(20) @(posedge bus.core_clk);
+        pa_sink.set_ready(4'hf);
+      end
+      "pa_ready_mask", "pa_ready_unknown", "pa_ready_stale": begin
+        pa_sink.set_ready(4'b0101);
+        pa_sink.set_ready(4'hf);
+      end
       default: send_axis();
     endcase
     repeat(3) @(negedge axil_vif.aclk);
-    if (mode=="clean" && (source.stimulus_checker.matched!=2 || axil.stimulus_checker.matched!=3))
-      `uvm_fatal("STIM_QUAL_CLEAN","Both independent agents must account for every clean request")
+    if (mode=="clean" && (source.stimulus_checker.matched!=2 || axil.stimulus_checker.matched!=3 ||
+                          pa_sink.ready_stimulus_checker.matched==0))
+      `uvm_fatal("STIM_QUAL_CLEAN","All independent agents must account for every clean request")
+    if (mode=="pa_ready_random_clean" &&
+        (pa_sink.ready_stimulus_checker.manual_matched==0 ||
+         pa_sink.ready_stimulus_checker.random_matched==0))
+      `uvm_fatal("STIM_QUAL_CLEAN","PA ready checker must match both manual and random masks")
     if (mode=="axis_reset" &&
         (source.stimulus_checker.carried!=1 || source.stimulus_checker.matched!=1))
       `uvm_fatal("STIM_QUAL_RESET","AXIS reset must preserve exactly one held beat")

@@ -3,6 +3,7 @@ class thermo5_pa_monitor extends uvm_component;
 
   virtual thermo5_sku_if vif;
   uvm_analysis_port#(thermo5_pa_word) ap;
+  uvm_analysis_port#(thermo5_pa_ready_pins_t) ready_pins_ap;
   bit stalled = 0;
   logic [63:0] stalled_data[4];
   int stall_cycles = 0;
@@ -19,6 +20,7 @@ class thermo5_pa_monitor extends uvm_component;
 
   function new(string name, uvm_component parent);
     super.new(name,parent); ap=new("ap",this);
+    ready_pins_ap=new("ready_pins_ap",this);
   endfunction
 
   function void build_phase(uvm_phase phase);
@@ -39,9 +41,13 @@ class thermo5_pa_monitor extends uvm_component;
 
   task run_phase(uvm_phase phase);
     thermo5_pa_word tr;
+    thermo5_pa_ready_pins_t ready_pins;
     logic [63:0] sampled_plane[4];
     forever begin
       @(posedge vif.core_clk);
+      ready_pins.reset_n=vif.core_rst_n;
+      ready_pins.ready=vif.pa_ready;
+      ready_pins_ap.write(ready_pins);
       if (vif.core_rst_n) begin
         reset_active=0;
         if ((vif.pa_valid == 4'h0) && output_started && accepted_words < cfg.core_words) begin

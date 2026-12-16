@@ -1,3 +1,9 @@
+## 2026-12-16 23:25 CST — PA sink pa_ready stimulus integrity checker
+
+- Added `thermo5_pa_ready_stimulus_checker` (`verification/uvm/env/thermo5/scoreboard/thermo5_pa_ready_stimulus_checker.svh`) and integrated it into `thermo5_pa_sink_agent` (`UVM_ACTIVE` mode) via `thermo5_pa_sink_driver.ready_plan_ap` and `thermo5_pa_monitor.ready_pins_ap`, auditing both manual and randomized `pa_ready[3:0]` masks without altering product RTL (`rtl/`).
+- Extended `thermo5_stimulus_integrity_test.svh`, `thermo5_stimulus_integrity_tb.sv`, and `verification/regression/run_stimulus_integrity_qualification.py` with 4 new `pa_ready` qualification scenarios (`pa_ready_random_clean`, `pa_ready_mask`, `pa_ready_unknown`, `pa_ready_stale`).
+- Verified `make dv-stimulus` (`20/20` cases PASS), real EF1 DUT VCS runs (`dsm-v13-ef1-axil-config`: config, random packet, stop/restart, `0` UVM errors/warnings/fatals), and `make dv-check`.
+
 ## 2026-12-16 22:50 CST — Remove 6 legacy RTL symlinks and migrate script references
 
 - Migrated active formal, audit, and refmodel script references from the 6 legacy compatibility symlink paths under `rtl/{tx_bandpass_if,dpd,interp}/` to their canonical `rtl/core/` and `rtl/datapath/` locations (`verification/formal/run_dsm_v13_mash11_reachability_fpv.py`, `run_thermo5_axil_outstanding_fpv.py`, `run_thermo5_scoped_formal.py`, `run_thermo5_source_frame_contract_fpv.py`, `verification/uvm/refmodel/python/package_thermo5_tx_final_ablation.py`, `tools/hw/audit_thermo5_dpd_payload_hold_fpv.py`, `audit_thermo5_dpd_vector_ready_formal.py`, `thermo5_coverage_reason_report.py`).

@@ -15,6 +15,7 @@ CASES = (
     "source_payload", "source_sideband", "source_drop",
     "source_duplicate", "source_never_launch", "source_withdraw", "source_pending", "source_early",
     "axil_payload", "axil_wdata", "axil_drop_w", "axil_duplicate",
+    "pa_ready_random_clean", "pa_ready_mask", "pa_ready_unknown", "pa_ready_stale",
 )
 
 

@@ -35,6 +35,7 @@ package thermo5_sku_uvm_pkg;
   `uvm_analysis_imp_decl(_pa_cov)
   `include "event_bus/thermo5_transaction_event.svh"
   `include "scoreboard/thermo5_stimulus_checker.svh"
+  `include "scoreboard/thermo5_pa_ready_stimulus_checker.svh"
   `include "thermo5_source_sequencer.svh"
   `include "thermo5_source_driver.svh"
   `include "thermo5_source_monitor.svh"
