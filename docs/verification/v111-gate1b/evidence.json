@@ -1,0 +1,166 @@
+{
+  "gate1a_revision": "86923d9d",
+  "frozen_release": "2c81f4b",
+  "part": "xczu15eg-ffvb1156-2-i",
+  "vivado": "2026.1 (SW Build 6511674)",
+  "local_run_directory": "runs/g1b",
+  "board": {
+    "jtag_target_count": 0,
+    "access": "BLOCKED",
+    "tests": "NOT_RUN"
+  },
+  "routes": {
+    "ef1_half": {
+      "output_directory": "eh",
+      "axis_mhz": 62.5,
+      "core_mhz": 109.375,
+      "axil_mhz": 109.375,
+      "fifo": "generic",
+      "simulation_directory": "ehs3",
+      "golden_cases_passed": 6,
+      "simulation": "PASS",
+      "build_artifacts_sha256": {
+        "status.tsv": "5450fc1053d2e5e4f4ad16bbee0a4a2d96f97251806248e61b82c2d240bdc1af",
+        "timing.rpt": "b055597ed9fa434179aeb08609b532c82e377c9d4c6b5504499785d66e6dc400",
+        "critical_setup.rpt": "085ab9d7129c512a92668930a4e80ec55b2cf9e254a0d157df9bbb12b91d8412",
+        "critical_hold.rpt": "139dbd2e33a39a4921e32f4563d0c79464a9fc8c1cbdb8b631539076da96c17c",
+        "clock_interaction.rpt": "8ad6aa659e49241b7e42e6eae80b69e56acfc8c887cea750703178eff011a6e5",
+        "cdc.rpt": "6f7e642d947461b32ec3c5030b244640d4f502e6671d9cc63b9d51ecca387185",
+        "drc.rpt": "a2499c86e92a5aabbf6309efce4871c677441208dc5d81207e4d72cdc6df711b",
+        "utilization.rpt": "f0b5119dd163115033f10a7ebbb464e8961236e9c3ce8d0f6f18d3631d5e2685",
+        "exceptions.rpt": "a76f9925f2b2836ccf9eee82daabe797a5981273244f61e6a77642af4abf8dc3",
+        "unconstrained.rpt": "e9bcf8cbd148b93b34f6970aaba1765107861e12175506c2f3f7cddb77b487c8",
+        "route.rpt": "6be7a8b4a8ac6842353e1c026d3fdfc11794bf8677bfb53db506391707f031a4",
+        "clocks.rpt": "e19f4e173bfdbf317958f7d011a23ca315f164d65c7d3898b7a32ea9a5c9142d",
+        "project/gate1b.runs/synth_1/thermo5_gate1b_top.dcp": "26d5777b793bfc1070ed10249cac48333b3172347fbe6b5d7f770868ed323524",
+        "project/gate1b.runs/impl_1/thermo5_gate1b_top_opt.dcp": "7e48684e3ab7c0d482c77d1d4867a062f05c22d0ddb4817ba8952f288e242fbf",
+        "project/gate1b.runs/impl_1/thermo5_gate1b_top_placed.dcp": "8161e04e24fe670226b4ec473c87513f0d77882f6bd127c5ffb39b578c16e047",
+        "project/gate1b.runs/impl_1/thermo5_gate1b_top_routed.dcp": "ebd230bab3cee107433e8b1a879af114db93326172ab0feeeedd17bb39aba239",
+        "gate1b.bit": "571a8984efcde4df6c1cceb2beb1594dd6eccd47cc0b35a63fe4c537cba9a10d",
+        "gate1b.ltx": "9e879deef9847f17788faa1c73731efb19bc1819f375b8a282e9a6abb97725b2",
+        "profile.tsv": "81f6f8a40ed94b05295603e02787dc5675df0583fb1b4e83489a3b1be8a29c9e"
+      },
+      "simulation_evidence_sha256": {
+        "profile.tsv": "81f6f8a40ed94b05295603e02787dc5675df0583fb1b4e83489a3b1be8a29c9e",
+        "golden_compare.log": "df493ed16bcce12bba6b9fdcf38ef236b25da8cfc8ec0d48c8fa0aa7d69d968f",
+        "project/gate1b.sim/sim_1/behav/xsim/simulate.log": "56c8a3daf125adbeb7f0eeaa8e2fc151980de5134d1c35b28f85df7410e2bb4a",
+        "project/gate1b.sim/sim_1/behav/xsim/capture.csv": "4b190b48be464671b410483cda790faebc6b68b869f052d7ea6330edc6afa28e"
+      },
+      "wns_ns": 0.301,
+      "tns_ns": 0.0,
+      "setup_failing": 0,
+      "whs_ns": 0.01,
+      "ths_ns": 0.0,
+      "hold_failing": 0,
+      "wpws_ns": 0.75,
+      "tpws_ns": 0.0,
+      "pulse_failing": 0,
+      "drc_errors": 0,
+      "cdc_critical": 0,
+      "no_clock": 0,
+      "unconstrained_internal_endpoints": 0,
+      "no_input_delay": 0,
+      "no_output_delay": 0,
+      "fully_routed": true,
+      "timing_gate": "PASS",
+      "image": "GENERATED",
+      "image_log_sha256": "0168e1320fa3ff8affb08780b45f773a4234c7d483514ae8949488c3583cd444"
+    },
+    "mash11_quarter": {
+      "output_directory": "mq",
+      "axis_mhz": 31.25,
+      "core_mhz": 54.6875,
+      "axil_mhz": 54.6875,
+      "fifo": "generic",
+      "simulation_directory": "mqs3",
+      "golden_cases_passed": 6,
+      "simulation": "PASS",
+      "build_artifacts_sha256": {},
+      "simulation_evidence_sha256": {
+        "profile.tsv": "fb7e46dc968540c111ba3a2e2cad6d3786c3f274662aac447b419017fafbcd43",
+        "golden_compare.log": "df493ed16bcce12bba6b9fdcf38ef236b25da8cfc8ec0d48c8fa0aa7d69d968f",
+        "project/gate1b.sim/sim_1/behav/xsim/simulate.log": "145f42b36dcb35c4049da647eee8989c06f1ad8222d11e43e2d7bebc2e037560",
+        "project/gate1b.sim/sim_1/behav/xsim/capture.csv": "72b28c5420c75a632a1e36409c32889cc49813dace01e6724bc3100846f2b55a"
+      },
+      "timing_gate": "PENDING"
+    },
+    "mash11_half": {
+      "output_directory": "mh",
+      "axis_mhz": 62.5,
+      "core_mhz": 109.375,
+      "axil_mhz": 109.375,
+      "fifo": "generic",
+      "simulation_directory": "mhs3",
+      "golden_cases_passed": 6,
+      "simulation": "PASS",
+      "build_artifacts_sha256": {},
+      "simulation_evidence_sha256": {
+        "profile.tsv": "fe3fd1411fd522b8746e8fc529c8785a5be444bf94fb03b4064f821528206fb9",
+        "golden_compare.log": "df493ed16bcce12bba6b9fdcf38ef236b25da8cfc8ec0d48c8fa0aa7d69d968f",
+        "project/gate1b.sim/sim_1/behav/xsim/simulate.log": "56c8a3daf125adbeb7f0eeaa8e2fc151980de5134d1c35b28f85df7410e2bb4a",
+        "project/gate1b.sim/sim_1/behav/xsim/capture.csv": "72b28c5420c75a632a1e36409c32889cc49813dace01e6724bc3100846f2b55a"
+      },
+      "timing_gate": "PENDING"
+    }
+  },
+  "full_rate": {
+    "ef1_full": {
+      "output_directory": "ef",
+      "axis_mhz": 125,
+      "core_mhz": 218.75,
+      "axil_mhz": 218.75,
+      "synthesis": "PENDING",
+      "artifacts_sha256": {}
+    },
+    "mash11_full": {
+      "output_directory": "mf",
+      "axis_mhz": 125,
+      "core_mhz": 218.75,
+      "axil_mhz": 218.75,
+      "synthesis": "PENDING",
+      "artifacts_sha256": {}
+    }
+  },
+  "supporting_evidence_sha256": {
+    "gate1a_ef1_replay": {
+      "path": "base-e/golden_compare.log",
+      "sha256": "df493ed16bcce12bba6b9fdcf38ef236b25da8cfc8ec0d48c8fa0aa7d69d968f"
+    },
+    "gate1a_mash11_replay": {
+      "path": "base-m/golden_compare.log",
+      "sha256": "df493ed16bcce12bba6b9fdcf38ef236b25da8cfc8ec0d48c8fa0aa7d69d968f"
+    },
+    "xpm_gearbox": {
+      "path": "directed-xpm/console_xsim.log",
+      "sha256": "ec597e699b2548190497efe06c5fae664e829a9de43b1a25c55f22faf1c8baad"
+    },
+    "generic_fifo_stress": {
+      "path": "fg2/vivado.log",
+      "sha256": "748ab1577be0beb1898c72bf5a20474ce8538c053c93daebb226c4e4433efa4b"
+    },
+    "xpm_fifo_stress": {
+      "path": "fx2/vivado.log",
+      "sha256": "2c5b1d1fc08af1f2f3c86daec5419c4344716ba350a6599d0e3318f3e2b76b29"
+    },
+    "ef1_xpm_restart": {
+      "path": "sxe/vivado.log",
+      "sha256": "3ce09af3916a76dadebfd87c343ccccabe4293ab00cafbd1ccc118a3c9b23035"
+    },
+    "mash11_xpm_restart_half": {
+      "path": "sm/vivado.log",
+      "sha256": "d65921118b13e2058b475d2cb6c04cda24f31ffa1e98066cccb911d3c4fbf555"
+    },
+    "mash11_xpm_restart_quarter": {
+      "path": "sxml/vivado.log",
+      "sha256": "138f0ddcd55f9fd22f1d6c3e82f8198f06fac23bf53d1413b3b0121455bc6aa9"
+    },
+    "vcs_baseline": {
+      "path": "vcs.runner.log",
+      "sha256": "cb383bdec3471465456b492b7f47cde412cd44cbe69fb034ca6fd5d117e5ea68"
+    },
+    "negative_checker": {
+      "path": "negative.runner.log",
+      "sha256": "41181e8060892e34944bc1c56715146a9dc9729775d0fbfffefb1dbfd8636e96"
+    }
+  }
+}

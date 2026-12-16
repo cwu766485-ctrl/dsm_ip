@@ -1,3 +1,17 @@
+## 2026-12-16 18:22 CST - V1.11 FPGA prototyping Gate 1B
+
+- Added the Gate 1B wrapper, separate Vivado flows, proof-scoped Generic
+  FIFO payload delay, reset epoch, and image qualification under
+  `fpga/zu15eg/gate1b/`.
+- Verified 60 hashed Gate 1A implementation artifacts. Gate 1A baseline
+  XSim and replay, three Generic Gate 1B profiles, both FIFO stress builds,
+  the XPM directed gearbox test, the negative checker and frozen VCS
+  regression ran. XPM startup on a drained restart remains open.
+- EF1 half-rate routed with WNS +0.301 ns, WHS +0.010 ns,
+  TNS/THS zero and zero DRC errors or CDC criticals. Remaining Vivado
+  profiles run serially. See the [Gate 1B report](verification/v111-gate1b/REPORT.md).
+- Board access remains blocked. See the [evidence manifest](verification/v111-gate1b/evidence.json).
+
 ## 2026-12-16 13:50 CST - V1.11 FPGA prototyping Gate 1A
 
 - Added the dual-SKU harness, PL-only top, build and resume Tcl, independent

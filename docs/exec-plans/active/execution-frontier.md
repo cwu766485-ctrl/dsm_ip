@@ -1,5 +1,21 @@
 # Execution frontier
 
+## V1.11 XCZU15EG Gate 1B (2026-12-16)
+
+EF1 half-rate routed at AXIS 62.5 MHz and core 109.375 MHz. Its setup
+WNS improved from -1.193 ns to +0.301 ns, WHS is +0.010 ns, and both
+TNS and THS are zero. The route has zero DRC errors, unconstrained
+internal endpoints and CDC critical findings. Vivado generated the EF1 half-rate image.
+MASH11 and full-rate synthesis profiles are in the serial queue.
+
+The matched Generic FIFO simulations pass both half-rate SKUs and
+MASH11 quarter-rate, including reset during an active partial frame.
+XPM passes FIFO and gearbox tests and reproduces a restart underflow
+in the complete SKU wrapper. Keep XPM as an opt-in diagnostic comparison.
+See the [Gate 1B report](../../verification/v111-gate1b/REPORT.md) and
+[evidence manifest](../../verification/v111-gate1b/evidence.json).
+Board access remains blocked by the zero JTAG target count.
+
 ## V1.11 XCZU15EG Gate 1A (2026-12-16)
 
 The dual-SKU PL-only wrapper and reproducible Vivado 2026.1 flow are in
