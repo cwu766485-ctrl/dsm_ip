@@ -58,6 +58,12 @@ clock and reset behavior documented above.
 & ./fpga/zu15eg/gate1b/image.ps1 -Output runs/g1b/eh -Simulation runs/g1b/ehs
 ```
 
+Vivado on Windows can stall during teardown after reporting `Bitgen Completed
+Successfully`. If it does, run `qualify.py` against the output directory with
+`--image` and verify the image pair has finished writing before stopping that
+specific Vivado process. The wrapper independently checks the pair and prints
+the Vivado exit code after a successful Bitgen.
+
 Generate the JSON manifest and local archive after the tool runs complete.
 
 ```powershell
