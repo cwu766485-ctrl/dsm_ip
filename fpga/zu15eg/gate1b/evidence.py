@@ -20,10 +20,12 @@ SYNTH_REPORTS = (
     "clocks_synth.rpt", "utilization_synth.rpt", "timing_synth.rpt",
     "critical_core_synth.rpt", "fanout_synth.rpt",
 )
+BUS_SKEW_REPORT = "project/gate1b.runs/impl_1/thermo5_gate1b_top_bus_skew_routed.rpt"
 CHECKPOINTS = (
     "project/gate1b.runs/synth_1/thermo5_gate1b_top.dcp",
     "project/gate1b.runs/impl_1/thermo5_gate1b_top_opt.dcp",
     "project/gate1b.runs/impl_1/thermo5_gate1b_top_placed.dcp",
+    "project/gate1b.runs/impl_1/thermo5_gate1b_top_physopt.dcp",
     "project/gate1b.runs/impl_1/thermo5_gate1b_top_routed.dcp",
 )
 
@@ -60,7 +62,7 @@ def crosscheck_route(root, label, config):
         "simulation_directory": sim,
         "golden_cases_passed": cases,
         "simulation": "PASS" if sim_ok else "PENDING",
-        "build_artifacts_sha256": artifacts(out, (*REPORTS, *CHECKPOINTS,
+        "build_artifacts_sha256": artifacts(out, (*REPORTS, BUS_SKEW_REPORT, *CHECKPOINTS,
                                                   "gate1b.bit", "gate1b.ltx",
                                                   "profile.tsv")),
         "simulation_evidence_sha256": artifacts(sims, ("profile.tsv", "golden_compare.log",
@@ -118,6 +120,8 @@ def main():
         "vcs_axil_skus": "vcs-skus.runner.log",
         "vcs_baseline": "vcs.runner.log",
         "negative_checker": "negative.runner.log",
+        "directed_axis_data_baseline": "directed-baseline.runner.log",
+        "legacy_ooc": "ooc.runner.log",
     }
     output = {
         "gate1a_revision": "86923d9d",
@@ -141,6 +145,8 @@ def main():
                     path = root / folder / name
                     if path.is_file():
                         bundle.write(path, f"{folder}/{name}")
+                if (root / folder / BUS_SKEW_REPORT).is_file():
+                    bundle.write(root / folder / BUS_SKEW_REPORT, f"{folder}/bus_skew.rpt")
             for folder in SYNTHESIS.values():
                 for name in SYNTH_REPORTS:
                     path = root / folder / name
