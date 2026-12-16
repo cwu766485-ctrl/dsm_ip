@@ -87,7 +87,7 @@ def main() -> int:
         "source_sha256": {
             str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
             for path in (
-                ROOT / "rtl/tx_bandpass_if/tid32_mash11_weighted_pa_tx.sv",
+                ROOT / "rtl/datapath/dsm/mash11/tid32_mash11_weighted_pa_tx.sv",
                 ROOT / "dv/uvm/formal/dsm_v13_mash11_reachability_harness.sv",
                 ROOT / "dv/uvm/formal/run_dsm_v13_mash11_reachability_fpv.tcl",
                 Path(__file__).resolve(),

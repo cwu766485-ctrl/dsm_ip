@@ -54,7 +54,7 @@ SOURCE_INPUTS = (
     "rtl/dpd/dpd_poly.v",
     "rtl/dpd/dpd_memory_poly_core.v",
     "rtl/dpd/dpd_memory_poly.v",
-    "rtl/dpd/dpd_vector16_memory_poly.sv",
+    "rtl/datapath/dpd/dpd_vector16_memory_poly.sv",
     "rtl/tx_bandpass_if/tid32_cartesian_ef2_fs4_gt_tx.sv",
 )
 

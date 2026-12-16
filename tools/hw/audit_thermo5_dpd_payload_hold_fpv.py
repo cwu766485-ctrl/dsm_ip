@@ -18,7 +18,7 @@ RTL_SOURCES = (
     "rtl/dpd/dpd_poly.v",
     "rtl/dpd/dpd_memory_poly_core.v",
     "rtl/dpd/dpd_memory_poly.v",
-    "rtl/dpd/dpd_vector16_memory_poly.sv",
+    "rtl/datapath/dpd/dpd_vector16_memory_poly.sv",
 )
 FORMAL_SOURCES = (
     "dv/uvm/formal/thermo5_dpd_payload_hold_harness.sv",

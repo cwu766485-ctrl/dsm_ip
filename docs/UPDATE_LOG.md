@@ -1,3 +1,11 @@
+## 2026-12-16 22:50 CST — Remove 6 legacy RTL symlinks and migrate script references
+
+- Migrated active formal, audit, and refmodel script references from the 6 legacy compatibility symlink paths under `rtl/{tx_bandpass_if,dpd,interp}/` to their canonical `rtl/core/` and `rtl/datapath/` locations (`verification/formal/run_dsm_v13_mash11_reachability_fpv.py`, `run_thermo5_axil_outstanding_fpv.py`, `run_thermo5_scoped_formal.py`, `run_thermo5_source_frame_contract_fpv.py`, `verification/uvm/refmodel/python/package_thermo5_tx_final_ablation.py`, `tools/hw/audit_thermo5_dpd_payload_hold_fpv.py`, `audit_thermo5_dpd_vector_ready_formal.py`, `thermo5_coverage_reason_report.py`).
+- Added a 6-entry `LEGACY_RTL_ALIASES` resolution fallback in `tools/hw/thermo5_tx_waiver_pipeline.py` and `tools/hw/thermo5_tx_formal_dispositions.py` so historical Round-8 manifest lookups continue resolving to canonical RTL without editing canonical RTL or historical evidence.
+- Removed the 6 legacy RTL symlinks (`rtl/tx_bandpass_if/tid32_thermo5_axi_lite_axis_frontend_tx.sv`, `rtl/tx_bandpass_if/tid32_thermo5_frontend_tx.sv`, `rtl/dpd/dpd_vector16_memory_poly.sv`, `rtl/interp/dsm_interp_x2_centered_cubic_vector.sv`, `rtl/tx_bandpass_if/tid32_thermo5_fs4_multipa_tx.sv`, `rtl/tx_bandpass_if/tid32_mash11_weighted_pa_tx.sv`) while preserving all canonical RTL and protected assets (`tid32_mash11_weighted_pa_tx_unrolled.sv`, `dsm_core_mash11.sv`, `dpd_vector_elastic_buffer.sv`, `dsm_interp_x2_polyphase_vector.sv`, `rtl/datapath/dsm/experimental/ef2/`).
+- Regenerated `verification/inventory/DV_FILE_INVENTORY.csv`, `DV_TEST_INVENTORY.csv`, `docs/ai-native/inventory.json`, and `docs/ai-native/repository-map.md`.
+- Verified `make dv-check` (including `v15-infrastructure`) and confirmed canonical `rtl/` files are unmodified.
+
 ## 2026-12-14 21:48 CST — UVM stimulus integrity
 
 - Added the stimulus checker and fixture under `verification/uvm/`.

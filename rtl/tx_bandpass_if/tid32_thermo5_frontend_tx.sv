@@ -1,1 +1,0 @@
-../core/tid32_thermo5_frontend_tx.sv

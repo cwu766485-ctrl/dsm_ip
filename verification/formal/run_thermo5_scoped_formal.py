@@ -10,7 +10,7 @@ import time
 
 ROOT=Path(__file__).resolve().parents[2]
 SOURCES=('rtl/axis/dsm_reset_sync.sv','rtl/dpd/dpd_poly.v','rtl/dpd/dpd_memory_poly_core.v', 'rtl/dpd/dpd_memory_poly.v',
-         'rtl/interp/dsm_interp_x2_centered_cubic_vector.sv',
+         'rtl/datapath/interpolation/dsm_interp_x2_centered_cubic_vector.sv',
          'rtl/axis/dsm_async_fifo.sv','rtl/axis/dsm_axis14_to_core8_cdc.sv',
          'dv/uvm/formal/thermo5_reset_harness.sv',
          'dv/uvm/formal/thermo5_dpd_counter_harness.sv',

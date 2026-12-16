@@ -109,11 +109,24 @@ def _source_hash_from_ledger(row: dict[str, str], source_file: str) -> str:
     raise WaiverError(f"gap ledger has no source hash for {source_file}")
 
 
+LEGACY_RTL_ALIASES = {
+    "rtl/tx_bandpass_if/tid32_thermo5_axi_lite_axis_frontend_tx.sv": "rtl/core/tid32_thermo5_axi_lite_axis_frontend_tx.sv",
+    "rtl/tx_bandpass_if/tid32_thermo5_frontend_tx.sv": "rtl/core/tid32_thermo5_frontend_tx.sv",
+    "rtl/dpd/dpd_vector16_memory_poly.sv": "rtl/datapath/dpd/dpd_vector16_memory_poly.sv",
+    "rtl/interp/dsm_interp_x2_centered_cubic_vector.sv": "rtl/datapath/interpolation/dsm_interp_x2_centered_cubic_vector.sv",
+    "rtl/tx_bandpass_if/tid32_thermo5_fs4_multipa_tx.sv": "rtl/datapath/ti_duc/tid32_thermo5_fs4_multipa_tx.sv",
+    "rtl/tx_bandpass_if/tid32_mash11_weighted_pa_tx.sv": "rtl/datapath/dsm/mash11/tid32_mash11_weighted_pa_tx.sv",
+}
+
+
 def _safe_repo_file(repo_root: Path, relative: str, what: str) -> Path:
     if not relative or Path(relative).is_absolute():
         raise WaiverError(f"{what} must be a repository-relative path")
+    root_resolved = repo_root.resolve()
     path = (repo_root / relative).resolve()
-    if not path.is_relative_to(repo_root.resolve()) or not path.is_file():
+    if (not path.is_relative_to(root_resolved) or not path.is_file()) and relative in LEGACY_RTL_ALIASES:
+        path = (repo_root / LEGACY_RTL_ALIASES[relative]).resolve()
+    if not path.is_relative_to(root_resolved) or not path.is_file():
         raise WaiverError(f"{what} is missing or escapes the repository: {relative}")
     return path
 

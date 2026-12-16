@@ -18,6 +18,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 
+LEGACY_RTL_ALIASES = {
+    "rtl/tx_bandpass_if/tid32_thermo5_axi_lite_axis_frontend_tx.sv": "rtl/core/tid32_thermo5_axi_lite_axis_frontend_tx.sv",
+    "rtl/tx_bandpass_if/tid32_thermo5_frontend_tx.sv": "rtl/core/tid32_thermo5_frontend_tx.sv",
+    "rtl/dpd/dpd_vector16_memory_poly.sv": "rtl/datapath/dpd/dpd_vector16_memory_poly.sv",
+    "rtl/interp/dsm_interp_x2_centered_cubic_vector.sv": "rtl/datapath/interpolation/dsm_interp_x2_centered_cubic_vector.sv",
+    "rtl/tx_bandpass_if/tid32_thermo5_fs4_multipa_tx.sv": "rtl/datapath/ti_duc/tid32_thermo5_fs4_multipa_tx.sv",
+    "rtl/tx_bandpass_if/tid32_mash11_weighted_pa_tx.sv": "rtl/datapath/dsm/mash11/tid32_mash11_weighted_pa_tx.sv",
+}
+
 FIXED_PARAMETER_BRANCH_SPECS = {
     "TXB-91d5b4a40917c980da7a": (
         "rtl/frontend/dsm_frame_gain_vector.sv",
@@ -683,6 +692,8 @@ def verify_elaboration_dispositions(
         witness_hashes = witness.get("compile", {}).get("parsed_project_source_sha256", {})
         for relative, expected in source_hashes.items():
             path = (ROOT / relative).resolve()
+            if not path.is_file() and relative in LEGACY_RTL_ALIASES:
+                path = (ROOT / LEGACY_RTL_ALIASES[relative]).resolve()
             if not path.is_relative_to(ROOT.resolve()) or not path.is_file() or sha256(path) != expected:
                 fail(f"elaboration source changed since review: {relative}")
             if compile_hashes.get(relative) != expected or witness_hashes.get(relative) != expected:
@@ -691,14 +702,14 @@ def verify_elaboration_dispositions(
         ef2 = (ROOT / "rtl/tx_bandpass_if/tid32_cartesian_ef2_fs4_gt_tx.sv").read_text(
             encoding="utf-8"
         )
-        multipa = (ROOT / "rtl/tx_bandpass_if/tid32_thermo5_fs4_multipa_tx.sv").read_text(
+        multipa = (ROOT / "rtl/datapath/ti_duc/tid32_thermo5_fs4_multipa_tx.sv").read_text(
             encoding="utf-8"
         )
-        frontend = (ROOT / "rtl/tx_bandpass_if/tid32_thermo5_frontend_tx.sv").read_text(
+        frontend = (ROOT / "rtl/core/tid32_thermo5_frontend_tx.sv").read_text(
             encoding="utf-8"
         )
         axil_frontend = (
-            ROOT / "rtl/tx_bandpass_if/tid32_thermo5_axi_lite_axis_frontend_tx.sv"
+            ROOT / "rtl/core/tid32_thermo5_axi_lite_axis_frontend_tx.sv"
         ).read_text(encoding="utf-8")
         uvm_top = (ROOT / "dv/uvm/tb/thermo5_sku_uvm_tb.sv").read_text(encoding="utf-8")
         boundary = (ROOT / "rtl/gt/gt_tx_raw64_boundary.sv").read_text(encoding="utf-8")

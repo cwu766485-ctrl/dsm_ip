@@ -1,1 +1,0 @@
-../core/tid32_thermo5_axi_lite_axis_frontend_tx.sv

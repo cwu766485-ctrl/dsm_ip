@@ -1,1 +1,0 @@
-../datapath/ti_duc/tid32_thermo5_fs4_multipa_tx.sv

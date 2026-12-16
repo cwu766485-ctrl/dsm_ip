@@ -124,7 +124,7 @@ def reason(row):
                 'or1<=tap<MAX_TAPS-1 are empty. USE_EXTERNAL_TAPS=1 bypasses internal '
                 'input/history selection; vector tap=0 always satisfies tap<=lane. '
                 'Vector HISTORY=1<LANES=16.',
-                ['rtl/dpd/dpd_memory_poly.v', 'rtl/dpd/dpd_vector16_memory_poly.sv'])
+                ['rtl/dpd/dpd_memory_poly.v', 'rtl/datapath/dpd/dpd_vector16_memory_poly.sv'])
     if row['status'] == 'CONFIGURATION_PROOF':
         if 'LOW_POWER' in hint or 'CORE_DRAIN' in hint or re.search(r':(?:core_drain|lp_)', key):
             return ('CONFIGURATION', 'ENABLE_LOW_POWER_CTRL=0 fixes lp_state/outstanding '

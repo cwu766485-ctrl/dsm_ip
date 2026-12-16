@@ -6,6 +6,7 @@ from pathlib import Path
 
 from tools.hw.thermo5_tx_formal_dispositions import (
     FIXED_PARAMETER_SOURCE_FILES,
+    LEGACY_RTL_ALIASES,
     append_current_source_formal_section,
     exact_pairlookahead_bin_ids,
     tautological_property_names,
@@ -22,6 +23,13 @@ ROOT = Path(__file__).resolve().parents[3]
 
 def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def read_source_text(relative: str) -> str:
+    path = ROOT / relative
+    if not path.is_file() and relative in LEGACY_RTL_ALIASES:
+        path = ROOT / LEGACY_RTL_ALIASES[relative]
+    return path.read_text(encoding="utf-8")
 
 
 class TautologyAuditTests(unittest.TestCase):
@@ -75,7 +83,7 @@ class ProductElaborationAuditTests(unittest.TestCase):
         )
 
     def test_exact_product_parameter_chain_is_present_and_fail_closed(self):
-        source = lambda path: (ROOT / path).read_text(encoding="utf-8")
+        source = read_source_text
         ef2 = source("rtl/tx_bandpass_if/tid32_cartesian_ef2_fs4_gt_tx.sv")
         multipa = source("rtl/tx_bandpass_if/tid32_thermo5_fs4_multipa_tx.sv")
         boundary = source("rtl/gt/gt_tx_raw64_boundary.sv")
@@ -105,7 +113,7 @@ class ProductElaborationAuditTests(unittest.TestCase):
 
     def test_fixed_parameter_chain_is_exact_and_fail_closed(self):
         texts = {
-            path: (ROOT / path).read_text(encoding="utf-8")
+            path: read_source_text(path)
             for path in FIXED_PARAMETER_SOURCE_FILES
         }
         validate_fixed_parameter_source_chain(texts)
