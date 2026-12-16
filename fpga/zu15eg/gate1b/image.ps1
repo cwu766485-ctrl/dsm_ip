@@ -20,7 +20,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Post-route qualification failed.' }
 Push-Location -LiteralPath $out
 try {
     & $Vivado -mode batch -nojournal -log image.log -source (Join-Path $PSScriptRoot 'image.tcl') -tclargs $out
-    if ($LASTEXITCODE -ne 0 -or -not (Select-String -LiteralPath image.log -SimpleMatch 'GATE1B_IMAGE_COMPLETE' -Quiet)) {
-        throw 'Vivado image generation did not complete.'
-    }
+    $toolExit = $LASTEXITCODE
+    & $Python (Join-Path $PSScriptRoot 'qualify.py') $out --image
+    if ($LASTEXITCODE -ne 0) { throw 'Vivado image generation did not complete.' }
+    if ($toolExit -ne 0) { Write-Warning "Vivado exited with code $toolExit after successful Bitgen." }
 } finally { Pop-Location }

@@ -64,13 +64,30 @@ def inspect(folder):
     return result
 
 
+def check_image(folder):
+    bit, probes, log = (folder / name for name in ("gate1b.bit", "gate1b.ltx", "image.log"))
+    if not all(path.is_file() for path in (bit, probes, log)):
+        return False
+    with bit.open("rb") as stream:
+        header = stream.read(65536)
+    transcript = log.read_text(encoding="utf-8", errors="replace")
+    return (len(header) == 65536 and b"\xaa\x99\x55\x66" in header
+            and probes.stat().st_size > 0
+            and ("Bitgen Completed Successfully" in transcript
+                 or re.search(r"(?m)^GATE1B_IMAGE_COMPLETE\s*$", transcript))
+            and not re.search(r"(?m)^ERROR:", transcript))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
+    parser.add_argument("--image", action="store_true", help="Also require a complete image pair")
     args = parser.parse_args()
     result = inspect(args.directory)
+    if args.image:
+        result["image"] = "GENERATED" if check_image(args.directory) else "FAILED"
     print(json.dumps(result, indent=2))
-    return 0 if result["timing_gate"] == "PASS" else 1
+    return 0 if result["timing_gate"] == "PASS" and result.get("image") != "FAILED" else 1
 
 
 if __name__ == "__main__":

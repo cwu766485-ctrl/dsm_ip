@@ -89,7 +89,9 @@ its four CDC-15 warnings remain within the generated debug hub.
 | EF1 half-rate | +0.301 / 0.000 | +0.010 / 0.000 | 0 | 0 | 0 |
 
 Vivado generated the EF1 half-rate .bit and matching .ltx. The image and
-probe hashes are in the manifest. The MASH11 profiles and both full-rate
+probe hashes are in the manifest. The EF1 Vivado process stalled in teardown
+after its successful Bitgen message. The bitstream header and matching
+probe file were verified before stopping that process. The MASH11 profiles and both full-rate
 source syntheses remain pending in the
 serial Vivado queue. See the [evidence manifest](evidence.json).
 

@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 import zipfile
 
-from qualify import REPORTS, inspect
+from qualify import REPORTS, check_image, inspect
 
 
 ROUTES = {
@@ -77,16 +77,7 @@ def crosscheck_route(root, label, config):
             raise ValueError(f"{label}: bitstream has no qualifying timing and simulation")
         if (out / "profile.tsv").read_bytes() != (sims / "profile.tsv").read_bytes():
             raise ValueError(f"{label}: simulation and bitstream profile differ")
-        image_files = result["build_artifacts_sha256"]
-        log = markers(out / "image.log")
-        with (out / "gate1b.bit").open("rb") as stream:
-            bit_header = stream.read(65536)
-        canonical_marker = re.search(r"(?m)^GATE1B_IMAGE_COMPLETE\s*$", log)
-        bitgen_marker = "Bitgen Completed Successfully" in log
-        if ("gate1b.ltx" in image_files and len(bit_header) == 65536
-                and b"\xaa\x99\x55\x66" in bit_header
-                and (canonical_marker or bitgen_marker)
-                and not re.search(r"(?m)^ERROR:", log)):
+        if check_image(out):
             result["image"] = "GENERATED"
             result["image_log_sha256"] = file_hash(out / "image.log")
     return result
