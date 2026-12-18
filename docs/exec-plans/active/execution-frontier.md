@@ -1,5 +1,19 @@
 # Execution frontier
 
+## V1.11 XCZU15EG Gate 3 pre-board readiness (2026-12-18)
+
+Both Gate 2 releases at 8cd311de remain hash-bound and offline-qualified.
+Gate 3 adds separate A53 board-test ELFs, a frozen local deployment archive,
+JTAG/UART/ILA scripts and a Gate 3A–3D acceptance matrix. Both Vitis probe ELF
+links, offline Tcl mocks, UART and ILA positive/negative fixtures, and
+both SKU actual RTL BFM stall-before-STOP/underflow recovery tests passed.
+The board audit matches the local schematic, vendor DDR preset, signed
+XSA and routed I/O/clock data. Physical tests remain BLOCKED / NOT_RUN.
+Next action is post-repair board identification, power and JTAG recovery,
+then execute the reference ELF and Gate 3 diagnostic per the
+[bring-up manual](../../../fpga/zu15eg/gate3/BRINGUP.md).
+See the [readiness report](../../verification/v111-gate3-ready/REPORT.md).
+
 ## V1.11 XCZU15EG Gate 2 (2026-12-18)
 
 Half-rate PS/DDR/DMA integration is in `fpga/zu15eg/gate2/`. Dual-SKU

@@ -1,0 +1,221 @@
+{
+  "gate2_revision": "8cd311de",
+  "asic_frozen": "2c81f4b",
+  "gate2_evidence_sha256": "a03f76d8d6969449afccefa430d7652945cbaeba0a5173ed825f7ffbf0c81da5",
+  "offline_readiness": "PASS",
+  "hardware": {
+    "jtag_targets_last_known": 0,
+    "current_probe": "NOT_RUN",
+    "all_gate3_board_tests": "BLOCKED_OR_NOT_RUN"
+  },
+  "board_audit": {
+    "status": "OFFLINE_MATCH",
+    "physical": "BLOCKED",
+    "schematic_sha256": "3e888b15f7d4ceb6d1547f84a32141723e8c490a9a64f35f78607477b9760fb6",
+    "vendor_bd_sha256": "03f5ffa24132b91379c38f116f819ca8e0ab3f37a7608d4b01bfb743a46b2f94",
+    "xdc_sha256": "af2b5f9893251a8f159681e6018c945446c178e2946433dafcce2ca3a16dbb30",
+    "top_sha256": "a41f32cb184609c6864ea6f9aae03392fcc6f81e827dbd637222b36af4f26786",
+    "reset_epoch_sha256": "34d7b56b9504b96fbbd14637b63e4c180e15e6e8a2bcef1d3f435477d1c09c4c",
+    "schematic_pages": [
+      1,
+      3,
+      4,
+      5,
+      25,
+      26
+    ],
+    "legacy_symbol": "XCZU9EG FFVB1156",
+    "physical_part_and_live_clocks": "NOT_RUN",
+    "skus": {
+      "ef1": {
+        "part": "xczu15eg-ffvb1156-2-i",
+        "vivado": "2026.1",
+        "xsa_metadata_mode": "Post-Synthesis",
+        "ddr_speed_bin": "DDR4_2400P",
+        "ddr_bus_bits": 64,
+        "ddr_actual_mhz_configured": "1199.988037",
+        "uart": "UART0, MIO38/39, 115200",
+        "pl0_mhz": 100,
+        "hp0_width_bits": 128,
+        "pin_pair": "AL6/AL5 LVDS bank64",
+        "core_mhz": 109.375,
+        "axis_mhz": 62.5,
+        "stdout": "UART0",
+        "image": "HASH_VERIFIED"
+      },
+      "mash11": {
+        "part": "xczu15eg-ffvb1156-2-i",
+        "vivado": "2026.1",
+        "xsa_metadata_mode": "Post-Synthesis",
+        "ddr_speed_bin": "DDR4_2400P",
+        "ddr_bus_bits": 64,
+        "ddr_actual_mhz_configured": "1199.988037",
+        "uart": "UART0, MIO38/39, 115200",
+        "pl0_mhz": 100,
+        "hp0_width_bits": 128,
+        "pin_pair": "AL6/AL5 LVDS bank64",
+        "core_mhz": 109.375,
+        "axis_mhz": 62.5,
+        "stdout": "UART0",
+        "image": "HASH_VERIFIED"
+      }
+    }
+  },
+  "offline_checks": {
+    "classification": "OFFLINE_ONLY",
+    "hardware_tests": "NOT_RUN",
+    "prepared_manifest_sha256": "7431b366dd9e360131abd94ab58eb895a3bfa2741ac8ec83cd32ae8066df87f7",
+    "skus": {
+      "ef1": {
+        "jtag_mock": "PASS",
+        "oracle_fixture": "PASS",
+        "negative": "PASS",
+        "words": 928,
+        "cases": 14
+      },
+      "mash11": {
+        "jtag_mock": "PASS",
+        "oracle_fixture": "PASS",
+        "negative": "PASS",
+        "words": 928,
+        "cases": 14
+      }
+    },
+    "package_hashes": "PASS",
+    "gate2_uart_fixture": "PASS",
+    "ila_fixture": "PASS",
+    "status": "PASS"
+  },
+  "xsdb": {
+    "version": "2026.1",
+    "version_log_sha256": "b67798bf9cf563605d3030f5dd168b9ede48ac150d2ac013c8bf26353832d8f2",
+    "physical_connection": "NOT_RUN"
+  },
+  "uart_powershell_parse": "PASS",
+  "skus": {
+    "ef1": {
+      "gate2_firmware": {
+        "architecture": "aarch64",
+        "os": "standalone",
+        "xsa": "gate2.xsa",
+        "xsa_sha256": "ce422daf9d880fd1ba58952fa4a55f3007cae8a4d93912730b2799ac818518f7",
+        "elf": "gate2_tx/build/gate2_tx.elf",
+        "elf_sha256": "0234be1419e8256c2a8f148f8121a7e859e3fc03557eb52570988f1509517085",
+        "sources_sha256": {
+          "fpga/zu15eg/gate2/fw/main.c": "9fdd94d3113559c74ba5dc8c406c992558b8a60645c60e58c910c319395e1938",
+          "fpga/zu15eg/gate2/fw/gate2_soc.h": "4d0c0f69602ca2398bdedf96811d0f781efaa1db24691c983a625b2010e233c2",
+          "sw/thermo5_driver/thermo5_drv.c": "9548707881a4e2d51b9792b707ce4c678b02d4352764677287266cd969de7a7d",
+          "sw/thermo5_driver/thermo5_drv.h": "08fc76e02c43f1a83f35b9550e30e659ccbe0288f572a20e180df55f8730e6cb",
+          "sw/thermo5_driver/thermo5_hal.h": "da587b29fdd1ef89b43c501c5e40c1add291426f18672188def00cff80522e87",
+          "sw/thermo5_driver/thermo5_regs.h": "af7e99fd4269491bd3a184ca727f80ff694433ca13c8cc10c8d67cdc70bbe631",
+          "sw/thermo5_driver/examples/tx_basic.c": "b748b0fbd08724817fa4a50c71a674dbdbc2bf9e0c2e17465529becb2e7fe43a",
+          "sw/thermo5_driver/examples/tx_basic.h": "8a0384412c02943ab99d3782970782627b2835bc7dab32072b03a116a8ae835b"
+        }
+      },
+      "probe_firmware": {
+        "architecture": "aarch64",
+        "os": "standalone",
+        "xsa_sha256": "ce422daf9d880fd1ba58952fa4a55f3007cae8a4d93912730b2799ac818518f7",
+        "gate2_elf_sha256": "0234be1419e8256c2a8f148f8121a7e859e3fc03557eb52570988f1509517085",
+        "platform_sha256": "40fcf4b6abfdbff1dfa898dbaa1e8f4a742ac009a62fc9d48a1bf8d7a26a4841",
+        "elf_sha256": "109d37bac729af3db6c18d3a54779b20ce681d1bfd940335c786de1d152f0520",
+        "elf": "gate3_board_test/build/gate3_board_test.elf",
+        "sources_sha256": {
+          "fpga/zu15eg/gate3/fw/board_test.c": "35a1e15b14727dce3b2d929fe5dfca6bb6c7ff203bd18bcbba03f3e331d21173",
+          "fpga/zu15eg/gate2/fw/gate2_soc.h": "4d0c0f69602ca2398bdedf96811d0f781efaa1db24691c983a625b2010e233c2",
+          "sw/thermo5_driver/thermo5_regs.h": "af7e99fd4269491bd3a184ca727f80ff694433ca13c8cc10c8d67cdc70bbe631"
+        }
+      },
+      "probe_build_log_sha256": "01663f88c333b7fbf308c6836d1b1505d232c723bd4df146e2792f347751eb6a",
+      "probe_elf_link": "PASS",
+      "rtl_bfm_order_and_underflow": "PASS",
+      "bfm_golden_words": 280,
+      "bfm_log_sha256": "eede1b74460080952e774a8af20e070a78459b082ce64cc47b0a8c9e362a1d31",
+      "bfm_simulate_log_sha256": "00c6c2ffca40b70ba499136a5ba0046d579b36d92a0588f531ba1a1fe4c9d11b",
+      "ila_commit_fixture_words": 96,
+      "ila_trigger_unique": true,
+      "hardware_tests": "NOT_RUN"
+    },
+    "mash11": {
+      "gate2_firmware": {
+        "architecture": "aarch64",
+        "os": "standalone",
+        "xsa": "gate2.xsa",
+        "xsa_sha256": "163b9bcd67e1736493e2caf90d059a7599e065bfd7e9f7e20af79ff2f0310348",
+        "elf": "gate2_tx/build/gate2_tx.elf",
+        "elf_sha256": "7e0976698173a08040b69f46e800aa4aab8e80e855b3c93c71b405bc0386836f",
+        "sources_sha256": {
+          "fpga/zu15eg/gate2/fw/main.c": "9fdd94d3113559c74ba5dc8c406c992558b8a60645c60e58c910c319395e1938",
+          "fpga/zu15eg/gate2/fw/gate2_soc.h": "4d0c0f69602ca2398bdedf96811d0f781efaa1db24691c983a625b2010e233c2",
+          "sw/thermo5_driver/thermo5_drv.c": "9548707881a4e2d51b9792b707ce4c678b02d4352764677287266cd969de7a7d",
+          "sw/thermo5_driver/thermo5_drv.h": "08fc76e02c43f1a83f35b9550e30e659ccbe0288f572a20e180df55f8730e6cb",
+          "sw/thermo5_driver/thermo5_hal.h": "da587b29fdd1ef89b43c501c5e40c1add291426f18672188def00cff80522e87",
+          "sw/thermo5_driver/thermo5_regs.h": "af7e99fd4269491bd3a184ca727f80ff694433ca13c8cc10c8d67cdc70bbe631",
+          "sw/thermo5_driver/examples/tx_basic.c": "b748b0fbd08724817fa4a50c71a674dbdbc2bf9e0c2e17465529becb2e7fe43a",
+          "sw/thermo5_driver/examples/tx_basic.h": "8a0384412c02943ab99d3782970782627b2835bc7dab32072b03a116a8ae835b"
+        }
+      },
+      "probe_firmware": {
+        "architecture": "aarch64",
+        "os": "standalone",
+        "xsa_sha256": "163b9bcd67e1736493e2caf90d059a7599e065bfd7e9f7e20af79ff2f0310348",
+        "gate2_elf_sha256": "7e0976698173a08040b69f46e800aa4aab8e80e855b3c93c71b405bc0386836f",
+        "platform_sha256": "40fcf4b6abfdbff1dfa898dbaa1e8f4a742ac009a62fc9d48a1bf8d7a26a4841",
+        "elf_sha256": "558ee742f32746bd4c2fc624abc80a5db11b4955815489433d5fb3277af776ae",
+        "elf": "gate3_board_test/build/gate3_board_test.elf",
+        "sources_sha256": {
+          "fpga/zu15eg/gate3/fw/board_test.c": "35a1e15b14727dce3b2d929fe5dfca6bb6c7ff203bd18bcbba03f3e331d21173",
+          "fpga/zu15eg/gate2/fw/gate2_soc.h": "4d0c0f69602ca2398bdedf96811d0f781efaa1db24691c983a625b2010e233c2",
+          "sw/thermo5_driver/thermo5_regs.h": "af7e99fd4269491bd3a184ca727f80ff694433ca13c8cc10c8d67cdc70bbe631"
+        }
+      },
+      "probe_build_log_sha256": "e3c6c5333c28755cd6aee516b599c63230d683fa735c37914ff232df57f3726e",
+      "probe_elf_link": "PASS",
+      "rtl_bfm_order_and_underflow": "PASS",
+      "bfm_golden_words": 280,
+      "bfm_log_sha256": "6c3b2fcc868bb66fd088b3915baa18a2f1b70a8d177219d66c8f43a4e69514d6",
+      "bfm_simulate_log_sha256": "24277131020b48d6db0cdc94b59f66f1dd41027c33ad8f776c8da4badc59d857",
+      "ila_commit_fixture_words": 96,
+      "ila_trigger_unique": true,
+      "hardware_tests": "NOT_RUN"
+    }
+  },
+  "deployment": {
+    "archive": "ZU15EG_Gate3_deployment_final.zip",
+    "sha256": "2b6ed9a502014ea4c749747e5758b63b17258a26c44c5f284cf9f0cd08d35bfe",
+    "bytes": 10459776,
+    "manifest_sha256": "42f7c50cf67303d67905a55c572c408f02829ac6d116c06830c844a0f001020e",
+    "files_sha256": {
+      "board_audit.json": "66c3b1a47ab8d25112090e12f410a06a94a9f060750ae415912e3bbc1e188a18",
+      "BRINGUP.md": "bfae5d7f85f3bbfb5e2aa8eb09938d7eae8309de482a7f8f39dcf92eaee0375b",
+      "capture_uart.ps1": "24606c36fa559436742f5f51dd1fcfcf8ea59951d5f27fca25c69651ce4240e5",
+      "deploy.py": "7ca744ea361cc1b81081d1be1c68c600174684792aa84779614ceb9bcba97091",
+      "ef1/firmware_manifest.json": "6619a225713e5ec5a03fa360505ac20f6bbd99288ede3736f1b6fe8637f1dbe1",
+      "ef1/gate2.bit": "3de28e845cf2b4419b4d462bc543c294a05321a2815084cef62173081cc2c671",
+      "ef1/gate2.ltx": "6a08b6f60936a09d05d5a9c8c0d1f5b852b6b68aafcc7c6add38c25326ce3089",
+      "ef1/gate2.xsa": "ce422daf9d880fd1ba58952fa4a55f3007cae8a4d93912730b2799ac818518f7",
+      "ef1/gate2_tx.elf": "0234be1419e8256c2a8f148f8121a7e859e3fc03557eb52570988f1509517085",
+      "ef1/gate3_board_test.elf": "109d37bac729af3db6c18d3a54779b20ce681d1bfd940335c786de1d152f0520",
+      "ef1/golden.json": "b4890c9b096134de81fd272eaaded56b5fd1ec861404d31172db77c72890409e",
+      "ef1/probe_manifest.json": "8faa47c4023481e4349f9d2240ad4d8f8725c9cd3c6246cfccad2593e9ce65e5",
+      "ef1/psu_init.tcl": "afee82ac72301e9c84bd20fb23bb6f821c305ecfe11e28d4dd428a306655617e",
+      "gate2_evidence.json": "a03f76d8d6969449afccefa430d7652945cbaeba0a5173ed825f7ffbf0c81da5",
+      "ila_metrics.py": "9ea8f37b65eacdead9e95bd32398e92ec448a0ae76fb515a2b1544c3d6866509",
+      "jtag.tcl": "4a0a62943a824cf3c8e49452cad5732261c3b4c8e20a20d743bb01263edf7429",
+      "mash11/firmware_manifest.json": "f542ff364d0a75660321081af46d47c2f53d78158aa1b19ff5b11ec5385e8d6f",
+      "mash11/gate2.bit": "ed987117fed31af2d0e4856a4c311e90b715c0a1446c0dec029cba7b727258bd",
+      "mash11/gate2.ltx": "6a08b6f60936a09d05d5a9c8c0d1f5b852b6b68aafcc7c6add38c25326ce3089",
+      "mash11/gate2.xsa": "163b9bcd67e1736493e2caf90d059a7599e065bfd7e9f7e20af79ff2f0310348",
+      "mash11/gate2_tx.elf": "7e0976698173a08040b69f46e800aa4aab8e80e855b3c93c71b405bc0386836f",
+      "mash11/gate3_board_test.elf": "558ee742f32746bd4c2fc624abc80a5db11b4955815489433d5fb3277af776ae",
+      "mash11/golden.json": "745d38dda409e7beb3c14e183e2d4a0b8576247f0b54b88d5268d1f687ba7827",
+      "mash11/probe_manifest.json": "906a06674ca7eb5ec47480b1e71c334a91dd9d19c30387fa32e69264060ea69b",
+      "mash11/psu_init.tcl": "afee82ac72301e9c84bd20fb23bb6f821c305ecfe11e28d4dd428a306655617e",
+      "offline_checks.json": "1e9bd342685b43a9490b8d90d7a0403711578fc59b8cd5ee3ddd9b80f9007abe",
+      "offline_xsim_ef1.log": "eede1b74460080952e774a8af20e070a78459b082ce64cc47b0a8c9e362a1d31",
+      "offline_xsim_mash11.log": "6c3b2fcc868bb66fd088b3915baa18a2f1b70a8d177219d66c8f43a4e69514d6",
+      "uart_check.py": "c678a27f867e53eb58fe5d058ec3b4dda27bd3add6b3ec1a5e24765d82bc11e9",
+      "VPLAN.md": "0894e635709addcdd7ca53fa233f8c4762f490f8d85e1ad04318c5a4afab72be"
+    }
+  }
+}

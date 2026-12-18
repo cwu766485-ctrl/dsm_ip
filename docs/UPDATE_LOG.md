@@ -1,3 +1,17 @@
+## 2026-12-18 19:06 CST - V1.11 Gate 3 pre-board readiness
+
+- Added the independent Gate 3 A53 test firmware, hash-checked deployment,
+  JTAG/UART/ILA scripts, Golden oracle, package sealing and Gate 3A–3D matrix
+  in `fpga/zu15eg/gate3/`. Gate 2 images and product sources stay frozen.
+- Checked schematic/preset/XSA, clock and I/O mapping and both firmware
+  identities. Compiled both probe ELFs using Vitis 2026.1 and passed the
+  modified temporary BFM ordering/underflow test on both frozen RTL SKUs,
+  as well as offline deployment and checker positive/negative tests.
+- Frozen the local deployment package and added the
+  [readiness evidence](verification/v111-gate3-ready/REPORT.md). Actual JTAG,
+  UART, DDR training, performance and other board tests remain BLOCKED /
+  NOT_RUN.
+
 ## 2026-12-18 16:26 CST - V1.11 Gate 2 SoC integration
 
 - Added the shared half-rate PS/DDR/DMA wrapper, board register contract,
