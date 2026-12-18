@@ -145,6 +145,8 @@ def main():
             assert compare_window(path, "fire", "word", 16, oracle)["runtime_commit_window_words"] == 96
             path.write_text(path.read_text().replace(words[0], format(int(words[0],16)^1,"064x"), 1))
             reject(lambda: compare_window(path, "fire", "word", 16, oracle))
+            path.write_text("Sample in Buffer,fire,word\n" + "\n".join(f"{i},1,{w}" for i,w in enumerate(words)))
+            assert compare_window(path, "fire", "word", 16, oracle, True)["runtime_commit_window_words"] == 96
         results["skus"][sku] = dict(jtag_mock="PASS", oracle_fixture="PASS", negative="PASS",
                                       words=report["golden_words"], cases=report["cases"])
     smoke("Gate 2 input beats 1024, output words 1792\n"*2 + "tx_basic: thermo5_get_faults(dev, &faults) -> OK\n")
@@ -154,6 +156,10 @@ def main():
         assert measure(path,"source","probe",16)["bytes_per_s"] == 1750000000
         path.write_text("Sample in Buffer,probe\n0,4\n1,0\n2,4\n3,0\n")
         assert measure(path,"core","probe",16)["bytes_per_s"] == 1750000000
+        path.write_text("Sample in Buffer,valid,ready\n0,1,1\n1,1,0\n2,1,1\n3,0,1\n")
+        assert measure(path,"source","valid",16,True,"ready")["bytes_per_s"] == 1750000000
+        path.write_text("Sample in Buffer,fire\n0,1\n1,0\n2,1\n3,0\n")
+        assert measure(path,"core","fire",16,True)["bytes_per_s"] == 1750000000
         path.write_text("Sample in Buffer,probe\n0,4\n2,4\n")
         reject(lambda: measure(path,"core","probe",16))
     results.update(package_hashes="PASS", gate2_uart_fixture="PASS", ila_fixture="PASS", status="PASS")

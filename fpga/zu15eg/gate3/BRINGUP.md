@@ -102,7 +102,10 @@ python ila_metrics.py core.csv --domain core --column 'integration/core_ila_prob
 python ila_metrics.py source.csv --domain source --column 'integration/source_ila_probe0[4:0]' --radix 16
 ```
 
-The column names above are examples; use the actual CSV header. ILA window
+The column names above are examples; use the actual CSV header. The signed
+LTX exposes individual signal names as well. For separate columns use
+`--fire-column pa_fire` for Core, or `--valid-column stream_valid
+--ready-column stream_ready` for Source, instead of `--column`. ILA window
 throughput is transfers divided by sample interval, using the configured
 clock. It is a capture-interval estimate until that clock is confirmed.
 Physical serializer/GT measurements remain outside Gate 3.
@@ -115,7 +118,7 @@ If `trigger_unique` is false, review the trigger occurrence or use an
 advanced trigger. Export the core ILA CSV and compare the whole window:
 
 ```powershell
-python ila_metrics.py commit.csv --domain core --column 'actual_fire_probe[2:0]' --radix 16 --oracle ef1/golden.json --word-column 'actual_pa_word[255:0]'
+python ila_metrics.py commit.csv --domain core --fire-column pa_fire --radix 16 --oracle ef1/golden.json --word-column pa_word
 ```
 
 The comparison searches the consecutive PA transfers for exactly one

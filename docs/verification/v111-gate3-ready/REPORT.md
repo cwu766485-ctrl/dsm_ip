@@ -77,16 +77,17 @@ firmware, UART captures and timing results still require real hardware.
 Both golden files contain a 96-word ILA window spanning output word 3584,
 the second-frame boundary in the runtime COMMIT case. Each suggested
 256-bit trigger word at that boundary occurs once in its modeled packet.
-The ILA parser checks the full window against consecutive PA transfers.
+The ILA parser checks the full window against consecutive PA transfers and
+supports both packed and separate probe columns from the signed LTX.
 
 ## Frozen deployment package
 
-The local `runs/g3/ZU15EG_Gate3_deployment_final.zip` contains 30 hash-indexed files,
+The local `runs/g3/ZU15EG_Gate3_deployment_v1.0.zip` contains 30 hash-indexed files,
 including both original signed releases, two additional diagnostic ELFs,
 their XSA-derived PS init Tcl scripts, Golden expectations, deployment and
 UART/ILA analysis scripts, the acceptance matrix and bring-up manual. Its
 CRC and every indexed file SHA-256 were checked after sealing. The archive's
-external checksum is in `ZU15EG_Gate3_deployment_final.sha256`; the full identity
+external checksum is in `ZU15EG_Gate3_deployment_v1.0.sha256`; the full identity
 and check record is in [evidence.json](evidence.json). The zip and the
 restricted/vendor-derived artifacts stay local, while source and evidence
 are tracked in the V1.11 branch.

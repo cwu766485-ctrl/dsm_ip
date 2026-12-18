@@ -64,7 +64,7 @@
   "offline_checks": {
     "classification": "OFFLINE_ONLY",
     "hardware_tests": "NOT_RUN",
-    "prepared_manifest_sha256": "7431b366dd9e360131abd94ab58eb895a3bfa2741ac8ec83cd32ae8066df87f7",
+    "prepared_manifest_sha256": "f50e5fda30eb4a85591140541d0676d13a344bdedc27a436a5b9b9a1e992dd7f",
     "skus": {
       "ef1": {
         "jtag_mock": "PASS",
@@ -181,13 +181,13 @@
     }
   },
   "deployment": {
-    "archive": "ZU15EG_Gate3_deployment_final.zip",
-    "sha256": "2b6ed9a502014ea4c749747e5758b63b17258a26c44c5f284cf9f0cd08d35bfe",
-    "bytes": 10459776,
-    "manifest_sha256": "42f7c50cf67303d67905a55c572c408f02829ac6d116c06830c844a0f001020e",
+    "archive": "ZU15EG_Gate3_deployment_v1.0.zip",
+    "sha256": "6e223253bfed8526bb7dce14708ef659c35bf04a578aa729d308c78a817c789b",
+    "bytes": 10460134,
+    "manifest_sha256": "0344fd6e0b2525aeba09b27f44a8fbae1e96ed4ee494e650a4e6245deffd39a5",
     "files_sha256": {
       "board_audit.json": "66c3b1a47ab8d25112090e12f410a06a94a9f060750ae415912e3bbc1e188a18",
-      "BRINGUP.md": "bfae5d7f85f3bbfb5e2aa8eb09938d7eae8309de482a7f8f39dcf92eaee0375b",
+      "BRINGUP.md": "ab41208101aa43d8c79275bd38c63afabe75d241f5e484b351337ba409afef15",
       "capture_uart.ps1": "24606c36fa559436742f5f51dd1fcfcf8ea59951d5f27fca25c69651ce4240e5",
       "deploy.py": "7ca744ea361cc1b81081d1be1c68c600174684792aa84779614ceb9bcba97091",
       "ef1/firmware_manifest.json": "6619a225713e5ec5a03fa360505ac20f6bbd99288ede3736f1b6fe8637f1dbe1",
@@ -200,7 +200,7 @@
       "ef1/probe_manifest.json": "8faa47c4023481e4349f9d2240ad4d8f8725c9cd3c6246cfccad2593e9ce65e5",
       "ef1/psu_init.tcl": "afee82ac72301e9c84bd20fb23bb6f821c305ecfe11e28d4dd428a306655617e",
       "gate2_evidence.json": "a03f76d8d6969449afccefa430d7652945cbaeba0a5173ed825f7ffbf0c81da5",
-      "ila_metrics.py": "9ea8f37b65eacdead9e95bd32398e92ec448a0ae76fb515a2b1544c3d6866509",
+      "ila_metrics.py": "9156f2a547a6cfc0433dd5aa9951cb96a33e494289b56f6a6df31a76a94c3dad",
       "jtag.tcl": "4a0a62943a824cf3c8e49452cad5732261c3b4c8e20a20d743bb01263edf7429",
       "mash11/firmware_manifest.json": "f542ff364d0a75660321081af46d47c2f53d78158aa1b19ff5b11ec5385e8d6f",
       "mash11/gate2.bit": "ed987117fed31af2d0e4856a4c311e90b715c0a1446c0dec029cba7b727258bd",
@@ -211,7 +211,7 @@
       "mash11/golden.json": "745d38dda409e7beb3c14e183e2d4a0b8576247f0b54b88d5268d1f687ba7827",
       "mash11/probe_manifest.json": "906a06674ca7eb5ec47480b1e71c334a91dd9d19c30387fa32e69264060ea69b",
       "mash11/psu_init.tcl": "afee82ac72301e9c84bd20fb23bb6f821c305ecfe11e28d4dd428a306655617e",
-      "offline_checks.json": "1e9bd342685b43a9490b8d90d7a0403711578fc59b8cd5ee3ddd9b80f9007abe",
+      "offline_checks.json": "9cc823ff325d53f3dc8a1fda0ad86fd185c1980b5e773fbc1a9c69b64c0be641",
       "offline_xsim_ef1.log": "eede1b74460080952e774a8af20e070a78459b082ce64cc47b0a8c9e362a1d31",
       "offline_xsim_mash11.log": "6c3b2fcc868bb66fd088b3915baa18a2f1b70a8d177219d66c8f43a4e69514d6",
       "uart_check.py": "c678a27f867e53eb58fe5d058ec3b4dda27bd3add6b3ec1a5e24765d82bc11e9",
