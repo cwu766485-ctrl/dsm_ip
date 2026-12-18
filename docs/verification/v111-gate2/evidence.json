@@ -20,8 +20,13 @@
     }
   },
   "frozen_ooc_smoke": {
-    "status": "INCOMPLETE",
-    "sha256": {}
+    "status": "FAIL",
+    "sha256": {
+      "ooc-watch.log": "29010225b21d608420f55aa60222884b16aad921c6f0e0703a00dbba642ab6a9",
+      "ooc-watch.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ooc-frozen-check/summary.csv": "8fe78465d0ebd5d7aba7b40fecbd080f8b33bc848777bc24a79b4f898c0e8962",
+      "ooc-frozen-check/vivado.log": "adcf7537cc80489bb6e3f739bfa18701bc9c07bd08150660c18a538056f95fd6"
+    }
   },
   "v19_dpi": {
     "pass": 160,

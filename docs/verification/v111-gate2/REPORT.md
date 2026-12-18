@@ -159,7 +159,7 @@ with no unwaived CDC Critical findings.
 The Gate 2 offline SoC acceptance result is **PASS** for the two half-rate
 SKUs. The legacy frozen AXI-Lite OOC smoke is a separate baseline check. Its
 original Gate 1B result was PASS at 218.75 MHz Core with the legacy XPM
-configuration (+0.139 ns WNS, +0.027 ns WHS). The new rerun is in progress.
+configuration (+0.139 ns WNS, +0.027 ns WHS). The new rerun completed with PASS (WNS 0.139 ns, WHS 0.027 ns).
 Gate 2's release images use the qualified Generic FIFO.
 
 The two complete SoC images passed the route gate and generated the matching

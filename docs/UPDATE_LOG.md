@@ -1,4 +1,4 @@
-## 2026-12-18 14:48 CST - V1.11 Gate 2 SoC integration
+## 2026-12-18 16:26 CST - V1.11 Gate 2 SoC integration
 
 - Added the shared half-rate PS/DDR/DMA wrapper, board register contract,
   firmware, Vivado builds, AXI BFM, PS VIP and C-driver verification under
@@ -17,7 +17,7 @@
 - Both SKU BIT/LTX/XSA images and matching final A53 ELFs are generated and
   verified against the artifact hashes. The initial EF1 failed route remains
   archived. The frozen directed XSim smoke and negative checkers passed.
-  The additional frozen OOC smoke is running. See the
+  The additional frozen OOC smoke completed with PASS (WNS 0.139 ns, WHS 0.027 ns). See the
   [Gate 2 report](verification/v111-gate2/REPORT.md).
 - Board access remains blocked.
 
