@@ -74,9 +74,10 @@ The actual DMA reported status 0x00005021 after an invalid HP0 address.
 Board Status reported fault bits 0x00000018. DMA and common datapath reset
 cleared the faults before successful recovery.
 
-The configured A53 firmware has been linked using Vitis 2026.1. The initial
-ELF is based on a preimplementation XSA. The final firmware manifest will
-bind each ELF to its selected XSA.
+The configured A53 firmware for each SKU has been linked using Vitis 2026.1.
+Both ELF headers identify little-endian 64-bit AArch64 executables, and both
+firmware manifests match their distinct preimplementation XSA and source
+hashes. The final firmware manifest will bind each ELF to its selected XSA.
 
 ## Implementation progress
 
@@ -99,6 +100,18 @@ bound applies from the PS clock to the single first-stage IRQ receiver.
 The second synchronizer stage and sticky fault register retain normal
 core timing. No clock-wide timing exception is applied.
 [AMD AXI DMA MM2S status register](https://docs.amd.com/r/en-US/axi_dma/MM2S_DMASR-MM2S-DMA-Status-Register-Offset-04h)
+
+The first EF1 route completed with WNS -2.279 ns and TNS -2.279 ns
+at the IRQ receiver. Its post-route WHS was +0.010 ns, with zero
+DRC errors and zero unconstrained internal endpoints. The unwaived CDC
+report has zero Critical findings, 34 CDC-3 and two CDC-9 informational
+findings. All 581 CDC-15 warnings are inside vendor IP boundaries (577 in
+the asynchronous ingress clock converter and four in the debug hub). The
+PS VIP regression exercised the stream converter and IRQ recovery.
+The initial bus-skew report had no numerical result for the segmented Gray
+constraint. Image qualification requires a numeric result for 9.143 ns.
+The first route is ineligible for image generation until the corrected
+constraint build passes all checks.
 
 Both complete SoC implementation attempts are queued serially. Post-route
 timing, CDC and DRC status, XSA image eligibility and firmware identity

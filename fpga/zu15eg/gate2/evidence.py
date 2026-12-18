@@ -89,10 +89,13 @@ def implementation(folder):
         output["status"] = "SYNTH_COMPLETE"
     if all((folder / path).is_file() for path in (*REPORTS, "bus_skew.rpt")):
         output.update(inspect(folder))
-        output["bus_skew_slack_ns"] = inspect_skew(folder)
+        try:
+            output["bus_skew_slack_ns"] = inspect_skew(folder)
+        except ValueError as exc:
+            output.update(bus_skew_slack_ns=None, bus_skew_error=str(exc))
         output["gray_constraint_valid"] = inspect_gray_constraint(folder)
         output["status"] = ("PASS" if output["timing_gate"] == "PASS" and
-                            output["bus_skew_slack_ns"] >= 0 and
+                            output["bus_skew_slack_ns"] is not None and output["bus_skew_slack_ns"] >= 0 and
                             output["gray_constraint_valid"] else "FAIL")
     initial = folder / "initial-segmented"
     if initial.is_dir():

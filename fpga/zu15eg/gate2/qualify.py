@@ -15,10 +15,11 @@ def read_log(path):
 
 def inspect_skew(build):
     skew = (build / "bus_skew.rpt").read_text(encoding="utf-8", errors="replace")
-    slacks = re.findall(r"(?m)^\s+(?:Slow|Fast)\s+\d+\.\d+\s+\d+\.\d+\s+(-?\d+\.\d+)\s*$", skew)
-    if not slacks:
-        raise ValueError("Missing bus-skew summary")
-    return min(map(float, slacks))
+    summary = skew.rpartition("1. Bus Skew Report Summary")[2].split("2. Bus Skew Report Per Constraint", 1)[0]
+    rows = re.findall(r"(?m)^\s+(?:Slow|Fast)\s+(\d+\.\d+)\s+\d+\.\d+\s+(-?\d+\.\d+)\s*$", summary)
+    if not any(requirement == "9.143" for requirement, _ in rows):
+        raise ValueError("Missing numeric Gray-counter bus-skew result")
+    return min(float(slack) for _, slack in rows)
 
 
 def inspect_gray_constraint(build):
