@@ -22,8 +22,10 @@ passed the corrected route gate with WNS +0.354 ns, WHS +0.010 ns and Gray
 bus-skew margin +8.434 ns. EF1 passed its corrected route gate with WNS
 +0.341 ns, WHS +0.010 ns and Gray bus-skew margin +8.522 ns. Both have zero
 DRC errors, CDC Critical, unconstrained endpoints and failing timing endpoints.
-The first EF1 attempt remains archived. Image generation and final
-firmware/XSA binding are executing sequentially; board checks remain open.
+The first EF1 attempt remains archived. Both SKU BIT/LTX/XSA images and
+matching final Cortex-A53 ELFs are generated and hash-verified. The local
+handoff archive is available. The frozen AXI-Lite OOC smoke is still running;
+board checks remain BLOCKED / NOT_RUN.
 See the [Gate 2 report](../../verification/v111-gate2/REPORT.md).
 
 ## V1.11 XCZU15EG Gate 1B (2026-12-16)

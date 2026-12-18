@@ -93,7 +93,7 @@ diagnostic until ring-pointer and cache-coherency verification is added.
 
 For a qualified package, use Vitis XSDB to connect and list targets, select
 the discovered PL and PSU targets, and initialize with the `psu_init.tcl`
-extracted from the matching XSA. The provisional XSA contains `psu_init`,
+extracted from the matching XSA. Both release XSAs include this script with `psu_init`,
 `psu_post_config`, `psu_ps_pl_isolation_removal` and `psu_ps_pl_reset_config`.
 Follow the MPSoC initialization sequence and use the actual target IDs shown
 by `targets`; the IDs depend on the JTAG session. Download `gate2_tx.elf` to

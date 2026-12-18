@@ -1,0 +1,277 @@
+{
+  "gate1b_revision": "8e53119a",
+  "frozen_release": "2c81f4b",
+  "part": "xczu15eg-ffvb1156-2-i",
+  "vivado": "2026.1",
+  "board": {
+    "status": "BLOCKED",
+    "jtag_targets": 0,
+    "hardware_tests": "NOT_RUN"
+  },
+  "gate1b_evidence": {
+    "status": "PASS",
+    "matched_artifacts": 114
+  },
+  "directed_baseline": {
+    "status": "PASS",
+    "sha256": {
+      "directed-baseline.runner.log": "8c98e5e89532d161d1644cd3069aa93683e4bce6f8edec4025bddb9715916d3f",
+      "directed-baseline-xsim.log": "563e07759febec0429837d1f4ac5b4952abbc9a9bb8d5bb637a214028298464a"
+    }
+  },
+  "frozen_ooc_smoke": {
+    "status": "INCOMPLETE",
+    "sha256": {}
+  },
+  "v19_dpi": {
+    "pass": 160,
+    "fail": 0,
+    "sha256": "d51688c4e31d04ce23d4fde66ea9edcf3d9fcea9b1629f37d37fb81e4fa78b9c"
+  },
+  "v19_host": {
+    "status": "PASS",
+    "sha256": {
+      "v19-host-clean2.log": "9bc049860b145d9cec3fec1076924c66e5203d0fa8b67cb401763d2421c982a2"
+    }
+  },
+  "mig": {
+    "status": "PASS",
+    "sha256": {
+      "mig.log": "2400f03a339dfff6b81870dbd169d558ec90e81d59eebb077fe480ae26566ca9",
+      "mig_properties.rpt": "aec2903c57ea1c42942dbdaf821daa09fea156bb01576ebfcd386ce4b7eec299"
+    }
+  },
+  "skus": {
+    "mash11": {
+      "axis_mhz": 62.5,
+      "core_mhz": 109.375,
+      "fifo": "generic",
+      "bfm": {
+        "directory": "sim-m7",
+        "status": "PASS",
+        "words": 280,
+        "sha256": {
+          "vivado.log": "f7cca4aadc8d10b443de8fefefc8271f4fa7d736ffcf23e34a64683e362e3c90",
+          "project/gate2.sim/sim_1/behav/xsim/soc_capture.csv": "2300b950cdd566f3758516527df9d5f5137b5bc46bbb2a242ff1c043ad76e40d",
+          "project/gate2.sim/sim_1/behav/xsim/simulate.log": "e73e9a56e6d6b6512ef07b03f19bad1616531e2bee3db2658126a40aee8db38a",
+          "golden_compare.log": "2b62aea9554c1b1dd4675944c54fe5d910ac9da81a8425af261e6bd43d123756",
+          "profile.tsv": "fe3fd1411fd522b8746e8fc529c8785a5be444bf94fb03b4064f821528206fb9"
+        }
+      },
+      "dpi": {
+        "directory": "dpi-xm2",
+        "status": "PASS",
+        "words": 224,
+        "sha256": {
+          "simulate.log": "f12496e855013bc28b2871f26afa2d186323f027e1c32ac668ca7927d8fbedf4",
+          "soc_capture.csv": "d86883bcafdd15f743922825b1f102650cf0122a8e689f1695787a96aabfd62d",
+          "golden_compare.log": "56dd845fdc4544236ab09c85a82cefcae3c8050c364549c21479e2625b33c2e6"
+        }
+      },
+      "ps_vip": {
+        "directory": "vip-m4",
+        "status": "PASS",
+        "words": 168,
+        "sha256": {
+          "vivado.log": "86a53e06dcd86646e27e50222b2b71c4dc7e7e8366ece020687b15690d1628bd",
+          "project/gate2.sim/sim_1/behav/xsim/soc_capture.csv": "4b222dae7b3473f685d059d8712a81c644ce86630a84cf3dc3c6d6d104bf45da",
+          "project/gate2.sim/sim_1/behav/xsim/simulate.log": "d81db9485a92da33fe37a8c737418503f9a01cc8703311673ee923535fab5f1f",
+          "golden_compare.log": "2e70bc8956b4f01a7ee8d6d47ca528a327339cd0c6a6ab292c1ca076eaaae382",
+          "profile.tsv": "fe3fd1411fd522b8746e8fc529c8785a5be444bf94fb03b4064f821528206fb9"
+        }
+      },
+      "negative_checker": {
+        "status": "PASS",
+        "sha256": {
+          "negative-checker-mash.log": "d8592d10ce3461ea3e5de3b9daedad5cfeed5b199cf7ac9f383720aa97e7ac6d"
+        }
+      },
+      "route": {
+        "directory": "build-m3",
+        "status": "PASS",
+        "image": "GENERATED",
+        "sha256": {
+          "status.tsv": "5fdace54f65a5062f19c4661f4972fe0703fb7ac16da54842491104e9d73cc58",
+          "timing.rpt": "da07eb78622ab46717f02dccfdfaeab6f95e2adac2806c0667d24b822e84777d",
+          "critical_setup.rpt": "6350129319c7971661af14a1455ccf3d8c1d76d36179b6f1d8dbf1a8c0e357d1",
+          "critical_hold.rpt": "0047ad7700f9db83a204cf25f698f848d58baecfe3be86e69e4ee524019debf9",
+          "clock_interaction.rpt": "7748b345b8178ab56eeea99a3d79ca9b74fb97df009288ffabb66a2b16b657eb",
+          "cdc.rpt": "3c2b26515fc689ebfc33dbe52c7cce462d8fcc56364db5cc2cb7a50bacc24643",
+          "drc.rpt": "f2fe190318ab67243063c09089c6ea1fea2d26d79c2e3c36364bf1bf225a6a90",
+          "utilization.rpt": "640ff8ce75c8f3674c17bb9b0d4105b634f7912a9ec98437e85137896247ffa4",
+          "exceptions.rpt": "6e271f6e16f492d5e2f2b0b48e4001af32b7f918b4fa8e5f050042cccec1bb8d",
+          "unconstrained.rpt": "6528fcef73f2096f98374c7062b905e8a35f7a5eba3de3fd75e9dc36ab971ea0",
+          "route.rpt": "84b557e812b4e13c2222d943f11c0248e72c46f0609653450b94ee9b147b470f",
+          "clocks.rpt": "3962ce374ddd16304fa9605acc022bf8b4ba3354938f998f8c22b903e4358b4d",
+          "bus_skew.rpt": "2e6ca962be217a9e1e354aa0b389ffba4f27ecfdfbba5074410943218197b67f",
+          "project/gate2.runs/synth_1/thermo5_gate2_top.dcp": "3beaedf783af152dcd41c2986355747c4b0547a9135bbed2f9eca736152ff843",
+          "project/gate2.runs/impl_1/thermo5_gate2_top_opt.dcp": "b73caee1d3bc46318c4acc608a5da8230e8ae8c13cedab810e0173a3f415a77a",
+          "project/gate2.runs/impl_1/thermo5_gate2_top_placed.dcp": "d372ae5fdfe7641ed6e0175d16fe50b47006f097fca5f71965fe9f264341ddc6",
+          "project/gate2.runs/impl_1/thermo5_gate2_top_physopt.dcp": "aeaf51f181e3bee1fef22ed2989d8602695e30defe43d7166d0c1adfb6381100",
+          "project/gate2.runs/impl_1/thermo5_gate2_top_routed.dcp": "7b3914259bf9c12bcfb4808b8de83ce7bb2f26c0b28ae08effbd0c11012e2bd8",
+          "gate2.bit": "ed987117fed31af2d0e4856a4c311e90b715c0a1446c0dec029cba7b727258bd",
+          "gate2.ltx": "6a08b6f60936a09d05d5a9c8c0d1f5b852b6b68aafcc7c6add38c25326ce3089",
+          "gate2.xsa": "163b9bcd67e1736493e2caf90d059a7599e065bfd7e9f7e20af79ff2f0310348",
+          "preimplementation.xsa": "7acfaff91519468fd62243542ec779ea0e08f62f76d1d61f0df567f21033beec",
+          "profile.tsv": "fe3fd1411fd522b8746e8fc529c8785a5be444bf94fb03b4064f821528206fb9",
+          "vivado.log": "2105a53d04986d702df885046e86ff1d0ea3296681e83a889c5654f608e904a9",
+          "image-bit.log": "5f7bed9083c03083d66096e263a9a2046770b5f4b507167059635c75030bf68c",
+          "image-xsa.log": "a349da1324ea9c754ac0a5454434a72d6c78bb930282cdc5a9efe0425ee27daf",
+          "project/gate2.runs/impl_1/thermo5_gate2_top_methodology_drc_routed.rpt": "c6bf10397b2c8312212e5f81bd090d51414fc38c5c6f46fd8856ca196ae66b52"
+        },
+        "wns_ns": 0.354,
+        "tns_ns": 0.0,
+        "setup_failing": 0,
+        "whs_ns": 0.01,
+        "ths_ns": 0.0,
+        "hold_failing": 0,
+        "wpws_ns": 0.75,
+        "tpws_ns": 0.0,
+        "pulse_failing": 0,
+        "drc_errors": 0,
+        "cdc_critical": 0,
+        "no_clock": 0,
+        "unconstrained_internal_endpoints": 0,
+        "no_input_delay": 0,
+        "no_output_delay": 0,
+        "fully_routed": true,
+        "timing_gate": "PASS",
+        "bus_skew_slack_ns": 8.434,
+        "gray_constraint_valid": true
+      },
+      "firmware": {
+        "directory": "vitis-mash11-release",
+        "status": "LINKED_A53_RELEASE",
+        "sha256": "7e0976698173a08040b69f46e800aa4aab8e80e855b3c93c71b405bc0386836f",
+        "xsa_sha256": "163b9bcd67e1736493e2caf90d059a7599e065bfd7e9f7e20af79ff2f0310348"
+      }
+    },
+    "ef1": {
+      "axis_mhz": 62.5,
+      "core_mhz": 109.375,
+      "fifo": "generic",
+      "bfm": {
+        "directory": "sim-e7",
+        "status": "PASS",
+        "words": 280,
+        "sha256": {
+          "vivado.log": "d1ea3e430a8d8ec106040088fe15fdde8b25ed92a52b5fe74713f8c79833bc87",
+          "project/gate2.sim/sim_1/behav/xsim/soc_capture.csv": "8f8c285e848113e05c2f7d9ead3d133938a1aa1706cdcf8aa2c7314627addaa5",
+          "project/gate2.sim/sim_1/behav/xsim/simulate.log": "d6c60e5acf1a6cf71aeebbb54773533c87611c83534244c4f3d0aabb9036ac73",
+          "golden_compare.log": "262fff5b64613b600aea7c2925e4489db4f214a6b2d43ddc6be6da8bcb8b93e5",
+          "profile.tsv": "81f6f8a40ed94b05295603e02787dc5675df0583fb1b4e83489a3b1be8a29c9e"
+        }
+      },
+      "dpi": {
+        "directory": "dpi-xe2",
+        "status": "PASS",
+        "words": 224,
+        "sha256": {
+          "simulate.log": "c8159fd0cbe03698592dc547a35212e464aca7eb4555bebe96740ae3a9545f14",
+          "soc_capture.csv": "e1c0793c6f3d36c4d3e22389e140ac7c1786a49e0d0dc387f8bd9a93feb9566a",
+          "golden_compare.log": "6e96a3094b2646a3e99d982021092f8b8c94c6f2c2cdae27f62b65e6d5bd8066"
+        }
+      },
+      "ps_vip": {
+        "directory": "vip-e5",
+        "status": "PASS",
+        "words": 168,
+        "sha256": {
+          "vivado.log": "c1d63d48cbcb3af40e5095d6eecaecefc9dc5575740ae9d4c572b592ff31ac43",
+          "project/gate2.sim/sim_1/behav/xsim/soc_capture.csv": "6cc7f40396bf67d75e7da28ec7f467b39ce7d8a7a1a72065c5de1072ddbb3323",
+          "project/gate2.sim/sim_1/behav/xsim/simulate.log": "e2a0621ff35bb181560ca04f80b65837359edc24cf4a65c8c717e341b6cef01f",
+          "golden_compare.log": "05c779311f0b8f924e03842423a85a8af4d796b56f6efe80282b183a9f55c4cf",
+          "profile.tsv": "81f6f8a40ed94b05295603e02787dc5675df0583fb1b4e83489a3b1be8a29c9e"
+        }
+      },
+      "negative_checker": {
+        "status": "PASS",
+        "sha256": {
+          "negative-checker.log": "957e6f619e56c23d732d49f63c3196a26c77c5301932f327fe6c3432ab5291af"
+        }
+      },
+      "route": {
+        "directory": "build-e3",
+        "status": "PASS",
+        "image": "GENERATED",
+        "sha256": {
+          "status.tsv": "a46555590d32bed3e5c823cf3f7e67078ccb0bb78354ed0943d4f776c30fdd08",
+          "timing.rpt": "ed9517c92b507f94d8518e6007ad6d52b72543d4c597ff6152c891a1e81d90e6",
+          "critical_setup.rpt": "f44584fc2409dcdbb589f4649bc74c60dc849eb09da34ca78f37c1fcf60c4310",
+          "critical_hold.rpt": "4b73ee4c13c5048a76371448f4e917405a2e7594ab98d5596ab017aade6d30bd",
+          "clock_interaction.rpt": "4d56f07a3cfc7c0d40d03116581fd724ea57584c3f66629560510b6a4beef4d9",
+          "cdc.rpt": "7eeb26a164b0d112eb0724483ad0209ce78450e5ace6c6b7543af17e063cba78",
+          "drc.rpt": "c3a2c662cd5fbab268836da538ab0edd0966aa10df3a3ce9b29746579c46af9b",
+          "utilization.rpt": "934ff285372fbeb3f5ce81d6221a957d224fd31860baeef84847fa84143616d2",
+          "exceptions.rpt": "8e283f8906e461dda47396bf3033af54b5b6e384485b86a501b9ae8d93e77dec",
+          "unconstrained.rpt": "397c7e98f8f92af5f8acbaf03a53c692e0fe1713ffba45c4b487987d4b133928",
+          "route.rpt": "4472ab2c450ab9c33aadde3f038aefa8e15c7845b68fa8466c01f9a985bbbbe8",
+          "clocks.rpt": "4aabaab3f1b403b51fd6093d5554ee0e31c86591502267784925c7669aced4cf",
+          "bus_skew.rpt": "a2f3e68ae2e8abcd47fd2bc02547975fdeaf5d2133ac3c578823b29c2db06dae",
+          "project/gate2.runs/synth_1/thermo5_gate2_top.dcp": "60e11744a2070be2289ac284a73ccecc0503d54954b10ba8177214e984a3fd30",
+          "project/gate2.runs/impl_1/thermo5_gate2_top_opt.dcp": "83debda30c9b85ab1d43217771bcc3e171fe7a0b21aabd9fdf3f84efa9fa9b0c",
+          "project/gate2.runs/impl_1/thermo5_gate2_top_placed.dcp": "8937608acf912937c6255e343becfbedb0fc66c7709f48efc8f536d87aee53b1",
+          "project/gate2.runs/impl_1/thermo5_gate2_top_physopt.dcp": "09df043e29c60983db5aefc8959b2cb2948eb293a2078738fca5a61e5bbda648",
+          "project/gate2.runs/impl_1/thermo5_gate2_top_routed.dcp": "0efebb91c51844d35496d90c0830303bf2e57edf76aefa7f24919496a30a11c1",
+          "gate2.bit": "3de28e845cf2b4419b4d462bc543c294a05321a2815084cef62173081cc2c671",
+          "gate2.ltx": "6a08b6f60936a09d05d5a9c8c0d1f5b852b6b68aafcc7c6add38c25326ce3089",
+          "gate2.xsa": "ce422daf9d880fd1ba58952fa4a55f3007cae8a4d93912730b2799ac818518f7",
+          "preimplementation.xsa": "09e0c6d20a50b5cd2723e161b29b023039ddb9183b2527ba2a5aeea37662cc3e",
+          "profile.tsv": "81f6f8a40ed94b05295603e02787dc5675df0583fb1b4e83489a3b1be8a29c9e",
+          "vivado.log": "a43c50ab2ebced9a33ed64d3d2f8b4820b2fa93a0f8fcc3ff3202a1151c62536",
+          "vivado-retry.log": "56bc7a63a9345e469b5c03f818511e243dc2b76cc9f31d0ebd4b56dbbc9f8c9d",
+          "image-bit.log": "f8671dfa57b1a288d8b8a71c5003396f24033fa06ef6f072d765e1abdcae0e94",
+          "image-xsa.log": "81fb3fffa0b0349206b82b070a51e2712a1d44e7f4f2fb481b8066c034b11137",
+          "project/gate2.runs/impl_1/thermo5_gate2_top_methodology_drc_routed.rpt": "c8f356bb976a10e4c4309a8260c3b27fe3d83d9de57dd08bc7511e95052a3ac5"
+        },
+        "wns_ns": 0.341,
+        "tns_ns": 0.0,
+        "setup_failing": 0,
+        "whs_ns": 0.01,
+        "ths_ns": 0.0,
+        "hold_failing": 0,
+        "wpws_ns": 0.75,
+        "tpws_ns": 0.0,
+        "pulse_failing": 0,
+        "drc_errors": 0,
+        "cdc_critical": 0,
+        "no_clock": 0,
+        "unconstrained_internal_endpoints": 0,
+        "no_input_delay": 0,
+        "no_output_delay": 0,
+        "fully_routed": true,
+        "timing_gate": "PASS",
+        "bus_skew_slack_ns": 8.522,
+        "gray_constraint_valid": true,
+        "initial_attempt_sha256": {
+          "status.tsv": "c18bc48810106dceb253e713e1aba6dc0713ea78fe4f4937c055c7c71392681d",
+          "timing.rpt": "e5a0b33cb14c0ce284067f4e82416b622834ad6328fc6dd99712f8370f5c58b4",
+          "critical_setup.rpt": "371209a334d7ed2194bbcbbb6a9cf0454d715d02334e1ba93f1883b31c66068e",
+          "critical_hold.rpt": "43bc5d83884f88da59931d38e3c20ce644eaf46bbdd3becbe2f68ad0497f8dc8",
+          "clock_interaction.rpt": "61542dee873c06104c2741889cca2e40ecf61ce734862732d5520be07522f2c2",
+          "cdc.rpt": "53ca45a176834583607930cbe9ecdef5de20c8615637cb2b1f3088d868ae11f5",
+          "drc.rpt": "8a0cf207068964af3d0e546faec9d78cb30b0f2e5c44a59f0c4f9abb51f27416",
+          "utilization.rpt": "7602d46c1683071b9536a2df331f8899b1ed10d794d83f8c01dcab07459579b8",
+          "exceptions.rpt": "e278253d7402358263b0f7fc8c9a892024572363bc7ee43bea567199cc2deff0",
+          "unconstrained.rpt": "125ee3908399c7e19da0d40833f109f4aeb05608fce59742c7ee78dc845866c8",
+          "route.rpt": "dfa77a342156531b32f861d73dabfefb4de4ed25e7089df4506f79cadfa79d1d",
+          "clocks.rpt": "cc461c5ea998d67b37ef2e64590798a0d750b97a5abd2710da7edf4392350df5",
+          "bus_skew.rpt": "0cb221df3f88ff1458e6783dc3bf699beb9c6e029ebbc1b65864e7138b3ebec3",
+          "impl_1/thermo5_gate2_top_opt.dcp": "83b8586a818bbe0ab277bb4cfa8ad9a26a7fa6d1bc862f0d47765bdaab930908",
+          "impl_1/thermo5_gate2_top_placed.dcp": "83e60734a84081a192994213f47cf3b4068d42110e210903716499f2898dae0e",
+          "impl_1/thermo5_gate2_top_physopt.dcp": "155e297a7a60f161b123740d1cb2b97f8e4d526dcab8efdb90889cb276be0909",
+          "impl_1/thermo5_gate2_top_routed.dcp": "3cb97b580e48cb4230d03ac06408a59a09808a2ca6c11d18fe7ac44a752a419a",
+          "vivado.log": "a43c50ab2ebced9a33ed64d3d2f8b4820b2fa93a0f8fcc3ff3202a1151c62536",
+          "impl_1/thermo5_gate2_top_methodology_drc_routed.rpt": "e433de1e7f4b8b655f95e225c6896964b4e4f21a6765f1ca6d48e42dc362cb7a"
+        }
+      },
+      "firmware": {
+        "directory": "vitis-ef1-release",
+        "status": "LINKED_A53_RELEASE",
+        "sha256": "0234be1419e8256c2a8f148f8121a7e859e3fc03557eb52570988f1509517085",
+        "xsa_sha256": "ce422daf9d880fd1ba58952fa4a55f3007cae8a4d93912730b2799ac818518f7"
+      }
+    }
+  },
+  "offline_gate": "PASS"
+}

@@ -171,9 +171,11 @@ def main():
         },
         "frozen_ooc_smoke": {
             "status": ("PASS" if "THERMO5_AXIL_OOC_PASS" in ooc else
-                       "FAIL" if ooc_summary.is_file() else "NOT_RUN"),
-            "sha256": artifacts(root, ("ooc-watch.log", "ooc-watch.err",
-                                       "ooc-frozen-check/summary.csv")),
+                       "FAIL" if "GATE2_OOC_EXIT=" in ooc else
+                       "INCOMPLETE" if ooc_summary.parent.is_dir() else "NOT_RUN"),
+            "sha256": (artifacts(root, ("ooc-watch.log", "ooc-watch.err",
+                                        "ooc-frozen-check/summary.csv", "ooc-frozen-check/vivado.log"))
+                       if "GATE2_OOC_EXIT=" in ooc else {}),
         },
         "v19_dpi": {"pass": v19_pass, "fail": v19_fail,
                     "sha256": sha256(root / "v19-dpi-clean/results.json")},
@@ -202,6 +204,14 @@ def main():
             "route": implementation(root / mapping["build"]),
             "firmware": firmware(root / mapping["firmware"], root / mapping["build"]),
         }
+    result["offline_gate"] = ("PASS" if set(result["skus"]) == {"ef1", "mash11"} and
+        result["gate1b_evidence"]["status"] == "PASS" and result["v19_dpi"]["fail"] == 0 and
+        result["v19_dpi"]["pass"] == 160 and result["v19_host"]["status"] == "PASS" and
+        result["mig"]["status"] == "PASS" and result["directed_baseline"]["status"] == "PASS" and
+        all(item["route"]["status"] == "PASS" and item["route"]["image"] == "GENERATED" and
+            item["firmware"]["status"] == "LINKED_A53_RELEASE" and
+            all(item[test]["status"] == "PASS" for test in ("bfm", "dpi", "ps_vip", "negative_checker"))
+            for item in result["skus"].values()) else "INCOMPLETE")
     args.output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
 
 

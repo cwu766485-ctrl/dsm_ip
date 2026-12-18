@@ -79,9 +79,10 @@ Board Status reported fault bits 0x00000018. DMA and common datapath reset
 cleared the faults before successful recovery.
 
 The configured A53 firmware for each SKU has been linked using Vitis 2026.1.
-Both ELF headers identify little-endian 64-bit AArch64 executables, and both
-firmware manifests match their distinct preimplementation XSA and source
-hashes. The final firmware manifest will bind each ELF to its selected XSA.
+The preimplementation XSA builds validated the BSP and HAL early. The
+release ELF headers identify little-endian 64-bit AArch64 executables, and
+the release firmware manifests match their distinct final XSA and source
+hashes.
 
 ## Implementation and routed signoff
 
@@ -153,9 +154,41 @@ with no unwaived CDC Critical findings.
 | BRAM tiles | 78 | 78 |
 | DSPs | 668 | 668 |
 
-The final image release and XSA-derived A53 builds are executing in sequence.
-The physical JTAG target count remains zero and all board-level tests are
-BLOCKED / NOT_RUN.
+## Release artifacts
+
+The Gate 2 offline SoC acceptance result is **PASS** for the two half-rate
+SKUs. The legacy frozen AXI-Lite OOC smoke is a separate baseline check. Its
+original Gate 1B result was PASS at 218.75 MHz Core with the legacy XPM
+configuration (+0.139 ns WNS, +0.027 ns WHS). The new rerun is in progress.
+Gate 2's release images use the qualified Generic FIFO.
+
+The two complete SoC images passed the route gate and generated the matching
+BIT, LTX and XSA. Each XSA contains a byte-identical copy of its BIT, has
+valid archive CRCs, and supplies the BSP used by the SKU's final A53 ELF.
+The BIT files differ by SKU. Both debug-probe files are byte-identical,
+consistent with the shared debug interfaces.
+
+| Artifact | EF1 bytes | MASH11 bytes |
+| --- | ---: | ---: |
+| gate2.bit | 28,700,962 | 28,700,962 |
+| gate2.ltx | 52,547 | 52,547 |
+| gate2.xsa | 3,154,383 | 2,590,583 |
+| gate2_tx.elf | 397,904 | 398,016 |
+
+Both Vivado bitstream logs report `Bitgen Completed Successfully` and zero
+DRC Errors during bit generation. The Windows Vivado process stalled after
+writing each image. The completed bitstream was checked for the sync word,
+stable length and successful bitgen before the owned process was stopped;
+the separate export phase then reopened the signed routed checkpoint and
+generated the XSA. The final XSA and ELF identities are verified by the
+evidence manifest. No board programming is implied by these tool results.
+See [evidence.json](evidence.json) for file identities and test outcomes.
+
+The local handoff archive is `runs/g2/gate2_handoff.zip` and includes the
+SKU-matched release files, routed checkpoints, reports, the initial EF1
+failure reports, the verification summary and this report. Generated board
+artifacts and vendor collateral stay local. The physical JTAG target count
+remains zero and all board-level tests are BLOCKED / NOT_RUN.
 
 Gate 1C full-rate interpolation work remains a separate execution stream
 based on the Gate 1B synthesis path analysis. The half-rate system builds
