@@ -4,10 +4,13 @@
 #include "xil_cache.h"
 #include "xil_io.h"
 #include "xil_printf.h"
+#include "xiltimer.h"
 
 #define PACKET_BEATS 1024u
 #define SECOND_FRAME 512u
 #define TIMEOUT_POLLS 1000000u
+#define CORE_CLOCK_HZ UINT64_C(109375000)
+#define LOW_DDR_LIMIT UINT64_C(0x7ff00000)
 #define MM2S_CONTROL 0x00u
 #define MM2S_STATUS 0x04u
 #define MM2S_ADDRESS 0x18u
@@ -51,8 +54,11 @@ static int read_dsm(void *ctx, uint32_t offset, uint32_t *value)
 static void wait_cycles(void *ctx, uint32_t cycles)
 {
     (void)ctx;
-    for (uint32_t i = 0; i < cycles; ++i)
-        __asm__ volatile("nop");
+    XTime start, now;
+    uint64_t ticks = ((uint64_t)cycles * COUNTS_PER_SECOND + CORE_CLOCK_HZ - 1u) /
+                     CORE_CLOCK_HZ;
+    XTime_GetTime(&start);
+    do { XTime_GetTime(&now); } while (now - start < ticks);
 }
 
 static int read_faults(void *ctx, uint32_t *faults)
@@ -104,8 +110,8 @@ static int prepare_packet(void *opaque, int packet_index, int restart)
         packet[beat].frame_start = beat == 0 || beat == SECOND_FRAME;
     }
     UINTPTR address = (UINTPTR)packet;
-    if (address >= UINT64_C(0x80000000) ||
-        (UINTPTR)sizeof packet > UINT64_C(0x80000000) - address)
+    if (address >= LOW_DDR_LIMIT ||
+        (UINTPTR)sizeof packet > LOW_DDR_LIMIT - address)
         return -1;
     Xil_DCacheFlushRange(address, sizeof packet);
     __asm__ volatile("dsb sy" ::: "memory");

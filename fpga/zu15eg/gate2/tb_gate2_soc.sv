@@ -47,11 +47,13 @@ module tb_gate2_soc #(parameter int ARCH=1, ORDER=1, STEP=7168);
 
   task automatic poll(input logic [39:0] addr, input logic [31:0] mask, expected);
     logic [31:0] value;
-    for(int count=0;count<500;count++) begin
+    bit matched = 0;
+    for(int count=0;count<500 && !matched;count++) begin
       rd(addr,value);
-      if ((value & mask) === expected) return;
+      matched = (value & mask) === expected;
     end
-    $fatal(1,"PS poll timeout %h = %h (mask=%h expected=%h)",addr,value,mask,expected);
+    if (!matched)
+      $fatal(1,"PS poll timeout %h = %h (mask=%h expected=%h)",addr,value,mask,expected);
   endtask
 
   task automatic load_packet(input int first);
@@ -95,6 +97,7 @@ module tb_gate2_soc #(parameter int ARCH=1, ORDER=1, STEP=7168);
 
   initial begin
     int fd;
+    logic [31:0] dma_status, board_faults;
     fd=$fopen("soc_capture.csv","w");
     $readmemh("stimulus.mem",stimulus);
     `PS.por_srstb_reset(0);
@@ -116,8 +119,13 @@ module tb_gate2_soc #(parameter int ARCH=1, ORDER=1, STEP=7168);
     // An unmapped MM2S address causes a slave response error in the PS VIP.
     wr(DMA+40'h18,32'h90000000);
     wr(DMA+40'h28,64);
-    poll(DMA+4,32'h70,32'h20);
-    poll(BOARD+4,32'h10,32'h10);
+    #3000;
+    rd(DMA+4,dma_status);
+    $display("GATE2_PS_VIP DMA error status %08h", dma_status);
+    if ((dma_status & 32'h70) !== 32'h20) $fatal(1,"Expected DMA slave error");
+    rd(BOARD+4,board_faults);
+    $display("GATE2_PS_VIP board fault status %08h", board_faults);
+    if ((board_faults & 32'h10) !== 32'h10) $fatal(1,"Missing DMA error indication");
     wr(DMA,4);
     poll(DMA,4,0);
     wr(BOARD+40'h1c,1);

@@ -5,9 +5,10 @@
 Half-rate PS/DDR/DMA integration is in `fpga/zu15eg/gate2/`. Dual-SKU
 PL-side BFM, C-driver DPI and the frozen V1.9 software regression passed.
 The independent PL DDR4 example completed 100 writes and 100 reads.
-The first EF1 PS VIP test compared 56 PA words through actual MMIO;
-the subsequent simulator exception is under investigation. The earlier
-128-bit control-port widening error was corrected by selecting 32-bit HPM0.
+Both PS VIP tests passed 168 exact PA words each, including actual DMA
+slave-error readback and reset recovery. The 128-bit control-port widening
+error was corrected by selecting 32-bit HPM0. Reduced MMIO capture traffic
+and bounded polling resolved the earlier simulator exception.
 The corrected Gray-counter constraints and reset epoch are in the current
 serial Vivado build queue. Final routed signoff, firmware/XSA binding and
 board checks remain open. See the [Gate 2 report](../../verification/v111-gate2/REPORT.md).

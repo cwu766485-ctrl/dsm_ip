@@ -66,8 +66,13 @@ into accesses to adjacent registers. Switching HPM0 to 32 bits corrected
 the transaction width. An EF1 VIP run completed one actual DMA descriptor
 from the DDR memory model and compared all 56 PA words through Board Status
 MMIO. The simulator subsequently terminated with a kernel exception during
-the second descriptor's control polling. Reduced MMIO capture traffic
-and an independent PA monitor are being used for the full VIP regression.
+the second descriptor's control polling. The revised PS VIP test uses bounded
+polling, an independent ILA-equivalent PA monitor, and MMIO readback at the
+first and last capture addresses. It passed for both SKUs with 168 exact
+four-plane words per SKU across the first descriptor, restart and reset recovery.
+The actual DMA reported status 0x00005021 after an invalid HP0 address.
+Board Status reported fault bits 0x00000018. DMA and common datapath reset
+cleared the faults before successful recovery.
 
 The configured A53 firmware has been linked using Vitis 2026.1. The initial
 ELF is based on a preimplementation XSA. The final firmware manifest will
@@ -88,6 +93,10 @@ Both complete SoC implementation attempts are queued serially. Post-route
 timing, CDC and DRC status, XSA image eligibility and firmware identity
 remain pending. The physical JTAG target count remains zero and all
 board-level tests are BLOCKED / NOT_RUN.
+
+Gate 1C full-rate interpolation work remains a separate execution stream
+based on the Gate 1B synthesis path analysis. The half-rate system builds
+use the frozen arithmetic and pipeline latency.
 
 ## Remaining verification
 

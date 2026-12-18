@@ -3,14 +3,22 @@ import re
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "gate1b"))
-from qualify import inspect
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from gate1b.qualify import inspect
 
 
 def read_log(path):
     data = path.read_bytes()
     encoding = "utf-16" if data.startswith((b"\xff\xfe", b"\xfe\xff")) else "utf-8"
-    return data.decode(encoding, errors="replace")
+    return data.decode(encoding, errors="replace").replace("\r\n", "\n")
+
+
+def inspect_skew(build):
+    skew = (build / "bus_skew.rpt").read_text(encoding="utf-8", errors="replace")
+    slacks = re.findall(r"(?m)^\s+(?:Slow|Fast)\s+\d+\.\d+\s+\d+\.\d+\s+(-?\d+\.\d+)\s*$", skew)
+    if not slacks:
+        raise ValueError("Missing bus-skew summary")
+    return min(map(float, slacks))
 
 
 def main():
@@ -34,10 +42,8 @@ def main():
     status = inspect(build)
     if status["timing_gate"] != "PASS":
         raise ValueError(f"Gate 2 post-route gate failed. {status}")
-    skew = (build / "bus_skew.rpt").read_text(encoding="utf-8", errors="replace")
-    slacks = re.findall(r"(?m)^\s+(?:Slow|Fast)\s+\d+\.\d+\s+\d+\.\d+\s+(-?\d+\.\d+)\s*$", skew)
-    if not slacks or min(map(float, slacks)) < 0:
-        raise ValueError("Missing or failing bus-skew summary")
+    if inspect_skew(build) < 0:
+        raise ValueError("Failing bus-skew summary")
     print(f"GATE2_ROUTE_PASS {sku} WNS={status['wns_ns']} WHS={status['whs_ns']}")
 
 

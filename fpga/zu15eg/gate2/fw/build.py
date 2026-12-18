@@ -28,12 +28,16 @@ def main():
         name="gate2_tx", platform=str(platform_file), domain="a53_standalone",
         template="empty_application",
     )
+    source_sha256 = {}
     for source, files in (
         (here, ["main.c", "gate2_soc.h"]),
         (driver, ["thermo5_drv.c", "thermo5_drv.h", "thermo5_hal.h", "thermo5_regs.h"]),
         (driver / "examples", ["tx_basic.c", "tx_basic.h"]),
     ):
         app.import_files(from_loc=str(source), files=files, dest_dir_in_cmp="src")
+        for name in files:
+            source_sha256[str(source.joinpath(name).relative_to(here.parents[3])).replace("\\", "/")] = \
+                hashlib.sha256(source.joinpath(name).read_bytes()).hexdigest()
     app.build()
     elf = workspace / "gate2_tx/build/gate2_tx.elf"
     if not elf.is_file():
@@ -43,6 +47,7 @@ def main():
         "xsa": xsa.name, "xsa_sha256": hashlib.sha256(xsa.read_bytes()).hexdigest(),
         "elf": str(elf.relative_to(workspace)).replace("\\", "/"),
         "elf_sha256": hashlib.sha256(elf.read_bytes()).hexdigest(),
+        "sources_sha256": source_sha256,
     }, indent=2) + "\n", encoding="utf-8")
     print("GATE2_A53_ELF_COMPLETE", flush=True)
 

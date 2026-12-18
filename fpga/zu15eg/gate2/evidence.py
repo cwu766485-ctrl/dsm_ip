@@ -9,8 +9,9 @@ from zipfile import ZipFile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-sys.path.insert(0, str(HERE.parent / "gate1b"))
-from qualify import inspect, REPORTS
+sys.path.insert(0, str(HERE.parent))
+from gate1b.qualify import inspect, REPORTS
+from qualify import inspect_skew
 
 
 def sha256(path):
@@ -85,9 +86,11 @@ def implementation(folder):
               "sha256": artifacts(folder, names)}
     if (folder / checkpoints[0]).is_file():
         output["status"] = "SYNTH_COMPLETE"
-    if all((folder / path).is_file() for path in REPORTS):
+    if all((folder / path).is_file() for path in (*REPORTS, "bus_skew.rpt")):
         output.update(inspect(folder))
-        output["status"] = output["timing_gate"]
+        output["bus_skew_slack_ns"] = inspect_skew(folder)
+        output["status"] = ("PASS" if output["timing_gate"] == "PASS" and
+                            output["bus_skew_slack_ns"] >= 0 else "FAIL")
     if all((folder / file).is_file() for file in ("gate2.bit", "gate2.ltx", "gate2.xsa")):
         bit = (folder / "gate2.bit").read_bytes()
         with ZipFile(folder / "gate2.xsa") as z:
@@ -115,6 +118,9 @@ def firmware(folder, build):
         identity = json.loads(manifest.read_text())
         if identity["elf_sha256"] != result["sha256"]:
             raise ValueError("Firmware hash differs from its build identity")
+        for source, digest in identity.get("sources_sha256", {}).items():
+            if sha256(ROOT / source) != digest:
+                raise ValueError(f"Firmware source changed after compilation: {source}")
         for name, mode in (("gate2.xsa", "RELEASE"), ("preimplementation.xsa", "PREIMPLEMENTATION")):
             if (build / name).is_file() and sha256(build / name) == identity["xsa_sha256"]:
                 result.update(status=f"LINKED_A53_{mode}", xsa_sha256=identity["xsa_sha256"])

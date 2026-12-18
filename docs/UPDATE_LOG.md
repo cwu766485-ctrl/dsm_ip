@@ -1,4 +1,4 @@
-## 2026-12-18 12:16 CST - V1.11 Gate 2 SoC integration
+## 2026-12-18 12:32 CST - V1.11 Gate 2 SoC integration
 
 - Added the shared half-rate PS/DDR/DMA wrapper, board register contract,
   firmware, Vivado builds, AXI BFM, PS VIP and C-driver verification under
@@ -8,8 +8,12 @@
   example completed 100 writes and 100 reads. A53 firmware linked from
   preimplementation XSA.
 - Fixed a 128-bit control transaction widening issue and a Gray counter
-  timing constraint binding issue. The full SoC implementation matrix and
-  final VIP recovery checks are in progress. See the
+  timing constraint binding issue. Both PS VIP tests passed 168 PA words
+  per SKU and recovered from an actual DMA slave error. Both XSim C-driver
+  tests passed 224 words per SKU; a fresh VCS license probe was unavailable.
+- Linked EF1 A53 firmware from its provisional XSA, with the XSA and source
+  hashes recorded. The serial full SoC implementation matrix is in progress.
+  See the
   [Gate 2 report](verification/v111-gate2/REPORT.md).
 - Board access remains blocked.
 
