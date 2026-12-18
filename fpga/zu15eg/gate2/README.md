@@ -91,5 +91,38 @@ diagnostic until ring-pointer and cache-coherency verification is added.
 5. Collect UART output, ILA traces, status and DMA responses as board evidence.
    Reinitialize DMA and DSM together after a fault.
 
+For a qualified package, use Vitis XSDB to connect and list targets, select
+the discovered PL and PSU targets, and initialize with the `psu_init.tcl`
+extracted from the matching XSA. The provisional XSA contains `psu_init`,
+`psu_post_config`, `psu_ps_pl_isolation_removal` and `psu_ps_pl_reset_config`.
+Follow the MPSoC initialization sequence and use the actual target IDs shown
+by `targets`; the IDs depend on the JTAG session. Download `gate2_tx.elf` to
+`Cortex-A53 #0` after PS/DDR initialization and PL programming. See the
+[XSDB target setup guide](https://docs.amd.com/r/en-US/ug1209-embedded-design-tutorial/Setting-Up-the-Target)
+and [MPSoC debugging guide](https://docs.amd.com/r/en-US/ug1725-xsdb-reference-guide/Debugging-Applications-on-Zynq-UltraScale-MPSoC).
+
+With the A53 halted after the diagnostic packet and the PL clocks running,
+read status using individual 32-bit memory accesses:
+
+```tcl
+mrd 0xa0010000
+mrd 0xa0010004
+mrd 0xa0010008
+mrd 0xa001000c
+mrd 0xa0010010
+mrd 0xa0010014
+mrd 0xa0020004
+```
+
+The firmware expects 1,024 input beats and 1,792 PA words for each packet.
+The capture stores the first 128 words after common reset and indicates
+overflow when more words arrive. For each captured index, write it to
+0xa0010024, then read 0xa0010040 through 0xa001005c in 4-byte steps. Combine
+the eight 32-bit values in little-endian order to form the 256-bit word
+used by `compare.py`. The short 32-beat PS VIP descriptor produces 56 PA
+words, fitting in the capture buffer. For an exact board replay, use the
+same `stimulus.mem`, descriptor metadata, configuration and COMMIT order as
+the PS VIP fixture; compare the corresponding capture to its golden file.
+
 Board access is currently BLOCKED. Board programming, DDR training, A53
 execution and physical ILA capture are all NOT_RUN.
