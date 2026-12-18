@@ -54,6 +54,8 @@ PS reset during descriptor execution. The exact frozen Python model
 supplies the expected PA words, including runtime DPD COMMIT and frame gain.
 Flipping one PA bit in the first captured word was rejected by the Python
 checker for both SKUs.
+The separate frozen `THERMO5_I2_D1_AXIS_BITTRUE_PASS` directed XSim smoke
+passed with the existing 56-word vectors and seed 5.
 
 The frozen V1.9 DPI-C regression ran from a Linux checkout at 2c81f4b and
 passed 160 scenarios. The source-equivalent host quality suite passed

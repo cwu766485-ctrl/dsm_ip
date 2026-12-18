@@ -153,6 +153,7 @@ def main():
     v19_fail = sum(result["FAIL"] for result in v19["summary"].values())
     mig = read_log(root / "mig-1/mig.log")
     host = read_log(root / "v19-host-clean2.log")
+    directed = read_log(root / "directed-baseline-xsim.log")
     result = {
         "gate1b_revision": "8e53119a",
         "frozen_release": "2c81f4b",
@@ -160,6 +161,11 @@ def main():
         "vivado": "2026.1",
         "board": {"status": "BLOCKED", "jtag_targets": 0, "hardware_tests": "NOT_RUN"},
         "gate1b_evidence": check_baseline(root.parent / "g1b"),
+        "directed_baseline": {
+            "status": ("PASS" if "THERMO5_I2_D1_AXIS_BITTRUE_PASS" in directed and
+                       not re.search(r"(?m)^(Fatal:|Error:)", directed) else "NOT_RUN"),
+            "sha256": artifacts(root, ("directed-baseline.runner.log", "directed-baseline-xsim.log")),
+        },
         "v19_dpi": {"pass": v19_pass, "fail": v19_fail,
                     "sha256": sha256(root / "v19-dpi-clean/results.json")},
         "v19_host": {"status": "PASS" if "GATE2_V19_HOST_PASS" in host else "PENDING",
