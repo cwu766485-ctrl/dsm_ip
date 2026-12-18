@@ -52,6 +52,8 @@ compared 280 four-plane PA words per SKU. It tested malformed TKEEP, a DMA
 fault indication, deliberate Underflow, software reset and asynchronous
 PS reset during descriptor execution. The exact frozen Python model
 supplies the expected PA words, including runtime DPD COMMIT and frame gain.
+Flipping one PA bit in the first captured word was rejected by the Python
+checker for both SKUs.
 
 The frozen V1.9 DPI-C regression ran from a Linux checkout at 2c81f4b and
 passed 160 scenarios. The source-equivalent host quality suite passed

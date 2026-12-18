@@ -82,7 +82,8 @@ def implementation(folder):
     )
     names = (*REPORTS, "bus_skew.rpt", *checkpoints, "gate2.bit", "gate2.ltx", "gate2.xsa",
              "preimplementation.xsa", "profile.tsv", "vivado.log", "vivado-retry.log",
-             "image-bit.log", "image-xsa.log")
+             "image-bit.log", "image-xsa.log",
+             "project/gate2.runs/impl_1/thermo5_gate2_top_methodology_drc_routed.rpt")
     output = {"directory": folder.name, "status": "NOT_RUN", "image": "NOT_RUN",
               "sha256": artifacts(folder, names)}
     if (folder / checkpoints[0]).is_file():
@@ -100,7 +101,8 @@ def implementation(folder):
     initial = folder / "initial-segmented"
     if initial.is_dir():
         output["initial_attempt_sha256"] = artifacts(initial, (*REPORTS, "bus_skew.rpt",
-            "impl_1/thermo5_gate2_top_routed.dcp", "vivado.log"))
+            "impl_1/thermo5_gate2_top_routed.dcp", "vivado.log",
+            "impl_1/thermo5_gate2_top_methodology_drc_routed.rpt"))
     if all((folder / file).is_file() for file in ("gate2.bit", "gate2.ltx", "gate2.xsa")):
         bit = (folder / "gate2.bit").read_bytes()
         with ZipFile(folder / "gate2.xsa") as z:
@@ -168,6 +170,8 @@ def main():
     }
     base = {"backpressure": "56", "restart": "56", "reset": "56"}
     for sku, mapping in selected.items():
+        negative = "negative-checker.log" if sku == "ef1" else "negative-checker-mash.log"
+        negative_log = read_log(root / negative)
         result["skus"][sku] = {
             "axis_mhz": 62.5, "core_mhz": 109.375, "fifo": "generic",
             "bfm": simulation(root / mapping["bfm"], sku,
@@ -175,6 +179,11 @@ def main():
             "dpi": simulation(root / mapping["dpi"], sku,
                               {"software_commit": "224"}, "GATE2_DPI_PASS", dpi=True),
             "ps_vip": simulation(root / mapping["vip"], sku, base, "GATE2_PS_VIP_PASS"),
+            "negative_checker": {
+                "status": ("PASS" if "GATE2_NEGATIVE_REJECTED exit=1" in negative_log and
+                           "ValueError: backpressure[0]" in negative_log else "NOT_RUN"),
+                "sha256": artifacts(root, (negative,)),
+            },
             "route": implementation(root / mapping["build"]),
             "firmware": firmware(root / mapping["firmware"], root / mapping["build"]),
         }
