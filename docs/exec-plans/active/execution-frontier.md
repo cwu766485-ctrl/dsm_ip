@@ -12,6 +12,9 @@ and bounded polling resolved the earlier simulator exception.
 The Gray-counter constraint binds 32 source and 32 sink registers. Its
 initial Q-pin max-delay produced path segmentation warnings, so it now
 uses sequential instances with the same finite delay and skew bounds.
+The independent PS DMA IRQ crossing has a finite bound to its single
+first-stage synchronizer receiver; the level interrupt remains asserted
+until software clears it.
 The serial implementation queue will preserve the first EF1 attempt and
 rerun it using the corrected constraint. Final routed signoff, firmware/XSA binding and
 board checks remain open. See the [Gate 2 report](../../verification/v111-gate2/REPORT.md).

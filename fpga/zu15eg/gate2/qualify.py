@@ -21,6 +21,16 @@ def inspect_skew(build):
     return min(map(float, slacks))
 
 
+def inspect_gray_constraint(build):
+    log = build / "vivado-retry.log"
+    if not log.is_file():
+        log = build / "vivado.log"
+    content = read_log(log)
+    return ("GATE2_GRAY_COUNT_BOUND launch=32 capture=32" in content and
+            "GATE2_DMA_IRQ_BOUND source=clk_pl_0 capture=integration/status_meta_reg[2]" in content and
+            not re.search(r"(?m)^CRITICAL WARNING: \[Constraints 18-515\].*transfers_gray_reg", content))
+
+
 def main():
     build, simulation, vip = map(Path, sys.argv[1:])
     profile = (build / "profile.tsv").read_text().split()
@@ -44,6 +54,8 @@ def main():
         raise ValueError(f"Gate 2 post-route gate failed. {status}")
     if inspect_skew(build) < 0:
         raise ValueError("Failing bus-skew summary")
+    if not inspect_gray_constraint(build):
+        raise ValueError("Missing Gate 2 CDC constraint or segmented Gray timing path")
     print(f"GATE2_ROUTE_PASS {sku} WNS={status['wns_ns']} WHS={status['whs_ns']}")
 
 

@@ -92,6 +92,14 @@ covers the registered Gray count; the pointer synchronizer protocol allows
 skipped values while preventing incoherent count snapshots. The product
 FIFO held-payload constraint is reused from Gate 1B.
 
+The first routing attempt also identified the independent PS clock to DMA
+IRQ synchronizer as a tight setup/hold path. Firmware enables only the DMA
+error interrupt, which is held until cleared. A one-Core-period datapath
+bound applies from the PS clock to the single first-stage IRQ receiver.
+The second synchronizer stage and sticky fault register retain normal
+core timing. No clock-wide timing exception is applied.
+[AMD AXI DMA MM2S status register](https://docs.amd.com/r/en-US/axi_dma/MM2S_DMASR-MM2S-DMA-Status-Register-Offset-04h)
+
 Both complete SoC implementation attempts are queued serially. Post-route
 timing, CDC and DRC status, XSA image eligibility and firmware identity
 remain pending. The physical JTAG target count remains zero and all

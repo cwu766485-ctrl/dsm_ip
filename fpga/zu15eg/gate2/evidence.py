@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(HERE.parent))
 from gate1b.qualify import inspect, REPORTS
-from qualify import inspect_skew
+from qualify import inspect_skew, inspect_gray_constraint
 
 
 def sha256(path):
@@ -81,7 +81,8 @@ def implementation(folder):
           for stage in ("opt", "placed", "physopt", "routed")),
     )
     names = (*REPORTS, "bus_skew.rpt", *checkpoints, "gate2.bit", "gate2.ltx", "gate2.xsa",
-             "preimplementation.xsa", "profile.tsv", "vivado.log", "image-bit.log", "image-xsa.log")
+             "preimplementation.xsa", "profile.tsv", "vivado.log", "vivado-retry.log",
+             "image-bit.log", "image-xsa.log")
     output = {"directory": folder.name, "status": "NOT_RUN", "image": "NOT_RUN",
               "sha256": artifacts(folder, names)}
     if (folder / checkpoints[0]).is_file():
@@ -89,8 +90,14 @@ def implementation(folder):
     if all((folder / path).is_file() for path in (*REPORTS, "bus_skew.rpt")):
         output.update(inspect(folder))
         output["bus_skew_slack_ns"] = inspect_skew(folder)
+        output["gray_constraint_valid"] = inspect_gray_constraint(folder)
         output["status"] = ("PASS" if output["timing_gate"] == "PASS" and
-                            output["bus_skew_slack_ns"] >= 0 else "FAIL")
+                            output["bus_skew_slack_ns"] >= 0 and
+                            output["gray_constraint_valid"] else "FAIL")
+    initial = folder / "initial-segmented"
+    if initial.is_dir():
+        output["initial_attempt_sha256"] = artifacts(initial, (*REPORTS, "bus_skew.rpt",
+            "impl_1/thermo5_gate2_top_routed.dcp", "vivado.log"))
     if all((folder / file).is_file() for file in ("gate2.bit", "gate2.ltx", "gate2.xsa")):
         bit = (folder / "gate2.bit").read_bytes()
         with ZipFile(folder / "gate2.xsa") as z:
