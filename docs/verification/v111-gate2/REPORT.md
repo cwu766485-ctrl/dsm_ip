@@ -83,7 +83,7 @@ Both ELF headers identify little-endian 64-bit AArch64 executables, and both
 firmware manifests match their distinct preimplementation XSA and source
 hashes. The final firmware manifest will bind each ELF to its selected XSA.
 
-## Implementation progress
+## Implementation and routed signoff
 
 The first EF1 SoC run completed source synthesis. The implementation hook
 stopped when the Gray-counter cell pattern also matched combinational
@@ -130,15 +130,32 @@ protocol proof are recorded in Gate 1B. The MASH11 worst setup path is a
 read-pointer Gray synchronizer crossing from Core to AXIS. Utilization is
 39,919 LUTs, 58,216 registers, 78 BRAM tiles and 668 DSPs.
 
-The first EF1 reports and implementation directory have been archived
-locally, and the constraint-corrected implementation now reuses its completed
-source synthesis. The MASH11 bitstream release and the EF1 retry remain in
-the serial build queue.
+The first EF1 reports and implementation directory are archived locally.
+The corrected EF1 implementation reused its completed source synthesis and
+passed full route qualification. The prior IRQ-related WNS improved by
+2.620 ns. The worst new setup path is the Core-domain `system_n` release
+to the source reset synchronizer CLR recovery check, with positive slack.
+Both SKUs have zero failing setup, hold, and pulse-width endpoints, and
+fully routed nets. Both report the same 581 vendor-internal CDC-15 warnings,
+with no unwaived CDC Critical findings.
 
-Both complete SoC implementation attempts are queued serially. Post-route
-timing, CDC and DRC status, XSA image eligibility and firmware identity
-remain pending. The physical JTAG target count remains zero and all
-board-level tests are BLOCKED / NOT_RUN.
+| Metric | EF1 Half-rate | MASH11 Half-rate |
+| --- | ---: | ---: |
+| WNS (ns) | +0.341 | +0.354 |
+| WHS (ns) | +0.010 | +0.010 |
+| TNS / THS / TPWS (ns) | 0 / 0 / 0 | 0 / 0 / 0 |
+| Pulse-width slack (ns) | +0.750 | +0.750 |
+| Gray bus-skew actual (ns) | 0.621 | 0.709 |
+| Minimum bus-skew slack (ns) | +8.522 | +8.434 |
+| DRC Errors / CDC Critical / unconstrained endpoints | 0 / 0 / 0 | 0 / 0 / 0 |
+| CLB LUTs | 54,227 | 39,919 |
+| CLB registers | 68,605 | 58,216 |
+| BRAM tiles | 78 | 78 |
+| DSPs | 668 | 668 |
+
+The final image release and XSA-derived A53 builds are executing in sequence.
+The physical JTAG target count remains zero and all board-level tests are
+BLOCKED / NOT_RUN.
 
 Gate 1C full-rate interpolation work remains a separate execution stream
 based on the Gate 1B synthesis path analysis. The half-rate system builds

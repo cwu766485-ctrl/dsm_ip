@@ -101,7 +101,8 @@ def implementation(folder):
     initial = folder / "initial-segmented"
     if initial.is_dir():
         output["initial_attempt_sha256"] = artifacts(initial, (*REPORTS, "bus_skew.rpt",
-            "impl_1/thermo5_gate2_top_routed.dcp", "vivado.log",
+            *(f"impl_1/thermo5_gate2_top_{stage}.dcp" for stage in ("opt", "placed", "physopt", "routed")),
+            "vivado.log",
             "impl_1/thermo5_gate2_top_methodology_drc_routed.rpt"))
     if all((folder / file).is_file() for file in ("gate2.bit", "gate2.ltx", "gate2.xsa")):
         bit = (folder / "gate2.bit").read_bytes()
@@ -154,6 +155,8 @@ def main():
     mig = read_log(root / "mig-1/mig.log")
     host = read_log(root / "v19-host-clean2.log")
     directed = read_log(root / "directed-baseline-xsim.log")
+    ooc = read_log(root / "ooc-watch.log")
+    ooc_summary = root / "ooc-frozen-check/summary.csv"
     result = {
         "gate1b_revision": "8e53119a",
         "frozen_release": "2c81f4b",
@@ -165,6 +168,12 @@ def main():
             "status": ("PASS" if "THERMO5_I2_D1_AXIS_BITTRUE_PASS" in directed and
                        not re.search(r"(?m)^(Fatal:|Error:)", directed) else "NOT_RUN"),
             "sha256": artifacts(root, ("directed-baseline.runner.log", "directed-baseline-xsim.log")),
+        },
+        "frozen_ooc_smoke": {
+            "status": ("PASS" if "THERMO5_AXIL_OOC_PASS" in ooc else
+                       "FAIL" if ooc_summary.is_file() else "NOT_RUN"),
+            "sha256": artifacts(root, ("ooc-watch.log", "ooc-watch.err",
+                                       "ooc-frozen-check/summary.csv")),
         },
         "v19_dpi": {"pass": v19_pass, "fail": v19_fail,
                     "sha256": sha256(root / "v19-dpi-clean/results.json")},

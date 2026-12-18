@@ -18,11 +18,13 @@ first-stage synchronizer receiver; the level interrupt remains asserted
 until software clears it.
 The first EF1 route has WNS -2.279 ns at the IRQ receiver, WHS +0.010 ns,
 zero DRC errors, zero unconstrained endpoints and zero CDC Critical. MASH11
-passed the corrected route gate with WNS +0.354 ns, WHS +0.010 ns, zero DRC
-errors, zero CDC Critical, and Gray bus-skew margin +8.434 ns. The first EF1
-attempt is archived and its corrected implementation is running. Image
-generation, final firmware/XSA binding and remaining EF1 routed signoff and
-board checks remain open. See the [Gate 2 report](../../verification/v111-gate2/REPORT.md).
+passed the corrected route gate with WNS +0.354 ns, WHS +0.010 ns and Gray
+bus-skew margin +8.434 ns. EF1 passed its corrected route gate with WNS
++0.341 ns, WHS +0.010 ns and Gray bus-skew margin +8.522 ns. Both have zero
+DRC errors, CDC Critical, unconstrained endpoints and failing timing endpoints.
+The first EF1 attempt remains archived. Image generation and final
+firmware/XSA binding are executing sequentially; board checks remain open.
+See the [Gate 2 report](../../verification/v111-gate2/REPORT.md).
 
 ## V1.11 XCZU15EG Gate 1B (2026-12-16)
 
