@@ -17,9 +17,11 @@ The independent PS DMA IRQ crossing has a finite bound to its single
 first-stage synchronizer receiver; the level interrupt remains asserted
 until software clears it.
 The first EF1 route has WNS -2.279 ns at the IRQ receiver, WHS +0.010 ns,
-zero DRC errors, zero unconstrained endpoints and zero CDC Critical. The
-serial implementation queue will preserve that attempt and rerun it using
-the corrected constraints after the active MASH11 build. Final routed signoff, firmware/XSA binding and
+zero DRC errors, zero unconstrained endpoints and zero CDC Critical. MASH11
+passed the corrected route gate with WNS +0.354 ns, WHS +0.010 ns, zero DRC
+errors, zero CDC Critical, and Gray bus-skew margin +8.434 ns. The first EF1
+attempt is archived and its corrected implementation is running. Image
+generation, final firmware/XSA binding and remaining EF1 routed signoff and
 board checks remain open. See the [Gate 2 report](../../verification/v111-gate2/REPORT.md).
 
 ## V1.11 XCZU15EG Gate 1B (2026-12-16)

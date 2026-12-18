@@ -117,6 +117,24 @@ constraint. Image qualification requires a numeric result for 9.143 ns.
 The first route is ineligible for image generation until the corrected
 constraint build passes all checks.
 
+The corrected MASH11 routed implementation passed `qualify.py`. Setup WNS
+is +0.354 ns, hold WHS is +0.010 ns, pulse-width slack is +0.750 ns, and all
+three total negative slacks and failing endpoint counts are zero. The design
+is fully routed with zero DRC Errors, zero unwaived CDC Critical and zero
+unconstrained endpoints. The Gray-counter bus-skew requirement is 9.143 ns,
+actual skew is 0.709 ns and slack is +8.434 ns. The previous PS clock
+relationship and segmentation methodology critical warnings are absent.
+The 32 remaining TIMING-11 warnings identify the inherited Generic FIFO
+held-payload paths to end/protocol flags; that scoped exception and its
+protocol proof are recorded in Gate 1B. The MASH11 worst setup path is a
+read-pointer Gray synchronizer crossing from Core to AXIS. Utilization is
+39,919 LUTs, 58,216 registers, 78 BRAM tiles and 668 DSPs.
+
+The first EF1 reports and implementation directory have been archived
+locally, and the constraint-corrected implementation now reuses its completed
+source synthesis. The MASH11 bitstream release and the EF1 retry remain in
+the serial build queue.
+
 Both complete SoC implementation attempts are queued serially. Post-route
 timing, CDC and DRC status, XSA image eligibility and firmware identity
 remain pending. The physical JTAG target count remains zero and all
