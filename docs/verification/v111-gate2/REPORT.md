@@ -83,8 +83,11 @@ bind each ELF to its selected XSA.
 The first EF1 SoC run completed source synthesis. The implementation hook
 stopped when the Gray-counter cell pattern also matched combinational
 helper cells. A netlist query proved the 32 source and 32 destination
-registers, and the constraint now bounds their Q-to-D paths with a
-one-Core-period max delay and bus-skew requirement. This finite bound
+registers. The first fixed binding produced 32 path-segmentation warnings
+when the max-delay startpoint used the Q pins. The corrected constraint
+selects sequential instances and preserves clock-to-Q and setup arcs.
+It bounds the paths with a one-Core-period max delay and bus-skew requirement.
+This finite bound
 covers the registered Gray count; the pointer synchronizer protocol allows
 skipped values while preventing incoherent count snapshots. The product
 FIFO held-payload constraint is reused from Gate 1B.

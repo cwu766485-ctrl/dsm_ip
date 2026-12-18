@@ -9,8 +9,11 @@ Both PS VIP tests passed 168 exact PA words each, including actual DMA
 slave-error readback and reset recovery. The 128-bit control-port widening
 error was corrected by selecting 32-bit HPM0. Reduced MMIO capture traffic
 and bounded polling resolved the earlier simulator exception.
-The corrected Gray-counter constraints and reset epoch are in the current
-serial Vivado build queue. Final routed signoff, firmware/XSA binding and
+The Gray-counter constraint binds 32 source and 32 sink registers. Its
+initial Q-pin max-delay produced path segmentation warnings, so it now
+uses sequential instances with the same finite delay and skew bounds.
+The serial implementation queue will preserve the first EF1 attempt and
+rerun it using the corrected constraint. Final routed signoff, firmware/XSA binding and
 board checks remain open. See the [Gate 2 report](../../verification/v111-gate2/REPORT.md).
 
 ## V1.11 XCZU15EG Gate 1B (2026-12-16)

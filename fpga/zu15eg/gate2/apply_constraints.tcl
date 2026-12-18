@@ -5,8 +5,8 @@ set count_dst [get_cells -hier -filter {NAME =~ "*/count_meta_reg*" && REF_NAME 
 if {[llength $count_src] != 32 || [llength $count_dst] != 32} {
   error "DMA count Gray CDC is missing endpoints"
 }
-set src_q [get_pins -of_objects $count_src -filter {REF_PIN_NAME == Q}]
-set dst_d [get_pins -of_objects $count_dst -filter {REF_PIN_NAME == D}]
-set_max_delay -datapath_only 9.143 -from $src_q -to $dst_d
-set_bus_skew 9.143 -from $src_q -to $dst_d
-puts "GATE2_GRAY_COUNT_BOUND launch=[llength $src_q] capture=[llength $dst_d] period=9.143 ns"
+# Use sequential instances so Vivado includes clock-to-Q and setup in the path
+# bound without segmenting the launch timing arc at the Q pin.
+set_max_delay -datapath_only 9.143 -from $count_src -to $count_dst
+set_bus_skew 9.143 -from $count_src -to $count_dst
+puts "GATE2_GRAY_COUNT_BOUND launch=[llength $count_src] capture=[llength $count_dst] period=9.143 ns"
