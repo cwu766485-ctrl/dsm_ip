@@ -1,0 +1,99 @@
+# V1.11 Gate 2 offline SoC integration
+
+## Scope
+
+Gate 2 starts from 8e53119a and uses the product release 2c81f4b. Gate 1B
+diagnostic artifacts, source and evidence remain available for rollback.
+All 114 indexed Gate 1B artifact hashes matched their manifest.
+The selected SKUs are EF1 and Pipelined MASH11 with the Generic FIFO, AXIS
+62.5 MHz and Core 109.375 MHz. The integration and reproduction procedures
+are in [Gate 2 README](../../../fpga/zu15eg/gate2/README.md), and verification
+requirements are indexed in the [SoC VPlan](../../../fpga/zu15eg/gate2/VPLAN.md).
+
+## System architecture and bandwidth budget
+
+The local memory-test example supplies PS DDR4 configuration and the PL
+DDR4 controller configuration. Gate 2 adds HPM0, a 32-bit control path with
+two AXI-Lite transaction clock converters, SmartConnect, HP0 and an MM2S
+simple-mode DMA with 512-bit memory and stream interfaces. The PS data and
+control fabric uses PL0 at approximately 100 MHz. A dedicated AXIS clock
+converter connects the DMA to the 62.5 MHz DSM input domain. The Gate 1B
+MMCM maintains the 7:4 AXIS-to-Core ratio.
+
+| Interface | Configured width/rate | Theoretical peak |
+| --- | --- | ---: |
+| PS DDR4 controller | 64-bit, board DDR4-2400P preset | 19.2 GB/s at 2400 MT/s |
+| HP0 PS port | 128-bit / 100 MHz | 1.6 GB/s |
+| DMA transport into DSM | 512-bit / 62.5 MHz | 4.0 GB/s |
+| DSM I/Q payload | 448-bit / 62.5 MHz | 3.5 GB/s |
+| Four PA planes | 4 × 64-bit / 109.375 MHz | 3.5 GB/s |
+| Separate PL DDR4 | 32-bit, 750 ps DDR clock period | 10.67 GB/s |
+
+These are arithmetic upper bounds, subject to memory timing, bus turnarounds,
+protocol overhead, CPU traffic and the fitted memory. The single HP0 interface
+has insufficient peak bandwidth for a continuously fed half-rate DSM.
+The staging buffer holds up to 4,096 DMA beats (256 KiB). Its complete-packet
+policy lets the staged burst sustain the requested half-rate clock once RUN
+starts. A maximal descriptor needs at least 163.84 us to load over HP0 and
+65.536 us to transmit, implying at most 1.143 GB/s application transport
+throughput when filling and transmitting serially. No bus bandwidth has been
+measured on the board. Continuous data movement needs a higher-throughput
+multi-port or PL DDR buffer architecture.
+
+The independent PL DDR4 example uses 32-bit memory and a 256-bit AXI user
+interface. The generated XSim example reports successful initialization
+and 100 writes followed by 100 reads. Its future ring-buffer interface is
+the controller's AXI user port. It is a separate IP simulation.
+
+## Verification progress
+
+The dual-SKU Gate 2 AXI BFM regression passed four numeric scenarios and
+compared 280 four-plane PA words per SKU. It tested malformed TKEEP, a DMA
+fault indication, deliberate Underflow, software reset and asynchronous
+PS reset during descriptor execution. The exact frozen Python model
+supplies the expected PA words, including runtime DPD COMMIT and frame gain.
+
+The frozen V1.9 DPI-C regression ran from a Linux checkout at 2c81f4b and
+passed 160 scenarios. The source-equivalent host quality suite passed
+39,359 unit checks and 40/40 mutations. Both Gate 2 VCS C-driver runs
+passed 224 four-plane words per SKU using the actual wrapper registers.
+A fresh VCS license probe reports an unreachable license server. Repeating
+the same C-driven test through XSim after the PS reset qualification change
+passed 224 four-plane words for each SKU.
+
+PS VIP initially expanded narrow reads on the 128-bit control interface
+into accesses to adjacent registers. Switching HPM0 to 32 bits corrected
+the transaction width. An EF1 VIP run completed one actual DMA descriptor
+from the DDR memory model and compared all 56 PA words through Board Status
+MMIO. The simulator subsequently terminated with a kernel exception during
+the second descriptor's control polling. Reduced MMIO capture traffic
+and an independent PA monitor are being used for the full VIP regression.
+
+The configured A53 firmware has been linked using Vitis 2026.1. The initial
+ELF is based on a preimplementation XSA. The final firmware manifest will
+bind each ELF to its selected XSA.
+
+## Implementation progress
+
+The first EF1 SoC run completed source synthesis. The implementation hook
+stopped when the Gray-counter cell pattern also matched combinational
+helper cells. A netlist query proved the 32 source and 32 destination
+registers, and the constraint now bounds their Q-to-D paths with a
+one-Core-period max delay and bus-skew requirement. This finite bound
+covers the registered Gray count; the pointer synchronizer protocol allows
+skipped values while preventing incoherent count snapshots. The product
+FIFO held-payload constraint is reused from Gate 1B.
+
+Both complete SoC implementation attempts are queued serially. Post-route
+timing, CDC and DRC status, XSA image eligibility and firmware identity
+remain pending. The physical JTAG target count remains zero and all
+board-level tests are BLOCKED / NOT_RUN.
+
+## Remaining verification
+
+The PS/PL reset manager and firmware use a software-controlled common
+datapath epoch. PS reset and clock loss start another supervisor session.
+Reset with an outstanding external PS transaction and A53 exception handling
+remain board-level checks. The HAL uses volatile 32-bit MMIO and reads the
+DMA's hardware status and Board Status fault bits. CPU data-abort handling
+for an inaccessible MMIO slave and sustained CPU scheduling are open.

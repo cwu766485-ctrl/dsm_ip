@@ -1,3 +1,18 @@
+## 2026-12-18 12:16 CST - V1.11 Gate 2 SoC integration
+
+- Added the shared half-rate PS/DDR/DMA wrapper, board register contract,
+  firmware, Vivado builds, AXI BFM, PS VIP and C-driver verification under
+  `fpga/zu15eg/gate2/`.
+- Dual-SKU BFM and host C DPI comparisons passed, and the frozen V1.9
+  dual-SKU regression completed 160 scenarios. The independent PL DDR4
+  example completed 100 writes and 100 reads. A53 firmware linked from
+  preimplementation XSA.
+- Fixed a 128-bit control transaction widening issue and a Gray counter
+  timing constraint binding issue. The full SoC implementation matrix and
+  final VIP recovery checks are in progress. See the
+  [Gate 2 report](verification/v111-gate2/REPORT.md).
+- Board access remains blocked.
+
 ## 2026-12-16 23:49 CST - V1.11 FPGA prototyping Gate 1B
 
 - Added the Gate 1B wrapper, separate Vivado flows, proof-scoped Generic

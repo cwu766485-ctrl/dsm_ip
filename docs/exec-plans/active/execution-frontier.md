@@ -1,5 +1,17 @@
 # Execution frontier
 
+## V1.11 XCZU15EG Gate 2 (2026-12-18)
+
+Half-rate PS/DDR/DMA integration is in `fpga/zu15eg/gate2/`. Dual-SKU
+PL-side BFM, C-driver DPI and the frozen V1.9 software regression passed.
+The independent PL DDR4 example completed 100 writes and 100 reads.
+The first EF1 PS VIP test compared 56 PA words through actual MMIO;
+the subsequent simulator exception is under investigation. The earlier
+128-bit control-port widening error was corrected by selecting 32-bit HPM0.
+The corrected Gray-counter constraints and reset epoch are in the current
+serial Vivado build queue. Final routed signoff, firmware/XSA binding and
+board checks remain open. See the [Gate 2 report](../../verification/v111-gate2/REPORT.md).
+
 ## V1.11 XCZU15EG Gate 1B (2026-12-16)
 
 Both half-rate profiles and MASH11 quarter-rate qualified for images. Half-rate WNS is +0.301 ns (EF1) and +0.262 ns (MASH11). Clean full-rate syntheses and critical path estimates are available. Gate 1C can evaluate the centered-cubic pipeline and placement plan.
