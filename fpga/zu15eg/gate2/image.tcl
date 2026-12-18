@@ -17,6 +17,6 @@ if {$phase eq "bit"} {
 } elseif {$phase eq "xsa"} {
   if {![file isfile $bit]} { error "Missing implementation bitstream" }
   file copy -force $bit [file join $out gate2.bit]
-  write_hw_platform -fixed -include_bit -force [file join $out gate2.xsa]
+  write_hw_platform -fixed -include_bit -force -file [file join $out gate2.xsa]
   puts GATE2_IMAGE_COMPLETE
 } else { error "Choose bit or xsa" }

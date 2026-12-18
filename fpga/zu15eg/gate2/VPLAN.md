@@ -13,7 +13,7 @@ ORDER 2, STEP 5120) using the Generic FIFO at AXIS 62.5 MHz and Core
 | G2-02 | DMA reads a low-DDR packet through HP0, preserves all lane bits and metadata | PS VIP with actual DMA, SmartConnect and AXIS clock converter |
 | G2-03 | Full packet is staged before RUN, input and PA counts are exact, STOP/DRAIN and restart complete | BFM and PS VIP |
 | G2-04 | PA backpressure, normal and random stimuli, frame gain and runtime DPD COMMIT | BFM with independent numeric oracle |
-| G2-05 | The unchanged C driver and tx_basic execute against actual wrapper registers | VCS DPI-C with independent numeric oracle |
+| G2-05 | The unchanged C driver and tx_basic execute against actual wrapper registers | VCS and XSim DPI-C with independent numeric oracle |
 | G2-06 | Malformed TKEEP, DMA error, Underflow, reset epochs and recovery | BFM fault input and PS VIP DMA response |
 | G2-07 | PS reset during streaming, common asynchronous assertion and synchronized release | BFM |
 | G2-08 | PL DDR4 controller configuration and generated memory-model read/write test | Independent MIG example |
