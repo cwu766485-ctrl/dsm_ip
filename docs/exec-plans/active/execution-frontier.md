@@ -1,5 +1,20 @@
 # Execution frontier
 
+## DSM V2.0 Research Phase 0 (2026-12-19, research branch only)
+
+Independent branch `dsm_v2.0_research` starts at frozen V1.11 `7c787bbc`.
+Phase 0 characterized the hash-bound 28 nm pre-DFT clock-gated maps,
+replayed matched activity-based power, analyzed 400 timing paths and
+captured six EF1 profiles at the actual accepted saturation input. All
+six VCS product oracle checks passed. A0/B1/C0/C1 match the frozen matrix
+and serial carry oracle across 147,240 branch-axis-group checks. See
+[research report](../../../research/V2_RESEARCH_FEASIBILITY_REPORT.md).
+The isolated research worktree has no product RTL or deployment edits.
+Next research action is to cross-check the owner's `dsm_v2_feasibility.py`
+when supplied and evaluate B1 in V2.1 with identical synthesis conditions.
+Candidate PPA and board measurements remain BLOCKED in Phase 0. The existing
+V1.11 board action below remains the frozen product handoff.
+
 ## V1.11 final deployment freeze (2026-12-19)
 
 Final audit based on ea07b489 completed. Original Gate 3 archive SHA256,

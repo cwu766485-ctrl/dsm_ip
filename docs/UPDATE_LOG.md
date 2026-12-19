@@ -1,3 +1,17 @@
+## 2026-12-19 20:10 CST - DSM V2.0 Research Phase 0 (independent branch)
+
+- Created `dsm_v2.0_research` from frozen V1.11 `7c787bbc` in an independent
+  worktree. Added `research/baseline/`, `research/analysis/`,
+  `research/models/` and the [feasibility report](../research/V2_RESEARCH_FEASIBILITY_REPORT.md).
+- Reconciled both 28 nm mapped areas and matrix register inventory; reproduced
+  matching full-load PrimePower totals; extracted 400 global/DSM-internal PT
+  paths. Six VCS stimulus captures passed the product bit-true and serial
+  oracles, and 147,240 independent mathematical checks passed. All source,
+  command and output hashes are recorded in the research manifest.
+- Product RTL, ASIC and FPGA deployment/signoff packages preserved. Candidate
+  RTL PPA and measurements are outside Phase 0. Explicit reference-script
+  cross-check awaits the owner's `dsm_v2_feasibility.py`.
+
 ## 2026-12-19 19:20 CST - V1.11 final deployment and repository audit
 
 - Added [project index](PROJECT_INDEX.md), [release matrix](RELEASE_MATRIX.md),

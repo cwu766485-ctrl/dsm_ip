@@ -1,0 +1,18 @@
+{
+  "source_manifest": "docs/asic/data/thermo5-v16p1-release-manifest.json",
+  "library_sha256": "7889de85b3a2b1676ee47711b2b4f6569a27bfe5f739832e0efad06f2612dc2a",
+  "inputs": {
+    "ef1": {
+      "netlist_sha256": "a6a4bf0897ef0764603ba32c6d7677e7320b851b3d45a9ec750b20616d47c741",
+      "netlist": "runs/v16p1_cg/dc/ef1/netlist/thermo5_asic_ef1_cg_syn.v",
+      "dc_area_report": "runs/v16p1_cg/dc/ef1/reports/area.rpt",
+      "dc_area_report_sha256": "ef52d40742a51ee36b1add63a52b4dae97b31fec419ad1b857992573c543e155"
+    },
+    "mash11": {
+      "netlist_sha256": "3cc60f44cdbddc17064c6efcb16e23d37acdd7e72103736b77b057b1652f7957",
+      "netlist": "runs/v16p1_cg/dc/mash11/netlist/thermo5_asic_mash11_cg_syn.v",
+      "dc_area_report": "runs/v16p1_cg/dc/mash11/reports/area.rpt",
+      "dc_area_report_sha256": "ec3d63a54c89d083d5c63808cd90ab0f6fd66dd5efdd45a99be4a1c665729860"
+    }
+  }
+}

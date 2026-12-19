@@ -1,0 +1,49 @@
+{
+  "status": "SIMULATED",
+  "seed": 20261219,
+  "python": "3.12.13",
+  "scalar_clip_checks": 262144,
+  "cases": {
+    "directed": {
+      "words": 289,
+      "branch_axis_group_checks": 11560
+    },
+    "random": {
+      "words": 2048,
+      "branch_axis_group_checks": 81920
+    },
+    "256qam": {
+      "words": 224,
+      "branch_axis_group_checks": 8960
+    },
+    "64qam": {
+      "words": 224,
+      "branch_axis_group_checks": 8960
+    },
+    "full_scale_random": {
+      "words": 224,
+      "branch_axis_group_checks": 8960
+    },
+    "low_amplitude_random": {
+      "words": 224,
+      "branch_axis_group_checks": 8960
+    },
+    "ofdm": {
+      "words": 224,
+      "branch_axis_group_checks": 8960
+    },
+    "single_tone": {
+      "words": 224,
+      "branch_axis_group_checks": 8960
+    }
+  },
+  "frozen_oracle_packed_plane_checks": {
+    "256qam": 896,
+    "64qam": 896,
+    "full_scale_random": 896,
+    "low_amplitude_random": 896,
+    "ofdm": 896,
+    "single_tone": 896
+  },
+  "total_branch_axis_group_checks": 147240
+}

@@ -1,0 +1,26 @@
+# Architecture complexity and research boundary
+
+## Baseline structure
+
+**SYNTHESIZED.** The immutable pre-DFT clock-gated maps are bound by `docs/asic/data/thermo5-v16p1-release-manifest.json`. The original product parameters are in `configs/sku/ef1.yaml` and `configs/sku/mash11.yaml`. The area extractor walks the actual mapped hierarchy and classifies Liberty cells. Cell area includes all descendants; local area excludes them. The EF1 parent includes clipping and offset arithmetic. MASH11 is two cascaded Cartesian stages with stage-1 centered residue and stage-2 companion alignment. It has no four-branch `sat_offset` bank. MASH11 analysis is therefore a related independent-register cost comparison.
+
+Each Cartesian stage retains all 2048 I/Q matrix entries: 1056 physical 16-bit entries and 992 physical 17-bit entries, for 33,760 DFFs and 62,861.12 µm² of DFF cell area. The 16-bit entries have a synthesized-away constant leading bit before the diagonal sum. Four EF1 branches contain 135,040 matrix DFFs, 251,444.48 µm² of matrix DFF area (37.57% of the full EF1 ASIC, 59.00% of the multibranch module). Sequential area plus the local mapped clock and data fanout structures makes this a material area opportunity. The MASH11 pair contains 67,520 matrix DFFs and 125,722.24 µm², or 26.90% of MASH11 ASIC area.
+
+Each EF1 branch has 256 physical feedback-replica DFFs and 476.672 µm² of their mapped cell area. Relative to one 16-bit feedback state per axis, 224 extra bits per branch consume 417.088 µm² in direct DFF area, or 1668.352 µm² across four branches. Physical feedback adder, reset, ICG and buffer overhead cannot be uniquely separated by cell name after mapping. Full-adder and half-adder library cell counts are actual mapped instances. Logical multi-bit adder-operator counts are BLOCKED from the flattened gate decomposition and are separately derived from the RTL in the cost model. The fanout inventory measures direct loads in each target module; it is not an extracted physical clock tree.
+
+## Candidate complexity
+
+- A0: diagonal matrix supplies lane prefixes with 32 registered columns. Carry-parity quantization uses a single 17-bit recursive addition on each lane.
+- B1: hierarchical local/group prefixes preserve exact modular arithmetic. A balanced group schedule may replace long alignment pipelines. Every group can produce any legal prefix regardless of saturation because input clipping precedes the scan.
+- C0: separate low and high scans retain carry information across the split. The high slice must include carry from accumulated low bits when recombining.
+- C1: common low scan and per-branch clipping correction, high scan and recombination. Independent residuals must never share state. Correctness relies on all offsets being multiples of 1024 and exact correction on both rails. G=32 bypass only applies when every sample has zero low correction; smaller groups permit more activity gating in stress stimuli.
+
+All Phase 0 model variants use accepted-word mathematical semantics. The product's 32-column pipeline, ready/valid, reset priming, backpressure, branch synchronization, clock gating and output latency have to be addressed explicitly in V2.1. No new product RTL, candidate RTL synthesis, layout or board measurement is within Phase 0 scope.
+
+## Range and stimulus provenance
+
+The actual EF1 hierarchy is `thermo5_asic_tx_top/g_product/u_core/u_frontend/g_tidsm_product/u_tid`. A bound monitor records only `rst_n && in_valid && in_ready` transactions at `in_i_poly_vec` and `in_q_poly_vec` of the real instance. `run_capture.sh` compiles the frozen `filelists/ef1_asic.f` and frozen `asic/power/tb_thermo5_asic_power.sv`. The bench compares all four PA plane words and serial bits against the existing bit-true oracle. The research monitor has no DUT outputs.
+
+The gain stage (`rtl/datapath/dsm_frame_gain_vector.sv`) multiplies signed input by Q2.14 frame gain, rounds and saturates to W=16. Both centered-cubic interpolators, the memory DPD and elastic interfaces propagate 16-bit samples. Unity gain (16384) and identity DPD are used. Input range is bounded by signed 16 bits, not by the all-branch no-clipping interval: full-scale random reaches both rails after the real frontend. This establishes that exact correction cannot be omitted from a product-compatible candidate. The gain can also exceed unity and interpolation can overshoot. There is no proof that typical gain configurations always avoid clipping.
+
+The six inputs are deterministic synthetic waveforms at the product AXIS pins, not board recordings. Seed 20261219, 224 source words of eight complex samples each, one aligned frame per run. QAM uses unshaped independent square-QAM symbols at 0.09 complex RMS FS, OFDM selects 1792 active samples from the repository 256-QAM OFDM generator at 0.09 RMS drive, tone uses 0.09 FS complex amplitude and 37 periods, full-scale random uses independent uniform signed 16-bit I/Q, and low-amplitude random is uniform [-1024,1024]. PAPR and distribution are measured at the accepted DSM input in RTL simulation (7168 complex samples per profile). Probability estimates are observed fractions across contiguous groups within each accepted 32-lane word, with both per-axis and joint I/Q definitions. Observed zero clipping at low drive is not a statistical bound for all RF traffic.
