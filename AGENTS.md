@@ -1,10 +1,20 @@
-﻿# AGENTS.md
+# AGENTS.md
 
 ## Project purpose
 
-V1.5 packages the Thermo5 digital RF transmitter ASIC IP. EF1 and MASH11 are
-the product SKUs. EF2 remains experimental. Round 1 establishes the back-end
-interface and the source layout. SDC, DC and PrimeTime are later-round tasks.
+V1.11 is the dual-SKU FPGA prototyping and software-validation branch.
+EF1 and Pipelined MASH11 are the product SKUs; EF2 is experimental.
+V1.10 ASIC release `2c81f4b` is frozen. Gate 2 `8cd311de` is the
+offline-qualified half-rate SoC baseline (Generic FIFO, AXIS 62.5 MHz,
+Core 109.375 MHz). Gate 3 Ready `ea07b489` freezes the local deployment
+kit. Board validation is BLOCKED / NOT_RUN.
+
+Read [PROJECT_INDEX](docs/PROJECT_INDEX.md), [RELEASE_MATRIX](docs/RELEASE_MATRIX.md)
+and [RELEASE_READINESS_REPORT](docs/RELEASE_READINESS_REPORT.md) before work.
+Preserve signed RTL, DV, ASIC constraints/evidence, software and Gate 0?3
+build/deployment inputs. Keep local delivery archives and private board
+collateral out of Git. Never use blanket cleanup of runs, release or
+project source directories. Hardware acceptance requires physical evidence.
 
 Main flows:
 
@@ -108,7 +118,7 @@ use the frontier as a chat transcript.
 This branch is the thermo5-focused code view. The full multi-SKU source tree is
 preserved on the `dsm_multi_sku_main` branch (the pre-2026-12 `main`). This branch carries the Thermo5 ASIC and FPGA interface work.
 
-Read `docs/ai-native/repository-map.md`, `docs/ai-native/design-verification-index.md`, `docs/ai-native/commands.md`, and `docs/exec-plans/active/execution-frontier.md` before work.
+Read `docs/PROJECT_INDEX.md`, `docs/ai-native/repository-map.md`, `docs/ai-native/design-verification-index.md`, `docs/ai-native/commands.md`, and `docs/exec-plans/active/execution-frontier.md` before work.
 
 - ASIC top: `thermo5_asic_tx_top`; SKU manifests: `configs/sku/`; filelists: `filelists/`.
 - ASIC flows: `asic/synthesis/`, `asic/sta/`, `asic/lec/`, `asic/power/`, and `asic/dft/`.
@@ -125,6 +135,12 @@ Read `docs/ai-native/repository-map.md`, `docs/ai-native/design-verification-ind
 - `rtl/` is canonical RTL; `verification/directed/` is directed DV; `verification/uvm/` is thermo5 Linux UVM/formal; `syn/` and `fpga/` retain thermo5 integration flows; `models/` retains thermo5 reference models.
 
 Before changes: run `git status`, preserve generated/vendor/PDK content, and update the frontier after each non-trivial flow. Required smoke commands are listed in `docs/ai-native/commands.md`. Never treat unavailable tools or intermediate reports as PASS.
+
+- V1.11 FPGA build: `fpga/zu15eg/gate2/README.md`; board deployment:
+  `fpga/zu15eg/gate3/BRINGUP.md`. Preserve Gate 1A/1B constraints and
+  golden-model dependencies used by Gate 2/3.
+- Final release status and local-cache audit: `docs/RELEASE_READINESS_REPORT.md`
+  and `docs/REPOSITORY_CLEANUP_AUDIT.md`.
 
 ## Migration status
 

@@ -1,3 +1,15 @@
+## 2026-12-19 19:20 CST - V1.11 final deployment and repository audit
+
+- Added [project index](PROJECT_INDEX.md), [release matrix](RELEASE_MATRIX.md),
+  [cleanup audit](REPOSITORY_CLEANUP_AUDIT.md) and [readiness report](RELEASE_READINESS_REPORT.md);
+  refreshed README, AGENTS and ZU15EG entry. Frozen implementation unchanged.
+- Revalidated external/internal archive hashes, XSA binding, board configuration,
+  Gate 1B 114 and Gate 2 55 local evidence artifacts, six dry plans, complete
+  dual-SKU offline checker and byte-preserving/line-ending tests.
+- Deleted only 22 ignored Python bytecode caches, verified independent archive
+  backup, retained review-only candidates. Linux static checks reproduced a
+  pre-existing stale DV inventory; board tests remain BLOCKED / NOT_RUN.
+
 ## 2026-12-18 19:06 CST - V1.11 Gate 3 pre-board readiness
 
 - Added the independent Gate 3 A53 test firmware, hash-checked deployment,

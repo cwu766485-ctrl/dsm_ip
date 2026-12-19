@@ -1,5 +1,20 @@
 # Execution frontier
 
+## V1.11 final deployment freeze (2026-12-19)
+
+Final audit based on ea07b489 completed. Original Gate 3 archive SHA256,
+all 30 member hashes, both SKU XSA/BIT/ELF/PS init and regenerated golden
+identities, six default dry plans and the complete offline checker passed.
+Gate 1B (114) and Gate 2 (55) evidence hashes are preserved. The independent
+backup is verified; only 22 ignored Python caches were removed. Linux static
+checks pass except the pre-existing stale DV inventory and generated
+navigation warning. See [final readiness report](../../RELEASE_READINESS_REPORT.md),
+[release matrix](../../RELEASE_MATRIX.md) and [cleanup audit](../../REPOSITORY_CLEANUP_AUDIT.md).
+
+Next action: recover the board and confirm the physical part marking, power,
+JTAG, DDR and clocks before the Gate 3A?3D bring-up manual. Hardware tests
+remain BLOCKED / NOT_RUN. ASIC/product/DV/software and Gate 2/3 inputs stay frozen.
+
 ## V1.11 XCZU15EG Gate 3 pre-board readiness (2026-12-18)
 
 Both Gate 2 releases at 8cd311de remain hash-bound and offline-qualified.

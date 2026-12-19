@@ -1,4 +1,17 @@
-﻿# ZU15EG Bring-Up
+# ZU15EG Bring-Up
+
+## V1.11 release entry
+
+Use the [Gate 3 bring-up manual](gate3/BRINGUP.md) and
+[Gate 3A?3D acceptance matrix](gate3/VPLAN.md). The two Gate 2 half-rate
+SoC releases use Generic FIFO; see the [build and register contract](gate2/README.md)
+and [offline signoff](../../docs/verification/v111-gate2/REPORT.md).
+The signed local archive is `runs/g3/ZU15EG_Gate3_deployment_v1.0.zip`
+(SHA256 `6e223253bfed8526bb7dce14708ef659c35bf04a578aa729d308c78a817c789b`).
+Its [evidence manifest](../../docs/verification/v111-gate3-ready/evidence.json)
+binds both SKU images and diagnostic ELFs. Run the dry plan before board access.
+Physical JTAG, DDR training, UART, ILA and performance remain BLOCKED / NOT_RUN.
+The earlier bring-up notes below describe the historical path.
 
 This folder contains public, source-only bring-up notes for validating the DSM
 IP on an XCZU15EG MPSoC board. The local vendor project used for first
