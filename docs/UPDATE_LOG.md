@@ -1,3 +1,19 @@
+## 2026-12-30 21:42 CST - V1.11 board fault closure
+
+- Added a board-only closure flow under `fpga/zu15eg/gate3_closure/`.
+  The frozen Gate 2 and Gate 3 source sets, archive and ASIC RTL are retained.
+- Both frozen PL images passed the corrected reference ELF, active-stream
+  software reset and 60 seconds of counted DMA/PA traffic on hardware.
+- Added and unit-tested a bounded read-only AXI4 DECERR endpoint for the
+  invalid MM2S range. Both candidates passed PS VIP, post-route signoff,
+  and physical fault recovery, active-stream reset, 60-second stress,
+  and ILA Golden comparison. See the [closure report](../fpga/zu15eg/gate3_closure/REPORT.md).
+- Both operator cold reboots passed with the frozen PL images and the
+  corrected reference ELF. Cold boot with the new PL images, independent
+  clock measurement, and RF/GT validation remain NOT_RUN.
+- Sealed the local dual-SKU deployment archive and rechecked all 81 file
+  hashes, six fresh-extraction dry plans and both archived PA comparisons.
+
 ## 2026-12-19 19:20 CST - V1.11 final deployment and repository audit
 
 - Added [project index](PROJECT_INDEX.md), [release matrix](RELEASE_MATRIX.md),

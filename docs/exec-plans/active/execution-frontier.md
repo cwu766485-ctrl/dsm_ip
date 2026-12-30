@@ -1,5 +1,26 @@
 # Execution frontier
 
+## V1.11 physical fault closure (2026-12-30)
+
+The frozen EF1 and MASH11 images ran on the XCZU15EG with COM6 UART,
+matching 872 diagnostic PA words per SKU and 96 ILA words around the
+runtime COMMIT boundary. The released Gate 2 sample timed out at the
+second COMMIT, and the MM2S negative test timed out at the DDR hole.
+
+Both [closure images](../../../fpga/zu15eg/gate3_closure/REPORT.md) passed
+post-route qualification and volatile JTAG deployment. The replacement
+reference ELF disables logging in the timed control sequence. Each SKU
+passed the two-packet reference with 1024 I/Q beats and 1792 PA words per
+packet. The candidate maps a read-only DECERR responder into the upper
+2 GiB of the MM2S space. Both candidates passed real DMA error and
+underflow recovery, 14 UART cases with 928 exact PA words, the 96-word
+runtime COMMIT ILA compare, in-flight reset, and 60-second traffic stress.
+
+Two separate operator cold power cycles passed using the corresponding
+frozen Gate 2 PL images and the corrected reference ELF. Candidate cold
+power-cycle, independent clock measurement, and RF/GT tests are NOT_RUN.
+Candidate artifacts and physical evidence are local under `runs/g4-closure/`.
+
 ## V1.11 final deployment freeze (2026-12-19)
 
 Final audit based on ea07b489 completed. Original Gate 3 archive SHA256,
