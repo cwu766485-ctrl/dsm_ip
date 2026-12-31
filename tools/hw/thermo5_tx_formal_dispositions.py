@@ -193,7 +193,7 @@ def validate_fixed_parameter_source_chain(source_texts: dict[str, str]) -> None:
         (interp, r"parameter\s+int\s+COEFF_FRAC\s*=\s*14\b"),
         (interp, r"if\s*\(LANES\s*<\s*2\)\s*begin\s*:\s*g_lanes_guard\s*initial\s*\$error\(\"centered cubic interpolator requires LANES >= 2\"\)"),
         (interp, r"if\s*\(COEFF_FRAC\s*!=\s*14\)\s*begin\s*:\s*g_coeff_guard\s*initial\s*\$error\(\"centered cubic coefficients require Q14\"\)"),
-        (frontend, r"tid32_thermo5_fs4_multipa_tx\s*#\s*\(\s*\.W\(W\),\s*\.CHANNELS\(2\*DPD_LANES\),\s*\.STEP\(STEP\),\s*\.TIDSM_ORDER\(TIDSM_ORDER\)\s*\)\s*u_tid"),
+        (frontend, r"tid32_thermo5_fs4_multipa_tx\s*#\s*\(\s*\.W\(W\),\s*\.CHANNELS\(2\*DPD_LANES\),\s*\.STEP\(STEP\),\s*\.TIDSM_ORDER\(TIDSM_ORDER\)(?:,\s*\.EF1_IMPL\(EF1_IMPL\))?\s*\)\s*u_tid"),
         (ef2, r"if\s*\(W\s*<\s*2\s*\|\|\s*CHANNELS\s*<\s*2\s*\|\|\s*\(CHANNELS\s*%\s*2\)\s*!=\s*0\)"),
         (ef2, r"gt_tx_raw64_boundary\s*#\s*\(\.DATA_W\(2\*CHANNELS\)\)\s+u_raw_boundary"),
         (boundary, r"gt_tx_user_bridge\s*#\s*\(\s*\.PARALLEL_W\(DATA_W\),\s*\.GT_USER_W\(DATA_W\)\s*\)\s+u_bridge"),
@@ -210,7 +210,7 @@ def validate_fixed_parameter_source_chain(source_texts: dict[str, str]) -> None:
     if not re.search(legacy_order, top):
         architecture_checks = (
             (top, r"`ifdef\s+THERMO5_TIDSM_ORDER\s+module thermo5_sku_uvm_tb\s*"
-                  r"#\(parameter int DSM_ARCH=`THERMO5_TIDSM_ORDER\)"),
+                  r"#\(parameter int DSM_ARCH=`THERMO5_TIDSM_ORDER(?:,\s*parameter int EF1_IMPL=0)?\)"),
             (top, r"localparam int USE_TIDSM_ORDER\s*=\s*\(DSM_ARCH == 1\) \? 1 : 2;"),
             (parameter_body(top, "tid32_thermo5_axi_lite_axis_frontend_tx", "dut"),
              r"\.TIDSM_ORDER\(USE_TIDSM_ORDER\),\s*\.DSM_ARCH\(DSM_ARCH\)"),
@@ -221,6 +221,18 @@ def validate_fixed_parameter_source_chain(source_texts: dict[str, str]) -> None:
         for text, pattern in architecture_checks:
             if not re.search(pattern, text):
                 fail("fixed product architecture chain changed: " + pattern)
+
+    if "EF1_IMPL" in frontend:
+        for text in (top, axil, frontend, multipa):
+            if not re.search(r"parameter\s+int\s+EF1_IMPL\s*=\s*0\b", text):
+                fail("EF1_IMPL must preserve the default historical architecture")
+        for body in (
+            parameter_body(top, "tid32_thermo5_axi_lite_axis_frontend_tx", "dut"),
+            parameter_body(axil, "tid32_thermo5_frontend_tx", "u_frontend"),
+            parameter_body(frontend, "tid32_thermo5_fs4_multipa_tx", "u_tid"),
+        ):
+            if not re.search(r"\.EF1_IMPL\(EF1_IMPL\)", body):
+                fail("EF1_IMPL parameter pass-through changed")
 
     axil_frontend_params = parameter_body(axil, "tid32_thermo5_frontend_tx", "u_frontend")
     for pattern in (
@@ -252,7 +264,7 @@ def validate_fixed_parameter_source_chain(source_texts: dict[str, str]) -> None:
     if "HOLD_STATE_ON_DISABLE" in axil:
         fail("AXI-Lite product unexpectedly exposes a HOLD_STATE_ON_DISABLE override")
     order2_branch = re.search(
-        r"(?:end\s+)?else\s+if\s*\(TIDSM_ORDER\s*==\s*2\)\s*begin\s*:\s*g_order2",
+        r"(?:end\s+)?else\s+if\s*\(TIDSM_ORDER\s*==\s*2(?:\s*&&\s*EF1_IMPL\s*==\s*0)?\)\s*begin\s*:\s*g_order2",
         multipa,
     )
     ef2_instance = re.search(r"\btid32_cartesian_ef2_fs4_gt_tx\s*#", multipa)
@@ -504,7 +516,7 @@ def validate_pairlookahead_source_chain(ef2: str, multipa: str, boundary: str, b
         fail("pair helper calls are no longer confined to the PAIR_LOOKAHEAD arm")
     if multipa.count("tid32_cartesian_ef2_fs4_gt_tx") != 1 or not re.search(
         r"for\s*\(\s*b\s*=\s*0;\s*b\s*<\s*4;\s*b\s*=\s*b\s*\+\s*1\)\s*begin\s*:\s*g_branch"
-        r"(?:(?!\bendgenerate).)*?else\s+if\s*\(TIDSM_ORDER\s*==\s*2\)\s*begin\s*:\s*g_order2"
+        r"(?:(?!\bendgenerate).)*?else\s+if\s*\(TIDSM_ORDER\s*==\s*2(?:\s*&&\s*EF1_IMPL\s*==\s*0)?\)\s*begin\s*:\s*g_order2"
         r"(?:(?!\bend\s*else\s+begin).)*"
         r"tid32_cartesian_ef2_fs4_gt_tx\s*#\s*\(\.W\(W\),\s*\.CHANNELS\(CHANNELS\)\)\s+u_tid",
         multipa,

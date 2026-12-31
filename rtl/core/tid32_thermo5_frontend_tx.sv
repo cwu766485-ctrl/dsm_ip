@@ -34,7 +34,8 @@ module tid32_thermo5_frontend_tx #(
   parameter int DSM_ARCH = 0,
   parameter int MASH_ACC_W = 18,
   parameter int MASH_IN_SHIFT = 0,
-  parameter bit MASH_SATURATE = 1'b1
+  parameter bit MASH_SATURATE = 1'b1,
+  parameter int EF1_IMPL = 0
 ) (
   input  wire logic                                      clk,
   input  wire logic                                      rst_n,
@@ -225,6 +226,9 @@ module tid32_thermo5_frontend_tx #(
   );
 
   generate
+    if (EF1_IMPL != 0 && (DSM_ARCH != 1 || TIDSM_ORDER != 1 || W != 16 || DPD_LANES != 16 || STEP != 7168)) begin : g_bad_ef1_impl
+      initial $fatal(1, "EF1_IMPL requires the fixed EF1 W16/L32/STEP7168 configuration");
+    end
     if (DSM_ARCH == 3) begin : g_mash11_product
       tid32_mash11_weighted_pa_tx #(
         .W(W), .CHANNELS(2*DPD_LANES), .ACC_W(MASH_ACC_W),
@@ -236,7 +240,7 @@ module tid32_thermo5_frontend_tx #(
       );
     end else if (DSM_ARCH == 0 || DSM_ARCH == 1 || DSM_ARCH == 2) begin : g_tidsm_product
       tid32_thermo5_fs4_multipa_tx #(.W(W), .CHANNELS(2*DPD_LANES),
-        .STEP(STEP), .TIDSM_ORDER(TIDSM_ORDER)) u_tid (
+        .STEP(STEP), .TIDSM_ORDER(TIDSM_ORDER), .EF1_IMPL(EF1_IMPL)) u_tid (
         .clk(clk), .rst_n(rst_n), .in_valid(i2_fifo_valid), .in_ready(tid_ready),
         .in_i_poly_vec(i2_fifo_i), .in_q_poly_vec(i2_fifo_q),
         .pa_valid(pa_valid), .pa_data(pa_data), .pa_ready(pa_ready)

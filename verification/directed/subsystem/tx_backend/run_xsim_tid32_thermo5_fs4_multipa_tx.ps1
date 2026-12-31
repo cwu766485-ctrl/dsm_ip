@@ -11,6 +11,7 @@ $sources = @(
   (Join-Path $repo 'rtl\rf_interface\gt_tx_user_bridge.sv'),
   (Join-Path $repo 'rtl\rf_interface\gt_tx_raw64_boundary.sv'),
   (Join-Path $repo 'rtl\datapath\dsm\ef1\tid32_cartesian_fs4_gt_tx.sv'),
+  (Join-Path $repo 'rtl\datapath\dsm\ef1\tid32_ef1_prefix_gt_tx.sv'),
   (Join-Path $repo 'rtl\datapath\dsm\experimental\ef2\tid32_cartesian_ef2_fs4_gt_tx.sv'),
   (Join-Path $repo 'rtl\datapath\ti_duc\tid32_thermo5_fs4_multipa_tx.sv'),
   (Join-Path $repo 'verification\directed\subsystem\tx_backend\tb\tb_tid32_thermo5_fs4_multipa_tx_bittrue.sv')

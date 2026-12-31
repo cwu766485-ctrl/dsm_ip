@@ -1,0 +1,6 @@
+man check_pg_drc
+man get_drc_error_data
+man get_drc_error_types
+man report_drc_error
+man check_legality
+exit

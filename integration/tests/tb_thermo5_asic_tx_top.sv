@@ -1,7 +1,7 @@
 `timescale 1ps/1fs
 `default_nettype none
 
-module tb_thermo5_asic_tx_top;
+module tb_thermo5_asic_tx_top #(parameter int EF1_IMPL=0);
   localparam int MAX_WORDS = 4096;
 `ifdef THERMO5_ASIC_MASH11
   localparam bit MASH = 1;
@@ -12,7 +12,11 @@ module tb_thermo5_asic_tx_top;
   logic s_axil_aresetn=0, s_axis_aresetn=0, core_aresetn=0;
   always #5000 s_axil_aclk = ~s_axil_aclk;
   always #4000 s_axis_aclk = ~s_axis_aclk;
-  always #2285.714 core_clk = ~core_clk;
+  initial forever begin
+    for (int k=0; k<7; k++) begin
+      #(k<5 ? 2285.714 : 2285.715) core_clk = ~core_clk;
+    end
+  end
 
   logic [7:0] s_axil_awaddr=0, s_axil_araddr=0;
   logic s_axil_awvalid=0, s_axil_wvalid=0, s_axil_arvalid=0;
@@ -65,7 +69,7 @@ module tb_thermo5_asic_tx_top;
   end join_none
 `else
   wire ip_core_rst_n = core_aresetn;
-  thermo5_asic_tx_top dut (.*);
+  thermo5_asic_tx_top #(.EF1_IMPL(EF1_IMPL)) dut (.*);
 `endif
   wire [3:0] serial_data;
   wire serial_payload, sample_toggle;

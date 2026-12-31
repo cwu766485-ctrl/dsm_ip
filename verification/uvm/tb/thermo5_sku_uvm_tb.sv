@@ -1,9 +1,9 @@
 `timescale 1ns/1ps
 
 `ifdef THERMO5_TIDSM_ORDER
-module thermo5_sku_uvm_tb #(parameter int DSM_ARCH=`THERMO5_TIDSM_ORDER);
+module thermo5_sku_uvm_tb #(parameter int DSM_ARCH=`THERMO5_TIDSM_ORDER, parameter int EF1_IMPL=0);
 `else
-module thermo5_sku_uvm_tb #(parameter int DSM_ARCH=2);
+module thermo5_sku_uvm_tb #(parameter int DSM_ARCH=2, parameter int EF1_IMPL=0);
 `endif
   import uvm_pkg::*;
   import thermo5_sku_uvm_pkg::*;
@@ -64,7 +64,7 @@ module thermo5_sku_uvm_tb #(parameter int DSM_ARCH=2);
   logic [15:0] identity_c1 = 16'd16384;
 `ifdef THERMO5_AXIL_CONTROL
   tid32_thermo5_axi_lite_axis_frontend_tx #(
-    .STEP(USE_STEP),.TIDSM_ORDER(USE_TIDSM_ORDER),.DSM_ARCH(DSM_ARCH),
+    .STEP(USE_STEP),.TIDSM_ORDER(USE_TIDSM_ORDER),.DSM_ARCH(DSM_ARCH), .EF1_IMPL(EF1_IMPL),
     .INTERP_TAPS(2),.INTERP_CENTERED_CUBIC(USE_CENTERED_CUBIC),
     .DPD_MAX_TAPS(USE_DPD_MAX_TAPS),.BYPASS_DPD(1'b0),.FPGA_USE_XPM_FIFO(USE_XPM_FIFO)
   ) dut (
@@ -101,7 +101,7 @@ module thermo5_sku_uvm_tb #(parameter int DSM_ARCH=2);
   assign bus.cfg_active_payload=dut.u_cfg.cfg_active_core;
 `else
   tid32_thermo5_axis_frontend_tx #(
-    .STEP(USE_STEP),.TIDSM_ORDER(USE_TIDSM_ORDER),.DSM_ARCH(DSM_ARCH),
+    .STEP(USE_STEP),.TIDSM_ORDER(USE_TIDSM_ORDER),.DSM_ARCH(DSM_ARCH), .EF1_IMPL(EF1_IMPL),
     .INTERP_TAPS(2),.INTERP_CENTERED_CUBIC(USE_CENTERED_CUBIC),
     .DPD_MAX_TAPS(1),.BYPASS_DPD(1'b0),.FPGA_USE_XPM_FIFO(USE_XPM_FIFO),
     .ENABLE_LOW_POWER_CTRL(USE_LOW_POWER_CTRL)
@@ -219,7 +219,7 @@ module thermo5_sku_uvm_tb #(parameter int DSM_ARCH=2);
                          (dut.u_frontend.g_mash11_product.u_mash11.u_mash_core.u_stage2.v_q[0] == '0) &&
                          (dut.u_frontend.g_mash11_product.u_mash11.core_pending_q == '0);
       assign bus.tidsm_state_zero = {2'b11,mash_q_zero,mash_i_zero};
-    end else begin : g_selected_ef1_state
+    end else if (EF1_IMPL == 0) begin : g_selected_ef1_state
       for (genvar b = 0; b < 4; b = b + 1) begin : g_branch_state
         wire [31:0] vi_zero;
         wire [31:0] vq_zero;
@@ -242,6 +242,18 @@ module thermo5_sku_uvm_tb #(parameter int DSM_ARCH=2);
         end
         assign bus.tidsm_state_zero[b] = (&vi_zero) && (&vq_zero) &&
           (&feedback_i_zero) && (&feedback_q_zero) && (&bank_enable_zero);
+      end
+    end else begin : g_selected_prefix_state
+      for (genvar b=0; b<4; b++) begin : g_branch_state
+        wire [31:0] vi_zero, vq_zero;
+        for (genvar lane=0; lane<32; lane++) begin : g_lane
+          assign vi_zero[lane] = dut.u_frontend.g_tidsm_product.u_tid.g_branch[b].g_order1_prefix.u_tid.v[0][lane] == '0;
+          assign vq_zero[lane] = dut.u_frontend.g_tidsm_product.u_tid.g_branch[b].g_order1_prefix.u_tid.v[1][lane] == '0;
+        end
+        assign bus.tidsm_state_zero[b] = (&vi_zero) && (&vq_zero) &&
+          dut.u_frontend.g_tidsm_product.u_tid.g_branch[b].g_order1_prefix.u_tid.residual[0] == '0 &&
+          dut.u_frontend.g_tidsm_product.u_tid.g_branch[b].g_order1_prefix.u_tid.residual[1] == '0 &&
+          !dut.u_frontend.g_tidsm_product.u_tid.g_branch[b].g_order1_prefix.u_tid.bank;
       end
     end
   endgenerate
