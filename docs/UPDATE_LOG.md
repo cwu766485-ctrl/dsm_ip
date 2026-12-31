@@ -1,3 +1,16 @@
+## 2026-12-19 23:50 CST - DSM V2.0 Round 2 feasibility review
+
+- Added independent `research/v2/round2/` models, bind probes, standalone
+  RTL, regressions and Chinese feasibility report. No product sources or
+  deployed/signed inputs changed. The existing branch HEAD is preserved.
+- Actual 16-case EF1 UVM/cycle/serial oracle PASS, repeat pre-FIFO and
+  trace hash checks, independent K/B and C2 VCS runs, 28 nm standalone
+  synthetic mapping, six communication buckets and paired DEM sensitivity.
+  See the local feedback archive manifest for exact commands and hashes.
+- Candidate full-system activity power, hold/multicorner/DFT/physical
+  implementation and board/PA measurement remain open. No V2.1 work or
+  release integration.
+
 ## 2026-12-19 20:10 CST - DSM V2.0 Research Phase 0 (independent branch)
 
 - Created `dsm_v2.0_research` from frozen V1.11 `7c787bbc` in an independent
@@ -8503,3 +8516,11 @@ Do not rerun the completed multi-hour synthesis just for the FM option fix.
   separate commits: RTL/contract `dbc531d` and DV/evidence `341cfef`. Both
   commits were pushed to `origin/work/dsm-v13-mash-uvm-round2`; the branch is
   not merged.
+
+## 2026-12-20 — V2.1 architecture entry research
+
+- Added isolated research binding, candidate state probes, cycle checker, fresh VCS/UVM and RF/communication runners, STEP spectral audit, abstract formal components, DC/PrimeTime and activity-power flows under `research/v2/entry_v21/`. Original product RTL, DV, constraints, and previous research were hash-protected before execution.
+- Fresh RTL evidence: 48/48 UVM cases and exact D0/D1/D2/D4 trace agreement; 48/48 long frontend trials; six ASIC RF-boundary tests; standalone G4/K8 and continuation/stall mutation; independent D1 FIFO accounting; five proven abstract properties and two covered witnesses.
+- PPA and multicorner admission are in progress in `runs/dsm_v21_entry/entry.n45iHYhX`; no release integration or architecture approval has been performed.
+- 02:34 CST checkpoint: completed five single-scope designs and G8/K4 four-branch results (35 independent PrimeTime corners, 12 mapped activity-power sessions). Fixed the research-only gate testbench's SDF filename and DC-flat port binding after preserving the failed-attempt logs. Added the G8 targeted local/group/residual path reports; no release source changes. A0 four-branch and three ASIC-top synthesis jobs remain active.
+- 04:40 CST final evidence: 13 mapped scope/variant combinations, 65 PrimeTime corners, eight Formality LEC passes, 43 activity-power reports. Final A0/g8/K4 external functional comparisons remain exact. A0 four-branch and K4 top gate-only fanout ECOs closed their observed design-rule violations with independent checks. V2.1 entry decision: B1-G8 GO as primary, K4 GO as qualified alternate, fixed STEP 7168. G4/K8, alternate STEP, C2, and DEM remain HOLD for further consideration. SDF high-PAPR checks used pre-layout cell delays and disabled simulation timing checks; independent STA checked timing. The real RF filter/mask and implementation signoff remain outside this research gate. See `runs/dsm_v21_entry/entry.n45iHYhX/handoff/DSM_V21_Entry_Feedback.zip` for the Chinese decision and actual report evidence. All product files and previous research hashes match the pre-run snapshot.

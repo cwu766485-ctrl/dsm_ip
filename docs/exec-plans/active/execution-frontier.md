@@ -1,5 +1,21 @@
 # Execution frontier
 
+## DSM V2.0 Round 2 feasibility review (2026-12-19)
+
+Research-only branch `dsm_v2.0_research` at `e470bad`; no product change,
+commit, new branch, or remote update. Sixteen selected EF1 UVM cases and
+all D1/D2/D3/D4 cycle checks passed; 16 pre-FIFO repeat captures matched.
+K2/K4/B1 G4/G8 independent RTL comparisons and four mutation detections
+passed. Actual standalone 28 nm DC A0, K2, K4 and B1-G8 are available;
+C2 group-level mapped overhead argues against generic sharing. Six real
+communication buckets cover 8 screen and 32 holdout seeds, paired STEP
+and fixed-gain controls; DEM remains a hypothetical channel comparison.
+V2.0 review recommends B1-G8 and K4 conditionally, one optional STEP
+algorithm, and defers C2/DEM RTL. Candidate full-chip hold/STA, matched
+activity power and physical evidence remain open. See
+[Round 2 review](../../../research/v2/round2/docs/REVIEW_CN.md).
+No transition to V2.1 was performed.
+
 ## DSM V2.0 Research Phase 0 (2026-12-19, research branch only)
 
 Independent branch `dsm_v2.0_research` starts at frozen V1.11 `7c787bbc`.
@@ -246,3 +262,12 @@ part, then read back the clock generator and verify its reference clocks.
 
 Earlier execution states (V1.3 through the V1.8 coverage closure) are in
 the [frontier archive](../completed/execution-frontier-archive-20261210.md).
+
+## V2.1 architecture entry research (2026-12-20)
+
+- Research worktree `dsm_ip_v2_research`, branch `dsm_v2.0_research`, HEAD `e470bad01000c4dbb4340f4fbad98820c42a692e`. The previous research and working-tree changes were independently copied and SHA256-protected under `runs/dsm_v21_entry/entry.n45iHYhX/backup`.
+- A0, B1-G8 and K4 each passed all 16 fresh EF1 UVM cases and the D1 FIFO/word-tag/state audit. Common external traces are byte-identical. Each passed both real ASIC RF-boundary benches and 16 long communication traces. G4 and K8 passed the standalone short/long packet and backpressure challenges. The injected stall fault was detected. Abstract formal assertions 5/5 proven, covers 2/2 covered.
+- The independent STEP audit reproduced all 128 pairs and 124 main-band matches using original captured D1; the weighted spectral audit confirms the full out-of-band increase. Keep STEP=7168 for all architecture comparisons.
+- Current next action: complete fresh 28 nm single/four/ASIC-top synthesis, five-corner STA, and mapped activity power. Admission remains open pending those results. All candidates live in research-only filelist substitutions.
+- 02:34 CST progress: all five single-scope designs completed fresh synthesis and five-corner STA. G8 and K4 four-branch netlists also completed synthesis, five-corner STA, five legal load windows and TT SDF high-PAPR activity. G8 four-branch mapped area is 68,168.996 um2 versus K4 137,242.531 um2; the matched full-load RF-input activity power is 31.3 mW versus 67.4 mW with 100% mapped-net annotation. These are pre-layout measurements for that boundary. A0 four-branch and all three full ASIC-top DC jobs remain active in the same run, followed by the scheduled STA and power jobs. Admission is still open.
+- 04:40 CST final evidence checkpoint: 13 fresh mapped scope/variant combinations (11 original plus A0 four-branch reset-fanout ECO and K4 ASIC-top fanout ECO), all 65 independent PrimeTime corners, both slow-corner CDC bounds for each applicable top, eight RTL-to-own-netlist Formality LECs, and all 43 mapped activity-power reports completed. The A0 four-branch ECO adds two buffers and the K4 top ECO adds 43 buffers; each closed the observed max-fanout violations with renewed timing, LEC, and activity evidence. G8 four-branch area and full-load effective-position energy are 84.00% and 85.44% below repaired A0; its ASIC-top area and energy are 53.50% and 66.73% below A0. G8 is the admitted primary research architecture, with K4 a qualified alternate. STEP remains 7168; C2/DEM and non-default STEP remain on hold. All results are pre-DFT/pre-layout. No release integration, commit, or push was performed. The final handoff is in `runs/dsm_v21_entry/entry.n45iHYhX/handoff/DSM_V21_Entry_Feedback.zip`.
