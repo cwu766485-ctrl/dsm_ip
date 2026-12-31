@@ -14,7 +14,8 @@ module dpd_memory_poly_core #(
   parameter integer W = 16,
   parameter integer COEFF_W = 16,
   parameter integer COEFF_FRAC = 14,
-  parameter integer MAX_TAPS = 4
+  parameter integer MAX_TAPS = 4,
+  parameter integer IDLE_HOLD = 0
 ) (
   input wire clk,
   input wire rst_n,
@@ -137,6 +138,9 @@ module dpd_memory_poly_core #(
   wire signed [(2*PWR_W)-1:0] r4_full_s2 [0:MAX_TAPS-1];
 
   wire pipe_ce = out_ready | !valid_pipe[PIPE_STAGES-1];
+  // An arriving word wakes the data pipeline on its acceptance edge.
+  // Drain all occupied stages before holding the wide S0-S7 registers.
+  wire data_active = (IDLE_HOLD == 0) || in_valid || (|valid_pipe);
   wire sat_i;
   wire sat_q;
   wire signed [W-1:0] sat_i_val;
@@ -253,82 +257,85 @@ module dpd_memory_poly_core #(
       sum_q_pair0_s8 <= sum_q_pair0_comb;
 
       for (tap = 0; tap < MAX_TAPS; tap = tap + 1) begin
-        i_s0[tap] <= i_tap_vec[(tap*W) +: W];
-        q_s0[tap] <= q_tap_vec[(tap*W) +: W];
-        c1_re_s0[tap] <= c1_re[(tap*COEFF_W) +: COEFF_W];
-        c1_im_s0[tap] <= c1_im[(tap*COEFF_W) +: COEFF_W];
-        c3_re_s0[tap] <= c3_re[(tap*COEFF_W) +: COEFF_W];
-        c3_im_s0[tap] <= c3_im[(tap*COEFF_W) +: COEFF_W];
-        c5_re_s0[tap] <= c5_re[(tap*COEFF_W) +: COEFF_W];
-        c5_im_s0[tap] <= c5_im[(tap*COEFF_W) +: COEFF_W];
         tap_enable_s0[tap] <= in_valid && (tap < active_taps);
-
-        i_s1[tap] <= i_s0[tap];
-        q_s1[tap] <= q_s0[tap];
-        c1_re_s1[tap] <= c1_re_s0[tap];
-        c1_im_s1[tap] <= c1_im_s0[tap];
-        c3_re_s1[tap] <= c3_re_s0[tap];
-        c3_im_s1[tap] <= c3_im_s0[tap];
-        c5_re_s1[tap] <= c5_re_s0[tap];
-        c5_im_s1[tap] <= c5_im_s0[tap];
-        i_sq_s1[tap] <= i_s0[tap] * i_s0[tap];
-        q_sq_s1[tap] <= q_s0[tap] * q_s0[tap];
         tap_enable_s1[tap] <= tap_enable_s0[tap];
-
-        i_s2[tap] <= i_s1[tap];
-        q_s2[tap] <= q_s1[tap];
-        c1_re_s2[tap] <= c1_re_s1[tap];
-        c1_im_s2[tap] <= c1_im_s1[tap];
-        c3_re_s2[tap] <= c3_re_s1[tap];
-        c3_im_s2[tap] <= c3_im_s1[tap];
-        c5_re_s2[tap] <= c5_re_s1[tap];
-        c5_im_s2[tap] <= c5_im_s1[tap];
-        r2_s2[tap] <= $signed({{2{i_sq_s1[tap][MUL_W-1]}}, i_sq_s1[tap]} +
-                              {{2{q_sq_s1[tap][MUL_W-1]}}, q_sq_s1[tap]}) >>> R_FRAC;
         tap_enable_s2[tap] <= tap_enable_s1[tap];
-
-        i_s3[tap] <= i_s2[tap];
-        q_s3[tap] <= q_s2[tap];
-        c1_re_s3[tap] <= c1_re_s2[tap];
-        c1_im_s3[tap] <= c1_im_s2[tap];
-        c5_re_s3[tap] <= c5_re_s2[tap];
-        c5_im_s3[tap] <= c5_im_s2[tap];
-        c3r_r2_s3[tap] <= c3_re_s2[tap] * r2_s2[tap];
-        c3i_r2_s3[tap] <= c3_im_s2[tap] * r2_s2[tap];
-        r4_s3[tap] <= $signed(r4_full_s2[tap]) >>> R_FRAC;
         tap_enable_s3[tap] <= tap_enable_s2[tap];
-
-        i_s4[tap] <= i_s3[tap];
-        q_s4[tap] <= q_s3[tap];
-        c1_re_s4[tap] <= {{(ACC_W-COEFF_W){c1_re_s3[tap][COEFF_W-1]}}, c1_re_s3[tap]};
-        c1_im_s4[tap] <= {{(ACC_W-COEFF_W){c1_im_s3[tap][COEFF_W-1]}}, c1_im_s3[tap]};
-        c3r_r2_s4[tap] <= c3r_r2_s3[tap];
-        c3i_r2_s4[tap] <= c3i_r2_s3[tap];
-        c5r_r4_s4[tap] <= c5_re_s3[tap] * r4_s3[tap];
-        c5i_r4_s4[tap] <= c5_im_s3[tap] * r4_s3[tap];
         tap_enable_s4[tap] <= tap_enable_s3[tap];
-
-        i_s5[tap] <= i_s4[tap];
-        q_s5[tap] <= q_s4[tap];
-        gain_re_s5[tap] <= c1_re_s4[tap] +
-                           shift_acc_rfrac(c3r_r2_s4[tap]);
-        gain_im_s5[tap] <= c1_im_s4[tap] +
-                           shift_acc_rfrac(c3i_r2_s4[tap]);
-        gain_c5_re_s5[tap] <= shift_acc_rfrac(c5r_r4_s4[tap]);
-        gain_c5_im_s5[tap] <= shift_acc_rfrac(c5i_r4_s4[tap]);
         tap_enable_s5[tap] <= tap_enable_s4[tap];
-
-        i_s6[tap] <= i_s5[tap];
-        q_s6[tap] <= q_s5[tap];
-        gain_re_s6[tap] <= gain_re_s5[tap] + gain_c5_re_s5[tap];
-        gain_im_s6[tap] <= gain_im_s5[tap] + gain_c5_im_s5[tap];
         tap_enable_s6[tap] <= tap_enable_s5[tap];
-
-        i_gr_s7[tap] <= i_s6[tap] * gain_re_s6[tap];
-        q_gi_s7[tap] <= q_s6[tap] * gain_im_s6[tap];
-        i_gi_s7[tap] <= i_s6[tap] * gain_im_s6[tap];
-        q_gr_s7[tap] <= q_s6[tap] * gain_re_s6[tap];
         tap_enable_s7[tap] <= tap_enable_s6[tap];
+
+        if (data_active) begin
+          i_s0[tap] <= i_tap_vec[(tap*W) +: W];
+          q_s0[tap] <= q_tap_vec[(tap*W) +: W];
+          c1_re_s0[tap] <= c1_re[(tap*COEFF_W) +: COEFF_W];
+          c1_im_s0[tap] <= c1_im[(tap*COEFF_W) +: COEFF_W];
+          c3_re_s0[tap] <= c3_re[(tap*COEFF_W) +: COEFF_W];
+          c3_im_s0[tap] <= c3_im[(tap*COEFF_W) +: COEFF_W];
+          c5_re_s0[tap] <= c5_re[(tap*COEFF_W) +: COEFF_W];
+          c5_im_s0[tap] <= c5_im[(tap*COEFF_W) +: COEFF_W];
+
+          i_s1[tap] <= i_s0[tap];
+          q_s1[tap] <= q_s0[tap];
+          c1_re_s1[tap] <= c1_re_s0[tap];
+          c1_im_s1[tap] <= c1_im_s0[tap];
+          c3_re_s1[tap] <= c3_re_s0[tap];
+          c3_im_s1[tap] <= c3_im_s0[tap];
+          c5_re_s1[tap] <= c5_re_s0[tap];
+          c5_im_s1[tap] <= c5_im_s0[tap];
+          i_sq_s1[tap] <= i_s0[tap] * i_s0[tap];
+          q_sq_s1[tap] <= q_s0[tap] * q_s0[tap];
+
+          i_s2[tap] <= i_s1[tap];
+          q_s2[tap] <= q_s1[tap];
+          c1_re_s2[tap] <= c1_re_s1[tap];
+          c1_im_s2[tap] <= c1_im_s1[tap];
+          c3_re_s2[tap] <= c3_re_s1[tap];
+          c3_im_s2[tap] <= c3_im_s1[tap];
+          c5_re_s2[tap] <= c5_re_s1[tap];
+          c5_im_s2[tap] <= c5_im_s1[tap];
+          r2_s2[tap] <= $signed({{2{i_sq_s1[tap][MUL_W-1]}}, i_sq_s1[tap]} +
+                                {{2{q_sq_s1[tap][MUL_W-1]}}, q_sq_s1[tap]}) >>> R_FRAC;
+
+          i_s3[tap] <= i_s2[tap];
+          q_s3[tap] <= q_s2[tap];
+          c1_re_s3[tap] <= c1_re_s2[tap];
+          c1_im_s3[tap] <= c1_im_s2[tap];
+          c5_re_s3[tap] <= c5_re_s2[tap];
+          c5_im_s3[tap] <= c5_im_s2[tap];
+          c3r_r2_s3[tap] <= c3_re_s2[tap] * r2_s2[tap];
+          c3i_r2_s3[tap] <= c3_im_s2[tap] * r2_s2[tap];
+          r4_s3[tap] <= $signed(r4_full_s2[tap]) >>> R_FRAC;
+
+          i_s4[tap] <= i_s3[tap];
+          q_s4[tap] <= q_s3[tap];
+          c1_re_s4[tap] <= {{(ACC_W-COEFF_W){c1_re_s3[tap][COEFF_W-1]}}, c1_re_s3[tap]};
+          c1_im_s4[tap] <= {{(ACC_W-COEFF_W){c1_im_s3[tap][COEFF_W-1]}}, c1_im_s3[tap]};
+          c3r_r2_s4[tap] <= c3r_r2_s3[tap];
+          c3i_r2_s4[tap] <= c3i_r2_s3[tap];
+          c5r_r4_s4[tap] <= c5_re_s3[tap] * r4_s3[tap];
+          c5i_r4_s4[tap] <= c5_im_s3[tap] * r4_s3[tap];
+
+          i_s5[tap] <= i_s4[tap];
+          q_s5[tap] <= q_s4[tap];
+          gain_re_s5[tap] <= c1_re_s4[tap] +
+                             shift_acc_rfrac(c3r_r2_s4[tap]);
+          gain_im_s5[tap] <= c1_im_s4[tap] +
+                             shift_acc_rfrac(c3i_r2_s4[tap]);
+          gain_c5_re_s5[tap] <= shift_acc_rfrac(c5r_r4_s4[tap]);
+          gain_c5_im_s5[tap] <= shift_acc_rfrac(c5i_r4_s4[tap]);
+
+          i_s6[tap] <= i_s5[tap];
+          q_s6[tap] <= q_s5[tap];
+          gain_re_s6[tap] <= gain_re_s5[tap] + gain_c5_re_s5[tap];
+          gain_im_s6[tap] <= gain_im_s5[tap] + gain_c5_im_s5[tap];
+
+          i_gr_s7[tap] <= i_s6[tap] * gain_re_s6[tap];
+          q_gi_s7[tap] <= q_s6[tap] * gain_im_s6[tap];
+          i_gi_s7[tap] <= i_s6[tap] * gain_im_s6[tap];
+          q_gr_s7[tap] <= q_s6[tap] * gain_re_s6[tap];
+        end
 
         term_i_s8[tap] <= tap_enable_s7[tap] ?
                           shift_acc_coeff(i_gr_s7[tap] - q_gi_s7[tap]) :

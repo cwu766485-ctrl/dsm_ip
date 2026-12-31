@@ -17,7 +17,9 @@ module tid32_thermo5_axi_lite_axis_frontend_tx #(
   parameter int DSM_ARCH = 0,
   parameter int MASH_ACC_W = 18,
   parameter int MASH_IN_SHIFT = 0,
-  parameter bit MASH_SATURATE = 1'b1
+  parameter bit MASH_SATURATE = 1'b1,
+  parameter int EF1_IMPL = 0,
+    parameter bit DPD_IDLE_HOLD = 1'b0
 ) (
   input  wire logic         s_axil_aclk,
   input  wire logic         s_axil_aresetn,
@@ -273,7 +275,8 @@ module tid32_thermo5_axi_lite_axis_frontend_tx #(
 
   tid32_thermo5_frontend_tx #(
     .W(W), .IN_LANES(8), .DPD_LANES(16), .GAIN_W(GAIN_W), .STEP(STEP),
-    .TIDSM_ORDER(TIDSM_ORDER), .DSM_ARCH(DSM_ARCH),
+    .TIDSM_ORDER(TIDSM_ORDER), .DSM_ARCH(DSM_ARCH), .EF1_IMPL(EF1_IMPL),
+      .DPD_IDLE_HOLD(DPD_IDLE_HOLD),
     .MASH_ACC_W(MASH_ACC_W), .MASH_IN_SHIFT(MASH_IN_SHIFT),
     .MASH_SATURATE(MASH_SATURATE),
     .MAX_TAPS(DPD_MAX_TAPS), .INTERP_TAPS(INTERP_TAPS),

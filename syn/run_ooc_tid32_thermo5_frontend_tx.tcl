@@ -15,6 +15,7 @@ foreach file [list \
   [file join $root rtl datapath interpolation dsm_interp_x2_centered_cubic_vector.sv] \
   [file join $root rtl datapath interpolation dsm_interp_x2_polyphase_vector.sv] \
   [file join $root rtl datapath dsm ef1 tid32_cartesian_fs4_gt_tx.sv] \
+  [file join $root rtl datapath dsm ef1 tid32_ef1_prefix_gt_tx.sv] \
   [file join $root rtl datapath dsm experimental ef2 tid32_cartesian_ef2_fs4_gt_tx.sv] \
   [file join $root rtl datapath ti_duc tid32_thermo5_fs4_multipa_tx.sv] \
   [file join $root rtl core tid32_thermo5_frontend_tx.sv] \

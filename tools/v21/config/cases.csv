@@ -1,0 +1,17 @@
+id,axil,name,seed,profile,uvm_test,extras_json
+R01,0,bittrue,1,multi,thermo5_sku_bittrue_test,"[""+STRESS_PA_READY""]"
+R02,0,bubble_backpressure,2,multi,thermo5_sku_bubble_backpressure_test,[]
+R03,0,fifo_boundary,2,multi,thermo5_sku_fifo_boundary_test,[]
+R04,0,reset,3,multi,thermo5_sku_reset_test,[]
+R05,0,reset_sweep,6,multi,thermo5_sku_reset_sweep_test,[]
+R06,0,fifo_full_reset,240,multi,thermo5_sku_fifo_full_reset_test,"[""+THERMO5_FULL_FIFO_RESET_CORE_EDGE""]"
+R07,0,bittrue,101,long,thermo5_sku_bittrue_test,"[""+STRESS_PA_READY""]"
+R08,0,product_random,102,multi,thermo5_sku_product_random_test,"[""+THERMO5_RANDOM_SOURCE_GAP_MAX=4""]"
+R09,1,config,201,multi,thermo5_sku_axil_config_test,"[""+THERMO5_SOFTWARE_LIFECYCLE_COV""]"
+R10,1,random_packet,213,multi,thermo5_sku_axil_random_packet_test,"[""+THERMO5_RANDOM_PA_STALL_PERCENT=50"", ""+THERMO5_SOFTWARE_LIFECYCLE_COV""]"
+R11,1,stop_restart,215,restart,thermo5_sku_axil_stop_restart_test,"[""+THERMO5_SOFTWARE_LIFECYCLE_COV""]"
+R12,1,graceful_stop,216,drain,thermo5_sku_axil_graceful_stop_test,"[""+THERMO5_SOFTWARE_LIFECYCLE_COV""]"
+R13,1,reset_pending_commit,220,multi,thermo5_sku_axil_reset_pending_commit_test,"[""+THERMO5_SOFTWARE_LIFECYCLE_COV""]"
+R14,1,boundary_phase,228,multi,thermo5_sku_axil_boundary_phase_test,"[""+AXIL_COMMIT_ON_RUN"", ""+THERMO5_SOFTWARE_LIFECYCLE_COV""]"
+R15,1,reset_sweep,231,multi,thermo5_sku_axil_reset_sweep_test,"[""+THERMO5_RESET_DURING_PA_STALL"", ""+THERMO5_SOFTWARE_LIFECYCLE_COV""]"
+R16,1,graceful_stop,237,wide,thermo5_sku_axil_graceful_stop_test,"[""+THERMO5_STOP_WITH_IDENTITY_COMMIT"", ""+THERMO5_SOFTWARE_LIFECYCLE_COV""]"

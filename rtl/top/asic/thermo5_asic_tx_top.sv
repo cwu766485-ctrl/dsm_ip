@@ -8,6 +8,8 @@ module thermo5_asic_tx_top #(
 `else
   parameter int DSM_ARCH = 1
 `endif
+  , parameter int EF1_IMPL = 0,
+    parameter bit DPD_IDLE_HOLD = 1'b0
 ) (
   input  wire logic         s_axil_aclk,
   input  wire logic         s_axil_aresetn,
@@ -78,7 +80,8 @@ module thermo5_asic_tx_top #(
       .W(16), .GAIN_W(16), .STEP(DSM_ARCH == 1 ? 7168 : 5120),
       .DPD_MAX_TAPS(1), .INTERP_TAPS(2), .INTERP_CENTERED_CUBIC(1'b1),
       .BYPASS_DPD(1'b0), .FPGA_USE_XPM_FIFO(1'b0),
-      .TIDSM_ORDER(DSM_ARCH == 1 ? 1 : 2), .DSM_ARCH(DSM_ARCH),
+      .TIDSM_ORDER(DSM_ARCH == 1 ? 1 : 2), .DSM_ARCH(DSM_ARCH), .EF1_IMPL(EF1_IMPL),
+      .DPD_IDLE_HOLD(DPD_IDLE_HOLD),
       .MASH_ACC_W(18), .MASH_IN_SHIFT(0), .MASH_SATURATE(1'b1)
     ) u_core (
       .s_axil_aclk, .s_axil_aresetn, .s_axil_awaddr, .s_axil_awvalid, .s_axil_awready,

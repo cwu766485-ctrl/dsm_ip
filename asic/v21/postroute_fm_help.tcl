@@ -1,0 +1,4 @@
+man set_svf
+man verification_clock_gate_hold_mode
+man analyze_points
+exit

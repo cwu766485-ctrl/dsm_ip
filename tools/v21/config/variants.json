@@ -1,0 +1,1 @@
+{"A0": {"EF1_IMPL": 0, "wide": 32, "pad": 0}, "G8": {"EF1_IMPL": 1, "wide": 2, "pad": 30}, "K4": {"EF1_IMPL": 2, "wide": 8, "pad": 24}, "P2": {"EF1_IMPL": 3, "wide": 2, "pad": 30, "research_only": true, "strides_before_cut": [1,2,4], "strides_after_cut": [8,16]}}
