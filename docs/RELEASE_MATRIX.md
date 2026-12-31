@@ -8,15 +8,16 @@
 | Gate 1B | `8e53119a`, [report](verification/v111-gate1b/REPORT.md) | OFFLINE PASS (qualified profiles) | Generic FIFO half-rate; XPM restart underflow remains a known issue |
 | Gate 2 EF1 | `8cd311de`, [evidence](verification/v111-gate2/evidence.json) | OFFLINE PASS | AXIS 62.5 / Core 109.375 MHz; WNS +0.341 ns, WHS +0.010 ns |
 | Gate 2 MASH11 | `8cd311de`, [evidence](verification/v111-gate2/evidence.json) | OFFLINE PASS | AXIS 62.5 / Core 109.375 MHz; WNS +0.354 ns, WHS +0.010 ns |
-| Gate 3 v1.0 | `ea07b489`, [manifest](verification/v111-gate3-ready/evidence.json) | READY FOR BOARD BRING-UP | Matching BIT/LTX/XSA, original and diagnostic A53 ELFs, PS init and golden captures |
-| Gate 3A?D board | [acceptance matrix](../fpga/zu15eg/gate3/VPLAN.md) | BLOCKED / NOT_RUN | Device identity, physical boot, AXI-Lite, DMA, exact PA, stress/recovery and performance |
+| Gate 3 v1.0 | `ea07b489`, [pre-board audit](RELEASE_READINESS_REPORT.md) | FROZEN PRE-BOARD BASELINE | Original BIT/LTX/XSA, A53 ELFs, PS init and offline evidence |
+| Gate 3 half-rate board and software | `0236fbf1`, [board report](../fpga/zu15eg/gate3_closure/REPORT.md) | COMPLETE | EF1 and Pipelined MASH11 passed JTAG deployment, DDR scratch and transfers, A53 bare-metal control, UART/ILA Golden comparison, fault recovery and 60-second stress |
+| Cold power-on with repaired BIT/ELF | [power-cycle evidence](../fpga/zu15eg/gate3_closure/REPORT.md#power-cycle-scope) | NOT_RUN | Each SKU passed a separate cold power-on with its frozen Gate 2 BIT and corrected reference ELF |
 | Full-rate FPGA | [Gate 1B report](verification/v111-gate1b/REPORT.md) | Deferred | AXIS125/Core218.75 MHz timing optimization; no current SoC full-rate signoff |
-| Physical GT / RF and PL DDR system | [Gate 2 report](verification/v111-gate2/REPORT.md) | NOT_RUN | Separate MIG simulation evidence only; physical serial/analog metrics pending |
+| Direct reference-clock measurement, GT/RF and PL DDR system | [board report](../fpga/zu15eg/gate3_closure/REPORT.md), [Gate 2 report](verification/v111-gate2/REPORT.md) | NOT_RUN | ILA clock-lock observations and separate offline MIG simulation are available |
+| Linux deployment | [board entry](../fpga/zu15eg/README.md) | DEFERRED | Physical software validation covers the A53 bare-metal deployment |
 
-Local Gate 1B, Gate 2 and Gate 3 archives are excluded from Git.
-The deployment ZIP is `runs/g3/ZU15EG_Gate3_deployment_v1.0.zip`,
-10,460,134 bytes, SHA256
-`6e223253bfed8526bb7dce14708ef659c35bf04a578aa729d308c78a817c789b`.
-Use the [board manual](../fpga/zu15eg/gate3/BRINGUP.md) after the hardware
-preconditions are met. All bandwidth figures in existing reports are
-configured/theoretical until board evidence is captured.
+The validated JTAG deployment package is local at
+`runs/g4-closure/ZU15EG_Gate3_closure_20261230.zip`. See the
+[board report](../fpga/zu15eg/gate3_closure/REPORT.md) for the SHA-256,
+configured peak, measured burst and end-to-end rates, and evidence scope.
+The archived [Gate 3 v1.0 manifest](verification/v111-gate3-ready/evidence.json)
+continues to identify `runs/g3/ZU15EG_Gate3_deployment_v1.0.zip`.

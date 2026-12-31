@@ -1,18 +1,19 @@
 # thermo5 Digital Transmitter IP
 
-## Current release ? V1.11 board-ready
+## Current release — V1.11 half-rate prototype complete
 
 The two frozen product SKUs are EF1 (DSM_ARCH=1) and Pipelined MASH11
 (DSM_ARCH=3). V1.10 ASIC pre-layout release is frozen at `2c81f4b`.
 V1.11 Gate 2 (`8cd311de`) has offline-qualified half-rate PS/DDR/DMA images
-using Generic FIFO, AXIS 62.5 MHz and Core 109.375 MHz. Gate 3 Ready
-(`ea07b489`) supplies the verified local deployment kit and A53 diagnostics.
-Physical board validation remains BLOCKED / NOT_RUN.
+using Generic FIFO, AXIS 62.5 MHz and Core 109.375 MHz. Both SKUs passed
+half-rate XCZU15EG board and A53 bare-metal software validation at
+`0236fbf1`. Cold power-on with the repaired BIT/ELF pair for each SKU
+remains NOT_RUN.
 
 Start with the [project index](docs/PROJECT_INDEX.md),
 [release matrix](docs/RELEASE_MATRIX.md),
-[final readiness report](docs/RELEASE_READINESS_REPORT.md), and
-[board bring-up manual](fpga/zu15eg/gate3/BRINGUP.md).
+[board validation report](fpga/zu15eg/gate3_closure/REPORT.md), and
+[deployment entry](fpga/zu15eg/README.md).
 The historic ASIC/DV metrics below retain their original scope.
 
 ## At a glance

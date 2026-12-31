@@ -1,3 +1,13 @@
+## 2026-12-31 17:23 CST - V1.11 delivery documentation closure
+
+- Synchronized the root README, AGENTS, project index, release matrix,
+  pre-board audit banner, ZU15EG deployment entry and execution frontier
+  with the dual-SKU half-rate board and A53 bare-metal results at `0236fbf1`.
+- Preserved the historical Gate 3 pre-board status. Repaired-image cold
+  power-on, direct clock measurement, and GT/RF remain NOT_RUN.
+- Checked the 26 updated links, both deployment ZIP hashes and frozen
+  source/evidence paths. `git diff --check` passed.
+
 ## 2026-12-30 21:42 CST - V1.11 board fault closure
 
 - Added a board-only closure flow under `fpga/zu15eg/gate3_closure/`.

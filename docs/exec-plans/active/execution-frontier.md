@@ -2,6 +2,10 @@
 
 ## V1.11 physical fault closure (2026-12-30)
 
+The dual-SKU half-rate FPGA prototype and bare-metal validation phase is
+complete. The [release matrix](../../RELEASE_MATRIX.md) lists the current
+handoff and remaining checks.
+
 The frozen EF1 and MASH11 images ran on the XCZU15EG with COM6 UART,
 matching 872 diagnostic PA words per SKU and 96 ILA words around the
 runtime COMMIT boundary. The released Gate 2 sample timed out at the
@@ -32,9 +36,8 @@ checks pass except the pre-existing stale DV inventory and generated
 navigation warning. See [final readiness report](../../RELEASE_READINESS_REPORT.md),
 [release matrix](../../RELEASE_MATRIX.md) and [cleanup audit](../../REPOSITORY_CLEANUP_AUDIT.md).
 
-Next action: recover the board and confirm the physical part marking, power,
-JTAG, DDR and clocks before the Gate 3A?3D bring-up manual. Hardware tests
-remain BLOCKED / NOT_RUN. ASIC/product/DV/software and Gate 2/3 inputs stay frozen.
+This audit predates board bring-up. See the physical fault closure above
+for the subsequent results.
 
 ## V1.11 XCZU15EG Gate 3 pre-board readiness (2026-12-18)
 

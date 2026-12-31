@@ -2,16 +2,21 @@
 
 ## V1.11 release entry
 
-Use the [Gate 3 bring-up manual](gate3/BRINGUP.md) and
-[Gate 3A?3D acceptance matrix](gate3/VPLAN.md). The two Gate 2 half-rate
-SoC releases use Generic FIFO; see the [build and register contract](gate2/README.md)
-and [offline signoff](../../docs/verification/v111-gate2/REPORT.md).
-The signed local archive is `runs/g3/ZU15EG_Gate3_deployment_v1.0.zip`
-(SHA256 `6e223253bfed8526bb7dce14708ef659c35bf04a578aa729d308c78a817c789b`).
-Its [evidence manifest](../../docs/verification/v111-gate3-ready/evidence.json)
-binds both SKU images and diagnostic ELFs. Run the dry plan before board access.
-Physical JTAG, DDR training, UART, ILA and performance remain BLOCKED / NOT_RUN.
-The earlier bring-up notes below describe the historical path.
+EF1 and Pipelined MASH11 completed half-rate board and A53 bare-metal
+validation on the XCZU15EG at `0236fbf1`. Use the
+[board report](gate3_closure/REPORT.md) for evidence, checks and the
+package SHA-256. The local package is
+`runs/g4-closure/ZU15EG_Gate3_closure_20261230.zip` and includes
+`CLOSURE_BRINGUP.md`. Use its dry plan to check the selected SKU before
+board access. Cold power-on with the repaired BIT/ELF pair for each SKU
+remains NOT_RUN.
+
+The original [Gate 3 bring-up manual](gate3/BRINGUP.md),
+[acceptance matrix](gate3/VPLAN.md), and
+[pre-board manifest](../../docs/verification/v111-gate3-ready/evidence.json)
+document the frozen v1.0 baseline. See the
+[Gate 2 build and register contract](gate2/README.md) for the underlying
+Generic FIFO design, with 62.5 MHz AXIS and 109.375 MHz Core clocks.
 
 This folder contains public, source-only bring-up notes for validating the DSM
 IP on an XCZU15EG MPSoC board. The local vendor project used for first

@@ -1,4 +1,12 @@
-# DSM V1.11 final release readiness
+# DSM V1.11 pre-board readiness audit
+
+The [release matrix](RELEASE_MATRIX.md) and [board validation report](../fpga/zu15eg/gate3_closure/REPORT.md)
+record the current status. EF1 and Pipelined MASH11 half-rate board and
+A53 bare-metal validation are complete at `0236fbf1`. Independent cold
+power-on with each repaired BIT/ELF pair remains NOT_RUN. The audit below
+records the Gate 3 v1.0 pre-board baseline as of December 19, 2026.
+
+## Recorded pre-board decision
 
 **Decision: READY FOR BOARD BRING-UP.** Offline final audit based on
 `ea07b489`, 2026-12-19. The original archive and all signed sources remain
