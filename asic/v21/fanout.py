@@ -95,7 +95,7 @@ def repair(run,scope,variant):
     (output/'eco_manifest.json').write_text(json.dumps(manifest,indent=2))
     shutil.copy2(source/'top.txt',output/'top.txt')
     shutil.copy2(source/'netlist/design.svf',output/'netlist/design.svf')
-    lib=next(Path('/home/ray/pdk/TSMC28/standard_cell_rvt').rglob('tcbn28hpcplusbwp7t40p140ssg0p81vm40c.db')).parent
+    lib=next(Path(os.environ.get("V21_PDK_ROOT", Path.home() / "pdk/TSMC28/standard_cell_rvt")).rglob('tcbn28hpcplusbwp7t40p140ssg0p81vm40c.db')).parent
     os.environ.update(V21_ECO_OUT=str(output),V21_ECO_SCOPE=scope,V21_ECO_VARIANT=variant+'_eco',V21_ECO_SDC=str(source/'netlist/design.sdc'),V21_LIB=str(lib))
     execute(['dc_shell','-f',ROOT/'asic/v21/fanout.tcl'],output,output/'dc.log')
     if 'V21_SYNTH_COMPLETE' not in (output/'dc.log').read_text():raise RuntimeError(output)

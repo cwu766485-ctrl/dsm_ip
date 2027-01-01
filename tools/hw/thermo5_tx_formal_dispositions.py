@@ -210,7 +210,7 @@ def validate_fixed_parameter_source_chain(source_texts: dict[str, str]) -> None:
     if not re.search(legacy_order, top):
         architecture_checks = (
             (top, r"`ifdef\s+THERMO5_TIDSM_ORDER\s+module thermo5_sku_uvm_tb\s*"
-                  r"#\(parameter int DSM_ARCH=`THERMO5_TIDSM_ORDER(?:,\s*parameter int EF1_IMPL=0)?(?:,\s*parameter bit DPD_IDLE_HOLD=0)?\)"),
+                  r"#\(parameter int DSM_ARCH=`THERMO5_TIDSM_ORDER(?:,\s*parameter int EF1_IMPL=0)?(?:,\s*parameter bit DPD_IDLE_HOLD=0)?(?:,\s*parameter bit \[2:0\] DPD_ACTIVE_POWER=0)?\)"),
             (top, r"localparam int USE_TIDSM_ORDER\s*=\s*\(DSM_ARCH == 1\) \? 1 : 2;"),
             (parameter_body(top, "tid32_thermo5_axi_lite_axis_frontend_tx", "dut"),
              r"\.TIDSM_ORDER\(USE_TIDSM_ORDER\),\s*\.DSM_ARCH\(DSM_ARCH\)"),

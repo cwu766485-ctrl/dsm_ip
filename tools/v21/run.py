@@ -84,9 +84,12 @@ def execute(command, cwd, log):
         raise RuntimeError(f'{log}: exit {rc}')
 
 
-def uvm(out, variant, cases, frozen=False, default_impl=False, dpd_idle_hold=False):
+def uvm(out, variant, cases, frozen=False, default_impl=False, dpd_idle_hold=False,
+        dpd_active_power=0):
     if dpd_idle_hold and (frozen or default_impl or variant != 'G8'):
         raise ValueError('The DPD idle-hold experiment requires native explicit G8')
+    if dpd_active_power and (not dpd_idle_hold or not 1 <= dpd_active_power <= 7):
+        raise ValueError('The DPD active-power experiment requires native G8 with idle hold')
     root = out/'phase0/a0_frozen' if frozen else ROOT
     sys.path.insert(0, str(root/'verification/regression'))
     from thermo5_regression_lib import vectors
@@ -97,7 +100,7 @@ def uvm(out, variant, cases, frozen=False, default_impl=False, dpd_idle_hold=Fal
     rows = list(csv.DictReader((ROOT/'tools/v21/config/cases.csv').open()))
     rows.sort(key=lambda r: PRIORITY.index(r['id']) if r['id'] in PRIORITY else 6+int(r['id'][1:]))
     builds = {}
-    (attempt/'attempt.json').write_text(json.dumps({'variant':variant,'frozen':frozen,'default_impl':default_impl,'cases':cases,'dpd_idle_hold':dpd_idle_hold},indent=2))
+    (attempt/'attempt.json').write_text(json.dumps({'variant':variant,'frozen':frozen,'default_impl':default_impl,'cases':cases,'dpd_idle_hold':dpd_idle_hold,'dpd_active_power':dpd_active_power},indent=2))
     for row in rows:
         if cases and row['id'] not in cases:
             continue
@@ -110,6 +113,8 @@ def uvm(out, variant, cases, frozen=False, default_impl=False, dpd_idle_hold=Fal
                 args += f' -pvalue+{TOP}.EF1_IMPL={VARIANTS[variant]}'
             if dpd_idle_hold:
                 args += f' -pvalue+{TOP}.DPD_IDLE_HOLD=1'
+            if dpd_active_power:
+                args += f' -pvalue+{TOP}.DPD_ACTIVE_POWER={dpd_active_power}'
             execute(['make', '-C', root/'verification/uvm/sim', 'thermo5-vcs',
                      'THERMO5_CHECK_VECTORS=0', 'THERMO5_FIFO_IMPL=generic',
                      'THERMO5_CENTERED_CUBIC=1', 'THERMO5_LOW_POWER=0',

@@ -17,11 +17,14 @@ def files(path):
 
 def main(stage,out,scope,variant):
     impl=VARIANTS[variant.removesuffix('_eco')]; d=out/'synthesis'/scope/variant
-    lib=next(Path('/home/ray/pdk/TSMC28/standard_cell_rvt').rglob('tcbn28hpcplusbwp7t40p140ssg0p81vm40c.db')).parent
+    lib=next(Path(os.environ.get("V21_PDK_ROOT", Path.home() / "pdk/TSMC28/standard_cell_rvt")).rglob('tcbn28hpcplusbwp7t40p140ssg0p81vm40c.db')).parent
     os.environ.update(V21_ROOT=str(ROOT),V21_SCOPE=scope,V21_VARIANT=variant,V21_IMPL=str(impl),V21_LIB=str(lib),V21_OUT=str(d))
     hold = os.environ.get('V22_DPD_IDLE_HOLD')
     if hold is not None and (scope != 'top' or hold not in ('0', '1')):
         raise ValueError('V22_DPD_IDLE_HOLD must be 0 or 1 for top scope')
+    active = os.environ.get('V24_DPD_ACTIVE_POWER')
+    if active is not None and (scope != 'top' or active not in tuple('01234567')):
+        raise ValueError('V24_DPD_ACTIVE_POWER must be an integer 0 through 7 for top scope')
     if stage=='synth':
         if scope=='top': source_files=list(files(ROOT/'filelists/ef1_asic.f'))
         else:
@@ -29,6 +32,7 @@ def main(stage,out,scope,variant):
             if scope=='single':source_files=[n for n in source_files if 'tid32_thermo5_fs4_multipa_tx' not in n]
         manifest={'scope':scope,'variant':variant,'EF1_IMPL':impl,'sources':{n:digest(ROOT/n) for n in source_files},'sdc':digest(ROOT/'asic/constraints/thermo5_asic_tx_top.sdc'),'tcl':digest(ROOT/'asic/v21/synth.tcl'),'library_sha256':{n:digest(lib/n) for n in ('tcbn28hpcplusbwp7t40p140ssg0p81vm40c.db','tcbn28hpcplusbwp7t40p140ffg0p99vm40c.db')}}
         if hold is not None: manifest['DPD_IDLE_HOLD'] = int(hold)
+        if active is not None: manifest['DPD_ACTIVE_POWER'] = int(active)
         if d.exists():
             check=d/'products.json';source_manifest=d/'source_manifest.json'
             if check.is_file() and source_manifest.is_file() and json.loads(source_manifest.read_text())==manifest and all((d/n).is_file() and digest(d/n)==h for n,h in json.loads(check.read_text()).items()) and 'V21_SYNTH_COMPLETE' in (d/'dc.log').read_text():
@@ -70,6 +74,7 @@ def main(stage,out,scope,variant):
         if scope=='four':ref='tid32_thermo5_fs4_multipa_tx';params=f'W=16,CHANNELS=32,STEP=7168,TIDSM_ORDER=1,EF1_IMPL={impl}';source_files=list(files(ROOT/'filelists/ef1_backend.f'))
         else:ref='thermo5_asic_tx_top';params=f'DSM_ARCH=1,EF1_IMPL={impl}';source_files=list(files(ROOT/'filelists/ef1_asic.f'))
         if hold is not None: params += f',DPD_IDLE_HOLD={hold}'
+        if active is not None: params += f',DPD_ACTIVE_POWER={active}'
         manifest={'netlist':digest(d/'netlist/design.v'),'svf':digest(d/'netlist/design.svf'),'sources':{n:digest(ROOT/n) for n in source_files},'params':params,'tcl':digest(ROOT/'asic/v21/fm.tcl')}
         if p.exists():
             check=p/'products.json';sm=p/'source_manifest.json'

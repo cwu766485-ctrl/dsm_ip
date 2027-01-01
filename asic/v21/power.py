@@ -38,8 +38,9 @@ def main(out,scope,variant,postroute=None,timed_sensitivity=False):
     if timed_sensitivity:a=out/'timed_activity'/scope/variant
     if postroute is not None:
         a=postroute/'activity'
-    lib=next(Path('/home/ray/pdk/TSMC28/standard_cell_rvt').rglob('tcbn28hpcplusbwp7t40p140tt0p9v25c.db'))
-    cell=next(Path('/home/ray/pdk/TSMC28/standard_cell_rvt').rglob('tcbn28hpcplusbwp7t40p140.v'))
+    library_root=Path(os.environ.get("V21_PDK_ROOT", Path.home() / "pdk/TSMC28/standard_cell_rvt"))
+    lib=next(library_root.rglob('tcbn28hpcplusbwp7t40p140tt0p9v25c.db'))
+    cell=next(library_root.rglob('tcbn28hpcplusbwp7t40p140.v'))
     if scope=='four':
         if timed_sensitivity or postroute is not None:
             a.mkdir(parents=True)
@@ -51,7 +52,7 @@ def main(out,scope,variant,postroute=None,timed_sensitivity=False):
         tb=a/'tb.sv';bench='tb_four_gate';scenes=['active_real_ofdm','duty_50','duty_10','idle_muted','high_papr'];extra=[]
     else:
         a.mkdir(parents=True);tb=a/'tb.sv';bench='tb_thermo5_asic_power';scenes=['active_256qam','duty_50','duty_10','idle_muted','high_papr'];extra=[ROOT/'integration/rf_stub/thermo5_rf_serializer_model.sv']
-        s=(ROOT/'asic/power/tb_thermo5_asic_power.sv').read_text().replace('thermo5_asic_tx_top dut',f'{top} dut').replace('always #2285.714 core_clk = ~core_clk;', 'initial forever begin for(int k=0;k<7;k++) begin #(k<5?2285.714:2285.715) core_clk=~core_clk; end end').replace('checked == 16','checked == 64').replace('repeat (words - 16)','repeat (words - 64)').replace('repeat (9 * (words - 16))','repeat (9 * (words - 64))');tb.write_text(s)
+        s=(ROOT/'asic/power/tb_thermo5_asic_power.sv').read_text().replace('thermo5_asic_tx_top dut',f'{top} dut').replace('always #2285.714 core_clk = ~core_clk;', 'initial forever begin for(int k=0;k<7;k++) begin #(k<5?2285.714:2285.715) core_clk=~core_clk; end end');tb.write_text(s)
         hp=out/'activity/high_papr';hp.parent.mkdir(exist_ok=True)
         if not hp.exists():
             import numpy as np
@@ -68,7 +69,7 @@ def main(out,scope,variant,postroute=None,timed_sensitivity=False):
         if scope=='four':
             vec='high_papr' if scene=='high_papr' else 'normal';duty={'duty_50':50,'duty_10':10,'idle_muted':0}.get(scene,100);n=int((a/f'{vec}.words').read_text());args=[f'+WORDS={n}',f'+DUTY={duty}',f'+VEC={a/vec}',f'+FSDB={fsdb}'];marker='V21_GATE_PASS';prefix='V21_ACTIVITY_'
         else:
-            vec=hp if scene=='high_papr' else out/'rf/vectors/qam';n=1176 if scene=='high_papr' else int((out/'rf/vectors/qam_words.log').read_text().strip());mode='active_256qam' if scene=='high_papr' else scene;args=[f'+WORDS={n}','+PACKETS=1',f'+VECTORS={vec}',f'+ACTIVITY_MODE={mode}',f'+FSDB_OUT={fsdb}'];marker='THERMO5_ASIC_IDLE_ACTIVITY_PASS' if scene=='idle_muted' else 'THERMO5_ASIC_PAYLOAD_PASS';prefix='THERMO5_ASIC_ACTIVITY_'
+            vec=hp if scene=='high_papr' else out/'rf/vectors/qam';n=1176 if scene=='high_papr' else int((out/'rf/vectors/qam_words.log').read_text().strip());mode='active_256qam' if scene=='high_papr' else scene;args=[f'+WORDS={n}','+PACKETS=1','+CAPTURE_LEAD=64',f'+VECTORS={vec}',f'+ACTIVITY_MODE={mode}',f'+FSDB_OUT={fsdb}'];marker='THERMO5_ASIC_IDLE_ACTIVITY_PASS' if scene=='idle_muted' else 'THERMO5_ASIC_PAYLOAD_PASS';prefix='THERMO5_ASIC_ACTIVITY_'
         execute([a/'simv',*args],a,log);text=log.read_text()
         if marker not in text or 'Fatal:' in text or 'DIFF ' in text:raise RuntimeError(log)
         start=re.search(prefix+r'START.*time=(\d+) checked=(\d+)',text);end=re.search(prefix+r'STOP.*time=(\d+) checked=(\d+)',text)

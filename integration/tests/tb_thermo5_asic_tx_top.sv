@@ -3,7 +3,8 @@
 
 module tb_thermo5_asic_tx_top #(
   parameter int EF1_IMPL = 0,
-  parameter bit DPD_IDLE_HOLD = 1'b0
+  parameter bit DPD_IDLE_HOLD = 1'b0,
+  parameter bit [2:0] DPD_ACTIVE_POWER = 3'b000
 );
   localparam int MAX_WORDS = 4096;
 `ifdef THERMO5_ASIC_MASH11
@@ -72,7 +73,7 @@ module tb_thermo5_asic_tx_top #(
   end join_none
 `else
   wire ip_core_rst_n = core_aresetn;
-  thermo5_asic_tx_top #(.EF1_IMPL(EF1_IMPL), .DPD_IDLE_HOLD(DPD_IDLE_HOLD)) dut (.*);
+  thermo5_asic_tx_top #(.EF1_IMPL(EF1_IMPL), .DPD_IDLE_HOLD(DPD_IDLE_HOLD), .DPD_ACTIVE_POWER(DPD_ACTIVE_POWER)) dut (.*);
 `endif
   wire [3:0] serial_data;
   wire serial_payload, sample_toggle;

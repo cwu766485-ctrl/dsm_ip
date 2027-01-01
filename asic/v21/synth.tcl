@@ -22,6 +22,7 @@ if {$scope eq "top"} {
  analyze -format sverilog -define $defines $src
  set params "DSM_ARCH=1,EF1_IMPL=$impl"
  if {[info exists ::env(V22_DPD_IDLE_HOLD)]} {append params ",DPD_IDLE_HOLD=$::env(V22_DPD_IDLE_HOLD)"}
+ if {[info exists ::env(V24_DPD_ACTIVE_POWER)]} {append params ",DPD_ACTIVE_POWER=$::env(V24_DPD_ACTIVE_POWER)"}
  elaborate thermo5_asic_tx_top -parameters $params
 } elseif {$scope eq "four"} {
  lappend src $root/rtl/datapath/ti_duc/tid32_thermo5_fs4_multipa_tx.sv

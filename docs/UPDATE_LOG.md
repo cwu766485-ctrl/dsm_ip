@@ -8792,3 +8792,80 @@ Do not rerun the completed multi-hour synthesis just for the FM option fix.
 - At 20:06 CST both fresh pre-layout ASIC-top G8 maps completed DC, five PrimeTime corners, 63,399 passing Formality points per build and all five matched gate activity/power windows. Baseline to idle hold, top power changed from 46.90 to 39.10 mW at 50% duty, 29.50 to 15.40 mW at 10% duty, and 24.40 to 9.21 mW at idle. Full 256-QAM and high PAPR power agreed at displayed precision. Idle DPD active ICG outputs fell from 801 to 161. Worst candidate setup and hold slack are +0.095116 ns and +0.023261 ns. Evidence and reproduction are in `docs/v22/DPD_IDLE_HOLD.md`.
 - At 20:27 CST the Vivado default FPGA AXI-Lite synthesis-only smoke passed with native exit zero after changing stderr capture. The earlier launcher failure and the recovered feature-load message are preserved beside the verified checkpoint and raw reports.
 - The experiment covers front-end implementation. Product build defaults are A0 and idle hold disabled. The V2.2 changes are local and uncommitted.
+
+## 2027-01-01 11:54 CST - V2.4 DPD active-power RTL and verification
+
+- Added compile-time active-power options in the DPD core, vector wrapper
+  and Thermo5 frontend entry points. Added compact activity and oracle
+  replay in `verification/v24/` and `tools/v24/` and selection plumbing
+  for existing G8 UVM, ASIC power, synthesis and LEC drivers. The options
+  preserve the A0/7168/idle-hold-off default configuration.
+- XSim and Icarus passed the standalone eight-mask one/four-tap
+  differential. The XSim default 56-word test and 20-case active-region
+  G8 top oracle passed, along with the five combined-mask active-region
+  cases. Native Vivado returned zero for the default AXI-Lite synthesis-only
+  OOC and produced the checkpoint, clock and utilization reports.
+  The 50 infrastructure checks passed. The matched DPD burst sweep confirms the V2.2
+  idle-hold enable boundary and documents workload-specific RTL activity.
+- Native VCS UVM, design mapping, five-corner STA, LEC and mapped power
+  are blocked by the local license service. See
+  [V2.4 report](v24/DPD_ACTIVE_POWER.md) for exact profile provenance,
+  test commands and raw evidence.
+
+## 2027-01-01 14:55 CST - V2.4 native front-end verification supplement
+
+- Updated `docs/v24/DPD_ACTIVE_POWER.md` and
+  `docs/exec-plans/active/execution-frontier.md` with the licensed native
+  rerun and commands for all five G8 masks. VCS passed all seven default
+  UVM cases, the eight-mask standalone differential at one and four
+  taps, and 80/80 G8 cases with 640 byte-identical V2.2 trace pairs.
+- Native XSim passed the 56-word default smoke, standalone differential
+  and 25/25 G8 active-region cases. All 150 activity comparisons and
+  G8 window summaries reproduced the prior report files byte-for-byte.
+  `make v15-infrastructure` passed all 50 checks and `git diff --check`
+  passed.
+- Matched ASIC mapping, timing, LEC and gate-activity power for masks
+  0/1/2 are in progress. ASIC admission is pending the completed pairwise
+  results. [Evidence and reproduction](v24/DPD_ACTIVE_POWER.md).
+
+## 2027-01-01 16:04 CST - V2.4 matched pre-layout ASIC results
+
+- Updated `docs/v24/DPD_ACTIVE_POWER.md` and
+  `docs/exec-plans/active/execution-frontier.md` with the matched native
+  G8 results. All three DC maps, 15 positive project-SDC setup/hold
+  analyses, three Formality checks and 15 matched activity-power windows
+  completed. Each DC map has 30 residual minimum-delay/hold rows under
+  the synthesis profile's 0.080 ns hold uncertainty.
+  The joined comparison and both independent candidate launchers exited
+  zero. The serial baseline exited 1 at its existing-directory guard
+  after completing every mask 0 stage. `git diff --check` passed.
+- Identity bypass passed the tested pre-layout gates as an opt-in option.
+  Area grew 0.27674% and identity/live-update energy fell 17.40%/7.15%.
+  Zero-coefficient isolation reduced sparse-workload energy by 12.29%
+  and failed the electrical gate. The reports contain 96 fanout
+  violations per corner and 3,102 transition violations in the slow
+  cold corner.
+- Physical implementation and combined-option power remain outside this
+  comparison. [Evidence and reproduction](v24/DPD_ACTIVE_POWER.md).
+
+## 2027-01-01 17:38 CST - V2.4 zero-coefficient isolation mapped repair
+
+- Updated `docs/v24/DPD_ACTIVE_POWER.md` and
+  `docs/exec-plans/active/execution-frontier.md` with the separate
+  repaired mask 2 result. The mapped repair adds 190 buffers in 16 DPD
+  lanes, preserving all 1,844 ICG instance paths and connections and
+  every project-SDC limit. The original mode 2 reports remain traceable
+  from the repair evidence.
+- Native DC relink, RTL-to-map Formality, all five PrimeTime corners,
+  five matched VCS/SAIF/PrimePower windows and the provenance audit
+  passed. The repaired map is 3.71546% smaller than mask 0 and saves
+  12.29% sparse energy. All four other measured workloads met the
+  1% power-increase limit. `make v15-infrastructure` passed all 50 checks.
+- Eight mapped sparse burst cases passed the output oracle and exact
+  window checks. Repaired energy savings span 5.99–11.00% for the four
+  measured schedules. Physical implementation and combined-option power
+  remain open. [Commands and evidence](v24/DPD_ACTIVE_POWER.md#zero-coefficient-isolation-electrical-repair).
+- Published source-only replay drivers under `tools/v24/` with explicit
+  local map, workload and library inputs. A fresh native replay
+  regenerated the topology, linked all 190 splits, passed the slow
+  project-SDC corner and reproduced the 112-word repaired burst result.

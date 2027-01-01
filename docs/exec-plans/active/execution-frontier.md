@@ -358,3 +358,50 @@ the [frontier archive](../completed/execution-frontier-archive-20261210.md).
 - 18:58 CST: the hold-mode ASIC-top DC map, five project-SDC STA corners, Formality LEC and five activity windows completed. The hold mode shows +0.095116 ns setup and +0.023261 ns hold minimum slack. Baseline mode has started with the same source and tool inputs. Both models are pre-layout. See `runs/v22_frontend/comparison_native/status.csv`.
 - 20:06 CST: both modes finished DC, five-corner project STA, native Formality LEC, and five matched VCS/SAIF activity-power windows. Area differs by 0.016%. Hold mode reduces top power by 16.6% at 50% duty, 47.8% at 10% duty, and 62.3% at idle. Full 256-QAM and high PAPR agree at displayed precision. Product defaults are A0 and idle hold disabled. Optional G8 evaluation and all raw pre-layout evidence are described in `docs/v22/DPD_IDLE_HOLD.md`.
 - 20:27 CST: the front-end experiment is complete. The auxiliary default FPGA AXI-Lite synthesis-only check passed after the Windows launcher captured the native tool exit independently of stderr. Both attempts and the verified checkpoint are retained. V2.2 changes are uncommitted in the isolated worktree.
+
+## V2.4 DPD active power (2027-01-01 CST)
+
+- Isolated branch `dsm_v2.4_dpd_active_power` starts at V2.2 `f1960da1`.
+  Independent zero-default identity, zero-coefficient and history-tap
+  options preserve the product ASIC defaults. XSim and Icarus passed all
+  masks with one and four taps, directed near-identity cases, stalls,
+  reset and history reactivation. XSim passed the G8 top oracle for all
+  independent settings and five active-region business/control profiles.
+  Combined mask 7 also passed those five cases with identical window and
+  commit markers. Vivado synthesis-only AXI-Lite OOC produced a verified
+  checkpoint and its clock and utilization reports.
+- At the DPD boundary the 256-word burst sweep matches the independent
+  oracle, with 11-cycle first and tail latency. Identity bypass reduces
+  sampled arithmetic-path transitions by 85.2% on identity. Sparse
+  isolation reduces this metric by 0.96% in the sparse case and gives
+  no measured reduction in the archived dense workload. History tap
+  hold has no effect in the single-tap ASIC elaboration.
+- The initial native license check failures are preserved. The fresh
+  VCS rerun passed seven default UVM cases, the one-/four-tap eight-mask
+  standalone differential, and 80 G8 cases across masks 0/1/2/4/7 with
+  640 byte-identical trace pairs against V2.2 G8. Fresh XSim passed 25 G8
+  active-region cases, a 56-word default smoke and standalone differential.
+  All 150 activity comparisons reproduced the original summary.
+- The matched G8 ASIC run completed all three DC maps, 15 positive
+  project-SDC setup/hold STA reports, three Formality checks and 15 activity-power
+  windows under `runs/v24_frontend/native_mapped_recheck_eRS1EaIr/`.
+  Identity bypass passes the tested pre-layout gates as an opt-in option.
+  Mask 1 area increases 0.27674%, project-SDC electrical reports show
+  zero violations, and identity/live-update energy falls 17.40%/7.15%.
+  All three modes share 30 minimum-delay/hold rows under the separate
+  DC synthesis profile's hold uncertainty. Mask 2 fails the project-SDC
+  electrical gate despite 12.29% sparse-workload energy reduction.
+  Its 3,582 report entries across corners comprise 96 fanout violations
+  per corner and 3,102 transition violations at `ssg0p81vm40c`.
+  Physical and combined-option power evidence remain outside this mapped
+  comparison. [V2.4 evidence and commands](../../v24/DPD_ACTIVE_POWER.md).
+- Follow-up repaired the original mask 2's 96 fanout nets and 94
+  separate transition nets with 190 matched-library buffers. The
+  mapped structural audit verified unchanged SDC commands and 1,844
+  unchanged ICG instances. The repaired map passed RTL-to-map Formality,
+  all five project-SDC electrical and timing checks, and five matched
+  activity windows. Area is 3.71546% below mask 0 and sparse energy is
+  12.29% lower. Four sparse burst schedules reduce top energy by
+  5.99–11.00%. The repaired mask 2 qualifies as an opt-in pre-layout G8
+  map. Physical implementation and combined-option power remain open.
+  [Repair and burst evidence](../../v24/DPD_ACTIVE_POWER.md#zero-coefficient-isolation-electrical-repair).

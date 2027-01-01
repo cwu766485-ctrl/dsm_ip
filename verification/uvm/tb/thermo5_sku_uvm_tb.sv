@@ -1,9 +1,11 @@
 `timescale 1ns/1ps
 
 `ifdef THERMO5_TIDSM_ORDER
-module thermo5_sku_uvm_tb #(parameter int DSM_ARCH=`THERMO5_TIDSM_ORDER, parameter int EF1_IMPL=0, parameter bit DPD_IDLE_HOLD=0);
+module thermo5_sku_uvm_tb #(parameter int DSM_ARCH=`THERMO5_TIDSM_ORDER, parameter int EF1_IMPL=0, parameter bit DPD_IDLE_HOLD=0,
+                            parameter bit [2:0] DPD_ACTIVE_POWER=0);
 `else
-module thermo5_sku_uvm_tb #(parameter int DSM_ARCH=2, parameter int EF1_IMPL=0, parameter bit DPD_IDLE_HOLD=0);
+module thermo5_sku_uvm_tb #(parameter int DSM_ARCH=2, parameter int EF1_IMPL=0, parameter bit DPD_IDLE_HOLD=0,
+                            parameter bit [2:0] DPD_ACTIVE_POWER=0);
 `endif
   import uvm_pkg::*;
   import thermo5_sku_uvm_pkg::*;
@@ -66,6 +68,7 @@ module thermo5_sku_uvm_tb #(parameter int DSM_ARCH=2, parameter int EF1_IMPL=0, 
   tid32_thermo5_axi_lite_axis_frontend_tx #(
     .STEP(USE_STEP),.TIDSM_ORDER(USE_TIDSM_ORDER),.DSM_ARCH(DSM_ARCH), .EF1_IMPL(EF1_IMPL),
     .DPD_IDLE_HOLD(DPD_IDLE_HOLD),
+    .DPD_ACTIVE_POWER(DPD_ACTIVE_POWER),
     .INTERP_TAPS(2),.INTERP_CENTERED_CUBIC(USE_CENTERED_CUBIC),
     .DPD_MAX_TAPS(USE_DPD_MAX_TAPS),.BYPASS_DPD(1'b0),.FPGA_USE_XPM_FIFO(USE_XPM_FIFO)
   ) dut (
@@ -104,6 +107,7 @@ module thermo5_sku_uvm_tb #(parameter int DSM_ARCH=2, parameter int EF1_IMPL=0, 
   tid32_thermo5_axis_frontend_tx #(
     .STEP(USE_STEP),.TIDSM_ORDER(USE_TIDSM_ORDER),.DSM_ARCH(DSM_ARCH), .EF1_IMPL(EF1_IMPL),
     .DPD_IDLE_HOLD(DPD_IDLE_HOLD),
+    .DPD_ACTIVE_POWER(DPD_ACTIVE_POWER),
     .INTERP_TAPS(2),.INTERP_CENTERED_CUBIC(USE_CENTERED_CUBIC),
     .DPD_MAX_TAPS(1),.BYPASS_DPD(1'b0),.FPGA_USE_XPM_FIFO(USE_XPM_FIFO),
     .ENABLE_LOW_POWER_CTRL(USE_LOW_POWER_CTRL)

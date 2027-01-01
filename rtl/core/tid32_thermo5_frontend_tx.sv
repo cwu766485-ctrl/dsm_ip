@@ -36,7 +36,8 @@ module tid32_thermo5_frontend_tx #(
   parameter int MASH_IN_SHIFT = 0,
   parameter bit MASH_SATURATE = 1'b1,
   parameter int EF1_IMPL = 0,
-    parameter bit DPD_IDLE_HOLD = 1'b0
+    parameter bit DPD_IDLE_HOLD = 1'b0,
+    parameter bit [2:0] DPD_ACTIVE_POWER = 3'b000
 ) (
   input  wire logic                                      clk,
   input  wire logic                                      rst_n,
@@ -159,7 +160,7 @@ module tid32_thermo5_frontend_tx #(
     end else begin : g_memory_dpd
       dpd_vector16_memory_poly #(
         .W(W), .LANES(DPD_LANES), .COEFF_W(COEFF_W), .COEFF_FRAC(COEFF_FRAC),
-        .MAX_TAPS(MAX_TAPS), .IDLE_HOLD(DPD_IDLE_HOLD)
+        .MAX_TAPS(MAX_TAPS), .IDLE_HOLD(DPD_IDLE_HOLD), .ACTIVE_POWER(DPD_ACTIVE_POWER)
       ) u_memory_dpd (
         .clk(clk), .rst_n(rst_n), .active_taps(dpd_active_taps),
         .c1_re(c1_re), .c1_im(c1_im), .c3_re(c3_re), .c3_im(c3_im),

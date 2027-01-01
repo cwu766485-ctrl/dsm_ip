@@ -16,7 +16,8 @@ module dpd_vector16_memory_poly #(
   parameter int COEFF_W = 16,
   parameter int COEFF_FRAC = 14,
   parameter int MAX_TAPS = 4,
-  parameter bit IDLE_HOLD = 1'b0
+  parameter bit IDLE_HOLD = 1'b0,
+  parameter bit [2:0] ACTIVE_POWER = 3'b000
 ) (
   input  wire logic                                      clk,
   input  wire logic                                      rst_n,
@@ -110,7 +111,7 @@ module dpd_vector16_memory_poly #(
   for (genvar lane = 0; lane < LANES; lane = lane + 1) begin : g_lane
     dpd_memory_poly_core #(
       .W(W), .COEFF_W(COEFF_W), .COEFF_FRAC(COEFF_FRAC), .MAX_TAPS(MAX_TAPS),
-      .IDLE_HOLD(IDLE_HOLD)
+      .IDLE_HOLD(IDLE_HOLD), .ACTIVE_POWER(ACTIVE_POWER)
     ) u_dpd (
       .clk(clk), .rst_n(rst_n), .active_taps(active_taps),
       .c1_re(c1_re), .c1_im(c1_im), .c3_re(c3_re), .c3_im(c3_im),
