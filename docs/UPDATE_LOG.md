@@ -1,3 +1,53 @@
+## 2027-01-01 17:29 CST - DSM V2.3 independent R1b STEP screen
+
+- Added `tools/v23/r1b.py` and updated `docs/v23/REPRODUCE.md`,
+  `docs/v23/SPECTRUM_AWARE_STEP.md` and
+  `docs/exec-plans/active/execution-frontier.md`. The model-only research
+  compared ten nonuniform choices, four alternative uniform steps and
+  unity and tuned gain-only controls on 64 training and 128 blind frames.
+- The 20 MHz A/B diagnostic missed training power matching and reached
+  57/64 blind matches against STEP 7168 unity. The 100 MHz A/B missed
+  the ACLR gate versus frozen uniform STEP 4608. Uniform STEP 6144 at
+  20 MHz and STEP 4608 at 100 MHz passed the modeled filter gates.
+  Neither result changes STEP 7168 or advances to R2 without measured RF
+  data.
+- Both runs sealed controls before blind evaluation and produced 12
+  byte-identical evidence files. An independent check recomputed the
+  gates from all 512 blind pairs. The original runner and evidence
+  hashes, invalid-freeze guard, `make v15-infrastructure` at 50/50 and
+  `git diff --check` passed.
+
+## 2027-01-01 14:51 CST - DSM V2.3 native front-end verification supplement
+
+- Updated `docs/v23/REPRODUCE.md`, `docs/v23/SPECTRUM_AWARE_STEP.md` and
+  `docs/exec-plans/active/execution-frontier.md` with fresh native
+  evidence and simulator-specific vectors. The original two-frame
+  stimulus reached the VCS/UVM frame-count contract and failed. The
+  corrected three-frame run passed all seven centered-cubic EF1 cases
+  at STEP 7168.
+- A0 and G8 passed R11/R12/R16 and matched all 24 common lifecycle
+  traces. The two native XSim runs passed 56 words each with zero or
+  16 PA-ready stalls. `make v15-infrastructure` passed all 50 tests
+  and `git diff --check` passed.
+- The STEP 7168 decision remains in effect. The measured RF mask and
+  chain transfer data are required to revisit the conditional 100 MHz
+  result. [Results and reproduction](v23/SPECTRUM_AWARE_STEP.md).
+
+## 2027-01-01 11:48 CST - DSM V2.3 spectrum-aware STEP research
+
+- Added `tools/v23/`, `docs/v23/` and the active frontier entry for the
+  frozen V2.2 worktree comparison. The work separates historical VCS
+  evidence, digital model results and current RTL simulator evidence.
+- Replayed all 128 historical pairs, independently evaluated 96 R0 and
+  384 frozen R1 holdout OFDM frames, exercised pressure stimuli, and checked
+  fresh G8 and uniform A0 behavior. Native XSim passed with and without
+  PA-ready backpressure. Native VCS/UVM compile was blocked by a license
+  connection failure.
+- Nonuniform A/B failed the blind high-amplitude comparisons. Uniform
+  5120 at 100 MHz passed under the hypothetical FIR only. Keep 7168,
+  with no R2 hardware work triggered. Real RF mask and transfer data
+  are absent. [Results and reproduction](v23/SPECTRUM_AWARE_STEP.md).
+
 ## 2026-12-19 23:50 CST - DSM V2.0 Round 2 feasibility review
 
 - Added independent `research/v2/round2/` models, bind probes, standalone

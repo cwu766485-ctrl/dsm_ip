@@ -1,5 +1,40 @@
 # Execution frontier
 
+## DSM V2.3 R1b independent STEP screen (2027-01-01)
+
+Preregistered and froze 64 new training frames and evaluated 128
+independent blind frames at 20 and 100 MHz, RMS 6500. The 20 MHz
+nonuniform diagnostic failed training power matching and reached 57/64
+blind matches against 7168 unity. The 100 MHz A/B passed against unity
+in the modeled filter but fell 0.104 dB against the frozen STEP 4608
+uniform control on paired ACLR P10, below the +1 dB gate. Uniform STEP
+6144 at 20 MHz and 4608 at 100 MHz each passed the conditional digital
+gates and increased median unfiltered OOB by 9.15% and 18.81%,
+respectively. Keep STEP 7168. The nonuniform candidate does not advance.
+Revisiting the conditional uniform options requires measured RF mask and
+chain transfer. The independent replay reproduced 12 byte-identical files
+under `runs/v23_r1b_y5ceBlHZ/`.
+[Study and evidence](../../v23/SPECTRUM_AWARE_STEP.md#r1b-independent-high-amplitude-convergence-screen).
+
+## DSM V2.3 spectrum-aware STEP closure (2027-01-01)
+
+From V2.2 `f1960da` in the isolated V2.3 worktree. R0 reproduced
+128 historical pairs, 124 matched, separated clipping and quantization
+power, cross-checked the D1/D4 handshake alignment, and repeated the
+trade-off on independent data. R1 froze 96 training and 384 holdout
+frames across six groups. A/B failed the two high-amplitude blind gates.
+Uniform 5120 at 100 MHz is conditional on an assumed filter. The 20 MHz
+uniform choice failed main-power matching. Disposition: retain 7168.
+The candidate did not progress to R2. Fresh VCS passed the seven
+centered-cubic EF1 tests at STEP 7168 and R11/R12/R16 on both A0 and G8.
+The three lifecycle scenarios matched all 24 common trace files across
+A0/G8. The first licensed seven-case attempt used two-frame XSim
+vectors and failed the UVM frame-count contract. The passing run uses
+the canonical three-frame UVM vectors. Native XSim passed both directed
+two-frame cases with zero and 16 PA-ready stalls. Measured RF mask and
+chain transfer remain prerequisites for revisiting the 100 MHz
+conditional result. [Study and evidence](../../v23/SPECTRUM_AWARE_STEP.md).
+
 ## DSM V2.0 Round 2 feasibility review (2026-12-19)
 
 Research-only branch `dsm_v2.0_research` at `e470bad`; no product change,
